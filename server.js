@@ -202,6 +202,65 @@ function hashPassword(password, salt) {
 function newToken() { return crypto.randomBytes(24).toString('hex'); }
 function newId() { return crypto.randomUUID(); }
 
+// ---------------- Google Sign-In (server-side ID token check) ----------------
+// The app never decides who the user is: it sends Google's signed ID token and
+// we verify the signature against Google's published keys, the audience and the
+// issuer here, on the server.
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
+let googleCertCache = { at: 0, keys: {} };
+
+async function googleCerts(force) {
+  const fresh = Date.now() - googleCertCache.at < 3600 * 1000;
+  if (!force && fresh && Object.keys(googleCertCache.keys).length) return googleCertCache.keys;
+  const res = await fetch('https://www.googleapis.com/oauth2/v3/certs');
+  const j = await res.json();
+  const keys = {};
+  for (const k of (j.keys || [])) {
+    if (k.x5c && k.x5c[0]) {
+      const b64 = String(k.x5c[0]);
+      const lines = b64.match(/.{1,64}/g) || [b64];
+      keys[k.kid] = '-----BEGIN CERTIFICATE-----\n' + lines.join('\n') + '\n-----END CERTIFICATE-----\n';
+    }
+  }
+  if (!Object.keys(keys).length) throw new Error('no_google_keys');
+  googleCertCache = { at: Date.now(), keys };
+  return keys;
+}
+
+async function verifyGoogleIdToken(idToken) {
+  if (!GOOGLE_CLIENT_ID) return { error: 'google_not_configured' };
+  const parts = String(idToken || '').split('.');
+  if (parts.length !== 3) return { error: 'bad_token' };
+  let header, payload;
+  try {
+    header = JSON.parse(Buffer.from(parts[0], 'base64url').toString('utf8'));
+    payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'));
+  } catch (e) { return { error: 'bad_token' }; }
+  if (!header || header.alg !== 'RS256' || !header.kid) return { error: 'bad_alg' };
+  let pem = (await googleCerts(false))[header.kid];
+  if (!pem) pem = (await googleCerts(true))[header.kid];
+  if (!pem) return { error: 'unknown_key' };
+  const signed = parts[0] + '.' + parts[1];
+  const okSig = crypto.createVerify('RSA-SHA256').update(signed).verify(pem, Buffer.from(parts[2], 'base64url'));
+  if (!okSig) return { error: 'bad_signature' };
+  const now = Math.floor(Date.now() / 1000);
+  if (typeof payload.exp !== 'number' || payload.exp <= now) return { error: 'token_expired' };
+  if (payload.iss !== 'https://accounts.google.com' && payload.iss !== 'accounts.google.com') return { error: 'bad_issuer' };
+  const aud = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
+  if (aud.indexOf(GOOGLE_CLIENT_ID) < 0) return { error: 'bad_audience' };
+  const verifiedEmail = payload.email_verified === true || payload.email_verified === 'true';
+  if (!payload.email || !verifiedEmail) return { error: 'email_unverified' };
+  return { payload };
+}
+
+function usernameFromEmail(email) {
+  let base = String(email || '').split('@')[0].toLowerCase().replace(/[^a-z0-9_.]/g, '').slice(0, 20);
+  if (base.length < 3) base = ('user' + base).slice(0, 20);
+  let name = base, i = 1;
+  while (users.some((u) => u.username === name)) { name = (base.slice(0, 20) + i).slice(0, 24); i++; }
+  return name;
+}
+
 const COLORS = ['#7C5CFF', '#2BB7F5', '#F5725C', '#3ED598', '#F5B23E', '#E85CC0', '#5C8CF5', '#39C2C9'];
 function pickColor(seed) {
   let h = 0;
@@ -1230,6 +1289,43 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { token, user: publicUser(user) });
     }
 
+    if (p === '/api/auth/config' && req.method === 'GET') {
+      return send(res, 200, { googleEnabled: !!GOOGLE_CLIENT_ID, googleClientId: GOOGLE_CLIENT_ID || null });
+    }
+    if (p === '/api/auth/google' && req.method === 'POST') {
+      if (!GOOGLE_CLIENT_ID) return fail(res, 503, 'google_not_configured');
+      const body = await readJsonBody(req);
+      if (!body || !body.idToken) return fail(res, 400, 'bad_json');
+      let v;
+      try { v = await verifyGoogleIdToken(body.idToken); }
+      catch (e) { return fail(res, 502, 'google_keys_unreachable'); }
+      if (v.error) return fail(res, 401, v.error);
+      const g = v.payload;
+      const email = String(g.email || '').toLowerCase();
+      let user = users.find((u) => (u.email || '').toLowerCase() === email || (u.googleSub && u.googleSub === g.sub));
+      if (!user) {
+        user = {
+          id: newId(),
+          username: usernameFromEmail(email),
+          displayName: String(g.name || email.split('@')[0]).slice(0, 40),
+          email, googleSub: String(g.sub || ''),
+          salt: '', hash: '',
+          color: pickColor(email),
+          createdAt: new Date().toISOString()
+        };
+        users.push(user);
+        saveUsers();
+      } else {
+        let dirty = false;
+        if (!user.googleSub && g.sub) { user.googleSub = String(g.sub); dirty = true; }
+        if (!user.email && email) { user.email = email; dirty = true; }
+        if (dirty) saveUsers();
+      }
+      const token = newToken();
+      sessions[token] = user.id;
+      saveSessions();
+      return send(res, 200, { token, user: publicUser(user) });
+    }
     const mJoinPage = /^\/j\/([A-Za-z0-9]{4,16})$/.exec(p);
     if (mJoinPage && req.method === 'GET') {
       const jr = rooms.find((r) => (r.code || '').toUpperCase() === mJoinPage[1].toUpperCase());
