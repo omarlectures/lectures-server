@@ -837,6 +837,10 @@ function deleteRoomById(id) {
   saveRooms();
   delete roomIndex[id];
   delete roomLast[id];
+  for (const uid of Object.keys(reads)) {
+    if (reads[uid] && Object.prototype.hasOwnProperty.call(reads[uid], id)) delete reads[uid][id];
+  }
+  saveReads();
   if (SB_ON) { cache.set('msgs:' + id, []); scheduleSave('msgs:' + id, []); }
   else { try { fs.unlinkSync(path.join(MSG_DIR, id + '.jsonl')); } catch (e) { } }
   return true;
@@ -1877,6 +1881,19 @@ const server = http.createServer(async (req, res) => {
       room.prefs[me.id] = mine;
       saveRooms();
       return send(res, 200, { prefs: mine });
+    }
+
+    // حذف غرفة أو مجموعة: المالك بس، ومش على الرسائل الخاصة
+    const mRoomDelete = /^\/api\/rooms\/([^/]+)\/delete$/.exec(p);
+    if (mRoomDelete && req.method === 'POST') {
+      const room = roomById(mRoomDelete[1]);
+      if (!room) return fail(res, 404, 'room_not_found');
+      if (room.kind === 'dm') return fail(res, 400, 'dm_room');
+      if (room.createdBy !== me.id) return fail(res, 403, 'owner_only');
+      const msgCount = (roomIndex[room.id] || []).length;
+      console.error('room_delete', room.id, 'by', me.id, 'msgs', msgCount);
+      deleteRoomById(room.id);
+      return send(res, 200, { ok: true });
     }
 
     if (p === '/api/me/profile' && req.method === 'POST') {
