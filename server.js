@@ -124,7 +124,7 @@ let settings = Object.assign({}, DEFAULT_SETTINGS);
 // ===== إشعارات FCM (HTTP v1، رسائل بيانات فقط) =====
 const FCM_SA_RAW = process.env.FIREBASE_SERVICE_ACCOUNT || '';
 let pushTokens = {};
-try { pushTokens = JSON.parse(fs.readFileSync(path.join(DATA, 'push-tokens.json'), 'utf8')) || {}; } catch (e) { pushTokens = {}; }
+pushTokens = readJson(path.join(DATA, 'push-tokens.json'), {}) || {};
 function savePushTokens() { try { writeJson(path.join(DATA, 'push-tokens.json'), pushTokens); } catch (e) { } }
 function fcmServiceAccount() {
   if (!FCM_SA_RAW) return null;
@@ -1394,7 +1394,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.4', users: users.length, rooms: rooms.length, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.5', users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     if (p === '/api/settings' && req.method === 'GET') {
       return send(res, 200, { settings: publicSettings() });
@@ -2509,6 +2509,7 @@ async function boot() {
     } catch (e) {
       console.error('مش قادر أقرأ من Supabase:', e && e.message);
     }
+    if (!cache.size) console.error('تحذير: مفيش أي بيانات مقروءة من Supabase — راجع جدول kv والمفاتيح');
   }
   loadState();
   server.listen(PORT, '0.0.0.0', () => {
