@@ -79,7 +79,10 @@ async function flushSaves() {
 async function saveSettings(next) {
   settings = Object.assign({}, DEFAULT_SETTINGS, next);
   cache.set('settings', settings);
-  if (!SB_ON) return;
+  if (!SB_ON) {
+    try { fs.writeFileSync(path.join(DATA, 'settings.json'), JSON.stringify(settings, null, 2)); } catch (e) { }
+    return;
+  }
   try {
     const r = await fetch(SB_URL + '/rest/v1/settings?id=eq.1', {
       method: 'PATCH',
@@ -113,6 +116,7 @@ let sessions = {};
 let reads = {};
 let fileMeta = {};
 let statuses = [];
+let adminSessions = {};
 let settings = Object.assign({}, DEFAULT_SETTINGS);
 
 function loadState() {
@@ -122,7 +126,8 @@ function loadState() {
   reads = readJson(path.join(DATA, 'reads.json'), {});
   fileMeta = readJson(path.join(DATA, 'files.json'), {});
   statuses = readJson(path.join(DATA, 'statuses.json'), []);
-  settings = Object.assign({}, DEFAULT_SETTINGS, cache.get('settings') || {});
+  adminSessions = readJson(path.join(DATA, 'adminsess.json'), {});
+  settings = Object.assign({}, DEFAULT_SETTINGS, cache.get('settings') || readJson(path.join(DATA, 'settings.json'), {}));
   loadRoomIndex();
   migrateRooms();
 }
@@ -413,6 +418,493 @@ function publicSettings() {
   };
 }
 
+// ===== لوحة التحكم (Admin panel) =====
+const ADMIN_TTL = 12 * 60 * 60 * 1000;
+
+function saveAdminSessions() { writeJson(path.join(DATA, 'adminsess.json'), adminSessions); }
+
+function adminIsSet() { return !!(settings.adminHash && settings.adminHash.indexOf(':') > 0); }
+
+function adminPasswordOk(password) {
+  const raw = String(settings.adminHash || '');
+  const i = raw.indexOf(':');
+  if (i < 1) return false;
+  return hashPassword(String(password || ''), raw.slice(0, i)) === raw.slice(i + 1);
+}
+
+async function setAdminPassword(password) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const next = Object.assign({}, settings, { adminHash: salt + ':' + hashPassword(String(password), salt) });
+  await saveSettings(next);
+}
+
+function newAdminToken() {
+  const t = crypto.randomBytes(24).toString('hex');
+  adminSessions[t] = Date.now() + ADMIN_TTL;
+  for (const k of Object.keys(adminSessions)) if (!(adminSessions[k] > Date.now())) delete adminSessions[k];
+  saveAdminSessions();
+  return t;
+}
+
+function adminTokenOf(req, url) {
+  const h = req.headers['authorization'];
+  if (h && h.startsWith('Bearer ')) return h.slice(7).trim();
+  return url ? url.searchParams.get('at') : null;
+}
+
+function adminAuthed(req, url) {
+  const t = adminTokenOf(req, url);
+  if (!t) return false;
+  const exp = adminSessions[t];
+  return !!(exp && exp > Date.now());
+}
+
+function adminRoomsData() {
+  return rooms.map((r) => ({
+    id: r.id, kind: r.kind || 'room', name: r.name || '', emoji: r.emoji || '📚',
+    description: r.description || '', code: r.code || '',
+    members: (r.members || []).length, memberIds: (r.members || []).slice(),
+    messages: (roomIndex[r.id] || []).length,
+    createdBy: r.createdBy || null, createdAt: r.createdAt || null
+  }));
+}
+
+function deleteRoomById(id) {
+  const i = rooms.findIndex((r) => r.id === id);
+  if (i < 0) return false;
+  rooms.splice(i, 1);
+  saveRooms();
+  delete roomIndex[id];
+  delete roomLast[id];
+  if (SB_ON) { cache.set('msgs:' + id, []); scheduleSave('msgs:' + id, []); }
+  else { try { fs.unlinkSync(path.join(MSG_DIR, id + '.jsonl')); } catch (e) { } }
+  return true;
+}
+
+function deleteMessageById(roomId, messageId) {
+  const list = messagesOf(roomId, 0, 1000000).slice();
+  const i = list.findIndex((m) => m.id === messageId);
+  if (i < 0) return false;
+  list.splice(i, 1);
+  if (SB_ON) { cache.set('msgs:' + roomId, list); scheduleSave('msgs:' + roomId, list); }
+  else {
+    const f = path.join(MSG_DIR, roomId + '.jsonl');
+    fs.writeFileSync(f, list.map((m) => JSON.stringify(m)).join('\n') + (list.length ? '\n' : ''));
+  }
+  roomIndex[roomId] = list.map((m) => ({ id: m.id, uid: m.uid }));
+  roomLast[roomId] = list.length ? list[list.length - 1] : null;
+  return true;
+}
+
+const ADMIN_HTML = `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة تحكم TOPY One</title>
+<style>
+  :root{
+    --bg:#0B0918; --panel:#171233; --panel2:#1E1840; --line:#2E2757;
+    --text:#EDEAFB; --muted:#A79FD0; --primary:#7B3DFF; --accent:#35C2FF; --danger:#FF5C7A;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.7;font-size:15px}
+  a{color:var(--accent)}
+  .wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+  header.top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:19px;flex:0 0 auto}
+  .brand{font-weight:700;font-size:17px}
+  .brand small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+  h1{font-size:20px;margin:0 0 4px}
+  h2{font-size:16px;margin:0 0 12px}
+  p.hint{color:var(--muted);font-size:13px;margin:6px 0 14px}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+  input[type=text],input[type=password],input[type=color],textarea,select{
+    width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);
+    border-radius:12px;padding:11px 12px;font-family:inherit;font-size:15px;outline:none
+  }
+  input[type=color]{height:46px;padding:4px}
+  textarea{min-height:110px;resize:vertical}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row>*{flex:1 1 220px}
+  button{font-family:inherit;font-size:15px;border:0;border-radius:12px;padding:11px 18px;cursor:pointer;background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+  button.primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-weight:700;border:0}
+  button.danger{background:#3A1730;color:var(--danger);border-color:#5A2444}
+  button.small{padding:7px 12px;font-size:13px;border-radius:10px}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+  .tabs button{white-space:nowrap;border-radius:999px;padding:9px 15px;font-size:14px}
+  .tabs button.on{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-weight:700;border:0}
+  .item{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+  .item .t{font-weight:700}
+  .item .m{color:var(--muted);font-size:13px}
+  .msg{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+  .msg .who{font-size:12px;color:var(--accent)}
+  .msg .body{white-space:pre-wrap;word-break:break-word;margin:2px 0 6px}
+  .flex{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .pill{font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
+  .swatch{width:100%;height:44px;border-radius:12px;border:1px solid var(--line)}
+  .note{background:#12203A;border:1px solid #23406B;color:#B9D6FF;border-radius:14px;padding:12px;font-size:13px}
+  .err{background:#3A1730;border:1px solid #5A2444;color:#FFB3C4;border-radius:14px;padding:12px;font-size:14px;margin:10px 0;display:none}
+  .ok{background:#0F2A22;border:1px solid #1E5A46;color:#8CE8C2;border-radius:14px;padding:12px;font-size:14px;margin:10px 0;display:none}
+  .hidden{display:none !important}
+  .users{max-height:260px;overflow:auto}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">T</div>
+  <div class="brand">لوحة تحكم TOPY One<small id="modeLine">جارٍ الاتصال…</small></div>
+</header>
+
+<div class="wrap">
+  <div id="err" class="err"></div>
+  <div id="ok" class="ok"></div>
+
+  <!-- تسجيل الدخول -->
+  <div id="authScreen" class="card hidden">
+    <h1 id="authTitle">دخول لوحة التحكم</h1>
+    <p class="hint" id="authHint">اكتب كلمة السر الخاصة بلوحة التحكم.</p>
+    <label>كلمة السر</label>
+    <input id="pass1" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div id="setupExtra" class="hidden">
+      <label>تأكيد كلمة السر</label>
+      <input id="pass2" type="password" autocomplete="new-password" placeholder="••••••••">
+      <p class="hint">٨ حروف على الأقل. احفظها في مكان آمن، مفيش استرجاع بكلمة سر تانية.</p>
+    </div>
+    <div style="margin-top:16px"><button class="primary" id="authBtn">دخول</button></div>
+  </div>
+
+  <!-- اللوحة -->
+  <div id="panel" class="hidden">
+    <div class="tabs">
+      <button data-tab="brand" class="on">الهوية</button>
+      <button data-tab="banner">البانر</button>
+      <button data-tab="privacy">الخصوصية</button>
+      <button data-tab="rooms">الغرف</button>
+      <button data-tab="msgs">الرسائل</button>
+      <button data-tab="security">الأمان</button>
+    </div>
+
+    <div class="card" id="tab-brand">
+      <h2>هوية التطبيق</h2>
+      <p class="hint">الاسم والألوان اللي التطبيق بيستخدمها. التطبيق بيقرأها أول ما يفتح.</p>
+      <label>اسم التطبيق</label>
+      <input id="appName" type="text" maxlength="30">
+      <div class="row">
+        <div>
+          <label>اللون الأساسي</label>
+          <input id="primaryColor" type="color">
+          <div class="swatch" id="sw1" style="margin-top:8px"></div>
+        </div>
+        <div>
+          <label>اللون الثاني</label>
+          <input id="accentColor" type="color">
+          <div class="swatch" id="sw2" style="margin-top:8px"></div>
+        </div>
+      </div>
+      <div style="margin-top:16px"><button class="primary" id="saveBrand">حفظ الهوية</button></div>
+    </div>
+
+    <div class="card hidden" id="tab-banner">
+      <h2>شريط الإعلانات</h2>
+      <p class="hint">رسالة قصيرة تظهر أعلى شاشة الرئيسية في التطبيق (مثلاً: صيانة، محاضرة جديدة).</p>
+      <label>نص البانر</label>
+      <textarea id="banner" maxlength="200" placeholder="مثال: محاضرة الأحد اتأجلت للساعة ٦"></textarea>
+      <label style="display:flex;gap:10px;align-items:center;color:var(--text)">
+        <input id="bannerOn" type="checkbox" style="width:auto"> إظهار البانر في التطبيق
+      </label>
+      <div style="margin-top:16px"><button class="primary" id="saveBanner">حفظ البانر</button></div>
+    </div>
+
+    <div class="card hidden" id="tab-privacy">
+      <h2>سياسة الخصوصية</h2>
+      <p class="hint">النص ده بيظهر جوه التطبيق وفي صفحة المتجر. اكتبه عربي وإنجليزي.</p>
+      <label>العربي</label>
+      <textarea id="privacyAr" style="min-height:180px"></textarea>
+      <label>English</label>
+      <textarea id="privacyEn" dir="ltr" style="min-height:180px"></textarea>
+      <div style="margin-top:16px"><button class="primary" id="savePrivacy">حفظ الخصوصية</button></div>
+    </div>
+
+    <div class="card hidden" id="tab-rooms">
+      <h2>الغرف والأعضاء</h2>
+      <p class="hint">تعديل اسم الغرفة، حذف غرفة، أو إضافة/إزالة عضو.</p>
+      <div id="roomList"></div>
+    </div>
+
+    <div class="card hidden" id="tab-msgs">
+      <h2>الرسائل</h2>
+      <p class="hint">اختار غرفة لعرض آخر الرسائل وحذف أي رسالة مخالفة.</p>
+      <label>الغرفة</label>
+      <select id="msgRoom"></select>
+      <div id="msgList" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card hidden" id="tab-security">
+      <h2>الأمان</h2>
+      <p class="hint">تغيير كلمة سر اللوحة، وتسجيل الخروج.</p>
+      <label>كلمة سر جديدة</label>
+      <input id="newPass" type="password" autocomplete="new-password">
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="primary" id="savePass">تغيير كلمة السر</button>
+        <button id="logoutBtn">تسجيل الخروج</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var TOKEN_KEY = 'topyAdminToken';
+  var token = localStorage.getItem(TOKEN_KEY) || '';
+  var state = { needsSetup:false, authed:false, data:null };
+
+  function $(id){ return document.getElementById(id); }
+  function show(id, on){ $(id).classList.toggle('hidden', !on); }
+  function err(m){ var e=$('err'); e.textContent=m; e.style.display='block'; setTimeout(function(){ e.style.display='none'; }, 6000); }
+  function ok(m){ var e=$('ok'); e.textContent=m; e.style.display='block'; setTimeout(function(){ e.style.display='none'; }, 3500); }
+
+  function api(path, opts){
+    opts = opts || {};
+    var headers = { 'Content-Type':'application/json' };
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    return fetch(path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){
+        if (!r.ok) { var e = new Error(j.error || ('http_' + r.status)); e.status = r.status; throw e; }
+        return j;
+      });
+    });
+  }
+
+  function setMode(){
+    var d = state.data;
+    $('modeLine').textContent = d ? ('متصل · ' + (d.storage === 'supabase' ? 'البيانات في Supabase' : 'البيانات على السيرفر')) : 'جارٍ الاتصال…';
+  }
+
+  function start(){
+    api('/api/admin/state').then(function(s){
+      state.needsSetup = s.needsSetup;
+      state.authed = s.authed;
+      if (s.storage) { $('modeLine').textContent = 'متصل · ' + (s.storage === 'supabase' ? 'البيانات في Supabase' : 'البيانات على السيرفر'); }
+      if (!s.needsSetup && !s.authed) { show('authScreen', true); $('authTitle').textContent='دخول لوحة التحكم'; $('authHint').textContent='اكتب كلمة السر الخاصة بلوحة التحكم.'; show('setupExtra', false); }
+      else if (s.needsSetup) { show('authScreen', true); $('authTitle').textContent='أول مرة: اعمل كلمة سر للوحة'; $('authHint').textContent='دي كلمة السر اللي هتدخل بيها لوحة التحكم من أي متصفح.'; show('setupExtra', true); $('authBtn').textContent='تعيين كلمة السر'; }
+      else { enterPanel(); }
+    }).catch(function(e){ err('مش قادر أوصل للسيرفر: ' + e.message); });
+  }
+
+  function enterPanel(){
+    show('authScreen', false); show('panel', true);
+    loadData();
+  }
+
+  function loadData(){
+    return api('/api/admin/data').then(function(d){
+      state.data = d; setMode(); renderBrand(); renderBanner(); renderPrivacy(); renderRooms(); renderMsgRooms();
+    }).catch(function(e){
+      if (e.status === 401) { localStorage.removeItem(TOKEN_KEY); token=''; show('panel', false); show('authScreen', true); err('الجلسة انتهت، دخل تاني.'); }
+      else err(e.message);
+    });
+  }
+
+  function renderBrand(){
+    var s = state.data.settings;
+    $('appName').value = s.appName || '';
+    $('primaryColor').value = s.primaryColor || '#7B3DFF';
+    $('accentColor').value = s.accentColor || '#35C2FF';
+    $('sw1').style.background = $('primaryColor').value;
+    $('sw2').style.background = $('accentColor').value;
+  }
+  function renderBanner(){
+    var s = state.data.settings;
+    $('banner').value = s.banner || '';
+    $('bannerOn').checked = !!s.bannerOn;
+  }
+  function renderPrivacy(){
+    var s = state.data.settings;
+    $('privacyAr').value = s.privacyAr || '';
+    $('privacyEn').value = s.privacyEn || '';
+  }
+
+  function renderRooms(){
+    var d = state.data, html = '';
+    if (!d.rooms.length) html = '<p class="hint">مفيش غرف لحد الآن.</p>';
+    d.rooms.forEach(function(r){
+      html += '<div class="item">'
+        + '<div class="flex"><div class="t">' + esc(r.emoji || '📚') + ' ' + esc(r.name) + '</div>'
+        + '<span class="pill">' + r.members + ' عضو · ' + r.messages + ' رسالة</span></div>'
+        + '<div class="m">اتعملت ' + shortDate(r.createdAt) + ' · كود الدعوة: ' + esc(r.code || '—') + '</div>'
+        + '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'
+        + '<button class="small" data-act="rename" data-id="' + r.id + '">تعديل الاسم</button>'
+        + '<button class="small" data-act="members" data-id="' + r.id + '">الأعضاء</button>'
+        + '<button class="small danger" data-act="delroom" data-id="' + r.id + '">حذف الغرفة</button>'
+        + '</div>'
+        + '<div class="users hidden" id="mem-' + r.id + '"></div>'
+        + '</div>';
+    });
+    $('roomList').innerHTML = html;
+    var btns = $('roomList').querySelectorAll('button[data-act]');
+    for (var i=0;i<btns.length;i++){
+      btns[i].addEventListener('click', onRoomAction);
+    }
+  }
+
+  function onRoomAction(ev){
+    var b = ev.currentTarget, id = b.getAttribute('data-id'), act = b.getAttribute('data-act');
+    if (act === 'rename') {
+      var room = findRoom(id);
+      var name = prompt('اسم الغرفة الجديد:', room ? room.name : '');
+      if (!name) return;
+      api('/api/admin/room', { method:'POST', body:{ id:id, name:name } }).then(function(){ ok('تم تعديل الاسم'); loadData(); }).catch(function(e){ err(e.message); });
+    } else if (act === 'delroom') {
+      if (!confirm('حذف الغرفة وكل رسائلها؟ مش ممكن الرجوع.')) return;
+      api('/api/admin/room', { method:'POST', body:{ id:id, delete:true } }).then(function(){ ok('اتحذفت الغرفة'); loadData(); }).catch(function(e){ err(e.message); });
+    } else if (act === 'members') {
+      toggleMembers(id);
+    }
+  }
+
+  function toggleMembers(roomId){
+    var box = $('mem-' + roomId);
+    if (!box.classList.contains('hidden')) { box.classList.add('hidden'); return; }
+    var room = findRoom(roomId);
+    if (!room) return;
+    var users = state.data.users, html = '<div class="m" style="margin:10px 0 6px">الأعضاء الحاليين</div>';
+    if (!room.memberIds.length) html += '<div class="m">مفيش أعضاء.</div>';
+    room.memberIds.forEach(function(uid){
+      var u = userById(uid);
+      html += '<div class="flex" style="padding:6px 0;border-bottom:1px solid var(--line)">'
+        + '<span>' + esc(u ? (u.displayName + ' @' + u.username) : uid) + '</span>'
+        + '<button class="small danger" data-mact="remove" data-room="' + roomId + '" data-user="' + uid + '">إزالة</button></div>';
+    });
+    var outside = users.filter(function(u){ return room.memberIds.indexOf(u.id) < 0; });
+    if (outside.length) {
+      html += '<div class="m" style="margin:12px 0 6px">إضافة عضو</div><select id="addsel-' + roomId + '">';
+      outside.forEach(function(u){ html += '<option value="' + u.id + '">' + esc(u.displayName + ' @' + u.username) + '</option>'; });
+      html += '</select><div style="margin-top:8px"><button class="small primary" data-mact="add" data-room="' + roomId + '">إضافة</button></div>';
+    }
+    box.innerHTML = html;
+    box.classList.remove('hidden');
+    var bs = box.querySelectorAll('button[data-mact]');
+    for (var i=0;i<bs.length;i++){
+      bs[i].addEventListener('click', function(ev){
+        var btn = ev.currentTarget, roomId2 = btn.getAttribute('data-room'), act = btn.getAttribute('data-mact');
+        var userId = act === 'add' ? $('addsel-' + roomId2).value : btn.getAttribute('data-user');
+        api('/api/admin/member', { method:'POST', body:{ roomId:roomId2, userId:userId, action:act } })
+          .then(function(){ ok('تم'); loadData(); }).catch(function(e){ err(e.message); });
+      });
+    }
+  }
+
+  function renderMsgRooms(){
+    var sel = $('msgRoom'), cur = sel.value, html = '';
+    state.data.rooms.forEach(function(r){ html += '<option value="' + r.id + '">' + esc(r.name) + '</option>'; });
+    sel.innerHTML = html;
+    if (cur) sel.value = cur;
+    if (sel.value) loadMessages(sel.value);
+  }
+
+  function loadMessages(roomId){
+    api('/api/admin/messages?roomId=' + encodeURIComponent(roomId)).then(function(d){
+      var html = '';
+      if (!d.messages.length) html = '<p class="hint">مفيش رسائل في الغرفة دي.</p>';
+      d.messages.forEach(function(m){
+        html += '<div class="msg"><div class="who">' + esc(m.senderName || '؟') + ' · ' + shortDate(m.createdAt) + '</div>'
+          + '<div class="body">' + esc(m.text || (m.file ? ('📎 ' + m.file.name) : '')) + '</div>'
+          + '<button class="small danger" data-mid="' + m.id + '" data-room="' + roomId + '">حذف الرسالة</button></div>';
+      });
+      $('msgList').innerHTML = html;
+      var bs = $('msgList').querySelectorAll('button[data-mid]');
+      for (var i=0;i<bs.length;i++){
+        bs[i].addEventListener('click', function(ev){
+          var btn = ev.currentTarget;
+          if (!confirm('حذف الرسالة دي؟')) return;
+          api('/api/admin/message/delete', { method:'POST', body:{ roomId:btn.getAttribute('data-room'), messageId:Number(btn.getAttribute('data-mid')) } })
+            .then(function(){ ok('اتحذفت الرسالة'); loadMessages(btn.getAttribute('data-room')); })
+            .catch(function(e){ err(e.message); });
+        });
+      }
+    }).catch(function(e){ err(e.message); });
+  }
+
+  function findRoom(id){ var r = state.data.rooms.filter(function(x){ return x.id === id; }); return r[0]; }
+  function userById(id){ var r = state.data.users.filter(function(x){ return x.id === id; }); return r[0]; }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function shortDate(iso){ if (!iso) return '—'; var d = new Date(iso); return d.toLocaleDateString('ar-EG') + ' ' + d.toLocaleTimeString('ar-EG', { hour:'2-digit', minute:'2-digit' }); }
+
+  // الأحداث
+  $('authBtn').addEventListener('click', function(){
+    var p1 = $('pass1').value, p2 = $('pass2').value;
+    if (!p1) { err('اكتب كلمة السر'); return; }
+    if (state.needsSetup) {
+      if (p1.length < 8) { err('كلمة السر ٨ حروف على الأقل'); return; }
+      if (p1 !== p2) { err('كلمتين السر مش زي بعض'); return; }
+      api('/api/admin/setup', { method:'POST', body:{ password:p1 } }).then(function(r){
+        token = r.token; localStorage.setItem(TOKEN_KEY, token); state.needsSetup = false; enterPanel(); ok('اتعملت كلمة السر');
+      }).catch(function(e){ err(e.message); });
+    } else {
+      api('/api/admin/login', { method:'POST', body:{ password:p1 } }).then(function(r){
+        token = r.token; localStorage.setItem(TOKEN_KEY, token); enterPanel(); ok('أهلاً بيك');
+      }).catch(function(e){ err(e.status === 401 ? 'كلمة السر غلط' : e.message); });
+    }
+  });
+
+  var tabBtns = document.querySelectorAll('.tabs button');
+  for (var i=0;i<tabBtns.length;i++){
+    tabBtns[i].addEventListener('click', function(ev){
+      var b = ev.currentTarget, t = b.getAttribute('data-tab');
+      for (var j=0;j<tabBtns.length;j++) tabBtns[j].classList.remove('on');
+      b.classList.add('on');
+      ['brand','banner','privacy','rooms','msgs','security'].forEach(function(x){ show('tab-' + x, x === t); });
+      if (t === 'msgs' && $('msgRoom').value) loadMessages($('msgRoom').value);
+    });
+  }
+
+  $('primaryColor').addEventListener('input', function(){ $('sw1').style.background = this.value; });
+  $('accentColor').addEventListener('input', function(){ $('sw2').style.background = this.value; });
+
+  $('saveBrand').addEventListener('click', function(){
+    api('/api/admin/settings', { method:'POST', body:{ appName:$('appName').value.trim(), primaryColor:$('primaryColor').value, accentColor:$('accentColor').value } })
+      .then(function(d){ state.data.settings = d.settings; ok('اتحفظت الهوية'); })
+      .catch(function(e){ err(e.message); });
+  });
+  $('saveBanner').addEventListener('click', function(){
+    api('/api/admin/settings', { method:'POST', body:{ banner:$('banner').value, bannerOn:$('bannerOn').checked } })
+      .then(function(d){ state.data.settings = d.settings; ok('اتحفظ البانر'); })
+      .catch(function(e){ err(e.message); });
+  });
+  $('savePrivacy').addEventListener('click', function(){
+    api('/api/admin/settings', { method:'POST', body:{ privacyAr:$('privacyAr').value, privacyEn:$('privacyEn').value } })
+      .then(function(d){ state.data.settings = d.settings; ok('اتحفظت الخصوصية'); })
+      .catch(function(e){ err(e.message); });
+  });
+  $('savePass').addEventListener('click', function(){
+    var p = $('newPass').value;
+    if (p.length < 8) { err('كلمة السر ٨ حروف على الأقل'); return; }
+    api('/api/admin/password', { method:'POST', body:{ password:p } })
+      .then(function(){ $('newPass').value=''; ok('اتغيرت كلمة السر'); })
+      .catch(function(e){ err(e.message); });
+  });
+  $('logoutBtn').addEventListener('click', function(){
+    api('/api/admin/logout', { method:'POST' }).catch(function(){}).then(function(){
+      localStorage.removeItem(TOKEN_KEY); token=''; show('panel', false); show('authScreen', true);
+    });
+  });
+  $('msgRoom').addEventListener('change', function(){ loadMessages(this.value); });
+
+  start();
+})();
+</script>
+</body>
+</html>
+`;
+
+function adminPage() { return ADMIN_HTML; }
+
 async function serveFile(req, res, id) {
   const meta = fileMeta[id];
   if (!meta) return fail(res, 404, 'file_not_found');
@@ -504,6 +996,121 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/settings' && req.method === 'GET') {
       return send(res, 200, { settings: publicSettings() });
     }
+    // ===== لوحة التحكم =====
+    if ((p === '/admin' || p === '/admin/') && req.method === 'GET') {
+      return send(res, 200, adminPage(), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    }
+    if (p === '/api/admin/state') {
+      return send(res, 200, {
+        needsSetup: !adminIsSet(),
+        authed: adminAuthed(req, url),
+        storage: SB_ON ? 'supabase' : 'local',
+        appName: settings.appName || DEFAULT_SETTINGS.appName
+      });
+    }
+    if (p === '/api/admin/setup' && req.method === 'POST') {
+      if (adminIsSet()) return fail(res, 409, 'already_setup');
+      const body = await readJsonBody(req);
+      if (!body || String(body.password || '').length < 8) return fail(res, 400, 'password_short');
+      await setAdminPassword(body.password);
+      return send(res, 200, { token: newAdminToken() });
+    }
+    if (p === '/api/admin/login' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      if (!adminIsSet()) return fail(res, 409, 'not_setup');
+      if (!adminPasswordOk(body.password)) return fail(res, 401, 'bad_password');
+      return send(res, 200, { token: newAdminToken() });
+    }
+    if (p.indexOf('/api/admin/') === 0) {
+      if (!adminAuthed(req, url)) return fail(res, 401, 'unauthorized');
+      if (p === '/api/admin/logout' && req.method === 'POST') {
+        const t = adminTokenOf(req, url);
+        if (t) { delete adminSessions[t]; saveAdminSessions(); }
+        return send(res, 200, { ok: true });
+      }
+      if (p === '/api/admin/data' && req.method === 'GET') {
+        return send(res, 200, {
+          settings: publicSettings(),
+          users: users.map(publicUser),
+          rooms: adminRoomsData(),
+          storage: SB_ON ? 'supabase' : 'local'
+        });
+      }
+      if (p === '/api/admin/settings' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        if (!body) return fail(res, 400, 'bad_json');
+        const next = Object.assign({}, settings);
+        if (typeof body.appName === 'string') {
+          const n = body.appName.trim().slice(0, 30);
+          if (n) next.appName = n;
+        }
+        for (const k of ['primaryColor', 'accentColor']) {
+          if (typeof body[k] === 'string' && /^#[0-9a-fA-F]{6}$/.test(body[k])) next[k] = body[k];
+        }
+        if (typeof body.banner === 'string') next.banner = body.banner.slice(0, 300);
+        if (typeof body.bannerOn === 'boolean') next.bannerOn = body.bannerOn;
+        if (typeof body.privacyAr === 'string') next.privacyAr = body.privacyAr.slice(0, 20000);
+        if (typeof body.privacyEn === 'string') next.privacyEn = body.privacyEn.slice(0, 20000);
+        await saveSettings(next);
+        return send(res, 200, { settings: publicSettings() });
+      }
+      if (p === '/api/admin/password' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        if (!body || String(body.password || '').length < 8) return fail(res, 400, 'password_short');
+        await setAdminPassword(body.password);
+        return send(res, 200, { ok: true });
+      }
+      if (p === '/api/admin/room' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        if (!body || !body.id) return fail(res, 400, 'bad_json');
+        const room = roomById(body.id);
+        if (!room) return fail(res, 404, 'room_not_found');
+        if (body.delete) { deleteRoomById(room.id); return send(res, 200, { ok: true }); }
+        if (typeof body.name === 'string') {
+          const n = body.name.trim().slice(0, 60);
+          if (n.length < 2) return fail(res, 400, 'name_invalid');
+          room.name = n;
+        }
+        if (typeof body.description === 'string') room.description = body.description.trim().slice(0, 160);
+        if (typeof body.emoji === 'string' && body.emoji.trim()) room.emoji = body.emoji.trim().slice(0, 8);
+        saveRooms();
+        return send(res, 200, { ok: true });
+      }
+      if (p === '/api/admin/member' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        if (!body || !body.roomId || !body.userId) return fail(res, 400, 'bad_json');
+        const room = roomById(body.roomId);
+        if (!room) return fail(res, 404, 'room_not_found');
+        if (!userById(body.userId)) return fail(res, 404, 'user_not_found');
+        room.members = room.members || [];
+        if (body.action === 'add') {
+          if (room.members.indexOf(body.userId) < 0) room.members.push(body.userId);
+        } else {
+          room.members = room.members.filter((x) => x !== body.userId);
+        }
+        saveRooms();
+        return send(res, 200, { ok: true, members: room.members.length });
+      }
+      if (p === '/api/admin/messages' && req.method === 'GET') {
+        const roomId = url.searchParams.get('roomId') || '';
+        if (!roomById(roomId)) return fail(res, 404, 'room_not_found');
+        const list = messagesOf(roomId, 0, 200).map((m) => ({
+          id: m.id, text: m.text || '', type: m.type || 'text',
+          senderName: (userById(m.uid) || {}).displayName || '؟',
+          createdAt: m.createdAt || null, file: m.file || null
+        }));
+        return send(res, 200, { messages: list });
+      }
+      if (p === '/api/admin/message/delete' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        if (!body || !body.roomId || body.messageId == null) return fail(res, 400, 'bad_json');
+        if (!deleteMessageById(body.roomId, Number(body.messageId))) return fail(res, 404, 'message_not_found');
+        return send(res, 200, { ok: true });
+      }
+      return fail(res, 404, 'not_found');
+    }
+
     if (p === '/api/register' && req.method === 'POST') {
       const body = await readJsonBody(req);
       if (!body) return fail(res, 400, 'bad_json');
