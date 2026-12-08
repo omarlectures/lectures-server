@@ -92,7 +92,10 @@ function pickColor(seed) {
 function publicUser(u) {
   return {
     id: u.id, username: u.username, displayName: u.displayName, color: u.color,
-    avatar: u.avatar || null, phone: u.phone || null, createdAt: u.createdAt
+    avatar: u.avatar || null, phone: u.phone || null,
+    birthYear: (typeof u.birthYear === 'number' ? u.birthYear : null),
+    gender: u.gender || null, bio: u.bio || null,
+    createdAt: u.createdAt
   };
 }
 
@@ -400,6 +403,14 @@ const server = http.createServer(async (req, res) => {
         me.displayName = d;
       }
       if (typeof body.phone === 'string') me.phone = body.phone.trim().slice(0, 20) || null;
+      if (body.birthYear === null) me.birthYear = null;
+      else if (typeof body.birthYear === 'number') {
+        const y = Math.trunc(body.birthYear);
+        if (y < 1900 || y > 2025) return fail(res, 400, 'birth_year_invalid');
+        me.birthYear = y;
+      }
+      if (typeof body.gender === 'string') me.gender = ['male', 'female', 'other'].includes(body.gender) ? body.gender : null;
+      if (typeof body.bio === 'string') me.bio = body.bio.trim().slice(0, 200) || null;
       if (typeof body.avatar === 'string') {
         if (!body.avatar) me.avatar = null;
         else {
