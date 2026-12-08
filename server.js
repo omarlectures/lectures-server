@@ -146,7 +146,7 @@ function loadRoomIndex() {
       if (key.indexOf('msgs:') !== 0) continue;
       const roomId = key.slice(5);
       const list = Array.isArray(pair[1]) ? pair[1] : [];
-      roomIndex[roomId] = list.map((m) => ({ id: m.id, uid: m.uid }));
+      roomIndex[roomId] = list.map((m) => ({ id: m.id, uid: m.uid, text: String(m.text || '').slice(0, 140), type: m.type }));
       roomLast[roomId] = list.length ? list[list.length - 1] : null;
     }
     return;
@@ -484,7 +484,7 @@ function rewriteMessages(roomId, list) {
     fs.writeFileSync(tmp, list.map((m) => JSON.stringify(m)).join('\n') + (list.length ? '\n' : ''));
     fs.renameSync(tmp, f);
   }
-  roomIndex[roomId] = list.map((m) => ({ id: m.id, uid: m.uid }));
+  roomIndex[roomId] = list.map((m) => ({ id: m.id, uid: m.uid, text: String(m.text || '').slice(0, 140), type: m.type }));
   roomLast[roomId] = list.length ? list[list.length - 1] : null;
 }
 function newCode() {
@@ -570,7 +570,7 @@ function appendMessage(roomId, msg) {
     fs.appendFileSync(path.join(MSG_DIR, roomId + '.jsonl'), JSON.stringify(msg) + '\n');
   }
   if (!roomIndex[roomId]) roomIndex[roomId] = [];
-  roomIndex[roomId].push({ id: msg.id, uid: msg.uid });
+  roomIndex[roomId].push({ id: msg.id, uid: msg.uid, text: String(msg.text || '').slice(0, 140), type: msg.type });
   roomLast[roomId] = msg;
 }
 
@@ -749,7 +749,7 @@ function deleteMessageById(roomId, messageId) {
     const f = path.join(MSG_DIR, roomId + '.jsonl');
     fs.writeFileSync(f, list.map((m) => JSON.stringify(m)).join('\n') + (list.length ? '\n' : ''));
   }
-  roomIndex[roomId] = list.map((m) => ({ id: m.id, uid: m.uid }));
+  roomIndex[roomId] = list.map((m) => ({ id: m.id, uid: m.uid, text: String(m.text || '').slice(0, 140), type: m.type }));
   roomLast[roomId] = list.length ? list[list.length - 1] : null;
   return true;
 }
@@ -2093,7 +2093,7 @@ const server = http.createServer(async (req, res) => {
       if (req.method === 'POST') {
         const body = await readJsonBody(req);
         if (!body) return fail(res, 400, 'bad_json');
-        const type = ['text', 'image', 'file', 'audio', 'video', 'post'].includes(body.type) ? body.type : 'text';
+        const type = ['text', 'image', 'file', 'audio', 'video', 'post', 'contact', 'location'].includes(body.type) ? body.type : 'text';
         const text = String(body.text || '').slice(0, 4000);
         let file = null;
         if (body.fileId) {
@@ -2125,12 +2125,30 @@ const server = http.createServer(async (req, res) => {
           postRef = sp.id;
         }
         if (type === 'text' && !text.trim()) return fail(res, 400, 'empty_message');
-        if (type !== 'text' && type !== 'post' && !file && !files.length) return fail(res, 400, 'file_required');
+        let contact = null;
+        if (type === 'contact') {
+          const c = body.contact || {};
+          const phone = String(c.phone || '').replace(/[^0-9+]/g, '').slice(0, 32);
+          const cname = String(c.name || '').slice(0, 120);
+          if (!phone) return fail(res, 400, 'contact_required');
+          contact = { name: cname, phone };
+        }
+        let loc = null;
+        if (type === 'location') {
+          const l = body.location || {};
+          const lat = Number(l.lat), lon = Number(l.lon);
+          if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return fail(res, 400, 'location_required');
+          loc = { lat, lon, label: String(l.label || '').slice(0, 120) };
+        }
+        if (type !== 'text' && type !== 'post' && type !== 'contact' && type !== 'location' && !file && !files.length) return fail(res, 400, 'file_required');
         const idx = roomIndex[room.id] || [];
         const id = idx.length ? idx[idx.length - 1].id + 1 : 1;
         const msg = { id, room: room.id, uid: me.id, type, text, file, replyTo: body.replyTo || null, createdAt: new Date().toISOString() };
         if (files.length) msg.files = files;
         if (postRef) msg.postId = postRef;
+        if (contact) msg.contact = contact;
+        if (loc) msg.location = loc;
+        if (body.forwarded) msg.forwarded = true;
         appendMessage(room.id, msg);
         return send(res, 200, { message: messagePayload(msg, me) });
       }
