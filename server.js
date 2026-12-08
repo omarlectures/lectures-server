@@ -33,6 +33,7 @@ let rooms = readJson(path.join(DATA, 'rooms.json'), []);
 let sessions = readJson(path.join(DATA, 'sessions.json'), {});
 let reads = readJson(path.join(DATA, 'reads.json'), {});
 let fileMeta = readJson(path.join(DATA, 'files.json'), {});
+let statuses = readJson(path.join(DATA, 'statuses.json'), []);
 
 const roomIndex = {};
 const roomLast = {};
@@ -75,6 +76,13 @@ function saveRooms() { writeJson(path.join(DATA, 'rooms.json'), rooms); }
 function saveSessions() { writeJson(path.join(DATA, 'sessions.json'), sessions); }
 function saveReads() { writeJson(path.join(DATA, 'reads.json'), reads); }
 function saveFiles() { writeJson(path.join(DATA, 'files.json'), fileMeta); }
+function saveStatuses() { writeJson(path.join(DATA, 'statuses.json'), statuses); }
+function activeStatuses() {
+  const now = Date.now();
+  const alive = statuses.filter((st) => new Date(st.expiresAt).getTime() > now);
+  if (alive.length !== statuses.length) { statuses = alive; saveStatuses(); }
+  return alive;
+}
 
 function hashPassword(password, salt) {
   return crypto.scryptSync(password, salt, 64).toString('hex');
@@ -422,6 +430,68 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { user: publicUser(me) });
     }
 
+    if (p === '/api/statuses' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const type = ['text', 'image', 'video'].includes(body.type) ? body.type : 'text';
+      const text = String(body.text || '').slice(0, 300).trim();
+      let file = null;
+      if (body.fileId) {
+        const fm = fileMeta[body.fileId];
+        if (!fm) return fail(res, 400, 'file_not_found');
+        file = { id: body.fileId, name: fm.name, mime: fm.mime, size: fm.size };
+      }
+      if (type === 'text' && !text) return fail(res, 400, 'empty_status');
+      if (type !== 'text' && !file) return fail(res, 400, 'file_required');
+      const now = Date.now();
+      const st = {
+        id: newId(), uid: me.id, type, text, file,
+        createdAt: new Date(now).toISOString(),
+        expiresAt: new Date(now + 24 * 3600 * 1000).toISOString()
+      };
+      statuses.push(st);
+      saveStatuses();
+      return send(res, 200, { status: st });
+    }
+
+    if (p === '/api/statuses' && req.method === 'GET') {
+      const alive = activeStatuses();
+      const byUser = new Map();
+      for (const st of alive) {
+        if (!byUser.has(st.uid)) byUser.set(st.uid, []);
+        byUser.get(st.uid).push(st);
+      }
+      const groups = [];
+      for (const [uid, items] of byUser) {
+        const u = userById(uid);
+        if (!u) continue;
+        items.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+        groups.push({ user: publicUser(u), items, seen: !!(reads['status_' + uid] && reads['status_' + uid][me.id]) });
+      }
+      groups.sort((a, b) => (a.user.id === me.id ? -1 : b.user.id === me.id ? 1 : 0));
+      return send(res, 200, { groups });
+    }
+
+    const mStatusOne = /^\/api\/statuses\/([^/]+)(\/(delete|seen))?$/.exec(p);
+    if (mStatusOne) {
+      const st = statuses.find((x) => x.id === mStatusOne[1]);
+      if (!st) return fail(res, 404, 'status_not_found');
+      const act = mStatusOne[3] || '';
+      if (act === 'delete' && req.method === 'POST') {
+        if (st.uid !== me.id) return fail(res, 403, 'not_yours');
+        statuses = statuses.filter((x) => x.id !== st.id);
+        saveStatuses();
+        return send(res, 200, { ok: true });
+      }
+      if (act === 'seen' && req.method === 'POST') {
+        if (!reads['status_' + st.uid]) reads['status_' + st.uid] = {};
+        reads['status_' + st.uid][me.id] = Date.now();
+        saveReads();
+        return send(res, 200, { ok: true });
+      }
+      return fail(res, 405, 'method_not_allowed');
+    }
+
     if (p === '/api/rooms/join' && req.method === 'POST') {
       const body = await readJsonBody(req);
       const code = String((body && body.code) || '').trim().toUpperCase();
@@ -573,11 +643,20 @@ const server = http.createServer(async (req, res) => {
           room.members = room.members || [];
           if (!room.members.includes(me.id)) { room.members.push(me.id); saveRooms(); }
         }
+        let files = [];
+        if (Array.isArray(body.fileIds)) {
+          for (const fid of body.fileIds.slice(0, 10)) {
+            const fm = fileMeta[fid];
+            if (fm) files.push({ id: fid, name: fm.name, mime: fm.mime, size: fm.size, durationMs: fm.durationMs || 0 });
+          }
+        }
+        if (!file && files.length === 1) file = files[0];
         if (type === 'text' && !text.trim()) return fail(res, 400, 'empty_message');
-        if (type !== 'text' && !file) return fail(res, 400, 'file_required');
+        if (type !== 'text' && !file && !files.length) return fail(res, 400, 'file_required');
         const idx = roomIndex[room.id] || [];
         const id = idx.length ? idx[idx.length - 1].id + 1 : 1;
         const msg = { id, room: room.id, uid: me.id, type, text, file, replyTo: body.replyTo || null, createdAt: new Date().toISOString() };
+        if (files.length) msg.files = files;
         appendMessage(room.id, msg);
         return send(res, 200, { message: messagePayload(msg, me) });
       }
