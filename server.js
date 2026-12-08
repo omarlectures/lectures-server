@@ -121,6 +121,104 @@ let views = {};
 let posts = [];
 let settings = Object.assign({}, DEFAULT_SETTINGS);
 
+// ===== إشعارات FCM (HTTP v1، رسائل بيانات فقط) =====
+const FCM_SA_RAW = process.env.FIREBASE_SERVICE_ACCOUNT || '';
+let pushTokens = {};
+try { pushTokens = JSON.parse(fs.readFileSync(path.join(DATA, 'push-tokens.json'), 'utf8')) || {}; } catch (e) { pushTokens = {}; }
+function savePushTokens() { try { writeJson(path.join(DATA, 'push-tokens.json'), pushTokens); } catch (e) { } }
+function fcmServiceAccount() {
+  if (!FCM_SA_RAW) return null;
+  try {
+    const sa = JSON.parse(FCM_SA_RAW);
+    if (sa && sa.client_email && sa.private_key && sa.project_id) return sa;
+  } catch (e) { }
+  return null;
+}
+const fcmTokenCache = { token: '', exp: 0 };
+function b64url(input) {
+  return Buffer.from(input).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+async function fcmAccessToken() {
+  const sa = fcmServiceAccount();
+  if (!sa) return null;
+  const now = Math.floor(Date.now() / 1000);
+  if (fcmTokenCache.token && fcmTokenCache.exp - 120 > now) return fcmTokenCache.token;
+  const head = b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const claim = b64url(JSON.stringify({
+    iss: sa.client_email,
+    scope: 'https://www.googleapis.com/auth/firebase.messaging',
+    aud: sa.token_uri || 'https://oauth2.googleapis.com/token',
+    iat: now,
+    exp: now + 3600
+  }));
+  const signer = crypto.createSign('RSA-SHA256');
+  signer.update(head + '.' + claim);
+  const assertion = head + '.' + claim + '.' + b64url(signer.sign(sa.private_key));
+  const body = 'grant_type=' + encodeURIComponent('urn:ietf:params:oauth:grant-type:jwt-bearer') + '&assertion=' + encodeURIComponent(assertion);
+  const r = await fetch(sa.token_uri || 'https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: body
+  });
+  const j = await r.json().catch(() => null);
+  if (!j || !j.access_token) return null;
+  fcmTokenCache.token = j.access_token;
+  fcmTokenCache.exp = now + (Number(j.expires_in) || 3600);
+  return fcmTokenCache.token;
+}
+function pushPreview(msg) {
+  if (msg.type === 'image') return 'صورة';
+  if (msg.type === 'video') return 'فيديو';
+  if (msg.type === 'audio') return 'رسالة صوتية';
+  if (msg.type === 'file') return 'ملف';
+  if (msg.type === 'post') return 'منشور';
+  if (msg.type === 'contact') return 'جهة اتصال';
+  if (msg.type === 'location') return 'موقع';
+  return String(msg.text || '').slice(0, 180);
+}
+async function fcmSendToUser(uid, data) {
+  const sa = fcmServiceAccount();
+  if (!sa) return;
+  const list = pushTokens[uid] || [];
+  if (!list.length) return;
+  const access = await fcmAccessToken();
+  if (!access) return;
+  const endpoint = 'https://fcm.googleapis.com/v1/projects/' + sa.project_id + '/messages:send';
+  const dead = [];
+  for (const item of list) {
+    try {
+      const r = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: { token: item.token, data: data, android: { priority: 'high' } } })
+      });
+      if (r.status === 404 || r.status === 400) dead.push(item.token);
+    } catch (e) { }
+  }
+  if (dead.length) {
+    pushTokens[uid] = (pushTokens[uid] || []).filter((x) => dead.indexOf(x.token) < 0);
+    savePushTokens();
+  }
+}
+function notifyPush(room, msg) {
+  try {
+    if (!fcmServiceAccount()) return;
+    const members = Array.isArray(room.members) ? room.members : [];
+    const targets = members.filter((id) => id !== msg.uid);
+    if (!targets.length) return;
+    const sender = userById(msg.uid);
+    const senderName = (sender && (sender.displayName || sender.username)) || 'TOPY One';
+    const title = room.kind === 'dm' ? senderName : ((room.name || '') + (senderName ? ' • ' + senderName : ''));
+    const data = {
+      roomId: String(room.id),
+      title: String(title || senderName).slice(0, 120),
+      body: pushPreview(msg)
+    };
+    for (const uid of targets) { fcmSendToUser(uid, data).catch(() => { }); }
+  } catch (e) { }
+}
+
+
 function loadState() {
   users = readJson(path.join(DATA, 'users.json'), []);
   rooms = readJson(path.join(DATA, 'rooms.json'), []);
@@ -1296,7 +1394,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.3', users: users.length, rooms: rooms.length, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.4', users: users.length, rooms: rooms.length, time: new Date().toISOString() });
     }
     if (p === '/api/settings' && req.method === 'GET') {
       return send(res, 200, { settings: publicSettings() });
@@ -1564,6 +1662,37 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
+    if (p === '/api/push/register' && req.method === 'POST') {
+      const me = authUser(req, url);
+      if (!me) return fail(res, 401, 'unauthorized');
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const token = String(body.token || '').trim();
+      if (token.length < 20 || token.length > 4096) return fail(res, 400, 'token_invalid');
+      const platform = String(body.platform || 'android').slice(0, 20);
+      for (const uid of Object.keys(pushTokens)) {
+        if (uid !== me.id) pushTokens[uid] = (pushTokens[uid] || []).filter((x) => x.token !== token);
+      }
+      const list = pushTokens[me.id] || (pushTokens[me.id] = []);
+      const found = list.find((x) => x.token === token);
+      if (found) { found.ts = new Date().toISOString(); found.platform = platform; }
+      else list.push({ token: token, platform: platform, ts: new Date().toISOString() });
+      if (list.length > 20) pushTokens[me.id] = list.slice(-20);
+      savePushTokens();
+      return send(res, 200, { ok: true, count: pushTokens[me.id].length });
+    }
+    if (p === '/api/push/unregister' && req.method === 'POST') {
+      const me = authUser(req, url);
+      if (!me) return fail(res, 401, 'unauthorized');
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const token = String(body.token || '').trim();
+      if (pushTokens[me.id]) {
+        pushTokens[me.id] = pushTokens[me.id].filter((x) => x.token !== token);
+        savePushTokens();
+      }
+      return send(res, 200, { ok: true });
+    }
     if (p === '/api/me' && req.method === 'GET') {
       const u = publicUser(me, me);
       u.avatar = me.avatar || null;
@@ -2216,6 +2345,7 @@ const server = http.createServer(async (req, res) => {
         if (loc) msg.location = loc;
         if (body.forwarded) msg.forwarded = true;
         appendMessage(room.id, msg);
+        notifyPush(room, msg);
         return send(res, 200, { message: messagePayload(msg, me) });
       }
     }
