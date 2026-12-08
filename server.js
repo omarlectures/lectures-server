@@ -451,6 +451,19 @@ function messagePayload(m, me) {
       extra.postImages = (sp.images || []).length;
     }
   }
+  if (m.replyTo) {
+    const rm = (roomIndex[m.room] || []).find((x) => x.id === m.replyTo);
+    if (rm) {
+      const ru = userById(rm.uid);
+      extra.reply = {
+        id: rm.id,
+        text: String(rm.text || '').slice(0, 140),
+        type: rm.type,
+        senderName: ru ? ru.displayName : ''
+      };
+    }
+  }
+  extra.starred = (Array.isArray(me.starred) ? me.starred : []).some((x) => x.room === m.room && x.id === m.id);
   return Object.assign({}, m, extra, {
     senderName: u ? u.displayName : '؟',
     senderColor: u ? u.color : '#888',
@@ -2123,6 +2136,23 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
+    const mStar = /^\/api\/rooms\/([^/]+)\/messages\/(\d+)\/star$/.exec(p);
+    if (mStar && req.method === 'POST') {
+      const room = roomById(mStar[1]);
+      if (!room) return fail(res, 404, 'room_not_found');
+      if (!canAccessRoom(room, me)) return fail(res, 403, 'not_member');
+      const mid = parseInt(mStar[2], 10);
+      const exists = (roomIndex[room.id] || []).some((m) => m.id === mid);
+      if (!exists) return fail(res, 404, 'message_not_found');
+      const body = await readJsonBody(req);
+      const on = !(body && body.on === false);
+      me.starred = (Array.isArray(me.starred) ? me.starred : []).filter((x) => !(x.room === room.id && x.id === mid));
+      if (on) me.starred.push({ room: room.id, id: mid, at: new Date().toISOString() });
+      if (me.starred.length > 500) me.starred = me.starred.slice(-500);
+      saveUsers();
+      return send(res, 200, { starred: on });
+    }
+
     const mMsgOne = /^\/api\/rooms\/([^/]+)\/messages\/(\d+)(?:\/(edit|delete))?$/.exec(p);
     if (mMsgOne) {
       const room = roomById(mMsgOne[1]);
@@ -2156,6 +2186,21 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, { ok: true, id: mid });
       }
       return fail(res, 405, 'method_not_allowed');
+    }
+
+    if (p === '/api/starred' && req.method === 'GET') {
+      const out = [];
+      const list = (Array.isArray(me.starred) ? me.starred : []).slice(-200).reverse();
+      for (const st of list) {
+        const m = (roomIndex[st.room] || []).find((x) => x.id === st.id);
+        if (m && !m.deleted) {
+          const p2 = messagePayload(m, me);
+          p2.roomId = st.room;
+          p2.starredAt = st.at;
+          out.push(p2);
+        }
+      }
+      return send(res, 200, { messages: out });
     }
 
     const mSearch = /^\/api\/rooms\/([^/]+)\/search$/.exec(p);
