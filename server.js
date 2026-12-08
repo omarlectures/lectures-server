@@ -117,6 +117,8 @@ let reads = {};
 let fileMeta = {};
 let statuses = [];
 let adminSessions = {};
+let views = {};
+let posts = [];
 let settings = Object.assign({}, DEFAULT_SETTINGS);
 
 function loadState() {
@@ -127,6 +129,8 @@ function loadState() {
   fileMeta = readJson(path.join(DATA, 'files.json'), {});
   statuses = readJson(path.join(DATA, 'statuses.json'), []);
   adminSessions = readJson(path.join(DATA, 'adminsess.json'), {});
+  views = readJson(path.join(DATA, 'views.json'), {});
+  posts = readJson(path.join(DATA, 'posts.json'), []);
   settings = Object.assign({}, DEFAULT_SETTINGS, cache.get('settings') || readJson(path.join(DATA, 'settings.json'), {}));
   loadRoomIndex();
   migrateRooms();
@@ -183,6 +187,8 @@ function saveSessions() { writeJson(path.join(DATA, 'sessions.json'), sessions);
 function saveReads() { writeJson(path.join(DATA, 'reads.json'), reads); }
 function saveFiles() { writeJson(path.join(DATA, 'files.json'), fileMeta); }
 function saveStatuses() { writeJson(path.join(DATA, 'statuses.json'), statuses); }
+function saveViews() { writeJson(path.join(DATA, 'views.json'), views); }
+function savePosts() { writeJson(path.join(DATA, 'posts.json'), posts); }
 function activeStatuses() {
   const now = Date.now();
   const alive = statuses.filter((st) => new Date(st.expiresAt).getTime() > now);
@@ -227,6 +233,83 @@ function isMember(room, me) {
   if (!room) return false;
   return (room.members || []).includes(me.id) || room.createdBy === me.id;
 }
+// ===== عدّاد المشاهدات (مشترك بين المنشورات والحالات والرسائل والفيديو بعدين) =====
+
+function viewKey(type, id) { return String(type) + ':' + String(id); }
+
+function viewCount(type, id) {
+  const list = views[viewKey(type, id)];
+  return list ? list.length : 0;
+}
+
+/** يسجل مشاهدة واحدة لكل مستخدم، ويرجع العدد بعد التسجيل */
+function addView(type, id, uid) {
+  if (!uid) return viewCount(type, id);
+  const k = viewKey(type, id);
+  const list = views[k] || (views[k] = []);
+  if (list.some((v) => v.uid === uid)) return list.length;
+  list.push({ uid: uid, at: new Date().toISOString() });
+  saveViews();
+  return list.length;
+}
+
+/** قائمة اللي شافوا (الأسماء بس، من غير أي بيانات تانية) */
+function viewersOf(type, id) {
+  const list = views[viewKey(type, id)] || [];
+  return list.map((v) => {
+    const u = userById(v.uid);
+    return {
+      id: v.uid,
+      name: u ? u.displayName : '؟',
+      avatar: u ? (u.avatar || null) : null,
+      at: v.at
+    };
+  });
+}
+
+/** كام عضو في الغرفة شاف الرسالة دي (غير صاحبها) */
+function seenCountFor(room, msgId, ownerId) {
+  let n = 0;
+  for (const uid of (room.members || [])) {
+    if (uid === ownerId) continue;
+    const last = reads[uid] && reads[uid][room.id];
+    if (last && last >= msgId) n++;
+  }
+  return n;
+}
+
+function postPayload(post, me) {
+  const u = userById(post.uid);
+  const images = (post.images || []).map((fid) => {
+    const fm = fileMeta[fid];
+    return fm ? { id: fid, name: fm.name, mime: fm.mime, size: fm.size } : null;
+  }).filter(Boolean);
+  const list = views[viewKey('post', post.id)] || [];
+  return {
+    id: post.id,
+    uid: post.uid,
+    authorName: u ? u.displayName : '؟',
+    authorAvatar: u ? (u.avatar || null) : null,
+    authorColor: u ? (u.color || null) : null,
+    text: post.text || '',
+    images: images,
+    createdAt: post.createdAt,
+    views: list.length,
+    viewedByMe: list.some((v) => v.uid === me.id),
+    mine: post.uid === me.id
+  };
+}
+
+function deletePostById(id) {
+  const i = posts.findIndex((p) => p.id === id);
+  if (i < 0) return false;
+  posts.splice(i, 1);
+  savePosts();
+  const k = viewKey('post', id);
+  if (views[k]) { delete views[k]; saveViews(); }
+  return true;
+}
+
 function messagePayload(m, me) {
   const u = userById(m.uid);
   return Object.assign({}, m, {
@@ -1159,6 +1242,92 @@ const server = http.createServer(async (req, res) => {
 
     if (p === '/api/me' && req.method === 'GET') return send(res, 200, { user: publicUser(me) });
 
+    // ===== المنشورات (فيد الرئيسية: نص + صور بس، مفيش فيديو في المرحلة دي) =====
+
+    if (p === '/api/posts' && req.method === 'GET') {
+      const limit = Math.min(parseInt(url.searchParams.get('limit') || '30', 10) || 30, 100);
+      const before = url.searchParams.get('before') || '';
+      let list = posts.slice();
+      list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      if (before) list = list.filter((x) => new Date(x.createdAt) < new Date(before));
+      list = list.slice(0, limit);
+      return send(res, 200, { posts: list.map((x) => postPayload(x, me)) });
+    }
+
+    if (p === '/api/posts' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const text = String(body.text || '').slice(0, 2000).trim();
+      const ids = Array.isArray(body.fileIds) ? body.fileIds.slice(0, 4) : [];
+      const images = [];
+      for (const fid of ids) {
+        const fm = fileMeta[fid];
+        if (!fm) return fail(res, 400, 'file_not_found');
+        if (!String(fm.mime || '').startsWith('image/')) return fail(res, 400, 'not_an_image');
+        images.push(fid);
+      }
+      if (!text && !images.length) return fail(res, 400, 'empty_post');
+      const post = {
+        id: newId(), uid: me.id, text: text, images: images,
+        createdAt: new Date().toISOString()
+      };
+      posts.push(post);
+      savePosts();
+      return send(res, 200, { post: postPayload(post, me) });
+    }
+
+    const mPostOne = /^\/api\/posts\/([^/]+)(\/(view|viewers|delete))?$/.exec(p);
+    if (mPostOne) {
+      const post = posts.find((x) => x.id === mPostOne[1]);
+      if (!post) return fail(res, 404, 'post_not_found');
+      const act = mPostOne[3] || '';
+      if (act === 'view' && req.method === 'POST') {
+        const n = addView('post', post.id, me.id);
+        return send(res, 200, { views: n, viewedByMe: true });
+      }
+      if (act === 'viewers' && req.method === 'GET') {
+        if (post.uid !== me.id) return fail(res, 403, 'not_yours');
+        return send(res, 200, { views: viewCount('post', post.id), viewers: viewersOf('post', post.id) });
+      }
+      if (act === 'delete' && req.method === 'POST') {
+        if (post.uid !== me.id) return fail(res, 403, 'not_yours');
+        deletePostById(post.id);
+        return send(res, 200, { ok: true });
+      }
+      return fail(res, 400, 'bad_action');
+    }
+
+    // عدّاد مشاهدات عام لأي حاجة (حالة، رسالة، فيديو بعدين)
+    if (p === '/api/views' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body || !body.type || !body.id) return fail(res, 400, 'bad_json');
+      const type = String(body.type);
+      if (!['post', 'status', 'message', 'video'].includes(type)) return fail(res, 400, 'bad_type');
+      if (type === 'status') {
+        const st = statuses.find((x) => x.id === body.id);
+        if (!st) return fail(res, 404, 'status_not_found');
+      }
+      const n = addView(type, body.id, me.id);
+      return send(res, 200, { count: n });
+    }
+
+    if (p === '/api/views' && req.method === 'GET') {
+      const type = String(url.searchParams.get('type') || '');
+      const id = String(url.searchParams.get('id') || '');
+      if (!type || !id) return fail(res, 400, 'bad_request');
+      const out = { type: type, id: id, count: viewCount(type, id) };
+      if (url.searchParams.get('viewers') === '1') {
+        let ownerId = null;
+        if (type === 'status') { const st = statuses.find((x) => x.id === id); ownerId = st ? st.uid : null; }
+        if (type === 'post') { const po = posts.find((x) => x.id === id); ownerId = po ? po.uid : null; }
+        if (ownerId !== me.id) return fail(res, 403, 'not_yours');
+        out.viewers = viewersOf(type, id);
+      }
+      return send(res, 200, out);
+    }
+
+
+
     if (p === '/api/me/profile' && req.method === 'POST') {
       const body = await readJsonBody(req);
       if (!body) return fail(res, 400, 'bad_json');
@@ -1225,6 +1394,12 @@ const server = http.createServer(async (req, res) => {
         items.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
         groups.push({ user: publicUser(u), items, seen: !!(reads['status_' + uid] && reads['status_' + uid][me.id]) });
       }
+      for (const g of groups) {
+        for (const st of g.items) {
+          st.views = viewCount('status', st.id);
+          if (g.user.id === me.id) st.viewers = viewersOf('status', st.id);
+        }
+      }
       groups.sort((a, b) => (a.user.id === me.id ? -1 : b.user.id === me.id ? 1 : 0));
       return send(res, 200, { groups });
     }
@@ -1244,7 +1419,8 @@ const server = http.createServer(async (req, res) => {
         if (!reads['status_' + st.uid]) reads['status_' + st.uid] = {};
         reads['status_' + st.uid][me.id] = Date.now();
         saveReads();
-        return send(res, 200, { ok: true });
+        const n = addView('status', st.id, me.id);
+        return send(res, 200, { ok: true, views: n });
       }
       return fail(res, 405, 'method_not_allowed');
     }
@@ -1377,7 +1553,11 @@ const server = http.createServer(async (req, res) => {
       if (req.method === 'GET') {
         const after = parseInt(url.searchParams.get('after') || '0', 10) || 0;
         const limit = Math.min(parseInt(url.searchParams.get('limit') || '60', 10) || 60, 200);
-        const list = messagesOf(room.id, after, limit).map((m) => messagePayload(m, me));
+        const list = messagesOf(room.id, after, limit).map((m) => {
+          const p = messagePayload(m, me);
+          p.seenCount = seenCountFor(room, m.id, m.uid);
+          return p;
+        });
         const idx = roomIndex[room.id] || [];
         return send(res, 200, { messages: list, lastId: idx.length ? idx[idx.length - 1].id : 0 });
       }
