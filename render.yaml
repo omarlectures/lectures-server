@@ -1,0 +1,12 @@
+# ملف إعداد للنشر المجاني على Render
+# Render > New > Blueprint > اختار الريبو اللي فيه الملف ده
+services:
+  - type: web
+    name: lectures-server
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
