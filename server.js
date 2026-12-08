@@ -355,7 +355,24 @@ function postPayload(post, me) {
     createdAt: post.createdAt,
     views: list.length,
     viewedByMe: list.some((v) => v.uid === me.id),
+    likes: (post.likes || []).length,
+    likedByMe: (post.likes || []).includes(me.id),
+    comments: (post.comments || []).length,
     mine: post.uid === me.id
+  };
+}
+
+function commentPayload(c) {
+  const u = userById(c.uid);
+  return {
+    id: c.id,
+    uid: c.uid,
+    name: u ? u.displayName : '؟',
+    avatar: u ? (u.avatar || null) : null,
+    color: u ? (u.color || null) : null,
+    text: c.text,
+    createdAt: c.createdAt,
+    mine: false
   };
 }
 
@@ -1411,6 +1428,7 @@ const server = http.createServer(async (req, res) => {
       if (!text && !images.length) return fail(res, 400, 'empty_post');
       const post = {
         id: newId(), uid: me.id, text: text, images: images,
+        likes: [], comments: [],
         createdAt: new Date().toISOString()
       };
       posts.push(post);
@@ -1418,7 +1436,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { post: postPayload(post, me) });
     }
 
-    const mPostOne = /^\/api\/posts\/([^/]+)(\/(view|viewers|delete))?$/.exec(p);
+    const mPostOne = /^\/api\/posts\/([^/]+)(\/(view|viewers|delete|like|comments))?$/.exec(p);
     if (mPostOne) {
       const post = posts.find((x) => x.id === mPostOne[1]);
       if (!post) return fail(res, 404, 'post_not_found');
@@ -1430,6 +1448,28 @@ const server = http.createServer(async (req, res) => {
       if (act === 'viewers' && req.method === 'GET') {
         if (post.uid !== me.id) return fail(res, 403, 'not_yours');
         return send(res, 200, { views: viewCount('post', post.id), viewers: viewersOf('post', post.id) });
+      }
+      if (act === 'like' && req.method === 'POST') {
+        if (!Array.isArray(post.likes)) post.likes = [];
+        const i = post.likes.indexOf(me.id);
+        if (i >= 0) post.likes.splice(i, 1); else post.likes.push(me.id);
+        savePosts();
+        return send(res, 200, { likes: post.likes.length, likedByMe: i < 0 });
+      }
+      if (act === 'comments' && req.method === 'GET') {
+        const list = (post.comments || []).slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+        return send(res, 200, { comments: list.map((c) => commentPayload(c)), count: list.length });
+      }
+      if (act === 'comments' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        if (!body) return fail(res, 400, 'bad_json');
+        const text = String(body.text || '').slice(0, 1000).trim();
+        if (!text) return fail(res, 400, 'empty_comment');
+        if (!Array.isArray(post.comments)) post.comments = [];
+        const c = { id: newId(), uid: me.id, text: text, createdAt: new Date().toISOString() };
+        post.comments.push(c);
+        savePosts();
+        return send(res, 200, { comment: commentPayload(c), count: post.comments.length });
       }
       if (act === 'delete' && req.method === 'POST') {
         if (post.uid !== me.id) return fail(res, 403, 'not_yours');
