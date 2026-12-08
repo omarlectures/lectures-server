@@ -666,6 +666,10 @@ const ADMIN_HTML = `<!doctype html>
     width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);
     border-radius:12px;padding:11px 12px;font-family:inherit;font-size:15px;outline:none
   }
+  .pwwrap{position:relative}
+  .pwwrap input{padding-left:44px}
+  .pweye{position:absolute;left:8px;top:50%;transform:translateY(-50%);background:none;border:0;
+    font-size:17px;cursor:pointer;color:var(--muted);padding:4px;line-height:1}
   input[type=color]{height:46px;padding:4px}
   textarea{min-height:110px;resize:vertical}
   .row{display:flex;gap:12px;flex-wrap:wrap}
@@ -1040,6 +1044,32 @@ const ADMIN_HTML = `<!doctype html>
 
   start();
 })();
+// عين إظهار/إخفاء كلمة السر في كل حقول الباسورد
+(function(){
+  var inputs = document.querySelectorAll('input[type=password]');
+  for (var i = 0; i < inputs.length; i++) {
+    (function(inp){
+      if (inp.getAttribute('data-eye') === '1') return;
+      inp.setAttribute('data-eye','1');
+      var wrap = document.createElement('div');
+      wrap.className = 'pwwrap';
+      inp.parentNode.insertBefore(wrap, inp);
+      wrap.appendChild(inp);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pweye';
+      b.textContent = '\u{1F441}';
+      b.setAttribute('aria-label', 'إظهار كلمة السر');
+      b.onclick = function(){
+        var hidden = inp.type === 'password';
+        inp.type = hidden ? 'text' : 'password';
+        b.textContent = hidden ? '\u{1F648}' : '\u{1F441}';
+      };
+      wrap.appendChild(b);
+    })(inputs[i]);
+  }
+})();
+
 </script>
 </body>
 </html>
@@ -1106,9 +1136,25 @@ function lanAddresses() {
   return out;
 }
 
-function statusPage() {
-  const addrs = lanAddresses();
-  const urls = (addrs.length ? addrs : ['127.0.0.1']).map((a) => 'http://' + a + ':' + PORT);
+function statusPage(req) {
+  // العنوان اللي بيتعرض لازم يكون العنوان اللي التليفون يقدر يوصله فعلاً:
+  // لو السيرفر مستضاف على نت، بنعرض عنوانه العام مش عنوان الشبكة المحلية.
+  const host = (req && req.headers && req.headers.host) ? String(req.headers.host) : '';
+  const hostOnly = host.split(':')[0];
+  const isLocalHost = !hostOnly || hostOnly === 'localhost' || hostOnly === '127.0.0.1'
+    || /^10\./.test(hostOnly) || /^192\.168\./.test(hostOnly) || /^172\.(1[6-9]|2\d|3[01])\./.test(hostOnly);
+  let urls;
+  let note = '';
+  if (process.env.PUBLIC_URL) {
+    urls = [String(process.env.PUBLIC_URL).replace(/\/+$/, '')];
+  } else if (!isLocalHost) {
+    const proto = (req.headers['x-forwarded-proto'] === 'https' || /onrender\.com$/i.test(hostOnly)) ? 'https' : 'http';
+    urls = [proto + '://' + host];
+  } else {
+    const addrs = lanAddresses();
+    urls = (addrs.length ? addrs : ['127.0.0.1']).map((a) => 'http://' + a + ':' + PORT);
+    note = '<p>سيب الجهاز والشاشة شغالين على نفس شبكة الواي فاي مع التليفونات.</p>';
+  }
   return '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">'
     + '<meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<title>سيرفر محاضرات</title>'
@@ -1119,7 +1165,7 @@ function statusPage() {
     + '<p>العنوان اللي تكتبه في التطبيق:</p>'
     + urls.map((u) => '<p><code>' + u + '</code></p>').join('')
     + '<p>المستخدمين: ' + users.length + ' | الغرف: ' + rooms.length + '</p>'
-    + '<p>سيب الجهاز والشاشة شغالين على نفس شبكة الواي فاي مع التليفونات.</p></html>';
+    + note + '</html>';
 }
 
 const server = http.createServer(async (req, res) => {
@@ -1130,7 +1176,7 @@ const server = http.createServer(async (req, res) => {
 
   try {
     if (p === '/' && req.method === 'GET') {
-      return send(res, 200, statusPage(), { 'Content-Type': 'text/html; charset=utf-8' });
+      return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
       return send(res, 200, { ok: true, users: users.length, rooms: rooms.length, time: new Date().toISOString() });
