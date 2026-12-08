@@ -1562,6 +1562,37 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { status: st });
     }
 
+    const mStatusReact = /^\/api\/statuses\/([^/]+)\/react$/.exec(p);
+    if (mStatusReact && req.method === 'POST') {
+      const st = statuses.find((x) => x.id === mStatusReact[1]);
+      if (!st) return fail(res, 404, 'status_not_found');
+      if (st.uid === me.id) return fail(res, 400, 'own_status');
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const emoji = String(body.emoji || '').slice(0, 8);
+      const quick = String(body.text || '').slice(0, 500).trim();
+      if (!emoji && !quick) return fail(res, 400, 'empty_reaction');
+      const owner = userById(st.uid);
+      if (!owner) return fail(res, 404, 'user_not_found');
+      let room = rooms.find((r) => r.kind === 'dm' && (r.members || []).includes(me.id) && (r.members || []).includes(owner.id));
+      if (!room) {
+        room = { id: newId(), kind: 'dm', name: 'dm', description: '', emoji: '\uD83D\uDCAC', members: [me.id, owner.id], createdBy: me.id, createdAt: new Date().toISOString() };
+        rooms.push(room);
+        saveRooms();
+        roomIndex[room.id] = [];
+      }
+      const storyLabel = st.text ? String(st.text).slice(0, 40) : '\u0635\u0648\u0631\u0629';
+      const msgText = (emoji ? emoji + ' ' : '') + (quick ? quick + '\n' : '') + '\u21A9 \u0627\u0644\u062d\u0627\u0644\u0629: ' + storyLabel;
+      const idx = roomIndex[room.id] || [];
+      const mid = idx.length ? idx[idx.length - 1].id + 1 : 1;
+      const msg = { id: mid, room: room.id, uid: me.id, type: 'text', text: msgText, file: null, replyTo: null, createdAt: new Date().toISOString() };
+      appendMessage(room.id, msg);
+      if (!Array.isArray(st.reactions)) st.reactions = [];
+      st.reactions.push({ uid: me.id, emoji: emoji, text: quick, at: new Date().toISOString() });
+      saveStatuses();
+      return send(res, 200, { ok: true, roomId: room.id, message: messagePayload(msg, me) });
+    }
+
     if (p === '/api/statuses' && req.method === 'GET') {
       const alive = activeStatuses();
       const byUser = new Map();
@@ -1579,7 +1610,7 @@ const server = http.createServer(async (req, res) => {
       for (const g of groups) {
         for (const st of g.items) {
           st.views = viewCount('status', st.id);
-          if (g.user.id === me.id) st.viewers = viewersOf('status', st.id);
+          if (g.user.id === me.id) { st.viewers = viewersOf('status', st.id); st.reactions = st.reactions || []; }
         }
       }
       groups.sort((a, b) => (a.user.id === me.id ? -1 : b.user.id === me.id ? 1 : 0));
