@@ -388,7 +388,17 @@ function deletePostById(id) {
 
 function messagePayload(m, me) {
   const u = userById(m.uid);
-  return Object.assign({}, m, {
+  const extra = {};
+  if (m.postId) {
+    const sp = posts.find((x) => x.id === m.postId);
+    if (sp) {
+      const su = userById(sp.uid);
+      extra.postAuthor = su ? su.displayName : '؟';
+      extra.postText = String(sp.text || '').slice(0, 300);
+      extra.postImages = (sp.images || []).length;
+    }
+  }
+  return Object.assign({}, m, extra, {
     senderName: u ? u.displayName : '؟',
     senderColor: u ? u.color : '#888',
     senderAvatar: u ? (u.avatar || null) : null,
@@ -1777,7 +1787,7 @@ const server = http.createServer(async (req, res) => {
       if (req.method === 'POST') {
         const body = await readJsonBody(req);
         if (!body) return fail(res, 400, 'bad_json');
-        const type = ['text', 'image', 'file', 'audio', 'video'].includes(body.type) ? body.type : 'text';
+        const type = ['text', 'image', 'file', 'audio', 'video', 'post'].includes(body.type) ? body.type : 'text';
         const text = String(body.text || '').slice(0, 4000);
         let file = null;
         if (body.fileId) {
@@ -1801,12 +1811,19 @@ const server = http.createServer(async (req, res) => {
           }
         }
         if (!file && files.length === 1) file = files[0];
+        let postRef = null;
+        if (type === 'post') {
+          const sp = posts.find((x) => x.id === String(body.postId || ''));
+          if (!sp) return fail(res, 400, 'post_not_found');
+          postRef = sp.id;
+        }
         if (type === 'text' && !text.trim()) return fail(res, 400, 'empty_message');
-        if (type !== 'text' && !file && !files.length) return fail(res, 400, 'file_required');
+        if (type !== 'text' && type !== 'post' && !file && !files.length) return fail(res, 400, 'file_required');
         const idx = roomIndex[room.id] || [];
         const id = idx.length ? idx[idx.length - 1].id + 1 : 1;
         const msg = { id, room: room.id, uid: me.id, type, text, file, replyTo: body.replyTo || null, createdAt: new Date().toISOString() };
         if (files.length) msg.files = files;
+        if (postRef) msg.postId = postRef;
         appendMessage(room.id, msg);
         return send(res, 200, { message: messagePayload(msg, me) });
       }
