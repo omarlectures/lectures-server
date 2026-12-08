@@ -275,7 +275,8 @@ function publicUser(u, viewer) {
     avatar: showPhoto ? (u.avatar || null) : null, phone: u.phone || null,
     birthYear: (typeof u.birthYear === 'number' ? u.birthYear : null),
     gender: u.gender || null, bio: u.bio || null,
-    createdAt: u.createdAt
+    createdAt: u.createdAt,
+    hasPassword: (viewer && viewer.id === u.id) ? !!u.hash : undefined
   };
 }
 
@@ -1295,7 +1296,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.2', users: users.length, rooms: rooms.length, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.3', users: users.length, rooms: rooms.length, time: new Date().toISOString() });
     }
     if (p === '/api/settings' && req.method === 'GET') {
       return send(res, 200, { settings: publicSettings() });
@@ -1497,6 +1498,71 @@ const server = http.createServer(async (req, res) => {
 
     const me = authUser(req, url);
     if (!me) return fail(res, 401, 'unauthorized');
+
+    if (p === '/api/delete-account' && req.method === 'POST') {
+      const me = authUser(req, url);
+      if (!me) return fail(res, 401, 'unauthorized');
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      if (me.hash) {
+        const pw = String(body.password || '');
+        if (!pw) return fail(res, 400, 'password_required');
+        if (hashPassword(pw, me.salt) !== me.hash) return fail(res, 401, 'bad_password');
+      } else if (String(body.confirm || '') !== 'DELETE') {
+        return fail(res, 400, 'confirm_required');
+      }
+
+      const PLACEHOLDER = '[الحساب اتحذف]';
+      let msgCount = 0;
+      for (const room of rooms) {
+        let list = [];
+        try { list = messagesOf(room.id, 0, 1e9) || []; } catch (e) { list = []; }
+        let touched = false;
+        const next = list.map((m) => {
+          if (!m || m.uid !== me.id) return m;
+          touched = true;
+          msgCount++;
+          return { id: m.id, uid: 'deleted', ts: m.ts, type: 'text', text: PLACEHOLDER, deletedAccount: true };
+        });
+        if (touched) { try { rewriteMessages(room.id, next); } catch (e) { } }
+      }
+
+      const myStatuses = statuses.filter((x) => x && x.uid === me.id);
+      for (const st of myStatuses) { const k = viewKey('status', st.id); if (views[k]) delete views[k]; }
+      if (myStatuses.length) { statuses = statuses.filter((x) => !x || x.uid !== me.id); saveStatuses(); saveViews(); }
+
+      const myPosts = posts.filter((x) => x && x.uid === me.id);
+      for (const po of myPosts) { const k = viewKey('post', po.id); if (views[k]) delete views[k]; }
+      if (myPosts.length) { posts = posts.filter((x) => !x || x.uid !== me.id); savePosts(); saveViews(); }
+
+      const fids = Object.keys(fileMeta).filter((k) => fileMeta[k] && fileMeta[k].uploadedBy === me.id);
+      if (me.avatar && fids.indexOf(me.avatar) < 0) fids.push(me.avatar);
+      for (const fid of fids) {
+        const fm = fileMeta[fid] || {};
+        try {
+          if (fm.stored && SB_ON) {
+            await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + fm.stored, { method: 'DELETE', headers: sbHeaders({}) });
+          } else {
+            for (const f of fs.readdirSync(UPLOADS)) {
+              if (f.indexOf(fid) === 0) { try { fs.unlinkSync(path.join(UPLOADS, f)); } catch (e) { } }
+            }
+          }
+        } catch (e) { }
+        delete fileMeta[fid];
+      }
+      if (fids.length) saveFiles();
+
+      for (const t of Object.keys(sessions)) { if (sessions[t] === me.id) delete sessions[t]; }
+      saveSessions();
+
+      users = users.filter((u) => u.id !== me.id);
+      saveUsers();
+
+      return send(res, 200, {
+        ok: true,
+        deleted: { messages: msgCount, statuses: myStatuses.length, posts: myPosts.length, files: fids.length }
+      });
+    }
 
     if (p === '/api/me' && req.method === 'GET') {
       const u = publicUser(me, me);
