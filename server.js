@@ -318,6 +318,10 @@ async function googleCerts(force) {
       const b64 = String(k.x5c[0]);
       const lines = b64.match(/.{1,64}/g) || [b64];
       keys[k.kid] = '-----BEGIN CERTIFICATE-----\n' + lines.join('\n') + '\n-----END CERTIFICATE-----\n';
+    } else if (k.kty === 'RSA' && k.n && k.e) {
+      // Google's /oauth2/v3/certs now returns plain JWKs (n/e) with no x5c chain,
+      // so build the RSA public key straight from the JWK. verify() takes either.
+      keys[k.kid] = crypto.createPublicKey({ key: { kty: 'RSA', n: k.n, e: k.e }, format: 'jwk' });
     }
   }
   if (!Object.keys(keys).length) throw new Error('no_google_keys');
