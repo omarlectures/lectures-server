@@ -532,8 +532,8 @@ const ADMIN_HTML = `<!doctype html>
   button.primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-weight:700;border:0}
   button.danger{background:#3A1730;color:var(--danger);border-color:#5A2444}
   button.small{padding:7px 12px;font-size:13px;border-radius:10px}
-  .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
-  .tabs button{white-space:nowrap;border-radius:999px;padding:9px 15px;font-size:14px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0 10px}
+  .tabs button{white-space:nowrap;border-radius:999px;padding:9px 15px;font-size:14px;flex:0 0 auto}
   .tabs button.on{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-weight:700;border:0}
   .item{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
   .item .t{font-weight:700}
