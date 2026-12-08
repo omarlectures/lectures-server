@@ -278,6 +278,13 @@ function publicUser(u) {
   };
 }
 
+function privacyOf(u) {
+  return Object.assign(
+    { lastSeen: 'everyone', profilePhoto: 'everyone', statusAudience: 'contacts', readReceipts: true },
+    (u && u.privacy) || {}
+  );
+}
+
 function canAccessRoom(room, me) {
   if (!room) return false;
   if (room.kind === 'dm') return (room.members || []).includes(me.id);
@@ -542,7 +549,10 @@ function roomPayload(room, me) {
     title = other ? other.displayName : 'محادثة';
     subtitle = other ? '@' + other.username : '';
   }
+  const myPrefs = (room.prefs && room.prefs[me.id]) || {};
   return {
+    muted: !!myPrefs.muted,
+    archived: !!myPrefs.archived,
     id: room.id,
     kind: room.kind || 'room',
     name: room.name,
@@ -1409,7 +1419,12 @@ const server = http.createServer(async (req, res) => {
     const me = authUser(req, url);
     if (!me) return fail(res, 401, 'unauthorized');
 
-    if (p === '/api/me' && req.method === 'GET') return send(res, 200, { user: publicUser(me) });
+    if (p === '/api/me' && req.method === 'GET') {
+      const u = publicUser(me);
+      u.email = me.email || null;
+      u.hasPassword = !!(me.hash && me.salt);
+      return send(res, 200, { user: u, privacy: privacyOf(me) });
+    }
 
     // ===== المنشورات (فيد الرئيسية: نص + صور بس، مفيش فيديو في المرحلة دي) =====
 
@@ -1519,6 +1534,70 @@ const server = http.createServer(async (req, res) => {
     }
 
 
+
+    if (p === '/api/me/account' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      if (typeof body.username === 'string') {
+        const un = body.username.trim().toLowerCase();
+        if (!/^[a-z0-9_]{3,20}$/.test(un)) return fail(res, 400, 'username_invalid');
+        const taken = users.find((x) => x.id !== me.id && String(x.username || '').toLowerCase() === un);
+        if (taken) return fail(res, 409, 'username_taken');
+        me.username = un;
+      }
+      saveUsers();
+      const u = publicUser(me);
+      u.email = me.email || null;
+      u.hasPassword = !!(me.hash && me.salt);
+      return send(res, 200, { user: u });
+    }
+
+    if (p === '/api/me/password' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const next = String(body.next || '');
+      if (next.length < 6) return fail(res, 400, 'password_short');
+      if (me.hash && me.salt) {
+        const cur = String(body.current || '');
+        if (hashPassword(cur, me.salt) !== me.hash) return fail(res, 401, 'bad_credentials');
+      }
+      const salt = crypto.randomBytes(16).toString('hex');
+      me.salt = salt;
+      me.hash = hashPassword(next, salt);
+      saveUsers();
+      return send(res, 200, { ok: true });
+    }
+
+    if (p === '/api/me/privacy' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const cur = privacyOf(me);
+      const vis = ['everyone', 'contacts', 'nobody'];
+      if (typeof body.lastSeen === 'string' && vis.includes(body.lastSeen)) cur.lastSeen = body.lastSeen;
+      if (typeof body.profilePhoto === 'string' && vis.includes(body.profilePhoto)) cur.profilePhoto = body.profilePhoto;
+      if (typeof body.statusAudience === 'string' && ['contacts', 'selected', 'close', 'everyone'].includes(body.statusAudience)) cur.statusAudience = body.statusAudience;
+      if (typeof body.readReceipts === 'boolean') cur.readReceipts = body.readReceipts;
+      me.privacy = cur;
+      saveUsers();
+      return send(res, 200, { privacy: cur });
+    }
+
+    const mPrefs = /^\/api\/rooms\/([^/]+)\/prefs$/.exec(p);
+    if (mPrefs && req.method === 'POST') {
+      const room = roomById(mPrefs[1]);
+      if (!room) return fail(res, 404, 'room_not_found');
+      if (!canAccessRoom(room, me)) return fail(res, 403, 'not_member');
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      if (!room.prefs) room.prefs = {};
+      const mine = room.prefs[me.id] || {};
+      if (typeof body.muted === 'boolean') mine.muted = body.muted;
+      if (typeof body.archived === 'boolean') mine.archived = body.archived;
+      mine.updatedAt = new Date().toISOString();
+      room.prefs[me.id] = mine;
+      saveRooms();
+      return send(res, 200, { prefs: mine });
+    }
 
     if (p === '/api/me/profile' && req.method === 'POST') {
       const body = await readJsonBody(req);
