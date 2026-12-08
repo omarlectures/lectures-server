@@ -269,9 +269,10 @@ function pickColor(seed) {
 }
 
 function publicUser(u) {
+  const hidePhoto = !!(u.privacy && u.privacy.profilePhoto === 'nobody');
   return {
     id: u.id, username: u.username, displayName: u.displayName, color: u.color,
-    avatar: u.avatar || null, phone: u.phone || null,
+    avatar: hidePhoto ? null : (u.avatar || null), phone: u.phone || null,
     birthYear: (typeof u.birthYear === 'number' ? u.birthYear : null),
     gender: u.gender || null, bio: u.bio || null,
     createdAt: u.createdAt
@@ -280,7 +281,7 @@ function publicUser(u) {
 
 function privacyOf(u) {
   return Object.assign(
-    { lastSeen: 'everyone', profilePhoto: 'everyone', statusAudience: 'contacts', readReceipts: true },
+    { lastSeen: 'everyone', profilePhoto: 'everyone', statusAudience: 'everyone', readReceipts: true },
     (u && u.privacy) || {}
   );
 }
@@ -1421,6 +1422,7 @@ const server = http.createServer(async (req, res) => {
 
     if (p === '/api/me' && req.method === 'GET') {
       const u = publicUser(me);
+      u.avatar = me.avatar || null;
       u.email = me.email || null;
       u.hasPassword = !!(me.hash && me.salt);
       return send(res, 200, { user: u, privacy: privacyOf(me) });
@@ -1547,6 +1549,7 @@ const server = http.createServer(async (req, res) => {
       }
       saveUsers();
       const u = publicUser(me);
+      u.avatar = me.avatar || null;
       u.email = me.email || null;
       u.hasPassword = !!(me.hash && me.salt);
       return send(res, 200, { user: u });
@@ -1693,6 +1696,7 @@ const server = http.createServer(async (req, res) => {
       for (const [uid, items] of byUser) {
         const u = userById(uid);
         if (!u) continue;
+        if (uid !== me.id && privacyOf(u).statusAudience === 'nobody') continue;
         items.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
         groups.push({ user: publicUser(u), items, seen: !!(reads['status_' + uid] && reads['status_' + uid][me.id]) });
       }
