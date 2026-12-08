@@ -1295,7 +1295,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, users: users.length, rooms: rooms.length, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.1', users: users.length, rooms: rooms.length, time: new Date().toISOString() });
     }
     if (p === '/api/settings' && req.method === 'GET') {
       return send(res, 200, { settings: publicSettings() });
