@@ -1559,7 +1559,8 @@ const server = http.createServer(async (req, res) => {
       if (!body || !body.idToken) return fail(res, 400, 'bad_json');
       let v;
       try { v = await verifyGoogleIdToken(body.idToken); }
-      catch (e) { return fail(res, 502, 'google_keys_unreachable'); }
+      catch (e) { console.error('google_login', 'exception', e && e.message); return fail(res, 502, 'google_keys_unreachable'); }
+      console.error('google_login', v.error || 'ok');
       if (v.error) return fail(res, 401, v.error);
       const g = v.payload;
       const email = String(g.email || '').toLowerCase();
