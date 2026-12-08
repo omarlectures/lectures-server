@@ -56,6 +56,20 @@ function loadRoomIndex() {
 }
 loadRoomIndex();
 
+// ترقية الغرف القديمة: عضويات، أدمن، كود مشاركة
+(function migrateRooms() {
+  let changed = false;
+  for (const room of rooms) {
+    if (!room.members || !room.members.length) {
+      room.members = room.kind === 'dm' ? (room.members || []) : [room.createdBy];
+      changed = true;
+    }
+    if (!room.admins || !room.admins.length) { room.admins = [room.createdBy]; changed = true; }
+    if (room.kind !== 'dm' && !room.code) { room.code = newCode(); changed = true; }
+  }
+  if (changed) saveRooms();
+})();
+
 function saveUsers() { writeJson(path.join(DATA, 'users.json'), users); }
 function saveRooms() { writeJson(path.join(DATA, 'rooms.json'), rooms); }
 function saveSessions() { writeJson(path.join(DATA, 'sessions.json'), sessions); }
@@ -76,14 +90,71 @@ function pickColor(seed) {
 }
 
 function publicUser(u) {
-  return { id: u.id, username: u.username, displayName: u.displayName, color: u.color, createdAt: u.createdAt };
+  return {
+    id: u.id, username: u.username, displayName: u.displayName, color: u.color,
+    avatar: u.avatar || null, phone: u.phone || null, createdAt: u.createdAt
+  };
+}
+
+function canAccessRoom(room, me) {
+  if (!room) return false;
+  if (room.kind === 'dm') return (room.members || []).includes(me.id);
+  return true;
+}
+function isRoomAdmin(room, me) {
+  if (!room) return false;
+  if (room.createdBy === me.id) return true;
+  return (room.admins || []).includes(me.id);
+}
+function isMember(room, me) {
+  if (!room) return false;
+  return (room.members || []).includes(me.id) || room.createdBy === me.id;
+}
+function messagePayload(m, me) {
+  const u = userById(m.uid);
+  return Object.assign({}, m, {
+    senderName: u ? u.displayName : '؟',
+    senderColor: u ? u.color : '#888',
+    senderAvatar: u ? (u.avatar || null) : null,
+    mine: m.uid === me.id,
+    deleted: !!m.deleted,
+    edited: !!m.editedAt
+  });
+}
+function rewriteMessages(roomId, list) {
+  const f = path.join(MSG_DIR, roomId + '.jsonl');
+  const tmp = f + '.tmp';
+  fs.writeFileSync(tmp, list.map((m) => JSON.stringify(m)).join('\n') + (list.length ? '\n' : ''));
+  fs.renameSync(tmp, f);
+  roomIndex[roomId] = list.map((m) => ({ id: m.id, uid: m.uid }));
+  roomLast[roomId] = list.length ? list[list.length - 1] : null;
+}
+function newCode() {
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let out = '';
+  const bytes = crypto.randomBytes(8);
+  for (let i = 0; i < 8; i++) out += alphabet[bytes[i] % alphabet.length];
+  return out;
+}
+function joinPage(room) {
+  const name = String(room.name || '').replace(/[<>&]/g, '');
+  return '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width,initial-scale=1">'
+    + '<title>انضم إلى ' + name + '</title>'
+    + '<style>body{font-family:system-ui,Segoe UI,Tahoma,sans-serif;background:#0e1020;color:#eef;padding:24px;line-height:2;text-align:center}'
+    + 'code{background:#1d2140;padding:6px 14px;border-radius:10px;display:inline-block;direction:ltr;font-size:20px;letter-spacing:2px}'
+    + '.h{font-size:22px;font-weight:700}</style>'
+    + '<p class="h">غرفة ' + name + '</p>'
+    + '<p>افتح تطبيق محاضرات، اضغط زر + ثم «الانضمام بكود»، واكتب الكود:</p>'
+    + '<p><code>' + room.code + '</code></p>'
+    + '<p>أو من قائمة الغرف اختر الغرفة واضغط «انضمام».</p></html>';
 }
 
 function send(res, status, body, headers) {
   const h = Object.assign({
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-File-Name, X-Duration-Ms',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'
+    'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS'
   }, headers || {});
   if (typeof body === 'object' && body !== null) {
     const s = JSON.stringify(body);
@@ -175,6 +246,12 @@ function roomPayload(room, me) {
     description: room.description || '',
     subtitle,
     emoji: room.emoji || (room.kind === 'dm' ? '💬' : '📚'),
+    cover: room.cover || null,
+    code: room.kind === 'dm' ? null : (room.code || null),
+    members: (room.members || []).length,
+    joined: isMember(room, me),
+    admin: isRoomAdmin(room, me),
+    onlyAdmins: !!room.onlyAdmins,
     createdBy: room.createdBy,
     createdAt: room.createdAt,
     lastId: idx.length ? idx[idx.length - 1].id : 0,
@@ -302,10 +379,118 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { token, user: publicUser(user) });
     }
 
+    const mJoinPage = /^\/j\/([A-Za-z0-9]{4,16})$/.exec(p);
+    if (mJoinPage && req.method === 'GET') {
+      const jr = rooms.find((r) => (r.code || '').toUpperCase() === mJoinPage[1].toUpperCase());
+      if (!jr) return send(res, 404, '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><p>الكود غير صحيح</p></html>', { 'Content-Type': 'text/html; charset=utf-8' });
+      return send(res, 200, joinPage(jr), { 'Content-Type': 'text/html; charset=utf-8' });
+    }
+
     const me = authUser(req, url);
     if (!me) return fail(res, 401, 'unauthorized');
 
     if (p === '/api/me' && req.method === 'GET') return send(res, 200, { user: publicUser(me) });
+
+    if (p === '/api/me/profile' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      if (typeof body.displayName === 'string') {
+        const d = body.displayName.trim().slice(0, 40);
+        if (!d) return fail(res, 400, 'name_invalid');
+        me.displayName = d;
+      }
+      if (typeof body.phone === 'string') me.phone = body.phone.trim().slice(0, 20) || null;
+      if (typeof body.avatar === 'string') {
+        if (!body.avatar) me.avatar = null;
+        else {
+          if (!fileMeta[body.avatar]) return fail(res, 400, 'file_not_found');
+          me.avatar = body.avatar;
+        }
+      }
+      saveUsers();
+      return send(res, 200, { user: publicUser(me) });
+    }
+
+    if (p === '/api/rooms/join' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      const code = String((body && body.code) || '').trim().toUpperCase();
+      if (!code) return fail(res, 400, 'code_required');
+      const room = rooms.find((r) => r.kind !== 'dm' && (r.code || '').toUpperCase() === code);
+      if (!room) return fail(res, 404, 'code_not_found');
+      room.members = room.members || [];
+      if (!room.members.includes(me.id)) { room.members.push(me.id); saveRooms(); }
+      return send(res, 200, { room: roomPayload(room, me) });
+    }
+
+    const mRoomOne = /^\/api\/rooms\/([^/]+)$/.exec(p);
+    if (mRoomOne && req.method === 'PATCH') {
+      const room = roomById(mRoomOne[1]);
+      if (!room) return fail(res, 404, 'room_not_found');
+      if (room.kind === 'dm') return fail(res, 400, 'dm_room');
+      if (!isRoomAdmin(room, me)) return fail(res, 403, 'admins_only');
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      if (typeof body.name === 'string') {
+        const n = body.name.trim();
+        if (n.length < 2 || n.length > 60) return fail(res, 400, 'name_invalid');
+        room.name = n;
+      }
+      if (typeof body.description === 'string') room.description = body.description.trim().slice(0, 160);
+      if (typeof body.onlyAdmins === 'boolean') room.onlyAdmins = body.onlyAdmins;
+      if (typeof body.cover === 'string') {
+        if (!body.cover) room.cover = null;
+        else {
+          if (!fileMeta[body.cover]) return fail(res, 400, 'file_not_found');
+          room.cover = body.cover;
+        }
+      }
+      saveRooms();
+      return send(res, 200, { room: roomPayload(room, me) });
+    }
+
+    const mRoomAct = /^\/api\/rooms\/([^/]+)\/(join|leave|members)$/.exec(p);
+    if (mRoomAct) {
+      const room = roomById(mRoomAct[1]);
+      if (!room) return fail(res, 404, 'room_not_found');
+      const act = mRoomAct[2];
+      if (act === 'members' && req.method === 'GET') {
+        const list = (room.members || []).map(userById).filter(Boolean).map((u) =>
+          Object.assign(publicUser(u), { admin: isRoomAdmin(room, u) })
+        );
+        return send(res, 200, { members: list });
+      }
+      if (act === 'join' && req.method === 'POST') {
+        if (room.kind === 'dm') return fail(res, 400, 'dm_room');
+        room.members = room.members || [];
+        if (!room.members.includes(me.id)) { room.members.push(me.id); saveRooms(); }
+        return send(res, 200, { room: roomPayload(room, me) });
+      }
+      if (act === 'leave' && req.method === 'POST') {
+        if (room.kind === 'dm') return fail(res, 400, 'dm_room');
+        if (room.createdBy === me.id) return fail(res, 400, 'creator_cannot_leave');
+        room.members = (room.members || []).filter((id) => id !== me.id);
+        room.admins = (room.admins || []).filter((id) => id !== me.id);
+        saveRooms();
+        return send(res, 200, { ok: true });
+      }
+      return fail(res, 405, 'method_not_allowed');
+    }
+
+    const mAdmins = /^\/api\/rooms\/([^/]+)\/admins$/.exec(p);
+    if (mAdmins && req.method === 'POST') {
+      const room = roomById(mAdmins[1]);
+      if (!room) return fail(res, 404, 'room_not_found');
+      if (room.createdBy !== me.id) return fail(res, 403, 'owner_only');
+      const body = await readJsonBody(req);
+      const uid = String((body && body.userId) || '');
+      const target = userById(uid);
+      if (!target) return fail(res, 404, 'user_not_found');
+      room.admins = room.admins || [];
+      if (body && body.add === false) room.admins = room.admins.filter((x) => x !== uid);
+      else if (!room.admins.includes(uid)) room.admins.push(uid);
+      saveRooms();
+      return send(res, 200, { room: roomPayload(room, me) });
+    }
 
     if (p === '/api/users' && req.method === 'GET') {
       const q = (url.searchParams.get('q') || '').trim().toLowerCase();
@@ -317,7 +502,9 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (p === '/api/rooms' && req.method === 'GET') {
-      const list = rooms.map((r) => roomPayload(r, me));
+      const list = rooms
+        .filter((r) => (r.kind === 'dm' ? isMember(r, me) : true))
+        .map((r) => roomPayload(r, me));
       list.sort((a, b) => (b.lastMessage ? b.lastMessage.id : 0) - (a.lastMessage ? a.lastMessage.id : 0));
       return send(res, 200, { rooms: list });
     }
@@ -331,8 +518,14 @@ const server = http.createServer(async (req, res) => {
         id: newId(), kind: 'room', name,
         description: String(body.description || '').trim().slice(0, 160),
         emoji: String(body.emoji || '📚').slice(0, 8),
+        members: [me.id], admins: [me.id], code: newCode(), onlyAdmins: false,
         createdBy: me.id, createdAt: new Date().toISOString()
       };
+      if (body.cover) {
+        const coverMeta = fileMeta[body.cover];
+        if (!coverMeta) return fail(res, 400, 'file_not_found');
+        room.cover = body.cover;
+      }
       rooms.push(room);
       saveRooms();
       roomIndex[room.id] = [];
@@ -346,14 +539,7 @@ const server = http.createServer(async (req, res) => {
       if (req.method === 'GET') {
         const after = parseInt(url.searchParams.get('after') || '0', 10) || 0;
         const limit = Math.min(parseInt(url.searchParams.get('limit') || '60', 10) || 60, 200);
-        const list = messagesOf(room.id, after, limit).map((m) => {
-          const u = userById(m.uid);
-          return Object.assign({}, m, {
-            senderName: u ? u.displayName : '؟',
-            senderColor: u ? u.color : '#888',
-            mine: m.uid === me.id
-          });
-        });
+        const list = messagesOf(room.id, after, limit).map((m) => messagePayload(m, me));
         const idx = roomIndex[room.id] || [];
         return send(res, 200, { messages: list, lastId: idx.length ? idx[idx.length - 1].id : 0 });
       }
@@ -371,14 +557,69 @@ const server = http.createServer(async (req, res) => {
             durationMs: meta.durationMs || 0, width: meta.width || 0, height: meta.height || 0
           };
         }
+        if (room.onlyAdmins && !isRoomAdmin(room, me)) return fail(res, 403, 'admins_only');
+        if (!isMember(room, me) && room.kind !== 'dm') {
+          room.members = room.members || [];
+          if (!room.members.includes(me.id)) { room.members.push(me.id); saveRooms(); }
+        }
         if (type === 'text' && !text.trim()) return fail(res, 400, 'empty_message');
         if (type !== 'text' && !file) return fail(res, 400, 'file_required');
         const idx = roomIndex[room.id] || [];
         const id = idx.length ? idx[idx.length - 1].id + 1 : 1;
         const msg = { id, room: room.id, uid: me.id, type, text, file, replyTo: body.replyTo || null, createdAt: new Date().toISOString() };
         appendMessage(room.id, msg);
-        return send(res, 200, { message: Object.assign({}, msg, { senderName: me.displayName, senderColor: me.color, mine: true }) });
+        return send(res, 200, { message: messagePayload(msg, me) });
       }
+    }
+
+    const mMsgOne = /^\/api\/rooms\/([^/]+)\/messages\/(\d+)(?:\/(edit|delete))?$/.exec(p);
+    if (mMsgOne) {
+      const room = roomById(mMsgOne[1]);
+      if (!room) return fail(res, 404, 'room_not_found');
+      if (!canAccessRoom(room, me)) return fail(res, 403, 'not_member');
+      const mid = parseInt(mMsgOne[2], 10);
+      const action = mMsgOne[3] || '';
+      const all = messagesOf(room.id, 0, 100000);
+      const pos = all.findIndex((m) => m.id === mid);
+      if (pos < 0) return fail(res, 404, 'message_not_found');
+      const msg = all[pos];
+      if (action === 'edit' && req.method === 'POST') {
+        if (msg.uid !== me.id) return fail(res, 403, 'not_yours');
+        if (msg.type !== 'text') return fail(res, 400, 'not_text');
+        if (msg.deleted) return fail(res, 400, 'deleted');
+        const body = await readJsonBody(req);
+        const t = String((body && body.text) || '').slice(0, 4000).trim();
+        if (!t) return fail(res, 400, 'empty_message');
+        msg.text = t;
+        msg.editedAt = new Date().toISOString();
+        rewriteMessages(room.id, all);
+        return send(res, 200, { message: messagePayload(msg, me) });
+      }
+      if (action === 'delete' && req.method === 'POST') {
+        if (msg.uid !== me.id && !isRoomAdmin(room, me)) return fail(res, 403, 'not_yours');
+        msg.deleted = true;
+        msg.text = '';
+        msg.file = null;
+        msg.deletedAt = new Date().toISOString();
+        rewriteMessages(room.id, all);
+        return send(res, 200, { ok: true, id: mid });
+      }
+      return fail(res, 405, 'method_not_allowed');
+    }
+
+    const mSearch = /^\/api\/rooms\/([^/]+)\/search$/.exec(p);
+    if (mSearch && req.method === 'GET') {
+      const room = roomById(mSearch[1]);
+      if (!room) return fail(res, 404, 'room_not_found');
+      if (!canAccessRoom(room, me)) return fail(res, 403, 'not_member');
+      const q = (url.searchParams.get('q') || '').trim().toLowerCase();
+      if (q.length < 2) return send(res, 200, { messages: [] });
+      const hits = messagesOf(room.id, 0, 100000)
+        .filter((m) => !m.deleted)
+        .filter((m) => (m.text || '').toLowerCase().includes(q) || String((m.file && m.file.name) || '').toLowerCase().includes(q))
+        .slice(-80)
+        .map((m) => messagePayload(m, me));
+      return send(res, 200, { messages: hits });
     }
 
     const mRead = /^\/api\/rooms\/([^/]+)\/read$/.exec(p);
