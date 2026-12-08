@@ -17,28 +17,131 @@ const MSG_DIR = path.join(DATA, 'messages');
 const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD = 100 * 1024 * 1024;
 
+// ---------- التخزين الدائم على Supabase ----------
+// لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
+const SB_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
+const SB_KEY = process.env.SUPABASE_SECRET || '';
+const SB_BUCKET = process.env.SUPABASE_BUCKET || 'topy';
+const SB_ON = !!(SB_URL && SB_KEY);
+const cache = new Map();
+const pending = new Map();
+let saveTimer = null;
+
+const DEFAULT_SETTINGS = {
+  appName: 'TOPY One',
+  primaryColor: '#7B3DFF',
+  accentColor: '#35C2FF',
+  banner: '',
+  bannerOn: false,
+  privacyAr: '',
+  privacyEn: '',
+  adminHash: ''
+};
+
+function sbHeaders(extra) {
+  return Object.assign({ apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }, extra || {});
+}
+async function sbLoadAll() {
+  const r = await fetch(SB_URL + '/rest/v1/kv?select=key,value', { headers: sbHeaders() });
+  if (!r.ok) throw new Error('sb_load_' + r.status);
+  const rows = await r.json();
+  for (const row of rows) cache.set(row.key, row.value);
+  const rs = await fetch(SB_URL + '/rest/v1/settings?select=data&id=eq.1', { headers: sbHeaders() });
+  if (rs.ok) {
+    const rows2 = await rs.json();
+    if (rows2 && rows2[0] && rows2[0].data) cache.set('settings', rows2[0].data);
+  }
+  console.log('  اتقرأ من Supabase: ' + rows.length + ' صف');
+}
+function scheduleSave(key, value) {
+  pending.set(key, value);
+  if (saveTimer) return;
+  saveTimer = setTimeout(() => { saveTimer = null; flushSaves(); }, 400);
+}
+async function flushSaves() {
+  const batch = Array.from(pending.entries());
+  pending.clear();
+  for (const pair of batch) {
+    const key = pair[0];
+    const value = pair[1];
+    try {
+      const r = await fetch(SB_URL + '/rest/v1/kv', {
+        method: 'POST',
+        headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' }),
+        body: JSON.stringify([{ key: key, value: value, updated_at: new Date().toISOString() }])
+      });
+      if (!r.ok) console.error('فشل الحفظ في Supabase:', key, r.status, await r.text());
+    } catch (e) {
+      console.error('فشل الحفظ في Supabase:', key, e && e.message);
+    }
+  }
+}
+async function saveSettings(next) {
+  settings = Object.assign({}, DEFAULT_SETTINGS, next);
+  cache.set('settings', settings);
+  if (!SB_ON) return;
+  try {
+    const r = await fetch(SB_URL + '/rest/v1/settings?id=eq.1', {
+      method: 'PATCH',
+      headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
+      body: JSON.stringify({ data: settings, updated_at: new Date().toISOString() })
+    });
+    if (!r.ok) console.error('فشل حفظ الإعدادات:', r.status, await r.text());
+  } catch (e) {
+    console.error('فشل حفظ الإعدادات:', e && e.message);
+  }
+}
+
 for (const d of [DATA, UPLOADS, MSG_DIR]) fs.mkdirSync(d, { recursive: true });
 
 function readJson(file, fallback) {
+  const key = path.basename(file, '.json');
+  if (SB_ON) return cache.has(key) ? cache.get(key) : fallback;
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return fallback; }
 }
 function writeJson(file, value) {
+  const key = path.basename(file, '.json');
+  if (SB_ON) { cache.set(key, value); scheduleSave(key, value); return; }
   const tmp = file + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify(value, null, 2));
   fs.renameSync(tmp, file);
 }
 
-let users = readJson(path.join(DATA, 'users.json'), []);
-let rooms = readJson(path.join(DATA, 'rooms.json'), []);
-let sessions = readJson(path.join(DATA, 'sessions.json'), {});
-let reads = readJson(path.join(DATA, 'reads.json'), {});
-let fileMeta = readJson(path.join(DATA, 'files.json'), {});
-let statuses = readJson(path.join(DATA, 'statuses.json'), []);
+let users = [];
+let rooms = [];
+let sessions = {};
+let reads = {};
+let fileMeta = {};
+let statuses = [];
+let settings = Object.assign({}, DEFAULT_SETTINGS);
+
+function loadState() {
+  users = readJson(path.join(DATA, 'users.json'), []);
+  rooms = readJson(path.join(DATA, 'rooms.json'), []);
+  sessions = readJson(path.join(DATA, 'sessions.json'), {});
+  reads = readJson(path.join(DATA, 'reads.json'), {});
+  fileMeta = readJson(path.join(DATA, 'files.json'), {});
+  statuses = readJson(path.join(DATA, 'statuses.json'), []);
+  settings = Object.assign({}, DEFAULT_SETTINGS, cache.get('settings') || {});
+  loadRoomIndex();
+  migrateRooms();
+}
 
 const roomIndex = {};
 const roomLast = {};
 
 function loadRoomIndex() {
+  if (SB_ON) {
+    for (const pair of cache.entries()) {
+      const key = pair[0];
+      if (key.indexOf('msgs:') !== 0) continue;
+      const roomId = key.slice(5);
+      const list = Array.isArray(pair[1]) ? pair[1] : [];
+      roomIndex[roomId] = list.map((m) => ({ id: m.id, uid: m.uid }));
+      roomLast[roomId] = list.length ? list[list.length - 1] : null;
+    }
+    return;
+  }
   for (const room of rooms) {
     const f = path.join(MSG_DIR, room.id + '.jsonl');
     const idx = [];
@@ -55,10 +158,8 @@ function loadRoomIndex() {
     roomIndex[room.id] = idx;
   }
 }
-loadRoomIndex();
-
 // ترقية الغرف القديمة: عضويات، أدمن، كود مشاركة
-(function migrateRooms() {
+function migrateRooms() {
   let changed = false;
   for (const room of rooms) {
     if (!room.members || !room.members.length) {
@@ -69,7 +170,7 @@ loadRoomIndex();
     if (room.kind !== 'dm' && !room.code) { room.code = newCode(); changed = true; }
   }
   if (changed) saveRooms();
-})();
+}
 
 function saveUsers() { writeJson(path.join(DATA, 'users.json'), users); }
 function saveRooms() { writeJson(path.join(DATA, 'rooms.json'), rooms); }
@@ -133,10 +234,16 @@ function messagePayload(m, me) {
   });
 }
 function rewriteMessages(roomId, list) {
-  const f = path.join(MSG_DIR, roomId + '.jsonl');
-  const tmp = f + '.tmp';
-  fs.writeFileSync(tmp, list.map((m) => JSON.stringify(m)).join('\n') + (list.length ? '\n' : ''));
-  fs.renameSync(tmp, f);
+  if (SB_ON) {
+    const key = 'msgs:' + roomId;
+    cache.set(key, list);
+    scheduleSave(key, list);
+  } else {
+    const f = path.join(MSG_DIR, roomId + '.jsonl');
+    const tmp = f + '.tmp';
+    fs.writeFileSync(tmp, list.map((m) => JSON.stringify(m)).join('\n') + (list.length ? '\n' : ''));
+    fs.renameSync(tmp, f);
+  }
   roomIndex[roomId] = list.map((m) => ({ id: m.id, uid: m.uid }));
   roomLast[roomId] = list.length ? list[list.length - 1] : null;
 }
@@ -214,13 +321,25 @@ function roomById(id) { return rooms.find((r) => r.id === id) || null; }
 function userById(id) { return users.find((u) => u.id === id) || null; }
 
 function appendMessage(roomId, msg) {
-  fs.appendFileSync(path.join(MSG_DIR, roomId + '.jsonl'), JSON.stringify(msg) + '\n');
+  if (SB_ON) {
+    const key = 'msgs:' + roomId;
+    const list = (cache.get(key) || []).concat([msg]);
+    cache.set(key, list);
+    scheduleSave(key, list);
+  } else {
+    fs.appendFileSync(path.join(MSG_DIR, roomId + '.jsonl'), JSON.stringify(msg) + '\n');
+  }
   if (!roomIndex[roomId]) roomIndex[roomId] = [];
   roomIndex[roomId].push({ id: msg.id, uid: msg.uid });
   roomLast[roomId] = msg;
 }
 
 function messagesOf(roomId, after, limit) {
+  if (SB_ON) {
+    const list = cache.get('msgs:' + roomId) || [];
+    if (after > 0) return list.filter((m) => m.id > after).slice(0, limit);
+    return list.slice(-limit);
+  }
   const f = path.join(MSG_DIR, roomId + '.jsonl');
   let text = '';
   try { text = fs.readFileSync(f, 'utf8'); } catch (e) { return []; }
@@ -282,9 +401,37 @@ function parseUrl(req) {
   return new URL(req.url, 'http://' + (req.headers.host || 'localhost'));
 }
 
-function serveFile(req, res, id) {
+function publicSettings() {
+  return {
+    appName: settings.appName || DEFAULT_SETTINGS.appName,
+    primaryColor: settings.primaryColor || DEFAULT_SETTINGS.primaryColor,
+    accentColor: settings.accentColor || DEFAULT_SETTINGS.accentColor,
+    banner: settings.banner || '',
+    bannerOn: !!settings.bannerOn,
+    privacyAr: settings.privacyAr || '',
+    privacyEn: settings.privacyEn || ''
+  };
+}
+
+async function serveFile(req, res, id) {
   const meta = fileMeta[id];
   if (!meta) return fail(res, 404, 'file_not_found');
+  if (SB_ON) {
+    try {
+      const r = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + meta.stored, { headers: sbHeaders() });
+      if (!r.ok) return fail(res, 404, 'file_missing');
+      const buf = Buffer.from(await r.arrayBuffer());
+      res.writeHead(200, {
+        'Content-Type': meta.mime || 'application/octet-stream',
+        'Content-Disposition': 'inline; filename="' + encodeURIComponent(meta.name) + '"',
+        'Cache-Control': 'private, max-age=86400',
+        'Content-Length': buf.length
+      });
+      return res.end(buf);
+    } catch (e) {
+      return fail(res, 500, 'file_error');
+    }
+  }
   const p = path.join(UPLOADS, meta.stored);
   let stat;
   try { stat = fs.statSync(p); } catch (e) { return fail(res, 404, 'file_missing'); }
@@ -353,6 +500,9 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/api/health') {
       return send(res, 200, { ok: true, users: users.length, rooms: rooms.length, time: new Date().toISOString() });
+    }
+    if (p === '/api/settings' && req.method === 'GET') {
+      return send(res, 200, { settings: publicSettings() });
     }
     if (p === '/api/register' && req.method === 'POST') {
       const body = await readJsonBody(req);
@@ -750,8 +900,23 @@ const server = http.createServer(async (req, res) => {
       if (!buf.length) return fail(res, 400, 'empty_file');
       const id = newId();
       const ext = (path.extname(name) || '').slice(0, 10);
-      fs.writeFileSync(path.join(UPLOADS, id + ext), buf);
-      fileMeta[id] = { id, name, mime, size: buf.length, durationMs, stored: id + ext, uploadedBy: me.id, createdAt: new Date().toISOString() };
+      let stored = id + ext;
+      if (SB_ON) {
+        const key = 'files/' + id + ext;
+        const up = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + key, {
+          method: 'POST',
+          headers: sbHeaders({ 'Content-Type': mime, 'x-upsert': 'true' }),
+          body: buf
+        });
+        if (!up.ok) {
+          console.error('فشل رفع الملف:', up.status, await up.text());
+          return fail(res, 500, 'upload_failed');
+        }
+        stored = key;
+      } else {
+        fs.writeFileSync(path.join(UPLOADS, id + ext), buf);
+      }
+      fileMeta[id] = { id, name, mime, size: buf.length, durationMs, stored, uploadedBy: me.id, createdAt: new Date().toISOString() };
       saveFiles();
       return send(res, 200, { fileId: id, name, mime, size: buf.length, durationMs });
     }
@@ -767,12 +932,23 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log('');
-  console.log('  سيرفر محاضرات شغال');
-  console.log('  العنوان على الجهاز ده:  http://localhost:' + PORT);
-  for (const a of lanAddresses()) console.log('  العنوان من التليفون:     http://' + a + ':' + PORT);
-  console.log('  الملفات بتتخزن في: ' + DATA);
-  console.log('  للإيقاف: Ctrl + C');
-  console.log('');
-});
+async function boot() {
+  if (SB_ON) {
+    try {
+      await sbLoadAll();
+    } catch (e) {
+      console.error('مش قادر أقرأ من Supabase:', e && e.message);
+    }
+  }
+  loadState();
+  server.listen(PORT, '0.0.0.0', () => {
+    console.log('');
+    console.log('  سيرفر TOPY One شغال');
+    console.log('  العنوان على الجهاز ده:  http://localhost:' + PORT);
+    for (const a of lanAddresses()) console.log('  العنوان من التليفون:     http://' + a + ':' + PORT);
+    console.log('  التخزين: ' + (SB_ON ? 'Supabase (دائم)' : 'ملفات محلية (مؤقت)'));
+    console.log('  للإيقاف: Ctrl + C');
+    console.log('');
+  });
+}
+boot();
