@@ -1,0 +1,447 @@
+'use strict';
+/*
+  محاضرات - سيرفر الدردشة (المرحلة الأولى)
+  Node.js فقط، بدون أي مكتبات خارجية، وبدون أي تكلفة.
+  التشغيل:  node server.js
+*/
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+const crypto = require('crypto');
+
+const ROOT = __dirname;
+const DATA = path.join(ROOT, 'data');
+const UPLOADS = path.join(DATA, 'uploads');
+const MSG_DIR = path.join(DATA, 'messages');
+const PORT = Number(process.env.PORT || 8080);
+const MAX_UPLOAD = 100 * 1024 * 1024;
+
+for (const d of [DATA, UPLOADS, MSG_DIR]) fs.mkdirSync(d, { recursive: true });
+
+function readJson(file, fallback) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return fallback; }
+}
+function writeJson(file, value) {
+  const tmp = file + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(value, null, 2));
+  fs.renameSync(tmp, file);
+}
+
+let users = readJson(path.join(DATA, 'users.json'), []);
+let rooms = readJson(path.join(DATA, 'rooms.json'), []);
+let sessions = readJson(path.join(DATA, 'sessions.json'), {});
+let reads = readJson(path.join(DATA, 'reads.json'), {});
+let fileMeta = readJson(path.join(DATA, 'files.json'), {});
+
+const roomIndex = {};
+const roomLast = {};
+
+function loadRoomIndex() {
+  for (const room of rooms) {
+    const f = path.join(MSG_DIR, room.id + '.jsonl');
+    const idx = [];
+    let text = '';
+    try { text = fs.readFileSync(f, 'utf8'); } catch (e) { text = ''; }
+    for (const line of text.split('\n')) {
+      if (!line.trim()) continue;
+      try {
+        const m = JSON.parse(line);
+        idx.push({ id: m.id, uid: m.uid });
+        roomLast[room.id] = m;
+      } catch (e) { }
+    }
+    roomIndex[room.id] = idx;
+  }
+}
+loadRoomIndex();
+
+function saveUsers() { writeJson(path.join(DATA, 'users.json'), users); }
+function saveRooms() { writeJson(path.join(DATA, 'rooms.json'), rooms); }
+function saveSessions() { writeJson(path.join(DATA, 'sessions.json'), sessions); }
+function saveReads() { writeJson(path.join(DATA, 'reads.json'), reads); }
+function saveFiles() { writeJson(path.join(DATA, 'files.json'), fileMeta); }
+
+function hashPassword(password, salt) {
+  return crypto.scryptSync(password, salt, 64).toString('hex');
+}
+function newToken() { return crypto.randomBytes(24).toString('hex'); }
+function newId() { return crypto.randomUUID(); }
+
+const COLORS = ['#7C5CFF', '#2BB7F5', '#F5725C', '#3ED598', '#F5B23E', '#E85CC0', '#5C8CF5', '#39C2C9'];
+function pickColor(seed) {
+  let h = 0;
+  for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) % 997;
+  return COLORS[h % COLORS.length];
+}
+
+function publicUser(u) {
+  return { id: u.id, username: u.username, displayName: u.displayName, color: u.color, createdAt: u.createdAt };
+}
+
+function send(res, status, body, headers) {
+  const h = Object.assign({
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-File-Name, X-Duration-Ms',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'
+  }, headers || {});
+  if (typeof body === 'object' && body !== null) {
+    const s = JSON.stringify(body);
+    h['Content-Type'] = 'application/json; charset=utf-8';
+    res.writeHead(status, h);
+    res.end(s);
+  } else {
+    h['Content-Type'] = h['Content-Type'] || 'text/plain; charset=utf-8';
+    res.writeHead(status, h);
+    res.end(body == null ? '' : String(body));
+  }
+}
+function fail(res, status, message) { send(res, status, { error: message }); }
+
+function readBody(req, limit) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    req.on('data', (c) => {
+      size += c.length;
+      if (size > limit) { reject(new Error('too_large')); req.destroy(); return; }
+      chunks.push(c);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
+}
+async function readJsonBody(req) {
+  const buf = await readBody(req, 2 * 1024 * 1024);
+  if (!buf.length) return {};
+  try { return JSON.parse(buf.toString('utf8')); } catch (e) { return null; }
+}
+
+function authUser(req, url) {
+  let token = null;
+  const h = req.headers['authorization'];
+  if (h && h.startsWith('Bearer ')) token = h.slice(7).trim();
+  if (!token && url && url.searchParams.get('t')) token = url.searchParams.get('t');
+  if (!token) return null;
+  const uid = sessions[token];
+  if (!uid) return null;
+  return users.find((u) => u.id === uid) || null;
+}
+
+function roomById(id) { return rooms.find((r) => r.id === id) || null; }
+function userById(id) { return users.find((u) => u.id === id) || null; }
+
+function appendMessage(roomId, msg) {
+  fs.appendFileSync(path.join(MSG_DIR, roomId + '.jsonl'), JSON.stringify(msg) + '\n');
+  if (!roomIndex[roomId]) roomIndex[roomId] = [];
+  roomIndex[roomId].push({ id: msg.id, uid: msg.uid });
+  roomLast[roomId] = msg;
+}
+
+function messagesOf(roomId, after, limit) {
+  const f = path.join(MSG_DIR, roomId + '.jsonl');
+  let text = '';
+  try { text = fs.readFileSync(f, 'utf8'); } catch (e) { return []; }
+  const out = [];
+  for (const line of text.split('\n')) {
+    if (!line.trim()) continue;
+    let m;
+    try { m = JSON.parse(line); } catch (e) { continue; }
+    if (after > 0 && m.id <= after) continue;
+    out.push(m);
+  }
+  if (after > 0) return out.slice(0, limit);
+  return out.slice(-limit);
+}
+
+function roomPayload(room, me) {
+  const idx = roomIndex[room.id] || [];
+  const lastRead = (reads[me.id] && reads[me.id][room.id]) || 0;
+  let unread = 0;
+  for (const m of idx) { if (m.id > lastRead && m.uid !== me.id) unread++; }
+  const last = roomLast[room.id] || null;
+  let title = room.name;
+  let subtitle = room.description || '';
+  if (room.kind === 'dm') {
+    const other = (room.members || []).map(userById).find((u) => u && u.id !== me.id);
+    title = other ? other.displayName : 'محادثة';
+    subtitle = other ? '@' + other.username : '';
+  }
+  return {
+    id: room.id,
+    kind: room.kind || 'room',
+    name: room.name,
+    title,
+    description: room.description || '',
+    subtitle,
+    emoji: room.emoji || (room.kind === 'dm' ? '💬' : '📚'),
+    createdBy: room.createdBy,
+    createdAt: room.createdAt,
+    lastId: idx.length ? idx[idx.length - 1].id : 0,
+    unread,
+    lastMessage: last ? {
+      id: last.id,
+      type: last.type,
+      text: last.text || '',
+      fileName: last.file ? last.file.name : null,
+      senderName: (userById(last.uid) || {}).displayName || '',
+      createdAt: last.createdAt
+    } : null
+  };
+}
+
+function parseUrl(req) {
+  return new URL(req.url, 'http://' + (req.headers.host || 'localhost'));
+}
+
+function serveFile(req, res, id) {
+  const meta = fileMeta[id];
+  if (!meta) return fail(res, 404, 'file_not_found');
+  const p = path.join(UPLOADS, meta.stored);
+  let stat;
+  try { stat = fs.statSync(p); } catch (e) { return fail(res, 404, 'file_missing'); }
+  const headers = {
+    'Content-Type': meta.mime || 'application/octet-stream',
+    'Content-Disposition': 'inline; filename="' + encodeURIComponent(meta.name) + '"',
+    'Cache-Control': 'private, max-age=86400',
+    'Accept-Ranges': 'bytes'
+  };
+  const range = req.headers.range;
+  if (range) {
+    const m = /bytes=(\d*)-(\d*)/.exec(range);
+    if (m) {
+      let start = m[1] ? parseInt(m[1], 10) : 0;
+      let end = m[2] ? parseInt(m[2], 10) : stat.size - 1;
+      if (isNaN(start) || start < 0) start = 0;
+      if (isNaN(end) || end >= stat.size) end = stat.size - 1;
+      if (start > end) { res.writeHead(416, { 'Content-Range': 'bytes */' + stat.size }); return res.end(); }
+      headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + stat.size;
+      headers['Content-Length'] = end - start + 1;
+      res.writeHead(206, headers);
+      return fs.createReadStream(p, { start, end }).pipe(res);
+    }
+  }
+  headers['Content-Length'] = stat.size;
+  res.writeHead(200, headers);
+  fs.createReadStream(p).pipe(res);
+}
+
+function lanAddresses() {
+  const out = [];
+  const ifaces = os.networkInterfaces();
+  for (const name of Object.keys(ifaces)) {
+    for (const i of ifaces[name] || []) {
+      if (i.family === 'IPv4' && !i.internal) out.push(i.address);
+    }
+  }
+  return out;
+}
+
+function statusPage() {
+  const addrs = lanAddresses();
+  const urls = (addrs.length ? addrs : ['127.0.0.1']).map((a) => 'http://' + a + ':' + PORT);
+  return '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width,initial-scale=1">'
+    + '<title>سيرفر محاضرات</title>'
+    + '<style>body{font-family:system-ui,Segoe UI,Tahoma,sans-serif;background:#0e1020;color:#eef;padding:24px;line-height:1.9}'
+    + 'code{background:#1d2140;padding:3px 8px;border-radius:8px;display:inline-block;direction:ltr}'
+    + 'h1{font-size:22px}.ok{color:#3ED598}</style>'
+    + '<h1>سيرفر محاضرات شغال <span class="ok">OK</span></h1>'
+    + '<p>العنوان اللي تكتبه في التطبيق:</p>'
+    + urls.map((u) => '<p><code>' + u + '</code></p>').join('')
+    + '<p>المستخدمين: ' + users.length + ' | الغرف: ' + rooms.length + '</p>'
+    + '<p>سيب الجهاز والشاشة شغالين على نفس شبكة الواي فاي مع التليفونات.</p></html>';
+}
+
+const server = http.createServer(async (req, res) => {
+  const url = parseUrl(req);
+  const p = url.pathname;
+
+  if (req.method === 'OPTIONS') return send(res, 204, '');
+
+  try {
+    if (p === '/' && req.method === 'GET') {
+      return send(res, 200, statusPage(), { 'Content-Type': 'text/html; charset=utf-8' });
+    }
+    if (p === '/api/health') {
+      return send(res, 200, { ok: true, users: users.length, rooms: rooms.length, time: new Date().toISOString() });
+    }
+    if (p === '/api/register' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const username = String(body.username || '').trim().toLowerCase();
+      const displayName = String(body.displayName || '').trim() || username;
+      const password = String(body.password || '');
+      if (!/^[a-z0-9_.]{3,24}$/.test(username)) return fail(res, 400, 'username_invalid');
+      if (password.length < 6) return fail(res, 400, 'password_short');
+      if (users.some((u) => u.username === username)) return fail(res, 409, 'username_taken');
+      const salt = crypto.randomBytes(16).toString('hex');
+      const user = {
+        id: newId(), username, displayName: displayName.slice(0, 40),
+        salt, hash: hashPassword(password, salt),
+        color: pickColor(username), createdAt: new Date().toISOString()
+      };
+      users.push(user);
+      saveUsers();
+      const token = newToken();
+      sessions[token] = user.id;
+      saveSessions();
+      return send(res, 200, { token, user: publicUser(user) });
+    }
+    if (p === '/api/login' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const username = String(body.username || '').trim().toLowerCase();
+      const password = String(body.password || '');
+      const user = users.find((u) => u.username === username);
+      if (!user) return fail(res, 401, 'bad_credentials');
+      if (hashPassword(password, user.salt) !== user.hash) return fail(res, 401, 'bad_credentials');
+      const token = newToken();
+      sessions[token] = user.id;
+      saveSessions();
+      return send(res, 200, { token, user: publicUser(user) });
+    }
+
+    const me = authUser(req, url);
+    if (!me) return fail(res, 401, 'unauthorized');
+
+    if (p === '/api/me' && req.method === 'GET') return send(res, 200, { user: publicUser(me) });
+
+    if (p === '/api/users' && req.method === 'GET') {
+      const q = (url.searchParams.get('q') || '').trim().toLowerCase();
+      const list = users
+        .filter((u) => u.id !== me.id)
+        .filter((u) => !q || u.username.includes(q) || u.displayName.toLowerCase().includes(q))
+        .map(publicUser);
+      return send(res, 200, { users: list });
+    }
+
+    if (p === '/api/rooms' && req.method === 'GET') {
+      const list = rooms.map((r) => roomPayload(r, me));
+      list.sort((a, b) => (b.lastMessage ? b.lastMessage.id : 0) - (a.lastMessage ? a.lastMessage.id : 0));
+      return send(res, 200, { rooms: list });
+    }
+
+    if (p === '/api/rooms' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const name = String(body.name || '').trim();
+      if (name.length < 2 || name.length > 60) return fail(res, 400, 'name_invalid');
+      const room = {
+        id: newId(), kind: 'room', name,
+        description: String(body.description || '').trim().slice(0, 160),
+        emoji: String(body.emoji || '📚').slice(0, 8),
+        createdBy: me.id, createdAt: new Date().toISOString()
+      };
+      rooms.push(room);
+      saveRooms();
+      roomIndex[room.id] = [];
+      return send(res, 200, { room: roomPayload(room, me) });
+    }
+
+    const mMsg = /^\/api\/rooms\/([^/]+)\/messages$/.exec(p);
+    if (mMsg) {
+      const room = roomById(mMsg[1]);
+      if (!room) return fail(res, 404, 'room_not_found');
+      if (req.method === 'GET') {
+        const after = parseInt(url.searchParams.get('after') || '0', 10) || 0;
+        const limit = Math.min(parseInt(url.searchParams.get('limit') || '60', 10) || 60, 200);
+        const list = messagesOf(room.id, after, limit).map((m) => {
+          const u = userById(m.uid);
+          return Object.assign({}, m, {
+            senderName: u ? u.displayName : '؟',
+            senderColor: u ? u.color : '#888',
+            mine: m.uid === me.id
+          });
+        });
+        const idx = roomIndex[room.id] || [];
+        return send(res, 200, { messages: list, lastId: idx.length ? idx[idx.length - 1].id : 0 });
+      }
+      if (req.method === 'POST') {
+        const body = await readJsonBody(req);
+        if (!body) return fail(res, 400, 'bad_json');
+        const type = ['text', 'image', 'file', 'audio', 'video'].includes(body.type) ? body.type : 'text';
+        const text = String(body.text || '').slice(0, 4000);
+        let file = null;
+        if (body.fileId) {
+          const meta = fileMeta[body.fileId];
+          if (!meta) return fail(res, 400, 'file_not_found');
+          file = {
+            id: body.fileId, name: meta.name, mime: meta.mime, size: meta.size,
+            durationMs: meta.durationMs || 0, width: meta.width || 0, height: meta.height || 0
+          };
+        }
+        if (type === 'text' && !text.trim()) return fail(res, 400, 'empty_message');
+        if (type !== 'text' && !file) return fail(res, 400, 'file_required');
+        const idx = roomIndex[room.id] || [];
+        const id = idx.length ? idx[idx.length - 1].id + 1 : 1;
+        const msg = { id, room: room.id, uid: me.id, type, text, file, replyTo: body.replyTo || null, createdAt: new Date().toISOString() };
+        appendMessage(room.id, msg);
+        return send(res, 200, { message: Object.assign({}, msg, { senderName: me.displayName, senderColor: me.color, mine: true }) });
+      }
+    }
+
+    const mRead = /^\/api\/rooms\/([^/]+)\/read$/.exec(p);
+    if (mRead && req.method === 'POST') {
+      const room = roomById(mRead[1]);
+      if (!room) return fail(res, 404, 'room_not_found');
+      const body = await readJsonBody(req);
+      const lastId = parseInt((body && body.lastId) || 0, 10) || 0;
+      if (!reads[me.id]) reads[me.id] = {};
+      const cur = reads[me.id][room.id] || 0;
+      if (lastId > cur) { reads[me.id][room.id] = lastId; saveReads(); }
+      return send(res, 200, { ok: true });
+    }
+
+    const mDm = /^\/api\/dm\/([^/]+)$/.exec(p);
+    if (mDm && req.method === 'POST') {
+      const other = userById(mDm[1]);
+      if (!other) return fail(res, 404, 'user_not_found');
+      if (other.id === me.id) return fail(res, 400, 'self_dm');
+      let room = rooms.find((r) => r.kind === 'dm' && (r.members || []).includes(me.id) && (r.members || []).includes(other.id));
+      if (!room) {
+        room = { id: newId(), kind: 'dm', name: 'dm', description: '', emoji: '💬', members: [me.id, other.id], createdBy: me.id, createdAt: new Date().toISOString() };
+        rooms.push(room);
+        saveRooms();
+        roomIndex[room.id] = [];
+      }
+      return send(res, 200, { room: roomPayload(room, me) });
+    }
+
+    if (p === '/api/upload' && req.method === 'POST') {
+      const rawName = req.headers['x-file-name'] || '';
+      let name = 'file';
+      try { name = Buffer.from(String(rawName), 'base64').toString('utf8') || 'file'; } catch (e) { name = 'file'; }
+      name = name.replace(/[\u0000-\u001f]/g, '').slice(0, 120) || 'file';
+      const mime = String(req.headers['content-type'] || 'application/octet-stream').split(';')[0];
+      const durationMs = parseInt(req.headers['x-duration-ms'] || '0', 10) || 0;
+      const buf = await readBody(req, MAX_UPLOAD);
+      if (!buf.length) return fail(res, 400, 'empty_file');
+      const id = newId();
+      const ext = (path.extname(name) || '').slice(0, 10);
+      fs.writeFileSync(path.join(UPLOADS, id + ext), buf);
+      fileMeta[id] = { id, name, mime, size: buf.length, durationMs, stored: id + ext, uploadedBy: me.id, createdAt: new Date().toISOString() };
+      saveFiles();
+      return send(res, 200, { fileId: id, name, mime, size: buf.length, durationMs });
+    }
+
+    const mFile = /^\/files\/([^/]+)$/.exec(p);
+    if (mFile && req.method === 'GET') return serveFile(req, res, mFile[1]);
+
+    return fail(res, 404, 'not_found');
+  } catch (err) {
+    if (String(err && err.message) === 'too_large') return fail(res, 413, 'too_large');
+    console.error('خطأ في الطلب:', err && err.message);
+    return fail(res, 500, 'server_error');
+  }
+});
+
+server.listen(PORT, '0.0.0.0', () => {
+  console.log('');
+  console.log('  سيرفر محاضرات شغال');
+  console.log('  العنوان على الجهاز ده:  http://localhost:' + PORT);
+  for (const a of lanAddresses()) console.log('  العنوان من التليفون:     http://' + a + ':' + PORT);
+  console.log('  الملفات بتتخزن في: ' + DATA);
+  console.log('  للإيقاف: Ctrl + C');
+  console.log('');
+});
