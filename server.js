@@ -632,6 +632,31 @@ function viewersOf(type, id) {
   });
 }
 
+function statusViewersList(status) {
+  const list = views[viewKey('status', status.id)] || [];
+  const owner = userById(status.uid);
+  const out = [];
+  for (const v of list) {
+    const u = userById(v.uid);
+    if (!u) continue;
+    const showPhoto = photoVisibleTo(u, owner);
+    out.push({
+      id: u.id,
+      uid: u.id,
+      username: u.username || null,
+      displayName: u.displayName || null,
+      name: u.displayName || null,
+      avatar: showPhoto ? (u.avatar || null) : null,
+      avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? '/files/' + u.avatar : String(u.avatar)) : null,
+      color: u.color || null,
+      viewedAt: v.at || null,
+      at: v.at || null
+    });
+  }
+  out.sort((a, b) => String(b.viewedAt || '').localeCompare(String(a.viewedAt || '')));
+  return out;
+}
+
 /** كام عضو في الغرفة شاف الرسالة دي (غير صاحبها) */
 function seenCountFor(room, msgId, ownerId) {
   let n = 0;
@@ -1195,7 +1220,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.20',
+    ver: '3.21',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2050,7 +2075,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.20', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.21', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -2882,11 +2907,18 @@ const server = http.createServer(async (req, res) => {
         const people = [];
         for (const uid of Object.keys(m)) {
           const u = userById(uid);
+          const showPhoto = u ? photoVisibleTo(u, me) : false;
           people.push({
+            id: uid,
             uid: uid,
+            username: u ? (u.username || null) : null,
+            displayName: u ? (u.displayName || null) : null,
             name: u ? (u.displayName || u.username || '') : '',
-            avatar: u ? (photoVisibleTo(u, me) ? (u.avatar || null) : null) : null,
+            avatar: showPhoto ? (u.avatar || null) : null,
+            avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? '/files/' + u.avatar : String(u.avatar)) : null,
+            color: u ? (u.color || null) : null,
             type: String(m[uid] || 'like'),
+            reactedAt: at[uid] || null,
             at: at[uid] || null
           });
         }
@@ -3261,14 +3293,14 @@ const server = http.createServer(async (req, res) => {
       for (const g of groups) {
         for (const st of g.items) {
           st.views = viewCount('status', st.id);
-          if (g.user.id === me.id) { st.viewers = viewersOf('status', st.id); st.reactions = st.reactions || []; }
+          if (g.user.id === me.id) { st.viewers = statusViewersList(st); st.reactions = st.reactions || []; }
         }
       }
       groups.sort((a, b) => (a.user.id === me.id ? -1 : b.user.id === me.id ? 1 : 0));
       return send(res, 200, { groups });
     }
 
-    const mStatusOne = /^\/api\/statuses\/([^/]+)(\/(delete|seen))?$/.exec(p);
+    const mStatusOne = /^\/api\/statuses\/([^/]+)(\/(delete|seen|viewers))?$/.exec(p);
     if (mStatusOne) {
       const st = statuses.find((x) => x.id === mStatusOne[1]);
       if (!st) return fail(res, 404, 'status_not_found');
@@ -3278,6 +3310,11 @@ const server = http.createServer(async (req, res) => {
         statuses = statuses.filter((x) => x.id !== st.id);
         saveStatuses();
         return send(res, 200, { ok: true });
+      }
+      if (act === 'viewers' && req.method === 'GET') {
+        if (st.uid !== me.id) return fail(res, 403, 'not_yours');
+        const users = statusViewersList(st);
+        return send(res, 200, { count: users.length, users: users });
       }
       if (act === 'seen' && req.method === 'POST') {
         if (!reads['status_' + st.uid]) reads['status_' + st.uid] = {};
