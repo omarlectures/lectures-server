@@ -190,6 +190,64 @@ function waveToText(w) {
   const a = waveToArray(w);
   return a ? a.join(',') : null;
 }
+// 4.107: أبعاد الصور ومدة الفيديو بتتحسب على السيرفر وقت الرفع
+function imageSize(buf) {
+  try {
+    if (buf.length > 24 && buf[0] === 0x89 && buf[1] === 0x50) {
+      return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+    }
+    if (buf.length > 10 && buf.slice(0, 4).toString('latin1') === 'GIF8') {
+      return { width: buf.readUInt16LE(6), height: buf.readUInt16LE(8) };
+    }
+    if (buf.length > 30 && buf.slice(0, 4).toString('latin1') === 'RIFF' && buf.slice(8, 12).toString('latin1') === 'WEBP') {
+      const fmt = buf.slice(12, 16).toString('latin1');
+      if (fmt === 'VP8X') return { width: 1 + buf.readUIntLE(24, 3), height: 1 + buf.readUIntLE(27, 3) };
+      if (fmt === 'VP8 ') return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
+      if (fmt === 'VP8L') { const b = buf.readUInt32LE(21); return { width: (b & 0x3fff) + 1, height: ((b >> 14) & 0x3fff) + 1 }; }
+    }
+    if (buf.length > 4 && buf[0] === 0xFF && buf[1] === 0xD8) {
+      let i = 2;
+      while (i + 9 < buf.length) {
+        if (buf[i] !== 0xFF) { i++; continue; }
+        const mk = buf[i + 1];
+        if (mk >= 0xC0 && mk <= 0xCF && mk !== 0xC4 && mk !== 0xC8 && mk !== 0xCC) {
+          return { width: buf.readUInt16BE(i + 7), height: buf.readUInt16BE(i + 5) };
+        }
+        const len = buf.readUInt16BE(i + 2);
+        if (len < 2) return null;
+        i += 2 + len;
+      }
+    }
+  } catch (e) { }
+  return null;
+}
+function mp4DurationMs(buf) {
+  try {
+    const s = buf.toString('latin1');
+    const i = s.indexOf('mvhd');
+    if (i < 0) return 0;
+    const version = buf[i + 4];
+    if (version === 0) {
+      const timescale = buf.readUInt32BE(i + 16);
+      const duration = buf.readUInt32BE(i + 20);
+      return timescale ? Math.round((duration / timescale) * 1000) : 0;
+    }
+    const timescale = buf.readUInt32BE(i + 24);
+    const duration = Number(buf.readBigUInt64BE(i + 28));
+    return timescale ? Math.round((duration / timescale) * 1000) : 0;
+  } catch (e) { return 0; }
+}
+function mediaPayload(ids) {
+  const list = Array.isArray(ids) ? ids : [];
+  const out = [];
+  for (const fid of list) {
+    const fm = fileMeta[fid];
+    if (!fm) continue;
+    const m = String(fm.mime || '');
+    out.push({ id: fid, kind: m.indexOf('video/') === 0 ? 'video' : 'image', mime: m, size: Number(fm.size) || 0, url: '/files/' + fid, width: Number(fm.width) || 0, height: Number(fm.height) || 0, durationMs: Number(fm.durationMs) || 0 });
+  }
+  return out;
+}
 function sniffUploadMime(buf) {
   const b = buf;
   const at = (a, z) => b.slice(a, z).toString('latin1');
@@ -1090,6 +1148,7 @@ function postPayload(post, me) {
     authorColor: u ? (u.color || null) : null,
     text: post.text || '',
     images: images,
+    media: mediaPayload(post.media),
     createdAt: post.createdAt,
     views: list.length,
     canSeeBio: privAllows(u, me, 'bio'),
@@ -1138,6 +1197,7 @@ function commentPayload(c, me, postUid) {
     audio: c.audio ? { id: c.audio.id, name: c.audio.name || '', mime: c.audio.mime || '', size: Number(c.audio.size) || 0, durationMs: Number(c.audio.durationMs) || 0 } : null,
     audioUrl: c.audio ? ('/files/' + c.audio.id) : (c.audioUrl || null),
     durationMs: c.audio ? (Number(c.audio.durationMs) || 0) : 0,
+    media: mediaPayload(c.media),
     createdAt: c.createdAt,
     mine: isMine,
     canDelete: !!(me && (isMine || postUid === me.id)),
@@ -2921,7 +2981,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: turnAdded });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '4.106', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '4.107', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -3652,13 +3712,22 @@ const server = http.createServer(async (req, res) => {
       const text = String(body.text || '').slice(0, 2000).trim();
       const ids = Array.isArray(body.fileIds) ? body.fileIds.slice(0, 4) : [];
       const images = [];
-      for (const fid of ids) {
-        const fm = fileMeta[fid];
-        if (!fm) return fail(res, 400, 'file_not_found');
-        if (!String(fm.mime || '').startsWith('image/')) return fail(res, 400, 'not_an_image');
-        images.push(fid);
+      const mediaIds = [];
+      for (const rawFid of ids) {
+        const fid = String(rawFid || '').trim();
+        const fm = fid ? fileMeta[fid] : null;
+        if (!fm) return fail(res, 400, 'media_file_not_found');
+        const fmime = String(fm.mime || '');
+        const isImg = fmime.indexOf('image/') === 0;
+        const isVid = fmime.indexOf('video/') === 0;
+        if (!isImg && !isVid) return fail(res, 400, 'media_type_not_allowed');
+        const fsize = Number(fm.size) || 0;
+        if (isImg && fsize > 10 * 1024 * 1024) return fail(res, 400, 'media_image_too_large');
+        if (isVid && fsize > 20 * 1024 * 1024) return fail(res, 400, 'media_video_too_large');
+        if (isImg) images.push(fid);
+        mediaIds.push(fid);
       }
-      if (!text && !images.length) return fail(res, 400, 'empty_post');
+      if (!text && !mediaIds.length) return fail(res, 400, 'empty_post');
       const asked = String(body.audience || '').trim();
       const audience = ['public', 'friends', 'close'].includes(asked) ? asked : 'public';
       const audienceInclude = cleanAudienceIds(body.audienceInclude || body.include, me);
@@ -3671,7 +3740,7 @@ const server = http.createServer(async (req, res) => {
         pageId = pg.id;
       }
       const post = {
-        id: newId(), uid: me.id, text: text, images: images,
+        id: newId(), uid: me.id, text: text, images: images, media: mediaIds,
         audience: audience, pageId: pageId, likes: [], reactions: {}, comments: [],
         audienceInclude: audienceInclude, audienceExclude: audienceExclude,
         createdAt: new Date().toISOString()
@@ -3920,13 +3989,30 @@ const server = http.createServer(async (req, res) => {
           const dur = Math.min(Math.max(Math.round(rawDur), 0), 600000);
           audio = { id: audioId, name: am.name || '', mime: am.mime || '', size: Number(am.size) || 0, durationMs: dur };
         }
-        if (!text && !audio) return fail(res, 400, 'empty_comment');
+        // 4.107: مرفقات التعليق — لحد 4 مرفقات، صور أو فيديو
+        const commentMedia = [];
+        const rawCommentIds = Array.isArray(body.fileIds) ? body.fileIds.slice(0, 4) : [];
+        for (const rawFid of rawCommentIds) {
+          const fid = String(rawFid || '').trim();
+          const fm = fid ? fileMeta[fid] : null;
+          if (!fm) return fail(res, 400, 'media_file_not_found');
+          const fmime = String(fm.mime || '');
+          const isImg = fmime.indexOf('image/') === 0;
+          const isVid = fmime.indexOf('video/') === 0;
+          if (!isImg && !isVid) return fail(res, 400, 'media_type_not_allowed');
+          const fsize = Number(fm.size) || 0;
+          if (isImg && fsize > 10 * 1024 * 1024) return fail(res, 400, 'media_image_too_large');
+          if (isVid && fsize > 20 * 1024 * 1024) return fail(res, 400, 'media_video_too_large');
+          commentMedia.push(fid);
+        }
+        if (!text && !audio && !commentMedia.length) return fail(res, 400, 'empty_comment');
         if (!Array.isArray(post.comments)) post.comments = [];
         const c = { id: newId(), uid: me.id, text: text, createdAt: new Date().toISOString() };
         if (audio) { c.audio = audio; c.audioUrl = '/files/' + audio.id; }
+        if (commentMedia.length) c.media = commentMedia;
         post.comments.push(c);
         savePosts();
-        const label = text || 'رسالة صوتية';
+        const label = text || (audio ? 'رسالة صوتية' : 'مرفق');
         notifyPostWatchers(post, me, 'comment', label);
         if (post.uid !== me.id) addNotif(post.uid, { type: 'comment', actorUid: me.id, postId: post.id, pageId: post.pageId || null, text: label });
         if (post.uid !== me.id) pushInteraction(post.uid, 'comment', { title: ((me.displayName || me.username || 'TOPY One') + ' • تعليق'), body: label, postId: post.id });
@@ -4894,9 +4980,12 @@ const server = http.createServer(async (req, res) => {
       }
       // 3.40: الموجة الحقيقية بتيجي في هيدر X-Wave (أرقام 0..100 مفصولة بفاصلة) وبتتخزن مع الملف.
       const wave = parseWaveHeader(req.headers['x-wave']);
-      fileMeta[id] = { id, name, mime: safeMime, size: buf.length, durationMs, wave: wave, stored, uploadedBy: me.id, createdAt: new Date().toISOString() };
+      const dims = imageSize(buf) || { width: 0, height: 0 };
+      let finalDur = durationMs;
+      if (!finalDur && String(safeMime).indexOf('video/') === 0) finalDur = mp4DurationMs(buf);
+      fileMeta[id] = { id, name, mime: safeMime, size: buf.length, durationMs: finalDur, wave: wave, stored, uploadedBy: me.id, createdAt: new Date().toISOString(), width: dims.width || 0, height: dims.height || 0 };
       saveFiles();
-      return send(res, 200, { fileId: id, name, mime: safeMime, size: buf.length, durationMs, wave: wave });
+      return send(res, 200, { fileId: id, name, mime: safeMime, size: buf.length, durationMs: finalDur, wave: wave, width: dims.width || 0, height: dims.height || 0 });
     }
 
     const mFile = /^\/files\/([^/]+)$/.exec(p);
