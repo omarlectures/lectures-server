@@ -2427,6 +2427,10 @@ const server = http.createServer(async (req, res) => {
         }
         return send(res, 200, { ok: true, dry, ver: '3.33', what, counts, rooms: roomHits, junkRooms: junkRooms.map((r) => ({ id: String(r.id), name: String(r.name || '') })) });
       }
+      if (what === 'probe') {
+        const strs = Array.isArray(body.strings) ? body.strings.map((x) => String(x)) : [];
+        return send(res, 200, { ok: true, ver: '3.33', results: strs.map((x) => ({ s: x, gib: isGibberishText(x), chars: Array.from(String(x).replace(/[\s\p{P}\p{S}]/gu, '')) })) });
+      }
       if (what === 'users') {
         const names = Array.isArray(body.usernames) ? body.usernames.map((x) => String(x || '').replace(/^@/, '').trim().toLowerCase()).filter(Boolean) : [];
         if (!names.length) return fail(res, 400, 'no_usernames');
