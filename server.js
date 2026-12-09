@@ -124,6 +124,7 @@ let users = [];
 let rooms = [];
 let sessions = {};
 let reads = {};
+let receipts = {};
 let fileMeta = {};
 let statuses = [];
 let adminSessions = {};
@@ -314,6 +315,8 @@ function loadState() {
   rooms = readJson(path.join(DATA, 'rooms.json'), []);
   sessions = readJson(path.join(DATA, 'sessions.json'), {});
   reads = readJson(path.join(DATA, 'reads.json'), {});
+  receipts = readJson(path.join(DATA, 'receipts.json'), {});
+  if (!receipts || typeof receipts !== 'object' || Array.isArray(receipts)) receipts = {};
   fileMeta = readJson(path.join(DATA, 'files.json'), {});
   statuses = readJson(path.join(DATA, 'statuses.json'), []);
   adminSessions = readJson(path.join(DATA, 'adminsess.json'), {});
@@ -387,6 +390,7 @@ function saveUsers() { writeJson(path.join(DATA, 'users.json'), users); }
 function saveRooms() { writeJson(path.join(DATA, 'rooms.json'), rooms); }
 function saveSessions() { writeJson(path.join(DATA, 'sessions.json'), sessions); }
 function saveReads() { writeJson(path.join(DATA, 'reads.json'), reads); }
+function saveReceipts() { writeJson(path.join(DATA, 'receipts.json'), receipts); }
 function saveFiles() { writeJson(path.join(DATA, 'files.json'), fileMeta); }
 function saveStatuses() { writeJson(path.join(DATA, 'statuses.json'), statuses); }
 function saveViews() { writeJson(path.join(DATA, 'views.json'), views); }
@@ -1125,7 +1129,11 @@ function messagePayload(m, me) {
     }
   }
   extra.starred = (Array.isArray(me.starred) ? me.starred : []).some((x) => x.room === m.room && x.id === m.id);
+  const _dur = Number((m.file && m.file.durationMs) || (m.audio && m.audio.durationMs) || m.durationMs) || 0;
+  const _wave = Array.isArray(m.wave) ? m.wave : ((m.file && Array.isArray(m.file.wave)) ? m.file.wave : null);
   return Object.assign({}, m, extra, {
+    durationMs: _dur,
+    wave: _wave,
     senderName: u ? u.displayName : '؟',
     senderColor: u ? u.color : '#888',
     senderAvatar: u ? (photoVisibleTo(u, me) ? (u.avatar || null) : null) : null,
@@ -1173,7 +1181,7 @@ function send(res, status, body, headers) {
   const h = Object.assign({
     'Access-Control-Allow-Origin': PUBLIC_BASE,
     'Vary': 'Origin',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-File-Name, X-Duration-Ms',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-File-Name, X-Duration-Ms, X-Wave',
     'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
@@ -1262,6 +1270,29 @@ function messagesOf(roomId, after, limit) {
   return out.slice(-limit);
 }
 
+function markReceipt(roomId, uid, kind, id, at) {
+  if (!id) return false;
+  if (!receipts[roomId]) receipts[roomId] = {};
+  if (!receipts[roomId][uid]) receipts[roomId][uid] = {};
+  const cur = receipts[roomId][uid][kind];
+  if (cur && Number(cur.id) >= Number(id)) return false;
+  receipts[roomId][uid][kind] = { id: Number(id), at: at || new Date().toISOString() };
+  return true;
+}
+function receiptStamp(room, m, me) {
+  const out = { deliveredAt: null, readAt: null, deliveredCount: 0, readCount: 0 };
+  if (!room || !m || !me || m.uid !== me.id) return out;
+  const others = (room.members || []).filter((x) => x !== m.uid);
+  let dAt = null, rAt = null, dN = 0, rN = 0;
+  for (const uid of others) {
+    const st = receipts[room.id] && receipts[room.id][uid];
+    if (!st) continue;
+    if (st.delivered && Number(st.delivered.id) >= Number(m.id)) { dN++; if (st.delivered.at && (!dAt || st.delivered.at < dAt)) dAt = st.delivered.at; }
+    if (st.read && Number(st.read.id) >= Number(m.id)) { rN++; if (st.read.at && (!rAt || st.read.at < rAt)) rAt = st.read.at; }
+  }
+  out.deliveredAt = dAt; out.readAt = rAt; out.deliveredCount = dN; out.readCount = rN;
+  return out;
+}
 function roomPayload(room, me) {
   const idx = roomIndex[room.id] || [];
   const lastRead = (reads[me.id] && reads[me.id][room.id]) || 0;
@@ -2808,7 +2839,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: !!turnUrl });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '4.88', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '4.90', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -4473,9 +4504,18 @@ const server = http.createServer(async (req, res) => {
       if (req.method === 'GET') {
         const after = parseInt(url.searchParams.get('after') || '0', 10) || 0;
         const limit = Math.min(parseInt(url.searchParams.get('limit') || '60', 10) || 60, 200);
-        const list = messagesOf(room.id, after, limit).map((m) => {
+        const rawList = messagesOf(room.id, after, limit);
+        let maxGot = 0;
+        for (const m of rawList) { if (m.uid !== me.id && m.id > maxGot) maxGot = m.id; }
+        if (maxGot && markReceipt(room.id, me.id, 'delivered', maxGot)) saveReceipts();
+        const list = rawList.map((m) => {
           const p = messagePayload(m, me);
           p.seenCount = seenCountFor(room, m.id, m.uid);
+          const rc = receiptStamp(room, m, me);
+          p.deliveredAt = rc.deliveredAt;
+          p.readAt = rc.readAt;
+          p.deliveredCount = rc.deliveredCount;
+          p.readCount = rc.readCount;
           return p;
         });
         const idx = roomIndex[room.id] || [];
@@ -4492,7 +4532,7 @@ const server = http.createServer(async (req, res) => {
           if (!meta) return fail(res, 400, 'file_not_found');
           file = {
             id: body.fileId, name: meta.name, mime: meta.mime, size: meta.size,
-            durationMs: meta.durationMs || 0, width: meta.width || 0, height: meta.height || 0
+            durationMs: meta.durationMs || 0, wave: Array.isArray(meta.wave) ? meta.wave : null, width: meta.width || 0, height: meta.height || 0
           };
         }
         if (room.kind === 'dm') {
@@ -4511,7 +4551,7 @@ const server = http.createServer(async (req, res) => {
         if (Array.isArray(body.fileIds)) {
           for (const fid of body.fileIds.slice(0, 10)) {
             const fm = fileMeta[fid];
-            if (fm) files.push({ id: fid, name: fm.name, mime: fm.mime, size: fm.size, durationMs: fm.durationMs || 0 });
+            if (fm) files.push({ id: fid, name: fm.name, mime: fm.mime, size: fm.size, durationMs: fm.durationMs || 0, wave: Array.isArray(fm.wave) ? fm.wave : null });
           }
         }
         if (!file && files.length === 1) file = files[0];
@@ -4545,6 +4585,10 @@ const server = http.createServer(async (req, res) => {
         if (Array.isArray(body.wave) && body.wave.length >= 4) {
           wave = body.wave.slice(0, 64).map((v) => Math.max(0, Math.min(100, Math.round(Number(v) || 0))));
         }
+        if (!wave) {
+          const wsrc = (file && Array.isArray(file.wave)) ? file.wave : ((files.length === 1 && Array.isArray(files[0].wave)) ? files[0].wave : null);
+          if (wsrc && wsrc.length >= 4) wave = wsrc.slice(0, 64);
+        }
         const msg = { id, room: room.id, uid: me.id, type, text, file, replyTo: body.replyTo || null, wave: wave, createdAt: new Date().toISOString() };
         if (files.length) msg.files = files;
         if (postRef) msg.postId = postRef;
@@ -4557,7 +4601,10 @@ const server = http.createServer(async (req, res) => {
           const sharedPost = posts.find((x) => x.id === postRef);
           if (sharedPost) notifyPostShare(sharedPost, me, room.name || (room.kind === 'dm' ? 'محادثة' : ''));
         }
-        return send(res, 200, { message: messagePayload(msg, me) });
+        const _mp = messagePayload(msg, me);
+        const _rc = receiptStamp(room, msg, me);
+        _mp.deliveredAt = _rc.deliveredAt; _mp.readAt = _rc.readAt;
+        return send(res, 200, { message: _mp });
       }
     }
 
@@ -4652,6 +4699,9 @@ const server = http.createServer(async (req, res) => {
       if (!reads[me.id]) reads[me.id] = {};
       const cur = reads[me.id][room.id] || 0;
       if (lastId > cur) { reads[me.id][room.id] = lastId; saveReads(); }
+      let rcChanged = markReceipt(room.id, me.id, 'read', lastId);
+      if (markReceipt(room.id, me.id, 'delivered', lastId)) rcChanged = true;
+      if (rcChanged) saveReceipts();
       return send(res, 200, { ok: true });
     }
 
