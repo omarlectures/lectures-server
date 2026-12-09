@@ -34,6 +34,21 @@ function whoAmI(port, token) {
   });
 }
 
+function canCall(port, token, toUid) {
+  return new Promise((resolve) => {
+    if (!token || !toUid) return resolve(false);
+    const req = http.request({ host: '127.0.0.1', port: port, path: '/api/can-call/' + encodeURIComponent(toUid), method: 'GET', headers: { authorization: 'Bearer ' + token } }, (res) => {
+      let b = '';
+      res.on('data', (d) => { b += d; });
+      res.on('end', () => {
+        try { const j = JSON.parse(b); resolve(!!(j && j.canCall)); } catch (e) { resolve(false); }
+      });
+    });
+    req.on('error', () => resolve(false));
+    req.setTimeout(4000, () => { try { req.destroy(); } catch (e) { } resolve(false); });
+    req.end();
+  });
+}
 function attach(server, port) {
   if (!WebSocketServer) return;
   const wss = new WebSocketServer({ noServer: true });
@@ -44,7 +59,7 @@ function attach(server, port) {
     const token = url.searchParams.get('t') || '';
     const me = await whoAmI(port, token);
     if (!me) { try { socket.write('HTTP/1.1 401 Unauthorized\r\n\r\n'); socket.destroy(); } catch (e) { } return; }
-    wss.handleUpgrade(req, socket, head, (ws) => { ws.callUid = String(me.id); ws.callName = String(me.displayName || me.username || ''); wss.emit('connection', ws, req); });
+    wss.handleUpgrade(req, socket, head, (ws) => { ws.callUid = String(me.id); ws.callName = String(me.displayName || me.username || ''); ws.callToken = token; wss.emit('connection', ws, req); });
   });
   wss.on('connection', (ws) => {
     const uid = ws.callUid;
@@ -53,7 +68,7 @@ function attach(server, port) {
     ws.isAlive = true;
     ws.on('pong', () => { ws.isAlive = true; });
     try { ws.send(JSON.stringify({ t: 'ready', uid: uid })); } catch (e) { }
-    ws.on('message', (raw) => {
+    ws.on('message', async (raw) => {
       let m = null;
       try { m = JSON.parse(String(raw)); } catch (e) { return; }
       if (!m || typeof m !== 'object') return;
@@ -63,6 +78,7 @@ function attach(server, port) {
       if (!callId) return;
       const to = String(m.to || '');
       if (t === 'invite') {
+        if (!(await canCall(port, ws.callToken, to))) { try { ws.send(JSON.stringify({ t: 'error', callId: callId, error: 'not_allowed' })); } catch (e) { } return; }
         if (!to || to === uid) { try { ws.send(JSON.stringify({ t: 'error', callId: callId, error: 'peer_invalid' })); } catch (e) { } return; }
         for (const [id, c] of Array.from(liveCalls.entries())) {
           if (c.state === 'active' && (String(c.from) === to || String(c.to) === to)) {
