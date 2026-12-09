@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.117';
+const SERVER_VER = '4.118';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -3176,7 +3176,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: turnAdded });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: SERVER_VER, maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, filesAuth: FILES_AUTH_MODE, filesAnon: filesAnonCount, filesAnonLast: filesAnonLast, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: SERVER_VER, maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, filesAuth: FILES_AUTH_MODE, filesAnon: filesAnonCount, filesAnonLast: filesAnonLast, ownerConfigured: ADMIN_UIDS.length > 0, adminConfigured: adminIsSet(), setupGuard: (String(process.env.ADMIN_SETUP_KEY || '').trim() ? 'key_or_owner' : 'owner_only'), storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -3238,18 +3238,31 @@ const server = http.createServer(async (req, res) => {
     if ((p === '/admin' || p === '/admin/') && req.method === 'GET') {
       return send(res, 200, adminPage(), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
     }
+    // 4.118: من غير توكن مش بنقول غير needsSetup — مفيش داعي نعلن تفاصيل السيرفر
     if (p === '/api/admin/state') {
+      const stAuthed = adminAuthed(req, url);
+      if (!stAuthed) return send(res, 200, { needsSetup: !adminIsSet(), authed: false });
       return send(res, 200, {
-        needsSetup: !adminIsSet(),
-        authed: adminAuthed(req, url),
+        needsSetup: false,
+        authed: true,
         storage: SB_ON ? 'supabase' : 'local',
         appName: settings.appName || DEFAULT_SETTINGS.appName
       });
     }
     if (p === '/api/admin/setup' && req.method === 'POST') {
       if (adminIsSet()) return fail(res, 409, 'already_setup');
+      // 4.118: مفيش setup من غير مفتاح ENV أو حساب المالك — الباب اللي أي حد يسبق فيه اتقفل
+      const setupKey = String(process.env.ADMIN_SETUP_KEY || '').trim();
       const body = await readJsonBody(req);
-      if (!body || String(body.password || '').length < 8) return fail(res, 400, 'password_short');
+      if (!body) return fail(res, 400, 'bad_json');
+      let setupAllowed = false;
+      if (setupKey && String(body.setupKey || '') === setupKey) setupAllowed = true;
+      if (!setupAllowed) {
+        const meSetup = authUser(req, url);
+        if (meSetup && isAppOwner(meSetup)) setupAllowed = true;
+      }
+      if (!setupAllowed) return fail(res, 403, setupKey ? 'setup_key_required' : 'setup_owner_required');
+      if (String(body.password || '').length < 8) return fail(res, 400, 'password_short');
       await setAdminPassword(body.password);
       return send(res, 200, { token: newAdminToken() });
     }
