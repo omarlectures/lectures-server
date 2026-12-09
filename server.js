@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.132';
+const SERVER_VER = '4.133';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -1938,6 +1938,55 @@ async function geminiGenerate(task, text, lang) {
   } finally {
     clearTimeout(timer);
   }
+}
+// ===== 4.133: GIF — جيبي من السيرفر بس، والمفتاح مش بيطلع للتطبيق =====
+const GIPHY_BASE = String(process.env.GIPHY_BASE || 'https://api.giphy.com').replace(/\/+$/, '');
+const gifCache = new Map();
+function gifNorm(it) {
+  const im = (it && it.images) || {};
+  const full = im.fixed_height || im.downsized || im.original || null;
+  const prev = im.fixed_height_small || im.fixed_height_downsampled || full;
+  if (!full || !full.url) return null;
+  const w = Number(full.width) || 0;
+  const h = Number(full.height) || 0;
+  return {
+    id: String((it && it.id) || ''),
+    previewUrl: String((prev && prev.url) || full.url),
+    url: String(full.url),
+    w: w, h: h, width: w, height: h
+  };
+}
+function gifSafeUrl(u) {
+  const s = String(u || '').trim();
+  if (!/^https:\/\//i.test(s)) return null;
+  let host = '';
+  try { host = new URL(s).hostname.toLowerCase(); } catch (e) { return null; }
+  if (!/(^|\.)giphy\.com$/.test(host)) return null;
+  return s.slice(0, 500);
+}
+async function gifSearch(q, limN) {
+  const key = String(process.env.GIPHY_API_KEY || '').trim();
+  const ck = (q ? 'q:' : 'trend:') + q.toLowerCase() + '|' + limN;
+  const hit = gifCache.get(ck);
+  const now = Date.now();
+  if (hit && now - hit.at < 5 * 60 * 1000) return hit.items;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);
+  let j = null;
+  try {
+    const endpoint = q ? '/v1/gifs/search' : '/v1/gifs/trending';
+    const qs = '?api_key=' + encodeURIComponent(key) + '&limit=' + limN + '&rating=pg-13&offset=0' + (q ? '&q=' + encodeURIComponent(q) : '');
+    const r = await fetch(GIPHY_BASE + endpoint + qs, { headers: { Accept: 'application/json' }, signal: ctrl.signal });
+    if (!r.ok) { const e = new Error('giphy ' + r.status); e.code = 'upstream'; throw e; }
+    j = await r.json();
+  } finally {
+    clearTimeout(timer);
+  }
+  const arr = (j && Array.isArray(j.data)) ? j.data : [];
+  const items = arr.map(gifNorm).filter(Boolean).slice(0, limN);
+  if (gifCache.size > 200) gifCache.clear();
+  gifCache.set(ck, { at: now, items: items });
+  return items;
 }
 function adminStatsPayload() {
   let comments = 0;
@@ -3886,6 +3935,7 @@ const server = http.createServer(async (req, res) => {
       else if (/^\/api\/reports$/.test(p)) lim = ['reportU', 10, 60000];
       else if (/\/comments$/.test(p) || /\/messages$/.test(p) || /^\/api\/posts$/.test(p) || /^\/api\/statuses$/.test(p) || /\/react$/.test(p) || /\/(pin|unpin)$/.test(p)) lim = ['writeU', 60, 60000];
       else if (p === '/api/ai') lim = ['aiU', 10, 60000];
+      else if (p === '/api/gifs') lim = ['gifU', 30, 60000];
       if (lim && !rateLimit(lim[0] + ':u:' + me.id, lim[1], lim[2])) {
         return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
       }
@@ -5009,6 +5059,19 @@ const server = http.createServer(async (req, res) => {
     }
 
     // ===== 4.132: /api/ai — تلخيص/ترجمة/كابشن. المفتاح على السيرفر بس والنص مش بيتسجل. =====
+    // ===== 4.133: /api/gifs — بحث GIF عبر جيبي، المفتاح على السيرفر والكاش 5 دقايق =====
+    if (p === '/api/gifs' && req.method === 'GET') {
+      const qGif = String(url.searchParams.get('q') || '').trim().slice(0, 80);
+      const limGif = Math.max(1, Math.min(Number(url.searchParams.get('limit')) || 24, 50));
+      if (!String(process.env.GIPHY_API_KEY || '').trim()) return fail(res, 503, 'gif_not_configured');
+      let itemsGif = null;
+      try {
+        itemsGif = await gifSearch(qGif, limGif);
+      } catch (e) {
+        return fail(res, 502, 'gif_unavailable');
+      }
+      return send(res, 200, { ok: true, q: qGif, count: itemsGif.length, gifs: itemsGif });
+    }
     if (p === '/api/ai' && req.method === 'POST') {
       const bodyAi = await readJsonBody(req);
       if (!bodyAi) return fail(res, 400, 'bad_json');
@@ -5550,7 +5613,21 @@ const server = http.createServer(async (req, res) => {
           if (!sp) return fail(res, 400, 'post_not_found');
           postRef = sp.id;
         }
-        if (type === 'text' && !text.trim()) return fail(res, 400, 'empty_message');
+        // 4.133: رسالة GIF — بترجع روابط جيبي بس، مفيش رفع ملف
+        let gif = null;
+        const gifRaw = body.gif && typeof body.gif === 'object' ? body.gif : null;
+        const gifUrlIn = body.gifUrl !== undefined ? body.gifUrl : (gifRaw ? gifRaw.url : undefined);
+        if (gifUrlIn !== undefined && gifUrlIn !== null && String(gifUrlIn) !== '') {
+          const safeGif = gifSafeUrl(gifUrlIn);
+          if (!safeGif) return fail(res, 400, 'gif_url_invalid');
+          gif = {
+            url: safeGif,
+            id: String(body.gifId !== undefined ? body.gifId : (gifRaw && gifRaw.id) || '').slice(0, 64),
+            w: Math.max(0, Math.min(Number(body.w !== undefined ? body.w : (gifRaw && gifRaw.w)) || 0, 4000)),
+            h: Math.max(0, Math.min(Number(body.h !== undefined ? body.h : (gifRaw && gifRaw.h)) || 0, 4000))
+          };
+        }
+        if (type === 'text' && !text.trim() && !gif) return fail(res, 400, 'empty_message');
         let contact = null;
         if (type === 'contact') {
           const c = body.contact || {};
@@ -5583,6 +5660,7 @@ const server = http.createServer(async (req, res) => {
         if (postRef) msg.postId = postRef;
         if (contact) msg.contact = contact;
         if (loc) msg.location = loc;
+        if (gif) msg.gif = gif;
         if (body.forwarded) msg.forwarded = true;
         appendMessage(room.id, msg);
         notifyPush(room, msg);
