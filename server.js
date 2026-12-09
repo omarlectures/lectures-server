@@ -378,6 +378,17 @@ function themeOf(u) {
   };
 }
 
+function followedAtOf(owner, targetId) {
+  const at = (owner && owner.followingAt && typeof owner.followingAt === 'object') ? owner.followingAt : {};
+  return (typeof at[targetId] === 'string' && at[targetId]) ? at[targetId] : null;
+}
+function userBriefAt(u, atOwner, targetId) {
+  const b = userBrief(u);
+  if (!b) return null;
+  b.followedAt = followedAtOf(atOwner, targetId);
+  return b;
+}
+
 function userBrief(u) {
   return u ? { id: u.id, username: u.username, displayName: u.displayName, avatar: u.avatar || null, color: u.color || null } : null;
 }
@@ -1184,7 +1195,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.19',
+    ver: '3.20',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2039,7 +2050,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.19', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.20', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -2442,8 +2453,8 @@ const server = http.createServer(async (req, res) => {
         privacy: privacyOf(me),
         followingPages: followingPagesOf(me.id),
         theme: themeOf(me),
-        following: (Array.isArray(me.following) ? me.following : []).map((id) => userBrief(userById(id))).filter(Boolean),
-        followers: followersOf(me.id).map((id) => userBrief(userById(id))).filter(Boolean),
+        following: (Array.isArray(me.following) ? me.following : []).map((id) => userBriefAt(userById(id), me, id)).filter(Boolean),
+        followers: followersOf(me.id).map((id) => { const f = userById(id); return userBriefAt(f, f, me.id); }).filter(Boolean),
         unreadNotifications: unreadNotifs(me.id)
       });
     }
@@ -2498,6 +2509,8 @@ const server = http.createServer(async (req, res) => {
         if (!Array.isArray(me.following)) me.following = [];
         if (me.following.indexOf(other.id) < 0) {
           me.following.push(other.id);
+          if (!me.followingAt || typeof me.followingAt !== 'object') me.followingAt = {};
+          me.followingAt[other.id] = new Date().toISOString();
           saveUsers();
           addNotif(other.id, { type: 'follow', actorUid: me.id });
           pushInteraction(other.id, 'follow', { title: ((me.displayName || me.username || 'TOPY One') + ' • متابعة'), body: 'بدأ يتابعك', userId: me.id });
@@ -2511,7 +2524,7 @@ const server = http.createServer(async (req, res) => {
       if (act === 'unfollow' && req.method === 'POST') {
         if (!Array.isArray(me.following)) me.following = [];
         const i = me.following.indexOf(other.id);
-        if (i >= 0) { me.following.splice(i, 1); saveUsers(); }
+        if (i >= 0) { me.following.splice(i, 1); if (me.followingAt && typeof me.followingAt === 'object') delete me.followingAt[other.id]; saveUsers(); }
         return send(res, 200, {
           ok: true, following: false,
           followersCount: followersOf(other.id).length,
@@ -2520,11 +2533,17 @@ const server = http.createServer(async (req, res) => {
       }
       if (act === 'followers' && req.method === 'GET') {
         const ids = followersOf(other.id);
-        return send(res, 200, { count: ids.length, users: ids.map((id) => userBrief(userById(id))).filter(Boolean) });
+        return send(res, 200, {
+          count: ids.length,
+          users: ids.map((id) => { const f = userById(id); return userBriefAt(f, f, other.id); }).filter(Boolean)
+        });
       }
       if (act === 'following' && req.method === 'GET') {
         const ids = Array.isArray(other.following) ? other.following : [];
-        return send(res, 200, { count: ids.length, users: ids.map((id) => userBrief(userById(id))).filter(Boolean) });
+        return send(res, 200, {
+          count: ids.length,
+          users: ids.map((id) => userBriefAt(userById(id), other, id)).filter(Boolean)
+        });
       }
       if (act === 'block' && req.method === 'POST') {
         if (other.id === me.id) return fail(res, 400, 'self_block');
@@ -2538,6 +2557,8 @@ const server = http.createServer(async (req, res) => {
           const j = other.following.indexOf(me.id);
           if (j >= 0) other.following.splice(j, 1);
         }
+        if (me.followingAt && typeof me.followingAt === 'object') delete me.followingAt[other.id];
+        if (other.followingAt && typeof other.followingAt === 'object') delete other.followingAt[me.id];
         saveUsers();
         return send(res, 200, { ok: true, blocked: true, isBlocked: true, userId: other.id, count: blockedIds(me).length });
       }
