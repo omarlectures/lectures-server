@@ -1364,7 +1364,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.36',
+    ver: '3.37',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2141,7 +2141,7 @@ function postSharePage(post) {
   const text = String(post.text || '');
   const desc = limited ? ('منشور ' + name + ' على TOPY One') : (text.slice(0, 180) || ('منشور من ' + name));
   const imgs = (post.images || []).filter((fid) => fileMeta[fid]);
-  const firstImg = (!limited && imgs.length) ? (PUBLIC_BASE + '/p/' + post.id + '/img/0') : '';
+  const firstImg = (!limited && imgs.length) ? shareImgUrl(post, 0) : '';
   let h = head + '<title>' + escHtml(name) + ' • TOPY One</title>' +
     '<meta name="description" content="' + escHtml(desc) + '">' +
     '<meta property="og:type" content="article">' +
@@ -2164,7 +2164,7 @@ function postSharePage(post) {
   } else {
     if (text) h += '<p style="white-space:pre-wrap;line-height:1.9;margin:6px 0 12px">' + escHtml(text) + '</p>';
     for (let i = 0; i < imgs.length; i++) {
-      h += '<img src="' + PUBLIC_BASE + '/p/' + post.id + '/img/' + i + '" alt="" style="width:100%;border-radius:12px;margin:6px 0">';
+      h += '<img src="' + escHtml(shareImgUrl(post, i)) + '" alt="" style="width:100%;border-radius:12px;margin:6px 0">';
     }
     const counts = reactionCounts(post);
     const parts = [];
@@ -2175,6 +2175,17 @@ function postSharePage(post) {
   }
   h += '</div>' + foot;
   return h;
+}
+
+// ===== توقيع روابط الصور العامة (3.37) =====
+// الصفحات العامة (/p/<id> و /u/<username>) بتحط ?s=<hmac> على كل صورة، فمش محتاجة توكن.
+// التوقيع مربوط بمعرف المنشور ورقم الصورة، من غير تاريخ انتهاء، وبيسقط لو المنشور بقى خاص/مؤرشف.
+const SHARE_IMG_SECRET = String(process.env.SHARE_IMG_SECRET || process.env.CRASH_ADMIN_KEY || 'topyone-share-dev');
+function shareImgSig(postId, idx) {
+  return crypto.createHmac('sha256', SHARE_IMG_SECRET).update(String(postId) + ':' + String(idx)).digest('hex').slice(0, 32);
+}
+function shareImgUrl(post, idx) {
+  return PUBLIC_BASE + '/p/' + post.id + '/img/' + idx + '?s=' + shareImgSig(post.id, idx);
 }
 
 function appOpenButton(path) {
@@ -2223,7 +2234,7 @@ function profileSharePage(user) {
       const txt = String(post.text || '').replace(/\s+/g, ' ').slice(0, 140);
       const fid = (post.images || []).find((x) => fileMeta[x]);
       h += '<a href="' + PUBLIC_BASE + '/p/' + post.id + '" style="display:flex;gap:10px;align-items:center;padding:10px 0;text-decoration:none;color:#eee;border-bottom:1px solid #20242e">';
-      if (fid) h += '<img src="' + PUBLIC_BASE + '/p/' + post.id + '/img/0" alt="" style="width:52px;height:52px;border-radius:10px;object-fit:cover">';
+      if (fid) h += '<img src="' + escHtml(shareImgUrl(post, 0)) + '" alt="" style="width:52px;height:52px;border-radius:10px;object-fit:cover">';
       h += '<div><div style="font-size:14px;line-height:1.7">' + escHtml(txt || '(صورة)') + '</div>' +
         '<div style="color:#8b93a7;font-size:12px;margin-top:2px">' + escHtml(new Date(post.createdAt).toLocaleDateString('ar-EG')) + '</div></div></a>';
     }
@@ -2566,11 +2577,11 @@ const server = http.createServer(async (req, res) => {
           bump('messages', messagesOf(r.id, 0, 1000000).length);
           if (!dry) { purgeNotifsForRoom(r.id); deleteRoomById(r.id); }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.36', what, counts, rooms: roomHits, junkRooms: junkRooms.map((r) => ({ id: String(r.id), name: String(r.name || '') })) });
+        return send(res, 200, { ok: true, dry, ver: '3.37', what, counts, rooms: roomHits, junkRooms: junkRooms.map((r) => ({ id: String(r.id), name: String(r.name || '') })) });
       }
       if (what === 'probe') {
         const strs = Array.isArray(body.strings) ? body.strings.map((x) => String(x)) : [];
-        return send(res, 200, { ok: true, ver: '3.36', results: strs.map((x) => ({ s: x, gib: isGibberishMsg(x), chars: Array.from(String(x).replace(/[\s\p{P}\p{S}]/gu, '')) })) });
+        return send(res, 200, { ok: true, ver: '3.37', results: strs.map((x) => ({ s: x, gib: isGibberishMsg(x), chars: Array.from(String(x).replace(/[\s\p{P}\p{S}]/gu, '')) })) });
       }
       if (what === 'members') {
         const fixed = [];
@@ -2583,7 +2594,7 @@ const server = http.createServer(async (req, res) => {
           bump('memberships', drop.length);
           if (!dry) { r.members = keep; saveRooms(); }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.36', what, counts, rooms: fixed });
+        return send(res, 200, { ok: true, dry, ver: '3.37', what, counts, rooms: fixed });
       }
       if (what === 'users') {
         const names = Array.isArray(body.usernames) ? body.usernames.map((x) => String(x || '').replace(/^@/, '').trim().toLowerCase()).filter(Boolean) : [];
@@ -2639,7 +2650,7 @@ const server = http.createServer(async (req, res) => {
             bump('users', 1);
           }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.36', what, counts, targets: targets.map((u) => ({ id: String(u.id), username: String(u.username || ''), displayName: String(u.displayName || '') })), keptRooms });
+        return send(res, 200, { ok: true, dry, ver: '3.37', what, counts, targets: targets.map((u) => ({ id: String(u.id), username: String(u.username || ''), displayName: String(u.displayName || '') })), keptRooms });
       }
       return fail(res, 400, 'unknown_what');
     }
@@ -2759,7 +2770,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, count: list.length, crashes: list });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.36', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.37', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -3018,8 +3029,21 @@ const server = http.createServer(async (req, res) => {
     const mPubImg = /^\/p\/([A-Za-z0-9-]{6,})\/img\/(\d+)$/.exec(p);
     if (mPubImg && req.method === 'GET') {
       const post = posts.find((x) => x.id === mPubImg[1]);
-      if (!post || postAudience(post) !== 'public') return fail(res, 404, 'not_found');
-      const fid = (post.images || [])[Number(mPubImg[2])];
+      if (!post || post.trashedAt || post.archivedAt || postAudience(post) !== 'public') return fail(res, 404, 'not_found');
+      const idx = Number(mPubImg[2]);
+      const given = String(url.searchParams.get('s') || '');
+      const expect = shareImgSig(post.id, idx);
+      let sigOk = false;
+      if (given.length === expect.length) {
+        try { sigOk = crypto.timingSafeEqual(Buffer.from(given), Buffer.from(expect)); } catch (e) { sigOk = false; }
+      }
+      if (!sigOk) {
+        let meImg = null;
+        try { meImg = authUser(req, url); } catch (e) { meImg = null; }
+        if (!meImg) return fail(res, 403, 'bad_signature');
+        if (!postVisibleTo(post, meImg)) return fail(res, 403, 'not_visible');
+      }
+      const fid = (post.images || [])[idx];
       const meta = fid ? fileMeta[fid] : null;
       if (!meta) return fail(res, 404, 'file_not_found');
       return servePublicFile(res, meta);
