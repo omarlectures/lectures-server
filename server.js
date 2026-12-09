@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.123';
+const SERVER_VER = '4.124';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -1738,7 +1738,20 @@ function adminStatsPayload() {
     reportsTotal: reports.length,
     storageUsedBytes: bytes,
     storageUsedMb: Math.round((bytes / (1024 * 1024)) * 10) / 10,
-    storage: SB_ON ? 'supabase' : 'local'
+    storage: SB_ON ? 'supabase' : 'local',
+    // 4.124: الحقول التشغيلية اللي كانت مكشوفة في /api/health بقت هنا (أدمن فقط)
+    filesAuth: FILES_AUTH_MODE,
+    filesAnon: filesAnonCount,
+    filesAnonLast: filesAnonLast,
+    ownerConfigured: ADMIN_UIDS.length > 0,
+    adminConfigured: adminIsSet(),
+    pushV2: Object.keys(pushTokens).reduce(function (n, k) { return n + (pushTokens[k] || []).filter(function (x) { return (Number(x.pushVersion) || 1) >= 2; }).length; }, 0),
+    setupGuard: (String(process.env.ADMIN_SETUP_KEY || '').trim() ? 'key_or_owner' : 'owner_only'),
+    cleanup: cleanupSummary(),
+    kvCrypt: KVC_ON ? 'on' : 'off',
+    kvCryptRows: { enc: kvcEncRows, plain: kvcPlainRows, failed: kvcFailRows },
+    kvCryptBackfill: kvcBackfill.state,
+    kvKeys: SB_ON ? cache.size : 0
   };
 }
 function adminUserBrief(uid) {
@@ -3275,7 +3288,8 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: turnAdded });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: SERVER_VER, maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, filesAuth: FILES_AUTH_MODE, filesAnon: filesAnonCount, filesAnonLast: filesAnonLast, ownerConfigured: ADMIN_UIDS.length > 0, adminConfigured: adminIsSet(), pushV2: Object.keys(pushTokens).reduce(function (n, k) { return n + (pushTokens[k] || []).filter(function (x) { return (Number(x.pushVersion) || 1) >= 2; }).length; }, 0), setupGuard: (String(process.env.ADMIN_SETUP_KEY || '').trim() ? 'key_or_owner' : 'owner_only'), storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvCrypt: KVC_ON ? 'on' : 'off', kvCryptRows: { enc: kvcEncRows, plain: kvcPlainRows, failed: kvcFailRows }, kvCryptBackfill: kvcBackfill.state, kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      // 4.124: /api/health بقى للتشغيل بس — العدادات والإعدادات اتشالت ورا /api/admin/stats
+      return send(res, 200, { ok: true, ver: SERVER_VER, maxUploadMb: MAX_UPLOAD_MB, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
