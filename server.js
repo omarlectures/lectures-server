@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.122';
+const SERVER_VER = '4.123';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -30,6 +30,69 @@ const SB_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
 const SB_KEY = process.env.SUPABASE_SECRET || '';
 const SB_BUCKET = process.env.SUPABASE_BUCKET || 'topy';
 const SB_ON = !!(SB_URL && SB_KEY);
+// ---------- 4.123: تشفير البيانات في قاعدة Supabase (AES-256-GCM) ----------
+// المفتاح في متغير البيئة KV_CRYPT_KEY (64 حرف hex = 32 بايت).
+// لو المتغير مش موجود: كل حاجة بتشتغل زي ما هي، والبيانات زي ما هي (بدون تشفير).
+const KVC_RAW = String(process.env.KV_CRYPT_KEY || '').trim();
+let KVC_KEY = null;
+if (KVC_RAW) {
+  if (/^[0-9a-fA-F]{64}$/.test(KVC_RAW)) KVC_KEY = Buffer.from(KVC_RAW, 'hex');
+  else if (Buffer.from(KVC_RAW, 'base64').length === 32) KVC_KEY = Buffer.from(KVC_RAW, 'base64');
+  if (!KVC_KEY) {
+    console.error('KV_CRYPT_KEY غير صالح: لازم 32 بايت (64 hex أو base64 لـ32 بايت). السيرفر مش هيشتغل عشان ما يكتبش بيانات بمفتاح غلط.');
+    process.exit(1);
+  }
+}
+const KVC_ON = !!KVC_KEY;
+const KVC_PREFIX = 'enc:1:';
+let kvcEncRows = 0;
+let kvcPlainRows = 0;
+let kvcFailRows = 0;
+let kvcBackfill = { done: 0, failed: 0, state: KVC_ON ? 'pending' : 'off' };
+let kvcSettingsPlain = false;
+
+function kvcIsEnc(raw) { return typeof raw === 'string' && raw.indexOf(KVC_PREFIX) === 0; }
+
+function kvcEncrypt(value) {
+  if (!KVC_ON) return value;
+  const iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv('aes-256-gcm', KVC_KEY, iv);
+  const pt = Buffer.from(JSON.stringify(value === undefined ? null : value), 'utf8');
+  const ct = Buffer.concat([c.update(pt), c.final()]);
+  return KVC_PREFIX + iv.toString('base64') + ':' + c.getAuthTag().toString('base64') + ':' + ct.toString('base64');
+}
+
+function kvcDecrypt(raw) {
+  const parts = String(raw).slice(KVC_PREFIX.length).split(':');
+  if (parts.length !== 3) throw new Error('kvc_shape');
+  const d = crypto.createDecipheriv('aes-256-gcm', KVC_KEY, Buffer.from(parts[0], 'base64'));
+  d.setAuthTag(Buffer.from(parts[1], 'base64'));
+  const pt = Buffer.concat([d.update(Buffer.from(parts[2], 'base64')), d.final()]);
+  return JSON.parse(pt.toString('utf8'));
+}
+
+// الصفوف القديمة اللي لسه مكتوبة بلا تشفير بتتشفّر مرة واحدة عند الإقلاع.
+async function kvcBackfillRows(keys) {
+  if (!KVC_ON || !keys.length) { kvcBackfill.state = KVC_ON ? 'done' : 'off'; return; }
+  kvcBackfill.state = 'running';
+  for (const key of keys) {
+    try {
+      const r = await fetch(SB_URL + '/rest/v1/kv', {
+        method: 'POST',
+        headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' }),
+        body: JSON.stringify([{ key: key, value: kvcEncrypt(cache.get(key)), updated_at: new Date().toISOString() }])
+      });
+      if (r.ok) { kvcBackfill.done++; kvcPlainRows--; kvcEncRows++; }
+      else { kvcBackfill.failed++; console.error('فشل تشفير الصف:', key, r.status); }
+    } catch (e) {
+      kvcBackfill.failed++;
+      console.error('فشل تشفير الصف:', key, e && e.message);
+    }
+  }
+  kvcBackfill.state = kvcBackfill.failed ? 'partial' : 'done';
+  console.log('  تشفير الصفوف القديمة: نجح ' + kvcBackfill.done + ' / فشل ' + kvcBackfill.failed);
+}
+
 const PUBLIC_BASE = (process.env.PUBLIC_BASE || 'https://lectures-server.onrender.com').replace(/\/$/, '');
 
 // صاحب التطبيق (لوحة الأدمن داخل التطبيق): معرّف واحد أو أكثر من متغير البيئة ADMIN_UID مفصولة بفاصلة
@@ -57,13 +120,28 @@ async function sbLoadAll() {
   const r = await fetch(SB_URL + '/rest/v1/kv?select=key,value', { headers: sbHeaders() });
   if (!r.ok) throw new Error('sb_load_' + r.status);
   const rows = await r.json();
-  for (const row of rows) cache.set(row.key, row.value);
+  const plainKeys = [];
+  for (const row of rows) {
+    if (kvcIsEnc(row.value)) {
+      try { cache.set(row.key, kvcDecrypt(row.value)); kvcEncRows++; }
+      catch (e) { kvcFailRows++; console.error('فشل فك تشفير الصف: ' + row.key + ' — ' + (e && e.message)); }
+    } else {
+      cache.set(row.key, row.value);
+      kvcPlainRows++;
+      if (KVC_ON) plainKeys.push(row.key);
+    }
+  }
   const rs = await fetch(SB_URL + '/rest/v1/settings?select=data&id=eq.1', { headers: sbHeaders() });
   if (rs.ok) {
     const rows2 = await rs.json();
-    if (rows2 && rows2[0] && rows2[0].data) cache.set('settings', rows2[0].data);
+    const sdata = rows2 && rows2[0] && rows2[0].data;
+    if (kvcIsEnc(sdata)) {
+      try { cache.set('settings', kvcDecrypt(sdata)); kvcEncRows++; }
+      catch (e) { kvcFailRows++; console.error('فشل فك تشفير الإعدادات — ' + (e && e.message)); }
+    } else if (sdata) { cache.set('settings', sdata); if (KVC_ON) kvcSettingsPlain = true; }
   }
-  console.log('  اتقرأ من Supabase: ' + rows.length + ' صف');
+  console.log('  اتقرأ من Supabase: ' + rows.length + ' صف' + (KVC_ON ? (' (مشفّر ' + kvcEncRows + ' / بلا تشفير ' + kvcPlainRows + ')') : ''));
+  if (KVC_ON) kvcBackfill.pendingKeys = plainKeys;
 }
 function scheduleSave(key, value) {
   pending.set(key, value);
@@ -80,7 +158,7 @@ async function flushSaves() {
       const r = await fetch(SB_URL + '/rest/v1/kv', {
         method: 'POST',
         headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' }),
-        body: JSON.stringify([{ key: key, value: value, updated_at: new Date().toISOString() }])
+        body: JSON.stringify([{ key: key, value: kvcEncrypt(value), updated_at: new Date().toISOString() }])
       });
       if (!r.ok) console.error('فشل الحفظ في Supabase:', key, r.status, await r.text());
     } catch (e) {
@@ -99,7 +177,7 @@ async function saveSettings(next) {
     const r = await fetch(SB_URL + '/rest/v1/settings?id=eq.1', {
       method: 'PATCH',
       headers: sbHeaders({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
-      body: JSON.stringify({ data: settings, updated_at: new Date().toISOString() })
+      body: JSON.stringify({ data: kvcEncrypt(settings), updated_at: new Date().toISOString() })
     });
     if (!r.ok) console.error('فشل حفظ الإعدادات:', r.status, await r.text());
   } catch (e) {
@@ -3197,7 +3275,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: turnAdded });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: SERVER_VER, maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, filesAuth: FILES_AUTH_MODE, filesAnon: filesAnonCount, filesAnonLast: filesAnonLast, ownerConfigured: ADMIN_UIDS.length > 0, adminConfigured: adminIsSet(), pushV2: Object.keys(pushTokens).reduce(function (n, k) { return n + (pushTokens[k] || []).filter(function (x) { return (Number(x.pushVersion) || 1) >= 2; }).length; }, 0), setupGuard: (String(process.env.ADMIN_SETUP_KEY || '').trim() ? 'key_or_owner' : 'owner_only'), storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: SERVER_VER, maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, filesAuth: FILES_AUTH_MODE, filesAnon: filesAnonCount, filesAnonLast: filesAnonLast, ownerConfigured: ADMIN_UIDS.length > 0, adminConfigured: adminIsSet(), pushV2: Object.keys(pushTokens).reduce(function (n, k) { return n + (pushTokens[k] || []).filter(function (x) { return (Number(x.pushVersion) || 1) >= 2; }).length; }, 0), setupGuard: (String(process.env.ADMIN_SETUP_KEY || '').trim() ? 'key_or_owner' : 'owner_only'), storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvCrypt: KVC_ON ? 'on' : 'off', kvCryptRows: { enc: kvcEncRows, plain: kvcPlainRows, failed: kvcFailRows }, kvCryptBackfill: kvcBackfill.state, kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -5469,7 +5547,23 @@ async function boot() {
     } catch (e) {
       console.error('مش قادر أقرأ من Supabase:', e && e.message);
     }
+    // 4.123: لو التشفير شغال وفيه صف مش مقروء، السيرفر بيقف بدل ما يكتب فوق البيانات
+    if (KVC_ON && kvcFailRows) {
+      console.error('وقفت: ' + kvcFailRows + ' صف مش قادر أفك تشفيره. المفتاح KV_CRYPT_KEY غالبًا اتغير أو غلط. مش هكتب أي حاجة فوق البيانات.');
+      process.exit(1);
+    }
     if (!cache.size) console.error('تحذير: مفيش أي بيانات مقروءة من Supabase — راجع جدول kv والمفاتيح');
+    if (KVC_ON && kvcSettingsPlain) {
+      try { await saveSettings(Object.assign({}, DEFAULT_SETTINGS, cache.get('settings') || {})); kvcSettingsPlain = false; console.log('  الإعدادات اتشفرت'); }
+      catch (e) { console.error('فشل تشفير الإعدادات:', e && e.message); }
+    }
+    if (KVC_ON && kvcBackfill.pendingKeys && kvcBackfill.pendingKeys.length) {
+      const keys = kvcBackfill.pendingKeys;
+      kvcBackfill.pendingKeys = null;
+      setTimeout(function () { kvcBackfillRows(keys); }, 1500);
+    } else if (KVC_ON) {
+      kvcBackfill.state = 'done';
+    }
   }
   loadState();
   try { cleanupTestData(); } catch (e) { console.error('cleanup error:', e && e.message); }
