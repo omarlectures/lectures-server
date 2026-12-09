@@ -794,7 +794,7 @@ function notifyPostWatchers(post, actor, kind, extra) {
     const actorName = (actor && (actor.displayName || actor.username)) || 'TOPY One';
     const data = {
       postId: String(post.id),
-      type: kind === 'comment' ? 'post_comment' : 'post_reaction',
+      type: kind === 'comment' ? 'comment' : 'like',
       title: String(actorName + ' • منشور').slice(0, 120),
       body: String(kind === 'comment' ? ('علق: ' + String(extra || '').slice(0, 140)) : ('تفاعل: ' + (REACTION_AR[extra] || ''))).slice(0, 180)
     };
@@ -803,8 +803,7 @@ function notifyPostWatchers(post, actor, kind, extra) {
       const m = postNotifs[uid];
       if (m && m[post.id] === true && targets.indexOf(uid) < 0) targets.push(uid);
     }
-    const authorPref = postNotifs[post.uid] || {};
-    if (authorPref[post.id] !== false && targets.indexOf(post.uid) < 0) targets.push(post.uid);
+    // صاحب المنشور بياخد إشعار التفاعل من pushInteraction، فمش بنبعتهوله تاني هنا
     for (const uid of targets) {
       if (uid === actor.id) continue;
       fcmSendToUser(uid, data).catch(() => { });
@@ -1146,7 +1145,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.13',
+    ver: '3.14',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -1275,12 +1274,23 @@ function notifyPostShare(post, actor, roomName) {
     const text = ('شارك منشورك' + where).slice(0, 140);
     addNotif(post.uid, { type: 'share', actorUid: actor.id, postId: post.id, pageId: post.pageId || null, text: text });
     const actorName = actor.displayName || actor.username || 'TOPY One';
-    fcmSendToUser(post.uid, {
-      type: 'post_share',
-      postId: String(post.id),
-      title: String(actorName + ' • مشاركة').slice(0, 120),
-      body: String(text).slice(0, 180)
-    }).catch(() => { });
+    pushInteraction(post.uid, 'share', { title: String(actorName + ' • مشاركة'), body: text, postId: post.id });
+  } catch (e) { }
+}
+
+// دفعة FCM للتفاعلات بالشكل اللي التطبيق بيقراه: type = like | comment | share | follow
+function pushInteraction(uid, kind, opts) {
+  try {
+    if (!uid) return;
+    const o = opts || {};
+    const data = {
+      type: String(kind),
+      title: String(o.title || 'TOPY One').slice(0, 120),
+      body: String(o.body || '').slice(0, 180)
+    };
+    if (o.postId) data.postId = String(o.postId);
+    if (o.userId) data.userId = String(o.userId);
+    fcmSendToUser(uid, data).catch(() => { });
   } catch (e) { }
 }
 
@@ -1990,7 +2000,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.13', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.14', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -2440,6 +2450,7 @@ const server = http.createServer(async (req, res) => {
           me.following.push(other.id);
           saveUsers();
           addNotif(other.id, { type: 'follow', actorUid: me.id });
+          pushInteraction(other.id, 'follow', { title: ((me.displayName || me.username || 'TOPY One') + ' • متابعة'), body: 'بدأ يتابعك', userId: me.id });
         }
         return send(res, 200, {
           ok: true, following: true,
@@ -2763,6 +2774,7 @@ const server = http.createServer(async (req, res) => {
         if (before !== type) {
           notifyPostWatchers(post, me, 'reaction', type);
           if (post.uid !== me.id) addNotif(post.uid, { type: 'reaction', actorUid: me.id, postId: post.id, pageId: post.pageId || null, text: (REACTION_AR[type] || type) });
+          if (post.uid !== me.id) pushInteraction(post.uid, 'like', { title: ((me.displayName || me.username || 'TOPY One') + ' • إعجاب'), body: (REACTION_AR[type] || 'تفاعل'), postId: post.id });
         }
         return send(res, 200, {
           reactions: counts, total: Object.keys(m).length,
@@ -2849,6 +2861,7 @@ const server = http.createServer(async (req, res) => {
         savePosts();
         notifyPostWatchers(post, me, 'comment', text);
         if (post.uid !== me.id) addNotif(post.uid, { type: 'comment', actorUid: me.id, postId: post.id, pageId: post.pageId || null, text: text });
+        if (post.uid !== me.id) pushInteraction(post.uid, 'comment', { title: ((me.displayName || me.username || 'TOPY One') + ' • تعليق'), body: text, postId: post.id });
         const out = commentsPayloadOf(post, me);
         return send(res, 200, { comment: commentPayload(c, me, post.uid), comments: out.comments, count: out.count });
       }
