@@ -2897,7 +2897,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: !!turnUrl });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '4.98', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '4.99', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -4936,6 +4936,9 @@ function attachCallSignaling(server) {
       if (t === 'invite') {
         const target = userById(to);
         if (!to || !target) { try { ws.send(JSON.stringify({ t: 'error', callId: callId, error: 'peer_not_found' })); } catch (e) { } return; }
+        const callerMe = userById(uid) || {};
+        if (String(to) === String(uid)) { try { ws.send(JSON.stringify({ t: 'error', callId: callId, error: 'peer_invalid' })); } catch (e) { } return; }
+        if (!privAllows(target, callerMe, 'callMe')) { try { ws.send(JSON.stringify({ t: 'error', callId: callId, error: 'not_allowed' })); } catch (e) { } return; }
         const me = userById(uid) || {};
         if (callSocketsOf(to).size) {
           const busy = false;
