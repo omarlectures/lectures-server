@@ -2847,8 +2847,63 @@ const server = http.createServer(async (req, res) => {
       console.log('reset-content 3.41: ' + JSON.stringify(after));
       return send(res, 200, { ok: true, ver: '3.41', before: before, after: after });
     }
+    // ===== 3.42: TEMP one-shot export+reset (removed right after use) =====
+    if (p === '/api/admin/export-reset' && req.method === 'POST') {
+      if (String(req.headers['x-once'] || '') !== '142de75e0ef8289ed2bd802bce7686cf38a708caa222ab7d') return fail(res, 401, 'unauthorized');
+      const body = await readJsonBody(req);
+      if (!body || body.confirm !== true) return fail(res, 400, 'confirm_required');
+      const cnt = () => {
+        let msgs = 0, comments = 0, likes = 0, reacts = 0;
+        for (const r of rooms) msgs += messagesOf(r.id, 0, 1000000).length;
+        for (const po of posts) {
+          if (Array.isArray(po.comments)) { comments += po.comments.length; for (const c of po.comments) if (Array.isArray(c.likes)) likes += c.likes.length; }
+          if (Array.isArray(po.likes)) likes += po.likes.length;
+        }
+        for (const st of statuses) if (Array.isArray(st.reactions)) reacts += st.reactions.length;
+        return { messages: msgs, rooms: rooms.length, statuses: statuses.length, statusReactions: reacts, posts: posts.length, comments: comments, likes: likes, files: Object.keys(fileMeta).length, users: users.length };
+      };
+      const before = cnt();
+      const snap = { at: new Date().toISOString(), ver: '3.42', rooms: [], msgs: {}, statuses: statuses, posts: posts, notifs: notifs, reads: reads, views: views, saved: savedPosts, postNotifs: postNotifs };
+      for (const r of rooms) { snap.rooms.push(r); snap.msgs[String(r.id)] = messagesOf(r.id, 0, 1000000); }
+      if (SB_ON) {
+        for (const pair of cache.entries()) {
+          const k = String(pair[0]);
+          if (k.indexOf('msgs:') !== 0) continue;
+          const rid = k.slice(5);
+          if (!snap.msgs[rid]) snap.msgs[rid] = Array.isArray(pair[1]) ? pair[1] : [];
+        }
+      }
+      for (const r of rooms.slice()) { try { deleteRoomById(r.id); } catch (e) { } }
+      rooms = [];
+      saveRooms();
+      if (SB_ON) {
+        for (const pair of cache.entries()) {
+          const k = String(pair[0]);
+          if (k.indexOf('msgs:') === 0) { cache.set(k, []); scheduleSave(k, []); }
+        }
+      }
+      statuses = [];
+      saveStatuses();
+      posts = [];
+      savePosts();
+      notifs = {};
+      saveNotifs();
+      reads = {};
+      saveReads();
+      views = {};
+      saveViews();
+      savedPosts = {};
+      saveSaved();
+      postNotifs = {};
+      savePostNotifs();
+      for (const k of Object.keys(roomIndex)) delete roomIndex[k];
+      for (const k of Object.keys(roomLast)) delete roomLast[k];
+      const after = cnt();
+      console.log('export-reset 3.42: ' + JSON.stringify(after));
+      return send(res, 200, { ok: true, ver: '3.42', before: before, after: after, snapshot: snap });
+    }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.41', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.42', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
