@@ -1364,7 +1364,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.38',
+    ver: '3.39',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2577,11 +2577,11 @@ const server = http.createServer(async (req, res) => {
           bump('messages', messagesOf(r.id, 0, 1000000).length);
           if (!dry) { purgeNotifsForRoom(r.id); deleteRoomById(r.id); }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.38', what, counts, rooms: roomHits, junkRooms: junkRooms.map((r) => ({ id: String(r.id), name: String(r.name || '') })) });
+        return send(res, 200, { ok: true, dry, ver: '3.39', what, counts, rooms: roomHits, junkRooms: junkRooms.map((r) => ({ id: String(r.id), name: String(r.name || '') })) });
       }
       if (what === 'probe') {
         const strs = Array.isArray(body.strings) ? body.strings.map((x) => String(x)) : [];
-        return send(res, 200, { ok: true, ver: '3.38', results: strs.map((x) => ({ s: x, gib: isGibberishMsg(x), chars: Array.from(String(x).replace(/[\s\p{P}\p{S}]/gu, '')) })) });
+        return send(res, 200, { ok: true, ver: '3.39', results: strs.map((x) => ({ s: x, gib: isGibberishMsg(x), chars: Array.from(String(x).replace(/[\s\p{P}\p{S}]/gu, '')) })) });
       }
       if (what === 'members') {
         const fixed = [];
@@ -2594,7 +2594,7 @@ const server = http.createServer(async (req, res) => {
           bump('memberships', drop.length);
           if (!dry) { r.members = keep; saveRooms(); }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.38', what, counts, rooms: fixed });
+        return send(res, 200, { ok: true, dry, ver: '3.39', what, counts, rooms: fixed });
       }
       if (what === 'users') {
         const names = Array.isArray(body.usernames) ? body.usernames.map((x) => String(x || '').replace(/^@/, '').trim().toLowerCase()).filter(Boolean) : [];
@@ -2650,7 +2650,7 @@ const server = http.createServer(async (req, res) => {
             bump('users', 1);
           }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.38', what, counts, targets: targets.map((u) => ({ id: String(u.id), username: String(u.username || ''), displayName: String(u.displayName || '') })), keptRooms });
+        return send(res, 200, { ok: true, dry, ver: '3.39', what, counts, targets: targets.map((u) => ({ id: String(u.id), username: String(u.username || ''), displayName: String(u.displayName || '') })), keptRooms });
       }
       return fail(res, 400, 'unknown_what');
     }
@@ -2770,7 +2770,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, count: list.length, crashes: list });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.38', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.39', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -4102,14 +4102,15 @@ const server = http.createServer(async (req, res) => {
       for (const g of groups) {
         for (const st of g.items) {
           st.views = viewCount('status', st.id);
-          if (g.user.id === me.id) { st.viewers = statusViewersList(st); st.reactions = st.reactions || []; }
+          st.reactions = Array.isArray(st.reactions) ? st.reactions : [];
+          if (g.user.id === me.id) st.viewers = statusViewersList(st);
         }
       }
       groups.sort((a, b) => (a.user.id === me.id ? -1 : b.user.id === me.id ? 1 : 0));
       return send(res, 200, { groups });
     }
 
-    const mStatusOne = /^\/api\/statuses\/([^/]+)(\/(delete|seen|viewers))?$/.exec(p);
+    const mStatusOne = /^\/api\/statuses\/([^/]+)(\/(delete|seen|viewers|react|unreact))?$/.exec(p);
     if (mStatusOne) {
       const st = statuses.find((x) => x.id === mStatusOne[1]);
       if (!st) return fail(res, 404, 'status_not_found');
@@ -4124,6 +4125,26 @@ const server = http.createServer(async (req, res) => {
         if (st.uid !== me.id) return fail(res, 403, 'not_yours');
         const users = statusViewersList(st);
         return send(res, 200, { count: users.length, users: users });
+      }
+      if ((act === 'react' || act === 'unreact') && req.method === 'POST') {
+        // 3.39: التفاعل على الحالة بيتحفظ على السيرفر (emoji + نص)، ومحدش بيتفاعل مع حالة مش مسموح له يشوفها.
+        const ownerSt = userById(st.uid);
+        if (!statusVisibleTo(ownerSt, me)) return fail(res, 403, 'not_allowed');
+        if (!Array.isArray(st.reactions)) st.reactions = [];
+        const ri = st.reactions.findIndex((r) => r && r.uid === me.id);
+        if (act === 'unreact') {
+          if (ri >= 0) st.reactions.splice(ri, 1);
+        } else {
+          const body = await readJsonBody(req);
+          if (!body) return fail(res, 400, 'bad_json');
+          const emoji = String(body.emoji || '').slice(0, 16);
+          const rtext = String(body.text || '').slice(0, 200);
+          if (!emoji && !rtext) return fail(res, 400, 'empty_reaction');
+          const rec = { uid: me.id, emoji: emoji, text: rtext, at: new Date().toISOString() };
+          if (ri >= 0) st.reactions[ri] = rec; else st.reactions.push(rec);
+        }
+        saveStatuses();
+        return send(res, 200, { ok: true, reactions: st.reactions });
       }
       if (act === 'seen' && req.method === 'POST') {
         if (!reads['status_' + st.uid]) reads['status_' + st.uid] = {};
@@ -4481,7 +4502,12 @@ const server = http.createServer(async (req, res) => {
         if (type !== 'text' && type !== 'post' && type !== 'contact' && type !== 'location' && !file && !files.length) return fail(res, 400, 'file_required');
         const idx = roomIndex[room.id] || [];
         const id = idx.length ? idx[idx.length - 1].id + 1 : 1;
-        const msg = { id, room: room.id, uid: me.id, type, text, file, replyTo: body.replyTo || null, createdAt: new Date().toISOString() };
+        // 3.39: موجة الرسالة الصوتية (أرقام 0..100) بتتخزن مع الرسالة وترجع معاها زي ما هي.
+        let wave = null;
+        if (Array.isArray(body.wave) && body.wave.length >= 4) {
+          wave = body.wave.slice(0, 64).map((v) => Math.max(0, Math.min(100, Math.round(Number(v) || 0))));
+        }
+        const msg = { id, room: room.id, uid: me.id, type, text, file, replyTo: body.replyTo || null, wave: wave, createdAt: new Date().toISOString() };
         if (files.length) msg.files = files;
         if (postRef) msg.postId = postRef;
         if (contact) msg.contact = contact;
