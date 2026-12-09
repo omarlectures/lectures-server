@@ -2,9 +2,10 @@
   "name": "lectures-server",
   "version": "1.0.0",
   "description": "سيرفر تطبيق محاضرات - بدون أي مكتبات خارجية",
-  "main": "server.js",
-  "scripts": { "start": "node server.js" },
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
   "engines": { "node": ">=18" },
   "license": "UNLICENSED",
-  "private": true
+  "private": true,
+  "dependencies": { "ws": "^8.18.0" }
 }
