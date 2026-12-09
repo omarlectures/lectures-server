@@ -9,6 +9,9 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const crypto = require('crypto');
+// 4.88: WebSocket للمكالمات — لو الحزمة مش موجودة السيرفر بيفضل شغال عادي
+let WebSocketServer = null;
+try { WebSocketServer = require('ws').WebSocketServer; } catch (e) { console.error('ws مش متاح — signaling المكالمات متوقف'); }
 
 const ROOT = __dirname;
 const DATA = path.join(ROOT, 'data');
@@ -2783,8 +2786,29 @@ const server = http.createServer(async (req, res) => {
       const list = crashes.slice().sort((a, b) => String((b && b.at) || '').localeCompare(String((a && a.at) || '')));
       return send(res, 200, { ok: true, count: list.length, crashes: list });
     }
+    // ===== 4.88: ICE servers للمكالمات — من env بس =====
+    if (p === '/api/turn-credentials' && req.method === 'GET') {
+      const meTurn = authUser(req, url);
+      if (!meTurn) return fail(res, 401, 'unauthorized');
+      const ice = [{ urls: process.env.STUN_URL || 'stun:stun.l.google.com:19302' }];
+      const turnUrl = String(process.env.TURN_URL || '');
+      const turnSecret = String(process.env.TURN_SECRET || '');
+      const turnUser = String(process.env.TURN_USER || '');
+      const turnPass = String(process.env.TURN_PASS || '');
+      let ttl = 3600;
+      if (turnUrl && turnSecret) {
+        ttl = Math.max(60, Math.min(Number(process.env.TURN_TTL_SECONDS) || 3600, 43200));
+        const exp = Math.floor(Date.now() / 1000) + ttl;
+        const username = exp + ':' + meTurn.id;
+        const credential = crypto.createHmac('sha1', turnSecret).update(username).digest('base64');
+        ice.push({ urls: turnUrl, username: username, credential: credential });
+      } else if (turnUrl && turnUser && turnPass) {
+        ice.push({ urls: turnUrl, username: turnUser, credential: turnPass });
+      }
+      return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: !!turnUrl });
+    }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.43', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '4.88', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -4716,6 +4740,124 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+// ===== 4.88: signaling للمكالمات (WebSocket على نفس السيرفر) =====
+const callSockets = new Map();   // uid -> Set(ws)
+const liveCalls = new Map();     // callId -> { from, to, state, at, startedAt }
+
+function callSocketsOf(uid) { return callSockets.get(String(uid)) || new Set(); }
+
+function callSend(uid, payload) {
+  let n = 0;
+  for (const ws of callSocketsOf(uid)) {
+    try { ws.send(JSON.stringify(payload)); n++; } catch (e) { }
+  }
+  return n;
+}
+
+function attachCallSignaling(server) {
+  if (!WebSocketServer) return;
+  const wss = new WebSocketServer({ noServer: true });
+  server.on('upgrade', (req, socket, head) => {
+    let url = null;
+    try { url = new URL(String(req.url || ''), 'http://localhost'); } catch (e) { url = null; }
+    if (!url || url.pathname !== '/ws/call') { try { socket.destroy(); } catch (e) { } return; }
+    const me = authUser(req, url);
+    if (!me) { try { socket.write('HTTP/1.1 401 Unauthorized\r\n\r\n'); socket.destroy(); } catch (e) { } return; }
+    wss.handleUpgrade(req, socket, head, (ws) => { ws.callUid = String(me.id); wss.emit('connection', ws, req); });
+  });
+  wss.on('connection', (ws) => {
+    const uid = ws.callUid;
+    if (!callSockets.has(uid)) callSockets.set(uid, new Set());
+    callSockets.get(uid).add(ws);
+    ws.isAlive = true;
+    ws.on('pong', () => { ws.isAlive = true; });
+    try { ws.send(JSON.stringify({ t: 'ready', uid: uid })); } catch (e) { }
+    ws.on('message', (raw) => {
+      let m = null;
+      try { m = JSON.parse(String(raw)); } catch (e) { return; }
+      if (!m || typeof m !== 'object') return;
+      const t = String(m.t || '');
+      if (t === 'ping') { try { ws.send(JSON.stringify({ t: 'pong', at: Date.now() })); } catch (e) { } return; }
+      const callId = String(m.callId || '').slice(0, 80);
+      if (!callId) return;
+      const to = String(m.to || '');
+      if (t === 'invite') {
+        const target = userById(to);
+        if (!to || !target) { try { ws.send(JSON.stringify({ t: 'error', callId: callId, error: 'peer_not_found' })); } catch (e) { } return; }
+        const me = userById(uid) || {};
+        if (callSocketsOf(to).size) {
+          const busy = false;
+          for (const [id, c] of liveCalls) {
+            if (c.state === 'active' && (String(c.from) === to || String(c.to) === to)) { liveCalls.delete(id); callSend(uid, { t: 'busy', callId: callId }); return; }
+          }
+          if (!busy) { }
+        }
+        liveCalls.set(callId, { from: uid, to: to, state: 'ringing', at: Date.now() });
+        const delivered = callSend(to, { t: 'invite', callId: callId, from: uid, fromName: String(me.displayName || me.username || ''), audioOnly: true });
+        if (!delivered) {
+          pushInteraction(to, 'call', { title: 'مكالمة واردة', body: String(me.displayName || me.username || 'TOPY One') + ' بيتصل بيك', userId: uid });
+        }
+        try { ws.send(JSON.stringify({ t: 'invited', callId: callId, delivered: delivered > 0 })); } catch (e) { }
+        return;
+      }
+      const call = liveCalls.get(callId);
+      if (!call) { try { ws.send(JSON.stringify({ t: 'error', callId: callId, error: 'no_call' })); } catch (e) { } return; }
+      if (uid !== call.from && uid !== call.to) return;
+      if (t === 'accept') {
+        call.state = 'active'; call.startedAt = Date.now();
+        callSend(call.from, { t: 'accept', callId: callId });
+        return;
+      }
+      if (t === 'reject') {
+        liveCalls.delete(callId);
+        callSend(call.from, { t: 'reject', callId: callId, reason: String(m.reason || '') });
+        return;
+      }
+      if (t === 'busy') {
+        liveCalls.delete(callId);
+        callSend(call.from, { t: 'busy', callId: callId });
+        return;
+      }
+      if (t === 'hangup') {
+        const dur = call.startedAt ? Math.round((Date.now() - call.startedAt) / 1000) : 0;
+        liveCalls.delete(callId);
+        const other = uid === call.from ? call.to : call.from;
+        callSend(other, { t: 'hangup', callId: callId, durationSec: dur });
+        return;
+      }
+      if (t === 'sdp' || t === 'ice') {
+        const other = uid === call.from ? call.to : call.from;
+        callSend(other, { t: t, callId: callId, payload: m.payload || null });
+        return;
+      }
+    });
+    ws.on('close', () => {
+      const set = callSockets.get(uid);
+      if (set) { set.delete(ws); if (!set.size) callSockets.delete(uid); }
+    });
+    ws.on('error', () => { });
+  });
+  const timer = setInterval(() => {
+    for (const set of callSockets.values()) {
+      for (const ws of set) {
+        if (ws.isAlive === false) { try { ws.terminate(); } catch (e) { } continue; }
+        ws.isAlive = false;
+        try { ws.ping(); } catch (e) { }
+      }
+    }
+    const now = Date.now();
+    for (const [id, c] of Array.from(liveCalls.entries())) {
+      if (c.state === 'ringing' && now - c.at > 120000) {
+        liveCalls.delete(id);
+        callSend(c.from, { t: 'hangup', callId: id, reason: 'timeout' });
+        callSend(c.to, { t: 'hangup', callId: id, reason: 'timeout' });
+      }
+    }
+  }, 30000);
+  if (timer.unref) timer.unref();
+  console.log('  signaling شغال على /ws/call');
+}
+
 async function boot() {
   if (SB_ON) {
     try {
@@ -4727,6 +4869,7 @@ async function boot() {
   }
   loadState();
   try { cleanupTestData(); } catch (e) { console.error('cleanup error:', e && e.message); }
+  attachCallSignaling(server);
   server.listen(PORT, '0.0.0.0', () => {
     console.log('');
     console.log('  سيرفر TOPY One شغال');
