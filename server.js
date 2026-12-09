@@ -1311,7 +1311,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.29',
+    ver: '3.31',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2236,6 +2236,31 @@ function cleanupTestData() {
   return cleanupReport;
 }
 
+// ===== calls signaling (3.30) =====
+// signaling only: SDP/ICE live in memory for the life of the call and are dropped when it ends.
+// nothing about the call content, ip or user agent is stored.
+const calls = new Map();
+function callById(id) { return calls.get(String(id || '')) || null; }
+function callPayload(c) {
+  return { id: c.id, state: c.state, from: c.from, to: c.to, kind: c.kind, startedAt: c.startedAt || null, endedAt: c.endedAt || null };
+}
+function callWake(c) {
+  const list = c.waiters || [];
+  c.waiters = [];
+  for (const fn of list) { try { fn(); } catch (e) { } }
+}
+function callsPurge() {
+  const now = Date.now();
+  for (const pair of calls.entries()) {
+    const id = pair[0];
+    const c = pair[1];
+    const ended = c.endedAt ? Date.parse(c.endedAt) : 0;
+    const created = c.createdAt ? Date.parse(c.createdAt) : now;
+    if (ended && now - ended > 120000) calls.delete(id);
+    else if (!c.startedAt && !ended && now - created > 300000) calls.delete(id);
+  }
+}
+
 function statusPage(req) {
   // العنوان اللي بيتعرض لازم يكون العنوان اللي التليفون يقدر يوصله فعلاً:
   // لو السيرفر مستضاف على نت، بنعرض عنوانه العام مش عنوان الشبكة المحلية.
@@ -2278,6 +2303,120 @@ const server = http.createServer(async (req, res) => {
     if (p === '/' && req.method === 'GET') {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
+    // ===== rooms inventory / delete (x-admin, 3.31) =====
+    if ((p === '/api/admin/rooms' || /^\/api\/admin\/rooms\/[^/]+$/.test(p)) && CRASH_KEY && String(req.headers['x-admin'] || '') === CRASH_KEY) {
+      if (p === '/api/admin/rooms' && req.method === 'GET') {
+        const out = rooms.map((r) => {
+          const members = (r.members || []).map((id) => {
+            const u = userById(id);
+            return u ? { id: String(u.id), username: u.username || '', displayName: u.displayName || '' } : { id: String(id), username: '', displayName: '' };
+          });
+          const msgs = messagesOf(r.id, 0, 1000000);
+          const last = msgs.length ? msgs[msgs.length - 1] : null;
+          return {
+            id: String(r.id),
+            name: String(r.name || ''),
+            kind: String(r.kind || 'room'),
+            createdBy: r.createdBy ? String(r.createdBy) : null,
+            createdAt: r.createdAt || null,
+            members: members,
+            messages: msgs.length,
+            lastMessageAt: last ? (last.at || null) : null,
+            lastMessageType: last ? (last.type || 'text') : null,
+            lastMessagePreview: last ? String(last.text == null ? '' : last.text).slice(0, 60) : ''
+          };
+        });
+        out.sort((a, b) => (b.messages - a.messages));
+        return send(res, 200, { ok: true, count: out.length, ownerIds: ADMIN_UIDS, rooms: out });
+      }
+      const mDel = /^\/api\/admin\/rooms\/([^/]+)$/.exec(p);
+      if (mDel && req.method === 'DELETE') {
+        const rid = mDel[1];
+        const room = roomById(rid);
+        if (!room) return fail(res, 404, 'room_not_found');
+        const before = messagesOf(rid, 0, 1000000).length;
+        const okDel = deleteRoomById(rid);
+        return send(res, 200, { ok: !!okDel, deletedRoom: rid, deletedMessages: before });
+      }
+      return fail(res, 405, 'method_not_allowed');
+    }
+    // ===== calls signaling (3.30) =====
+    if (p === '/api/calls' && req.method === 'POST') {
+      const meCall = authUser(req, url);
+      if (!meCall) return fail(res, 401, 'unauthorized');
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const toId = String(body.to || '').trim();
+      const kind = String(body.kind || 'audio') === 'video' ? 'video' : 'audio';
+      const peer = userById(toId);
+      if (!peer) return fail(res, 404, 'user_not_found');
+      if (String(peer.id) === String(meCall.id)) return fail(res, 400, 'self_call');
+      callsPurge();
+      const c = { id: 'call_' + newId(), from: String(meCall.id), to: String(peer.id), kind: kind, state: 'ringing', createdAt: new Date().toISOString(), startedAt: null, endedAt: null, seq: 0, signals: [], waiters: [] };
+      calls.set(c.id, c);
+      try { fcmSendToUser(peer.id, { type: 'call', callId: c.id, from: String(meCall.id), kind: kind, state: 'ringing' }); } catch (e) { }
+      return send(res, 200, { ok: true, callId: c.id, state: c.state });
+    }
+    const mCall = /^\/api\/calls\/([^/]+)(\/[a-z]+)?$/.exec(p);
+    if (mCall) {
+      const meCall = authUser(req, url);
+      if (!meCall) return fail(res, 401, 'unauthorized');
+      const c = callById(mCall[1]);
+      if (!c) return fail(res, 404, 'call_not_found');
+      if (String(c.from) !== String(meCall.id) && String(c.to) !== String(meCall.id)) return fail(res, 403, 'forbidden');
+      const act = mCall[2] || '';
+      if (act === '' && req.method === 'GET') return send(res, 200, { ok: true, call: callPayload(c) });
+      if (act === '/accept' && req.method === 'POST') {
+        if (c.state !== 'ringing') return fail(res, 409, 'bad_state');
+        c.state = 'active';
+        c.startedAt = new Date().toISOString();
+        callWake(c);
+        try { fcmSendToUser(c.from, { type: 'call', callId: c.id, state: 'active' }); } catch (e) { }
+        return send(res, 200, { ok: true, state: c.state });
+      }
+      if (act === '/reject' && req.method === 'POST') {
+        if (c.state === 'ended' || c.state === 'rejected') return send(res, 200, { ok: true, state: c.state });
+        c.state = 'rejected';
+        c.endedAt = new Date().toISOString();
+        callWake(c);
+        try { fcmSendToUser(c.from, { type: 'call', callId: c.id, state: 'rejected' }); } catch (e) { }
+        return send(res, 200, { ok: true, state: c.state });
+      }
+      if (act === '/end' && req.method === 'POST') {
+        if (c.state === 'ended') return send(res, 200, { ok: true, state: c.state });
+        c.state = 'ended';
+        c.endedAt = new Date().toISOString();
+        callWake(c);
+        try { fcmSendToUser(String(c.from) === String(meCall.id) ? c.to : c.from, { type: 'call', callId: c.id, state: 'ended' }); } catch (e) { }
+        return send(res, 200, { ok: true, state: c.state });
+      }
+      if (act === '/signal' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        if (!body) return fail(res, 400, 'bad_json');
+        const stype = String(body.type || '');
+        if (stype !== 'offer' && stype !== 'answer' && stype !== 'ice') return fail(res, 400, 'bad_type');
+        const payload = body.payload === undefined ? null : body.payload;
+        const sizeTxt = typeof payload === 'string' ? payload : JSON.stringify(payload);
+        if (sizeTxt && sizeTxt.length > 65536) return fail(res, 413, 'too_large');
+        c.seq += 1;
+        c.signals.push({ seq: c.seq, type: stype, payload: payload, at: new Date().toISOString() });
+        if (c.signals.length > 200) c.signals = c.signals.slice(-200);
+        callWake(c);
+        return send(res, 200, { ok: true, seq: c.seq });
+      }
+      if (act === '/signal' && req.method === 'GET') {
+        const after = Number(url.searchParams.get('after') || 0) || 0;
+        const deadline = Date.now() + 20000;
+        while (Date.now() < deadline) {
+          if (c.signals.some((sg) => sg.seq > after)) break;
+          if (c.state === 'ended' || c.state === 'rejected') break;
+          await new Promise((resolve) => { c.waiters.push(resolve); setTimeout(resolve, 1000); });
+        }
+        const fresh = c.signals.filter((sg) => sg.seq > after);
+        return send(res, 200, { ok: true, seq: c.seq, state: c.state, signals: fresh });
+      }
+      return fail(res, 404, 'not_found');
+    }
     // ===== crash reports (3.28) =====
     if (p === '/api/crash' && req.method === 'POST') {
       const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
@@ -2317,7 +2456,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, count: list.length, crashes: list });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.29', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.31', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
