@@ -1364,7 +1364,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.37',
+    ver: '3.38',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2577,11 +2577,11 @@ const server = http.createServer(async (req, res) => {
           bump('messages', messagesOf(r.id, 0, 1000000).length);
           if (!dry) { purgeNotifsForRoom(r.id); deleteRoomById(r.id); }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.37', what, counts, rooms: roomHits, junkRooms: junkRooms.map((r) => ({ id: String(r.id), name: String(r.name || '') })) });
+        return send(res, 200, { ok: true, dry, ver: '3.38', what, counts, rooms: roomHits, junkRooms: junkRooms.map((r) => ({ id: String(r.id), name: String(r.name || '') })) });
       }
       if (what === 'probe') {
         const strs = Array.isArray(body.strings) ? body.strings.map((x) => String(x)) : [];
-        return send(res, 200, { ok: true, ver: '3.37', results: strs.map((x) => ({ s: x, gib: isGibberishMsg(x), chars: Array.from(String(x).replace(/[\s\p{P}\p{S}]/gu, '')) })) });
+        return send(res, 200, { ok: true, ver: '3.38', results: strs.map((x) => ({ s: x, gib: isGibberishMsg(x), chars: Array.from(String(x).replace(/[\s\p{P}\p{S}]/gu, '')) })) });
       }
       if (what === 'members') {
         const fixed = [];
@@ -2594,7 +2594,7 @@ const server = http.createServer(async (req, res) => {
           bump('memberships', drop.length);
           if (!dry) { r.members = keep; saveRooms(); }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.37', what, counts, rooms: fixed });
+        return send(res, 200, { ok: true, dry, ver: '3.38', what, counts, rooms: fixed });
       }
       if (what === 'users') {
         const names = Array.isArray(body.usernames) ? body.usernames.map((x) => String(x || '').replace(/^@/, '').trim().toLowerCase()).filter(Boolean) : [];
@@ -2650,7 +2650,7 @@ const server = http.createServer(async (req, res) => {
             bump('users', 1);
           }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.37', what, counts, targets: targets.map((u) => ({ id: String(u.id), username: String(u.username || ''), displayName: String(u.displayName || '') })), keptRooms });
+        return send(res, 200, { ok: true, dry, ver: '3.38', what, counts, targets: targets.map((u) => ({ id: String(u.id), username: String(u.username || ''), displayName: String(u.displayName || '') })), keptRooms });
       }
       return fail(res, 400, 'unknown_what');
     }
@@ -2770,7 +2770,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, count: list.length, crashes: list });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.37', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.38', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -4075,7 +4075,16 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (p === '/api/statuses' && req.method === 'GET') {
-      const alive = activeStatuses();
+      // 3.38: الفلترة على السيرفر مش في الواجهة.
+      // الافتراضي: حالاتي + حالات اللي متابعهم. ?scope=all = كل اللي مسموح له يشوفه، ?scope=mine = حالاتي بس.
+      const scope = String(url.searchParams.get('scope') || 'following').toLowerCase();
+      const myFollowing = Array.isArray(me.following) ? me.following : [];
+      const alive = activeStatuses().filter((st) => {
+        if (st.uid === me.id) return true;
+        if (scope === 'mine') return false;
+        if (scope === 'all') return true;
+        return myFollowing.indexOf(st.uid) >= 0;
+      });
       const byUser = new Map();
       for (const st of alive) {
         if (!byUser.has(st.uid)) byUser.set(st.uid, []);
