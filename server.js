@@ -1311,7 +1311,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.28',
+    ver: '3.29',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2123,6 +2123,119 @@ function lanAddresses() {
   return out;
 }
 
+// ===== one-time cleanup of test / gibberish conversations (3.29) =====
+let cleanupReport = null;
+function cleanupSummary() { return cleanupReport; }
+function msgTextOf(m) {
+  if (!m || typeof m !== 'object') return '';
+  const t = m.text != null ? m.text : (m.body != null ? m.body : m.content);
+  return String(t == null ? '' : t);
+}
+function isGibberishText(v) {
+  const dense = String(v == null ? '' : v).replace(/\s+/g, '');
+  if (dense.length < 3) return false;
+  for (let unit = 1; unit <= 4; unit++) {
+    if (dense.length % unit !== 0) continue;
+    const part = dense.slice(0, unit);
+    if (part.repeat(dense.length / unit) === dense) return true;
+  }
+  const uniq = new Set(dense).size;
+  if (dense.length >= 20 && uniq <= 3) return true;
+  if (dense.length >= 40 && uniq <= Math.max(4, Math.floor(dense.length * 0.05))) return true;
+  return false;
+}
+function isTestAccount(u) {
+  if (!u) return false;
+  const hay = [u.username, u.displayName, u.name, u.id].filter(Boolean).join(' ').toLowerCase();
+  return /(^|[^a-z])(test|demo|agent|bot|seed|dummy|fake|trial)([^a-z]|$)/.test(hay);
+}
+function cleanupTestData() {
+  const ownerIds = ADMIN_UIDS.slice();
+  const rep = { at: new Date().toISOString(), rooms: 0, messages: 0, users: 0, posts: 0, statuses: 0, comments: 0, keptOwnerRooms: 0, roomIds: [], userIds: [] };
+  const backup = { at: rep.at, rooms: [], messages: {}, users: [], posts: [], statuses: [] };
+  try {
+    const delRoomIds = [];
+    for (const room of rooms.slice()) {
+      if (!room || !room.id) continue;
+      const members = Array.isArray(room.members) ? room.members : [];
+      const others = members.filter((id) => ownerIds.indexOf(String(id)) < 0);
+      const msgs = Array.isArray(roomIndex[room.id]) ? roomIndex[room.id] : [];
+      const otherAllTest = others.length > 0 && others.every((id) => isTestAccount(userById(id)));
+      const creatorTest = room.createdBy ? isTestAccount(userById(room.createdBy)) : false;
+      const allGibberish = msgs.length > 0 && msgs.every((m) => isGibberishText(msgTextOf(m)));
+      if (otherAllTest || creatorTest || allGibberish) delRoomIds.push(room.id);
+    }
+    for (const id of delRoomIds) {
+      const room = roomById(id);
+      if (!room) continue;
+      backup.rooms.push(room);
+      const msgs = messagesOf(id, 0, 1000000);
+      backup.messages[id] = Array.isArray(msgs) ? msgs.slice() : [];
+      rep.messages += backup.messages[id].length;
+      if (deleteRoomById(id)) { rep.rooms += 1; rep.roomIds.push(id); }
+    }
+
+    const delUserIds = [];
+    for (const u of users.slice()) {
+      if (!u || !u.id) continue;
+      if (ownerIds.indexOf(String(u.id)) >= 0) continue;
+      if (!isTestAccount(u)) continue;
+      delUserIds.push(u.id);
+    }
+    for (const uid of delUserIds) {
+      const i = users.findIndex((u) => u.id === uid);
+      if (i < 0) continue;
+      backup.users.push(users[i]);
+      users.splice(i, 1);
+      rep.users += 1;
+      rep.userIds.push(uid);
+    }
+    if (rep.users) saveUsers();
+
+    const delPosts = [];
+    for (const po of posts.slice()) {
+      if (!po || !po.id) continue;
+      const byTest = po.uid && delUserIds.indexOf(po.uid) >= 0;
+      if (!byTest) continue;
+      delPosts.push(po.id);
+      backup.posts.push(po);
+    }
+    for (const pid of delPosts) {
+      if (deletePostById(pid)) { rep.posts += 1; }
+    }
+    const delStatuses = [];
+    for (const st of statuses.slice()) {
+      if (!st || !st.id) continue;
+      if (st.uid && delUserIds.indexOf(st.uid) >= 0) { delStatuses.push(st.id); backup.statuses.push(st); }
+    }
+    if (delStatuses.length) {
+      statuses = statuses.filter((st) => delStatuses.indexOf(st.id) < 0);
+      saveStatuses();
+      rep.statuses = delStatuses.length;
+    }
+    let comments = 0;
+    for (const po of posts) {
+      if (!po || !Array.isArray(po.comments)) continue;
+      const before = po.comments.length;
+      po.comments = po.comments.filter((c) => !(c && c.uid && delUserIds.indexOf(c.uid) >= 0));
+      comments += before - po.comments.length;
+    }
+    if (comments) { rep.comments = comments; savePosts(); }
+
+    for (const room of rooms) {
+      const members = Array.isArray(room.members) ? room.members : [];
+      if (members.some((id) => ownerIds.indexOf(String(id)) >= 0)) rep.keptOwnerRooms += 1;
+    }
+    cleanupReport = rep;
+    try { writeJson(path.join(DATA, 'cleanup-3.29.json'), rep); } catch (e) { }
+    if (SB_ON) { cache.set('cleanup_backup_3_29', backup); scheduleSave('cleanup_backup_3_29', backup); }
+    console.log('cleanup 3.29: rooms=' + rep.rooms + ' messages=' + rep.messages + ' users=' + rep.users + ' posts=' + rep.posts + ' statuses=' + rep.statuses + ' comments=' + rep.comments + ' keptOwnerRooms=' + rep.keptOwnerRooms);
+  } catch (e) {
+    console.error('cleanup failed:', e && e.message);
+  }
+  return cleanupReport;
+}
+
 function statusPage(req) {
   // العنوان اللي بيتعرض لازم يكون العنوان اللي التليفون يقدر يوصله فعلاً:
   // لو السيرفر مستضاف على نت، بنعرض عنوانه العام مش عنوان الشبكة المحلية.
@@ -2204,7 +2317,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, count: list.length, crashes: list });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.28', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.29', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -4019,6 +4132,7 @@ async function boot() {
     if (!cache.size) console.error('تحذير: مفيش أي بيانات مقروءة من Supabase — راجع جدول kv والمفاتيح');
   }
   loadState();
+  try { cleanupTestData(); } catch (e) { console.error('cleanup error:', e && e.message); }
   server.listen(PORT, '0.0.0.0', () => {
     console.log('');
     console.log('  سيرفر TOPY One شغال');
