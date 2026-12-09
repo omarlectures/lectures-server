@@ -409,6 +409,15 @@ function saveRooms() { writeJson(path.join(DATA, 'rooms.json'), rooms); }
 function saveSessions() { writeJson(path.join(DATA, 'sessions.json'), sessions); }
 function saveReads() { writeJson(path.join(DATA, 'reads.json'), reads); }
 function saveReceipts() { writeJson(path.join(DATA, 'receipts.json'), receipts); }
+// 4.106: بيقبل id ملف أو /files/<id> أو لينك كامل ويرجّع الـid لو الملف معروف
+function fileIdFromAny(v) {
+  const s = String(v == null ? '' : v).trim();
+  if (!s) return null;
+  if (fileMeta[s]) return s;
+  const m = /\/files\/([A-Za-z0-9_-]{6,})/.exec(s);
+  if (m && fileMeta[m[1]]) return m[1];
+  return null;
+}
 function saveFiles() { writeJson(path.join(DATA, 'files.json'), fileMeta); }
 function saveStatuses() { writeJson(path.join(DATA, 'statuses.json'), statuses); }
 function saveViews() { writeJson(path.join(DATA, 'views.json'), views); }
@@ -2912,7 +2921,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: turnAdded });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '4.105', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '4.106', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -4138,17 +4147,21 @@ const server = http.createServer(async (req, res) => {
       else if (typeof body.avatar === 'string') {
         if (!body.avatar) me.avatar = null;
         else {
-          if (!fileMeta[body.avatar]) return fail(res, 400, 'file_not_found');
-          me.avatar = body.avatar;
+          const aid = fileIdFromAny(body.avatar);
+          if (!aid) return fail(res, 400, 'file_not_found');
+          me.avatar = aid;
         }
       }
-      const coverVal = (body.cover !== undefined) ? body.cover : body.coverUrl;
+      const coverVal = (body.cover !== undefined) ? body.cover : (body.coverUrl !== undefined ? body.coverUrl : body.coverFileId);
       if (coverVal === null) me.cover = null;
       else if (typeof coverVal === 'string') {
-        if (!coverVal) me.cover = null;
-        else {
-          if (!fileMeta[coverVal] && !/^https?:\/\//.test(coverVal)) return fail(res, 400, 'file_not_found');
-          me.cover = coverVal.slice(0, 300);
+        const coverRaw = coverVal.trim();
+        // 4.106: سلسلة فاضية = مفيش تغيير (مش مسح) — المسح بـnull
+        if (coverRaw) {
+          const cid = fileIdFromAny(coverRaw);
+          if (cid) me.cover = cid;
+          else if (/^https?:\/\//.test(coverRaw)) me.cover = coverRaw.slice(0, 300);
+          else return fail(res, 400, 'file_not_found');
         }
       }
       if (body.links !== undefined) me.links = cleanLinks(body.links);
