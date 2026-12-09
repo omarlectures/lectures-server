@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.112';
+const SERVER_VER = '4.113';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -984,13 +984,15 @@ const REL_STATUSES = [
 function relStatusFromInput(v) {
   const s = String(v == null ? '' : v).trim();
   if (!s) return null;
-  const byCode = REL_STATUSES.find((x) => x.code === s);
-  if (byCode) return { code: byCode.code, ar: byCode.ar };
   const byAr = REL_STATUSES.find((x) => x.ar === s);
   if (byAr) return { code: byAr.code, ar: byAr.ar };
+  const low = s.toLowerCase();
+  const byCode = REL_STATUSES.find((x) => x.code === low);
+  if (byCode) return { code: byCode.code, ar: byCode.ar };
+  // anything ASCII is treated as a code and must be one of the 11
+  if (/^[A-Za-z_]+$/.test(s)) return 'invalid';
   // legacy free Arabic text from an older client: accepted as-is, no code
-  if (!/^[a-z_]+$/.test(s)) return { code: null, ar: s.slice(0, 40) };
-  return 'invalid';
+  return { code: null, ar: s.slice(0, 40) };
 }
 const EDU_TYPES = ['institute', 'school', 'university'];
 const EDU_AR = { 'معهد': 'institute', 'مدرسة': 'school', 'جامعة': 'university' };
