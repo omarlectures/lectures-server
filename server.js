@@ -26,6 +26,10 @@ const SB_KEY = process.env.SUPABASE_SECRET || '';
 const SB_BUCKET = process.env.SUPABASE_BUCKET || 'topy';
 const SB_ON = !!(SB_URL && SB_KEY);
 const PUBLIC_BASE = (process.env.PUBLIC_BASE || 'https://lectures-server.onrender.com').replace(/\/$/, '');
+
+// صاحب التطبيق (لوحة الأدمن داخل التطبيق): معرّف واحد أو أكثر من متغير البيئة ADMIN_UID مفصولة بفاصلة
+const ADMIN_UIDS = String(process.env.ADMIN_UID || '').split(',').map((s) => s.trim()).filter(Boolean);
+function isAppOwner(u) { return !!u && ADMIN_UIDS.indexOf(String(u.id)) >= 0; }
 const cache = new Map();
 const pending = new Map();
 let saveTimer = null;
@@ -829,6 +833,7 @@ function postPayload(post, me) {
     likes: Object.keys(reactionMap(post)).length,
     likedByMe: !!myReactionOf(post, me),
     comments: (post.comments || []).length,
+    shares: Number(post.shares) || 0,
     audience: postAudience(post),
     pageId: post.pageId || null,
     page: post.pageId ? (function () {
@@ -1127,6 +1132,158 @@ function publicSettings() {
 }
 
 // ===== لوحة التحكم (Admin panel) =====
+// ===== أدمن التطبيق: إحصاءات + بلاغات + حذف =====
+function appStorageBytes() {
+  let n = 0;
+  for (const k of Object.keys(fileMeta)) {
+    const fm = fileMeta[k];
+    if (fm && isFinite(Number(fm.size))) n += Number(fm.size);
+  }
+  return n;
+}
+function adminStatsPayload() {
+  let comments = 0;
+  for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
+  const bytes = appStorageBytes();
+  return {
+    ver: '3.13',
+    users: users.length,
+    posts: posts.length,
+    statuses: statuses.length,
+    rooms: rooms.length,
+    pages: pages.length,
+    comments: comments,
+    reportsOpen: reports.filter((r) => r && (r.status || 'open') === 'open').length,
+    reportsTotal: reports.length,
+    storageUsedBytes: bytes,
+    storageUsedMb: Math.round((bytes / (1024 * 1024)) * 10) / 10,
+    storage: SB_ON ? 'supabase' : 'local'
+  };
+}
+function adminUserBrief(uid) {
+  if (!uid) return null;
+  const u = userById(String(uid));
+  if (!u) return { uid: String(uid), name: '', username: '', avatar: null, missing: true };
+  return {
+    uid: u.id,
+    name: u.displayName || u.username || '',
+    username: u.username || '',
+    avatar: u.avatar ? (fileMeta[u.avatar] ? '/files/' + u.avatar : String(u.avatar)) : null
+  };
+}
+function adminReportPayload(r) {
+  const post = r && r.postId ? posts.find((x) => x && x.id === r.postId) : null;
+  const targetUser = (r && r.type === 'user') ? userById(String(r.targetId)) : null;
+  const postAuthor = post ? userById(post.uid) : null;
+  return {
+    id: r.id,
+    type: r.type,
+    status: r.status || 'open',
+    at: r.at,
+    reason: r.reason || '',
+    note: r.note || '',
+    targetId: r.targetId,
+    resolvedAt: r.resolvedAt || null,
+    reporter: adminUserBrief(r.by),
+    target: {
+      type: r.type,
+      id: String(r.targetId),
+      user: targetUser ? adminUserBrief(targetUser.id) : null,
+      exists: (r.type === 'user') ? !!targetUser : true
+    },
+    post: post ? {
+      id: post.id,
+      text: String(post.text || '').slice(0, 500),
+      imageUrl: (Array.isArray(post.images) && post.images.length && fileMeta[post.images[0]]) ? ('/files/' + post.images[0]) : null,
+      images: (Array.isArray(post.images) ? post.images : []).filter((fid) => !!fileMeta[fid]).map((fid) => '/files/' + fid),
+      authorUid: post.uid,
+      authorName: postAuthor ? (postAuthor.displayName || postAuthor.username || '') : '',
+      url: postUrl(post),
+      at: post.createdAt || null
+    } : null
+  };
+}
+async function adminPurgeUser(target) {
+  const uid = target.id;
+  const out = { posts: 0, statuses: 0, pages: 0, files: 0, messages: 0 };
+  for (const room of rooms) {
+    let list = [];
+    try { list = messagesOf(room.id, 0, 1e9) || []; } catch (e) { list = []; }
+    let touched = false;
+    const next = list.map((m) => {
+      if (!m || m.uid !== uid) return m;
+      touched = true;
+      out.messages++;
+      return { id: m.id, uid: 'deleted', ts: m.ts, type: 'text', text: '[الحساب اتحذف]', deletedAccount: true };
+    });
+    if (touched) { try { rewriteMessages(room.id, next); } catch (e) { } }
+    if (Array.isArray(room.members) && room.members.indexOf(uid) >= 0) room.members = room.members.filter((x) => x !== uid);
+  }
+  saveRooms();
+  const myStatuses = statuses.filter((x) => x && x.uid === uid);
+  for (const st of myStatuses) { const k = viewKey('status', st.id); if (views[k]) delete views[k]; }
+  if (myStatuses.length) { statuses = statuses.filter((x) => !x || x.uid !== uid); saveStatuses(); saveViews(); out.statuses = myStatuses.length; }
+  const myPosts = posts.filter((x) => x && x.uid === uid);
+  for (const po of myPosts) { const k = viewKey('post', po.id); if (views[k]) delete views[k]; }
+  if (myPosts.length) { posts = posts.filter((x) => !x || x.uid !== uid); savePosts(); saveViews(); out.posts = myPosts.length; }
+  const myPages = pages.filter((x) => x && x.ownerUid === uid);
+  if (myPages.length) {
+    const pageIds = myPages.map((x) => x.id);
+    pages = pages.filter((x) => !x || pageIds.indexOf(x.id) < 0);
+    posts = posts.filter((x) => !x || !x.pageId || pageIds.indexOf(x.pageId) < 0);
+    savePages(); savePosts(); out.pages = myPages.length;
+  }
+  let pageTouched = false;
+  for (const page of pages) {
+    if (Array.isArray(page.followers) && page.followers.indexOf(uid) >= 0) { page.followers = page.followers.filter((u) => u !== uid); pageTouched = true; }
+  }
+  if (pageTouched) savePages();
+  if (savedPosts[uid]) { delete savedPosts[uid]; saveSaved(); }
+  if (postNotifs[uid]) { delete postNotifs[uid]; savePostNotifs(); }
+  if (notifs[uid]) { delete notifs[uid]; saveNotifs(); }
+  if (pushTokens[uid]) { delete pushTokens[uid]; savePushTokens(); }
+  const fids = Object.keys(fileMeta).filter((k) => fileMeta[k] && fileMeta[k].uploadedBy === uid);
+  if (target.avatar && fids.indexOf(target.avatar) < 0) fids.push(target.avatar);
+  for (const fid of fids) {
+    const fm = fileMeta[fid] || {};
+    try {
+      if (fm.stored && SB_ON) {
+        await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + fm.stored, { method: 'DELETE', headers: sbHeaders({}) });
+      } else {
+        for (const f of fs.readdirSync(UPLOADS)) { if (f.indexOf(fid) === 0) { try { fs.unlinkSync(path.join(UPLOADS, f)); } catch (e) { } } }
+      }
+    } catch (e) { }
+    delete fileMeta[fid];
+  }
+  if (fids.length) saveFiles();
+  out.files = fids.length;
+  for (const t of Object.keys(sessions)) { if (sessions[t] === uid) delete sessions[t]; }
+  saveSessions();
+  users = users.filter((u) => u.id !== uid);
+  saveUsers();
+  return out;
+}
+// إشعار "مشاركة": مرة واحدة لكل (مشارك + منشور) في دقيقتين
+function notifyPostShare(post, actor, roomName) {
+  try {
+    if (!post || !actor || post.uid === actor.id) return;
+    const list = notifListOf(post.uid);
+    const now = Date.now();
+    const dup = list.some((n) => n && n.type === 'share' && n.actorUid === actor.id && n.postId === post.id && (now - new Date(n.at).getTime()) < 120000);
+    if (dup) return;
+    const where = roomName ? (' في ' + roomName) : '';
+    const text = ('شارك منشورك' + where).slice(0, 140);
+    addNotif(post.uid, { type: 'share', actorUid: actor.id, postId: post.id, pageId: post.pageId || null, text: text });
+    const actorName = actor.displayName || actor.username || 'TOPY One';
+    fcmSendToUser(post.uid, {
+      type: 'post_share',
+      postId: String(post.id),
+      title: String(actorName + ' • مشاركة').slice(0, 120),
+      body: String(text).slice(0, 180)
+    }).catch(() => { });
+  } catch (e) { }
+}
+
 const ADMIN_TTL = 12 * 60 * 60 * 1000;
 
 function saveAdminSessions() { writeJson(path.join(DATA, 'adminsess.json'), adminSessions); }
@@ -1833,7 +1990,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.12', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.13', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -1850,6 +2007,47 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/settings' && req.method === 'GET') {
       return send(res, 200, { settings: publicSettings() });
     }
+    // ===== أدمن التطبيق (صاحب الحساب فقط عبر ADMIN_UID) =====
+    if (p === '/api/admin/stats' || p === '/api/admin/reports' || /^\/api\/admin\/reports\/[^/]+\/resolve$/.test(p) || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
+      const meAdmin = authUser(req, url);
+      if (!meAdmin) return fail(res, 401, 'unauthorized');
+      if (!isAppOwner(meAdmin)) return fail(res, 403, 'forbidden');
+      if (p === '/api/admin/stats' && req.method === 'GET') {
+        return send(res, 200, { ok: true, stats: adminStatsPayload() });
+      }
+      if (p === '/api/admin/reports' && req.method === 'GET') {
+        const want = String(url.searchParams.get('status') || 'open').toLowerCase();
+        const rows = reports.filter((r) => !!r && (want === 'all' ? true : String(r.status || 'open') === want));
+        rows.sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
+        const list = rows.slice(0, 200).map(adminReportPayload);
+        return send(res, 200, { ok: true, status: want, count: list.length, total: rows.length, reports: list });
+      }
+      const mARes = /^\/api\/admin\/reports\/([^/]+)\/resolve$/.exec(p);
+      if (mARes && req.method === 'POST') {
+        const rec = reports.find((r) => r && r.id === mARes[1]);
+        if (!rec) return fail(res, 404, 'report_not_found');
+        rec.status = 'resolved';
+        rec.resolvedAt = new Date().toISOString();
+        rec.resolvedBy = meAdmin.id;
+        saveReports();
+        return send(res, 200, { ok: true, report: adminReportPayload(rec) });
+      }
+      const mAPost = /^\/api\/admin\/posts\/([^/]+)$/.exec(p);
+      if (mAPost && req.method === 'DELETE') {
+        if (!deletePostById(mAPost[1])) return fail(res, 404, 'post_not_found');
+        return send(res, 200, { ok: true, deleted: { post: mAPost[1] } });
+      }
+      const mAUser = /^\/api\/admin\/users\/([^/]+)$/.exec(p);
+      if (mAUser && req.method === 'DELETE') {
+        const target = userById(mAUser[1]);
+        if (!target) return fail(res, 404, 'user_not_found');
+        if (isAppOwner(target)) return fail(res, 400, 'cannot_delete_owner');
+        const deleted = await adminPurgeUser(target);
+        return send(res, 200, { ok: true, deleted: deleted });
+      }
+      return fail(res, 404, 'not_found');
+    }
+
     // ===== لوحة التحكم =====
     if ((p === '/admin' || p === '/admin/') && req.method === 'GET') {
       return send(res, 200, adminPage(), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -2531,7 +2729,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, deletedId: String(c.id), comments: out.comments, count: out.count });
     }
 
-    const mPostOne = /^\/api\/posts\/([^/]+)(\/(view|viewers|delete|like|comments|react|reactions|report|notify|save))?$/.exec(p);
+    const mPostOne = /^\/api\/posts\/([^/]+)(\/(view|viewers|delete|like|comments|react|reactions|report|notify|save|share))?$/.exec(p);
     if (mPostOne) {
       const post = posts.find((x) => x.id === mPostOne[1]);
       if (!post) return fail(res, 404, 'post_not_found');
@@ -2625,6 +2823,17 @@ const server = http.createServer(async (req, res) => {
         savedPosts[me.id] = list.slice(0, 500);
         saveSaved();
         return send(res, 200, { ok: true, saved: want, count: savedPosts[me.id].length });
+      }
+      if (act === 'share' && req.method === 'POST') {
+        if (!postVisibleTo(post, me)) return fail(res, 404, 'post_not_found');
+        let sBody = null;
+        try { sBody = await readJsonBody(req); } catch (e) { sBody = null; }
+        const sRoomId = sBody && sBody.roomId ? String(sBody.roomId) : '';
+        const sRoom = sRoomId ? roomById(sRoomId) : null;
+        post.shares = (Number(post.shares) || 0) + 1;
+        savePosts();
+        notifyPostShare(post, me, sRoom ? (sRoom.name || 'محادثة') : '');
+        return send(res, 200, { ok: true, shares: post.shares });
       }
       if (act === 'comments' && req.method === 'GET') {
         return send(res, 200, commentsPayloadOf(post, me));
@@ -3250,6 +3459,10 @@ const server = http.createServer(async (req, res) => {
         if (body.forwarded) msg.forwarded = true;
         appendMessage(room.id, msg);
         notifyPush(room, msg);
+        if (postRef) {
+          const sharedPost = posts.find((x) => x.id === postRef);
+          if (sharedPost) notifyPostShare(sharedPost, me, room.name || (room.kind === 'dm' ? 'محادثة' : ''));
+        }
         return send(res, 200, { message: messagePayload(msg, me) });
       }
     }
