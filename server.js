@@ -2853,7 +2853,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: !!turnUrl });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '4.92', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '4.93', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -4644,9 +4644,8 @@ const server = http.createServer(async (req, res) => {
       const before = rooms.length;
       const keep = rooms.filter((r) => {
         if (r.kind !== 'dm') return true;
-        const msgs = messagesOf(r.id, 0, 1);
         const alive = (r.members || []).some((uid) => userById(uid));
-        return msgs.length > 0 || alive;
+        return alive;
       });
       rooms = keep;
       saveRooms();
