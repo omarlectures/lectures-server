@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.121';
+const SERVER_VER = '4.122';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -2754,6 +2754,13 @@ function cleanupTestData() {
       rep.messages += backup.messages[room.id].length;
       if (deleteRoomById(room.id)) { rep.rooms += 1; rep.roomIds.push(room.id); }
     }
+
+    // 4.122: توكنات دفع لأصحاب مش موجودين — بتتشال مع أي cleanup
+    let pvTouched = false;
+    for (const uid of Object.keys(pushTokens)) {
+      if (!userById(uid)) { delete pushTokens[uid]; pvTouched = true; }
+    }
+    if (pvTouched) savePushTokens();
 
     const delUserIds = [];
     for (const u of users.slice()) {
