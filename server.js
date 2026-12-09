@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.119';
+const SERVER_VER = '4.120';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -350,10 +350,18 @@ async function fcmSendToUser(uid, data) {
   const dead = [];
   for (const item of list) {
     try {
+      // 4.120: كلاينت v2 بيستلم ids بس وبينزّل النص بنفسه — مفيش نص بيتبعت لجوجل
+      let payload = data;
+      if ((Number(item.pushVersion) || 1) >= 2) {
+        payload = {};
+        for (const k of Object.keys(data)) { if (k !== 'title' && k !== 'body') payload[k] = data[k]; }
+        payload.preview = 'fetch';
+        if (!payload.type) payload.type = 'msg';
+      }
       const r = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: { token: item.token, data: data, android: { priority: 'high' } } })
+        body: JSON.stringify({ message: { token: item.token, data: payload, android: { priority: 'high' } } })
       });
       if (r.status === 404 || r.status === 400) dead.push(item.token);
     } catch (e) { }
@@ -3182,7 +3190,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: turnAdded });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: SERVER_VER, maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, filesAuth: FILES_AUTH_MODE, filesAnon: filesAnonCount, filesAnonLast: filesAnonLast, ownerConfigured: ADMIN_UIDS.length > 0, adminConfigured: adminIsSet(), setupGuard: (String(process.env.ADMIN_SETUP_KEY || '').trim() ? 'key_or_owner' : 'owner_only'), storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: SERVER_VER, maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, filesAuth: FILES_AUTH_MODE, filesAnon: filesAnonCount, filesAnonLast: filesAnonLast, ownerConfigured: ADMIN_UIDS.length > 0, adminConfigured: adminIsSet(), pushV2: Object.keys(pushTokens).reduce(function (n, k) { return n + (pushTokens[k] || []).filter(function (x) { return (Number(x.pushVersion) || 1) >= 2; }).length; }, 0), setupGuard: (String(process.env.ADMIN_SETUP_KEY || '').trim() ? 'key_or_owner' : 'owner_only'), storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -3587,6 +3595,35 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
+    // 4.120: الكلاينت بيسأل هنا بدل ما النص يعدي على FCM. الرد دايماً فيه body، مفيش إشعار فاضي.
+    if (p === '/api/push/preview' && req.method === 'GET') {
+      const FB = { title: 'TOPY One', body: 'رسالة جديدة', fallback: true };
+      try {
+        const kind = String(url.searchParams.get('kind') || 'msg');
+        if (kind === 'comment') {
+          const post = posts.find((x) => x.id === String(url.searchParams.get('postId') || ''));
+          if (!post || !postVisibleTo(post, me)) return send(res, 200, FB);
+          const cs = Array.isArray(post.comments) ? post.comments : [];
+          const last = cs.length ? cs[cs.length - 1] : null;
+          const txt = last ? String(last.text || '').slice(0, 140) : '';
+          if (!txt) return send(res, 200, FB);
+          const actor = last.uid ? userById(last.uid) : null;
+          const an = (actor && (actor.displayName || actor.username)) || 'TOPY One';
+          return send(res, 200, { title: String(an + ' • منشور').slice(0, 120), body: String('علق: ' + txt).slice(0, 180) });
+        }
+        const room = roomById(String(url.searchParams.get('roomId') || ''));
+        if (!room || !isMember(room, me)) return send(res, 200, FB);
+        let list = [];
+        try { list = messagesOf(room.id, 0, 1e9) || []; } catch (e) { list = []; }
+        const last = list.length ? list[list.length - 1] : null;
+        if (!last || last.deletedAccount) return send(res, 200, FB);
+        const sender = userById(last.uid);
+        const senderName = (sender && (sender.displayName || sender.username)) || 'TOPY One';
+        const title = room.kind === 'dm' ? senderName : ((room.name || '') + (senderName ? ' • ' + senderName : ''));
+        const bodyTxt = String(pushPreview(last) || '').slice(0, 180) || 'رسالة جديدة';
+        return send(res, 200, { title: String(title || senderName).slice(0, 120), body: bodyTxt });
+      } catch (e) { return send(res, 200, FB); }
+    }
     if (p === '/api/push/register' && req.method === 'POST') {
       const me = authUser(req, url);
       if (!me) return fail(res, 401, 'unauthorized');
@@ -3595,13 +3632,15 @@ const server = http.createServer(async (req, res) => {
       const token = String(body.token || '').trim();
       if (token.length < 20 || token.length > 4096) return fail(res, 400, 'token_invalid');
       const platform = String(body.platform || 'android').slice(0, 20);
+      // 4.120: pushVersion 2 = الكلاينت بيجيب نص الإشعار بنفسه، السيرفر مش بيبعته
+      const pushVersion = Math.min(9, Math.max(1, Math.floor(Number(body.pushVersion) || 1)));
       for (const uid of Object.keys(pushTokens)) {
         if (uid !== me.id) pushTokens[uid] = (pushTokens[uid] || []).filter((x) => x.token !== token);
       }
       const list = pushTokens[me.id] || (pushTokens[me.id] = []);
       const found = list.find((x) => x.token === token);
-      if (found) { found.ts = new Date().toISOString(); found.platform = platform; }
-      else list.push({ token: token, platform: platform, ts: new Date().toISOString() });
+      if (found) { found.ts = new Date().toISOString(); found.platform = platform; found.pushVersion = pushVersion; }
+      else list.push({ token: token, platform: platform, pushVersion: pushVersion, ts: new Date().toISOString() });
       if (list.length > 20) pushTokens[me.id] = list.slice(-20);
       savePushTokens();
       return send(res, 200, { ok: true, count: pushTokens[me.id].length });
