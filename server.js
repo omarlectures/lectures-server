@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.125';
+const SERVER_VER = '4.126';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -335,7 +335,8 @@ function mediaPayload(ids) {
     const fm = fileMeta[fid];
     if (!fm) continue;
     const m = String(fm.mime || '');
-    out.push({ id: fid, kind: m.indexOf('video/') === 0 ? 'video' : 'image', mime: m, size: Number(fm.size) || 0, url: fileUrl(fid), width: Number(fm.width) || 0, height: Number(fm.height) || 0, durationMs: Number(fm.durationMs) || 0 });
+    const _kind = m.indexOf('video/') === 0 ? 'video' : 'image';
+    out.push({ id: fid, type: _kind, kind: _kind, mime: m, size: Number(fm.size) || 0, url: fileUrl(fid), width: Number(fm.width) || 0, height: Number(fm.height) || 0, durationMs: Number(fm.durationMs) || 0 });
   }
   return out;
 }
@@ -1430,6 +1431,35 @@ function deletePostById(id) {
   return true;
 }
 
+// 4.126: تفاعلات الرسائل — {emoji, count, mine} لكل رسالة
+function reactionsOf(m, me) {
+  const map = (m && m.reactions && typeof m.reactions === 'object' && !Array.isArray(m.reactions)) ? m.reactions : {};
+  const counts = {};
+  for (const uid of Object.keys(map)) {
+    const e = String(map[uid] || '');
+    if (!e) continue;
+    counts[e] = (counts[e] || 0) + 1;
+  }
+  return Object.keys(counts).map(function (e) { return { emoji: e, count: counts[e], mine: !!(me && map[me.id] === e) }; });
+}
+// 4.126: قائمة المثبّتات في الغرفة (نفس شكل pinned في room payload + pinnedAt)
+function roomPinnedOf(room) {
+  const pins = Array.isArray(room && room.pins) ? room.pins : [];
+  const at = (room && room.pinAt && typeof room.pinAt === 'object') ? room.pinAt : {};
+  return pins.map(function (mid) {
+    const m = (roomIndex[room.id] || []).find(function (x) { return x.id === mid; });
+    if (!m) return null;
+    return {
+      id: m.id,
+      type: m.type,
+      text: String(m.text || '').slice(0, 140),
+      fileName: m.file ? m.file.name : null,
+      senderName: (userById(m.uid) || {}).displayName || '',
+      createdAt: m.createdAt,
+      pinnedAt: at[String(mid)] || null
+    };
+  }).filter(Boolean);
+}
 function messagePayload(m, me) {
   const u = userById(m.uid);
   const extra = {};
@@ -1465,7 +1495,8 @@ function messagePayload(m, me) {
     senderAvatar: u ? (photoVisibleTo(u, me) ? (u.avatar || null) : null) : null,
     mine: m.uid === me.id,
     deleted: !!m.deleted,
-    edited: !!m.editedAt
+    edited: !!m.editedAt,
+    reactions: reactionsOf(m, me)
   });
 }
 function rewriteMessages(roomId, list) {
@@ -1677,18 +1708,7 @@ function roomPayload(room, me) {
     requested: (room.requests || []).some((r) => r.uid === me.id),
     requestCount: isRoomAdmin(room, me) ? (room.requests || []).length : 0,
     pins: (room.pins || []).length,
-    pinned: (room.pins || []).slice(-5).map((mid) => {
-      const m = (roomIndex[room.id] || []).find((x) => x.id === mid);
-      if (!m) return null;
-      return {
-        id: m.id,
-        type: m.type,
-        text: String(m.text || '').slice(0, 140),
-        fileName: m.file ? m.file.name : null,
-        senderName: (userById(m.uid) || {}).displayName || '',
-        createdAt: m.createdAt
-      };
-    }).filter(Boolean),
+    pinned: roomPinnedOf(room),
     createdBy: room.createdBy,
     createdAt: room.createdAt,
     lastId: idx.length ? idx[idx.length - 1].id : 0,
@@ -3625,7 +3645,7 @@ const server = http.createServer(async (req, res) => {
       let lim = null;
       if (p === '/api/upload') lim = ['uploadU', 25, 60000];
       else if (/^\/api\/reports$/.test(p)) lim = ['reportU', 10, 60000];
-      else if (/\/comments$/.test(p) || /\/messages$/.test(p) || /^\/api\/posts$/.test(p) || /^\/api\/statuses$/.test(p)) lim = ['writeU', 60, 60000];
+      else if (/\/comments$/.test(p) || /\/messages$/.test(p) || /^\/api\/posts$/.test(p) || /^\/api\/statuses$/.test(p) || /\/react$/.test(p) || /\/(pin|unpin)$/.test(p)) lim = ['writeU', 60, 60000];
       if (lim && !rateLimit(lim[0] + ':u:' + me.id, lim[1], lim[2])) {
         return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
       }
@@ -4394,7 +4414,7 @@ const server = http.createServer(async (req, res) => {
         // 4.107: مرفقات التعليق — لحد 4 مرفقات، صور أو فيديو
         const commentMedia = [];
         // 4.108: more than 4 attachments = clear error, not a silent trim
-        const rawIds = Array.isArray(body.fileIds) ? body.fileIds : [];
+        const rawIds = Array.isArray(body.fileIds) ? body.fileIds : (Array.isArray(body.mediaIds) ? body.mediaIds : []);
         if (rawIds.length > 4) return fail(res, 400, 'media_too_many');
         const rawCommentIds = rawIds.slice(0, 4);
         for (const rawFid of rawCommentIds) {
@@ -5260,6 +5280,55 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
+    const mReact = /^\/api\/rooms\/([^/]+)\/messages\/(\d+)\/react$/.exec(p);
+    if (mReact && req.method === 'POST') {
+      const room = roomById(mReact[1]);
+      if (!room) return fail(res, 404, 'room_not_found');
+      if (!canAccessRoom(room, me)) return fail(res, 403, 'not_member');
+      const mid = parseInt(mReact[2], 10);
+      const list = messagesOf(room.id, 0, 100000);
+      const msg = list.find((m) => m.id === mid);
+      if (!msg) return fail(res, 404, 'message_not_found');
+      if (msg.deleted) return fail(res, 400, 'deleted');
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const emoji = String(body.emoji == null ? '' : body.emoji).replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 32);
+      if (!msg.reactions || typeof msg.reactions !== 'object' || Array.isArray(msg.reactions)) msg.reactions = {};
+      if (!emoji) delete msg.reactions[me.id];
+      else msg.reactions[me.id] = emoji;
+      if (!Object.keys(msg.reactions).length) delete msg.reactions;
+      rewriteMessages(room.id, list);
+      const reacts = reactionsOf(msg, me);
+      emitRoomEvent(room, { t: 'message_react', roomId: room.id, messageId: mid, reactions: reacts });
+      return send(res, 200, { ok: true, messageId: mid, reactions: reacts });
+    }
+
+    const mPinOne = /^\/api\/rooms\/([^/]+)\/messages\/(\d+)\/(pin|unpin)$/.exec(p);
+    if (mPinOne && req.method === 'POST') {
+      const room = roomById(mPinOne[1]);
+      if (!room) return fail(res, 404, 'room_not_found');
+      if (!canAccessRoom(room, me)) return fail(res, 403, 'not_member');
+      const mid = parseInt(mPinOne[2], 10);
+      const exists = (roomIndex[room.id] || []).some((m) => m.id === mid);
+      if (!exists) return fail(res, 404, 'message_not_found');
+      if (!Array.isArray(room.pins)) room.pins = [];
+      if (!room.pinAt || typeof room.pinAt !== 'object') room.pinAt = {};
+      if (mPinOne[3] === 'pin') {
+        if (room.pins.indexOf(mid) < 0) {
+          if (room.pins.length >= 3) return fail(res, 400, 'pinned_limit');
+          room.pins.push(mid);
+          room.pinAt[String(mid)] = new Date().toISOString();
+        }
+      } else {
+        room.pins = room.pins.filter((x) => x !== mid);
+        delete room.pinAt[String(mid)];
+      }
+      saveRooms();
+      const pinned = roomPinnedOf(room);
+      emitRoomEvent(room, { t: 'message_pin', roomId: room.id, pinned: pinned });
+      return send(res, 200, { ok: true, pinned: pinned });
+    }
+
     const mStar = /^\/api\/rooms\/([^/]+)\/messages\/(\d+)\/star$/.exec(p);
     if (mStar && req.method === 'POST') {
       const room = roomById(mStar[1]);
@@ -5469,6 +5538,60 @@ const liveCalls = new Map();     // callId -> { from, to, state, at, startedAt }
 
 function callSocketsOf(uid) { return callSockets.get(String(uid)) || new Set(); }
 
+// 4.126: قناة أحداث الغرف (/ws/events) — تفاعلات، تثبيت، وحضور لاحقًا
+const eventSockets = new Map();
+function emitToUid(uid, payload) {
+  const key = String(uid);
+  const push = function (set) {
+    if (!set) return;
+    for (const ws of set) { try { if (ws.readyState === 1) ws.send(JSON.stringify(payload)); } catch (e) { } }
+  };
+  push(eventSockets.get(key));
+  push(typeof callSockets !== 'undefined' ? callSockets.get(key) : null);
+}
+function roomMemberIds(room) {
+  const ids = new Set((room.members || []).map(String));
+  if (room.creator) ids.add(String(room.creator));
+  if (room.createdBy) ids.add(String(room.createdBy));
+  return Array.from(ids);
+}
+function emitRoomEvent(room, payload) {
+  const ids = roomMemberIds(room);
+  for (const uid of ids) emitToUid(uid, payload);
+}
+function attachEventSignaling(server) {
+  if (!WebSocketServer) return;
+  const wss = new WebSocketServer({ noServer: true });
+  server.on('upgrade', (req, socket, head) => {
+    let url = null;
+    try { url = new URL(String(req.url || ''), 'http://localhost'); } catch (e) { return; }
+    if (!url || url.pathname !== '/ws/events') return;
+    const me = authUser(req, url);
+    if (!me) { try { socket.write('HTTP/1.1 401 Unauthorized\r\n\r\n'); socket.destroy(); } catch (e) { } return; }
+    wss.handleUpgrade(req, socket, head, (ws) => { ws.eventUid = String(me.id); wss.emit('connection', ws, req); });
+  });
+  wss.on('connection', (ws) => {
+    const uid = ws.eventUid;
+    if (!eventSockets.has(uid)) eventSockets.set(uid, new Set());
+    eventSockets.get(uid).add(ws);
+    ws.isAlive = true;
+    ws.on('pong', () => { ws.isAlive = true; });
+    try { ws.send(JSON.stringify({ t: 'ready', uid: uid })); } catch (e) { }
+    ws.on('close', () => {
+      const set = eventSockets.get(uid);
+      if (set) { set.delete(ws); if (!set.size) eventSockets.delete(uid); }
+    });
+    ws.on('error', () => { });
+  });
+  const ping = setInterval(() => {
+    for (const set of eventSockets.values()) {
+      for (const ws of set) { if (ws.isAlive === false) { try { ws.terminate(); } catch (e) { } continue; } ws.isAlive = false; try { ws.ping(); } catch (e) { } }
+    }
+  }, 30000);
+  if (ping.unref) ping.unref();
+  console.log('  قناة الأحداث شغالة على /ws/events');
+}
+
 function callSend(uid, payload) {
   let n = 0;
   for (const ws of callSocketsOf(uid)) {
@@ -5483,7 +5606,8 @@ function attachCallSignaling(server) {
   server.on('upgrade', (req, socket, head) => {
     let url = null;
     try { url = new URL(String(req.url || ''), 'http://localhost'); } catch (e) { url = null; }
-    if (!url || url.pathname !== '/ws/call') { try { socket.destroy(); } catch (e) { } return; }
+    if (!url || (url.pathname !== '/ws/call' && url.pathname !== '/ws/events')) { try { socket.destroy(); } catch (e) { } return; }
+    if (url.pathname === '/ws/events') return;
     const me = authUser(req, url);
     if (!me) { try { socket.write('HTTP/1.1 401 Unauthorized\r\n\r\n'); socket.destroy(); } catch (e) { } return; }
     wss.handleUpgrade(req, socket, head, (ws) => { ws.callUid = String(me.id); wss.emit('connection', ws, req); });
@@ -5613,6 +5737,7 @@ async function boot() {
   loadState();
   try { cleanupTestData(); } catch (e) { console.error('cleanup error:', e && e.message); }
   attachCallSignaling(server);
+  try { attachEventSignaling(server); } catch (e) { console.error('events socket error:', e && e.message); }
   server.listen(PORT, '0.0.0.0', () => {
     console.log('');
     console.log('  سيرفر TOPY One شغال');
