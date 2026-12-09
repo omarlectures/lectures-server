@@ -621,15 +621,29 @@ function addView(type, id, uid) {
 /** قائمة اللي شافوا (الأسماء بس، من غير أي بيانات تانية) */
 function viewersOf(type, id) {
   const list = views[viewKey(type, id)] || [];
-  return list.map((v) => {
+  let owner = null;
+  if (type === 'status') { const st = statuses.find((x) => x.id === id); owner = st ? userById(st.uid) : null; }
+  else if (type === 'post') { const po = posts.find((x) => x.id === id); owner = po ? userById(po.uid) : null; }
+  const out = [];
+  for (const v of list) {
     const u = userById(v.uid);
-    return {
-      id: v.uid,
-      name: u ? u.displayName : '؟',
-      avatar: u ? (u.avatar || null) : null,
-      at: v.at
-    };
-  });
+    if (!u) continue;
+    const showPhoto = owner ? photoVisibleTo(u, owner) : true;
+    out.push({
+      id: u.id,
+      uid: u.id,
+      username: u.username || null,
+      displayName: u.displayName || null,
+      name: u.displayName || null,
+      avatar: showPhoto ? (u.avatar || null) : null,
+      avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? '/files/' + u.avatar : String(u.avatar)) : null,
+      color: u.color || null,
+      viewedAt: v.at || null,
+      at: v.at || null
+    });
+  }
+  out.sort((a, b) => String(b.viewedAt || '').localeCompare(String(a.viewedAt || '')));
+  return out;
 }
 
 function statusViewersList(status) {
@@ -1124,10 +1138,24 @@ function roomPayload(room, me) {
   const last = roomLast[room.id] || null;
   let title = room.name;
   let subtitle = room.description || '';
+  let peer = null;
   if (room.kind === 'dm') {
     const other = (room.members || []).map(userById).find((u) => u && u.id !== me.id);
     title = other ? other.displayName : 'محادثة';
     subtitle = other ? '@' + other.username : '';
+    if (other) {
+      const showPeerPhoto = photoVisibleTo(other, me);
+      peer = {
+        id: other.id,
+        uid: other.id,
+        username: other.username || null,
+        displayName: other.displayName || null,
+        name: other.displayName || null,
+        avatar: showPeerPhoto ? (other.avatar || null) : null,
+        avatarUrl: (showPeerPhoto && other.avatar) ? (fileMeta[other.avatar] ? '/files/' + other.avatar : String(other.avatar)) : null,
+        color: other.color || null
+      };
+    }
   }
   const myPrefs = (room.prefs && room.prefs[me.id]) || {};
   const mutedForever = myPrefs.mutedForever === true;
@@ -1145,6 +1173,7 @@ function roomPayload(room, me) {
     title,
     description: room.description || '',
     subtitle,
+    peer: peer,
     emoji: room.emoji || (room.kind === 'dm' ? '💬' : '📚'),
     cover: room.cover || null,
     code: room.kind === 'dm' ? null : (room.code || null),
@@ -1220,7 +1249,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.22',
+    ver: '3.23',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2075,7 +2104,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.22', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.23', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
