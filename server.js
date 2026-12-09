@@ -129,10 +129,21 @@ let posts = [];
 let pages = [];
 let notifs = {};
 let reports = [];
-// ===== تقارير الكراش (3.27) =====
-// مفتاح ثابت لقراءة التقارير: من متغير البيئة CRASH_ADMIN_KEY وإلا القيمة الافتراضية دي
-const CRASH_KEY = String(process.env.CRASH_ADMIN_KEY || '350a392ff5b77298');
+// ===== crash reports (3.28) =====
+// diagnosis only: kind, message, stack, thread, screen, versionName, versionCode, ts.
+// no trail, no ids, no ip, no user agent, no device.
+// the admin key comes from env only; if it is not set the list endpoint answers 404.
+const CRASH_KEY = String(process.env.CRASH_ADMIN_KEY || '').trim();
 let crashes = [];
+const crashHits = new Map();
+function crashRateOk(ip) {
+  const now = Date.now();
+  const w = crashHits.get(ip);
+  if (crashHits.size > 5000) crashHits.clear();
+  if (!w || now - w.t > 60000) { crashHits.set(ip, { t: now, n: 1 }); return true; }
+  w.n += 1;
+  return w.n <= 20;
+}
 function saveCrashes() {
   try { writeJson(path.join(DATA, 'crashes.json'), crashes); } catch (e) { }
   if (SB_ON) { cache.set('crashes', crashes); scheduleSave('crashes', crashes); }
@@ -1300,7 +1311,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.27',
+    ver: '3.28',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2154,20 +2165,18 @@ const server = http.createServer(async (req, res) => {
     if (p === '/' && req.method === 'GET') {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
-    // ===== تقارير الكراش (3.27) =====
-    // التطبيق يبعت التقرير هنا من غير توكن، وآخر 50 تقرير بنحتفظ بيهم.
+    // ===== crash reports (3.28) =====
     if (p === '/api/crash' && req.method === 'POST') {
-      const body = await readJsonBody(req);
+      const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+      if (!crashRateOk(ip)) return fail(res, 429, 'rate_limited');
+      let buf = null;
+      try { buf = await readBody(req, 64 * 1024); } catch (e) { return fail(res, 413, 'too_large'); }
+      let body = {};
+      if (buf && buf.length) {
+        try { body = JSON.parse(buf.toString('utf8')); } catch (e) { return fail(res, 400, 'bad_json'); }
+      }
       if (!body || typeof body !== 'object' || Array.isArray(body)) return fail(res, 400, 'bad_body');
       const clip = (v, n) => String(v == null ? '' : v).slice(0, n);
-      let trail = [];
-      if (Array.isArray(body.trail)) {
-        trail = body.trail.slice(-40).map((x) => clip(typeof x === 'string' ? x : JSON.stringify(x), 400));
-      }
-      let extra = body.extra === undefined ? null : body.extra;
-      try {
-        if (extra != null && JSON.stringify(extra).length > 4000) extra = { truncated: clip(JSON.stringify(extra), 4000) };
-      } catch (e) { extra = null; }
       const vcode = Number(body.versionCode);
       const rec = {
         id: 'cr_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
@@ -2179,27 +2188,23 @@ const server = http.createServer(async (req, res) => {
         screen: clip(body.screen, 120),
         version: clip(body.version || body.versionName, 40),
         versionCode: Number.isFinite(vcode) ? vcode : null,
-        device: clip(body.device, 200),
-        ts: body.ts == null ? null : (typeof body.ts === 'number' ? body.ts : clip(body.ts, 60)),
-        trail: trail,
-        extra: extra,
-        ua: clip(req.headers['user-agent'], 200),
-        ip: clip(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim(), 60)
+        ts: body.ts == null ? null : (typeof body.ts === 'number' ? body.ts : clip(body.ts, 60))
       };
       crashes.push(rec);
       if (crashes.length > 50) crashes = crashes.slice(-50);
       saveCrashes();
-      console.log('كراش جديد: ' + rec.kind + ' ' + rec.version + ' / ' + rec.screen + ' / ' + rec.message.slice(0, 80));
+      console.log('crash: ' + rec.kind + ' ' + rec.version + ' / ' + rec.screen + ' / ' + rec.message.slice(0, 80));
       return send(res, 200, { ok: true, id: rec.id, count: crashes.length });
     }
     if (p === '/api/crash/list' && req.method === 'GET') {
-      const given = String(req.headers['x-admin'] || url.searchParams.get('key') || '');
-      if (!CRASH_KEY || given !== CRASH_KEY) return fail(res, 401, 'unauthorized');
+      if (!CRASH_KEY) return fail(res, 404, 'not_found');
+      const given = String(req.headers['x-admin'] || '');
+      if (given !== CRASH_KEY) return fail(res, 401, 'unauthorized');
       const list = crashes.slice().sort((a, b) => String((b && b.at) || '').localeCompare(String((a && a.at) || '')));
       return send(res, 200, { ok: true, count: list.length, crashes: list });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.27', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.28', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
