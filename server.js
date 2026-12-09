@@ -186,6 +186,10 @@ function waveToArray(w) {
   }
   return nums;
 }
+function waveToText(w) {
+  const a = waveToArray(w);
+  return a ? a.join(',') : null;
+}
 function sniffUploadMime(buf) {
   const b = buf;
   const at = (a, z) => b.slice(a, z).toString('latin1');
@@ -1144,7 +1148,7 @@ function messagePayload(m, me) {
   }
   extra.starred = (Array.isArray(me.starred) ? me.starred : []).some((x) => x.room === m.room && x.id === m.id);
   const _dur = Number((m.file && m.file.durationMs) || (m.audio && m.audio.durationMs) || m.durationMs) || 0;
-  const _wave = waveToArray(m.wave) || waveToArray(m.file && m.file.wave);
+  const _wave = waveToText(m.wave) || waveToText(m.file && m.file.wave);
   return Object.assign({}, m, extra, {
     durationMs: _dur,
     wave: _wave,
@@ -2853,7 +2857,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: !!turnUrl });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '4.93', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '4.94', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -4546,7 +4550,7 @@ const server = http.createServer(async (req, res) => {
           if (!meta) return fail(res, 400, 'file_not_found');
           file = {
             id: body.fileId, name: meta.name, mime: meta.mime, size: meta.size,
-            durationMs: meta.durationMs || 0, wave: waveToArray(meta.wave), width: meta.width || 0, height: meta.height || 0
+            durationMs: meta.durationMs || 0, wave: waveToText(meta.wave), width: meta.width || 0, height: meta.height || 0
           };
         }
         if (room.kind === 'dm') {
@@ -4565,7 +4569,7 @@ const server = http.createServer(async (req, res) => {
         if (Array.isArray(body.fileIds)) {
           for (const fid of body.fileIds.slice(0, 10)) {
             const fm = fileMeta[fid];
-            if (fm) files.push({ id: fid, name: fm.name, mime: fm.mime, size: fm.size, durationMs: fm.durationMs || 0, wave: waveToArray(fm.wave) });
+            if (fm) files.push({ id: fid, name: fm.name, mime: fm.mime, size: fm.size, durationMs: fm.durationMs || 0, wave: waveToText(fm.wave) });
           }
         }
         if (!file && files.length === 1) file = files[0];
@@ -4600,7 +4604,7 @@ const server = http.createServer(async (req, res) => {
           wave = body.wave.slice(0, 64).map((v) => Math.max(0, Math.min(100, Math.round(Number(v) || 0))));
         }
         if (!wave) {
-          const wsrc = (file && Array.isArray(file.wave)) ? file.wave : ((files.length === 1 && Array.isArray(files[0].wave)) ? files[0].wave : null);
+          const wsrc = waveToArray(file && file.wave) || waveToArray(files.length === 1 ? files[0].wave : null);
           if (wsrc && wsrc.length >= 4) wave = wsrc.slice(0, 64);
         }
         const msg = { id, room: room.id, uid: me.id, type, text, file, replyTo: body.replyTo || null, wave: wave, createdAt: new Date().toISOString() };
@@ -4802,7 +4806,7 @@ const server = http.createServer(async (req, res) => {
       const wave = parseWaveHeader(req.headers['x-wave']);
       fileMeta[id] = { id, name, mime: safeMime, size: buf.length, durationMs, wave: wave, stored, uploadedBy: me.id, createdAt: new Date().toISOString() };
       saveFiles();
-      return send(res, 200, { fileId: id, name, mime: safeMime, size: buf.length, durationMs, wave: waveToArray(wave) });
+      return send(res, 200, { fileId: id, name, mime: safeMime, size: buf.length, durationMs, wave: wave });
     }
 
     const mFile = /^\/files\/([^/]+)$/.exec(p);
