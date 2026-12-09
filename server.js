@@ -2431,6 +2431,19 @@ const server = http.createServer(async (req, res) => {
         const strs = Array.isArray(body.strings) ? body.strings.map((x) => String(x)) : [];
         return send(res, 200, { ok: true, ver: '3.33', results: strs.map((x) => ({ s: x, gib: isGibberishMsg(x), chars: Array.from(String(x).replace(/[\s\p{P}\p{S}]/gu, '')) })) });
       }
+      if (what === 'members') {
+        const fixed = [];
+        for (const r of rooms.slice()) {
+          const mem = Array.isArray(r.members) ? r.members.map((x) => String(x)) : [];
+          const keep = mem.filter((id) => !!userById(id));
+          const drop = mem.filter((id) => !userById(id));
+          if (!drop.length) continue;
+          fixed.push({ roomId: String(r.id), name: String(r.name || ''), removed: drop.length, remaining: keep.length, droppedIds: drop.slice(0, 20) });
+          bump('memberships', drop.length);
+          if (!dry) { r.members = keep; saveRooms(); }
+        }
+        return send(res, 200, { ok: true, dry, ver: '3.33', what, counts, rooms: fixed });
+      }
       if (what === 'users') {
         const names = Array.isArray(body.usernames) ? body.usernames.map((x) => String(x || '').replace(/^@/, '').trim().toLowerCase()).filter(Boolean) : [];
         if (!names.length) return fail(res, 400, 'no_usernames');
