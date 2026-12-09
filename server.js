@@ -1249,7 +1249,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.23',
+    ver: '3.24',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2104,7 +2104,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.23', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.24', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -3408,6 +3408,7 @@ const server = http.createServer(async (req, res) => {
       if (!room) return fail(res, 404, 'room_not_found');
       const act = mRoomAct[2];
       if (act === 'members' && req.method === 'GET') {
+        if (!isMember(room, me)) return fail(res, 403, 'not_member');
         const list = (room.members || []).map(userById).filter(Boolean).map((u) =>
           Object.assign(publicUser(u, me), { admin: isRoomAdmin(room, u) })
         );
