@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.131';
+const SERVER_VER = '4.132';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -1900,6 +1900,44 @@ function turnStatus() {
     lastError: turnLastError,
     openrelay: String(process.env.OPENRELAY || '1') !== '0'
   };
+}
+// ===== 4.132: Gemini — المفتاح على السيرفر بس، ومفيش نص رسايل في أي لوج =====
+const GEMINI_MODEL = String(process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite');
+const GEMINI_BASE = String(process.env.GEMINI_BASE || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
+function aiPrompt(task, text, lang) {
+  const ar = String(lang).slice(0, 2) === 'ar';
+  const where = ar ? 'Arabic' : ('the language with ISO code ' + lang);
+  if (task === 'translate') return 'Translate the following text into ' + where + '. Reply with the translation only, no notes, no quotes.\n\n' + text;
+  if (task === 'caption') return 'Write one short caption (max 12 words) for the following, in ' + where + '. At most two emoji. Reply with the caption only.\n\n' + text;
+  return 'Summarize the following text in 3 to 5 short bullet points, in ' + where + '. Reply with the bullets only.\n\n' + text;
+}
+async function geminiGenerate(task, text, lang) {
+  const t0 = Date.now();
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const r = await fetch(GEMINI_BASE + '/v1beta/models/' + encodeURIComponent(GEMINI_MODEL) + ':generateContent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': String(process.env.GEMINI_API_KEY || '') },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: aiPrompt(task, text, lang) }] }],
+        generationConfig: { temperature: 0.4, maxOutputTokens: 512 }
+      }),
+      signal: ctrl.signal
+    });
+    let j = null;
+    try { j = await r.json(); } catch (e) { j = null; }
+    const errTxt = j && j.error ? String(j.error.status || '') + ' ' + String(j.error.message || '') : '';
+    if (r.status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(errTxt)) { const e = new Error('quota'); e.code = 'quota'; throw e; }
+    if (!r.ok || !j) { const e = new Error('upstream ' + r.status); e.code = 'upstream'; throw e; }
+    const cand = (j.candidates && j.candidates[0]) || null;
+    const parts = (cand && cand.content && cand.content.parts) || [];
+    const out = parts.map((x) => String((x && x.text) || '')).join('').trim();
+    if (!out) { const e = new Error('empty'); e.code = 'empty'; throw e; }
+    return { model: GEMINI_MODEL, text: out.slice(0, 4000), ms: Date.now() - t0 };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 function adminStatsPayload() {
   let comments = 0;
@@ -3847,6 +3885,7 @@ const server = http.createServer(async (req, res) => {
       if (p === '/api/upload') lim = ['uploadU', 25, 60000];
       else if (/^\/api\/reports$/.test(p)) lim = ['reportU', 10, 60000];
       else if (/\/comments$/.test(p) || /\/messages$/.test(p) || /^\/api\/posts$/.test(p) || /^\/api\/statuses$/.test(p) || /\/react$/.test(p) || /\/(pin|unpin)$/.test(p)) lim = ['writeU', 60, 60000];
+      else if (p === '/api/ai') lim = ['aiU', 10, 60000];
       if (lim && !rateLimit(lim[0] + ':u:' + me.id, lim[1], lim[2])) {
         return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
       }
@@ -4969,6 +5008,27 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { user: publicUser(me, me) });
     }
 
+    // ===== 4.132: /api/ai — تلخيص/ترجمة/كابشن. المفتاح على السيرفر بس والنص مش بيتسجل. =====
+    if (p === '/api/ai' && req.method === 'POST') {
+      const bodyAi = await readJsonBody(req);
+      if (!bodyAi) return fail(res, 400, 'bad_json');
+      const task = String(bodyAi.task || '').toLowerCase();
+      if (['summarize', 'translate', 'caption'].indexOf(task) < 0) return fail(res, 400, 'bad_task');
+      const textAi = String(bodyAi.text || '').trim();
+      if (!textAi) return fail(res, 400, 'text_required');
+      if (textAi.length > 2000) return fail(res, 400, 'text_too_long');
+      const langAi = /^[a-z]{2}(-[A-Za-z]{2})?$/.test(String(bodyAi.lang || '')) ? String(bodyAi.lang) : 'ar';
+      if (!String(process.env.GEMINI_API_KEY || '').trim()) return fail(res, 503, 'ai_not_configured');
+      let aiOut = null;
+      try {
+        aiOut = await geminiGenerate(task, textAi, langAi);
+      } catch (e) {
+        const code = String((e && e.code) || '');
+        if (code === 'quota') return fail(res, 503, 'ai_quota');
+        return fail(res, 502, 'ai_unavailable');
+      }
+      return send(res, 200, { ok: true, task: task, lang: langAi, model: aiOut.model, text: aiOut.text, ms: aiOut.ms });
+    }
     if (p === '/api/statuses' && req.method === 'POST') {
       const body = await readJsonBody(req);
       if (!body) return fail(res, 400, 'bad_json');
