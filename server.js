@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.128';
+const SERVER_VER = '4.129';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -694,7 +694,17 @@ function statusOut(st) {
   if (!st || typeof st !== 'object') return st;
   const out = Object.assign({}, st);
   const a = (out.audio && out.audio.id) ? out.audio : null;
-  out.audio = a ? { id: a.id, name: a.name || '', mime: a.mime || '', size: Number(a.size) || 0, durationMs: Number(a.durationMs) || 0 } : null;
+  // 4.129: مزيكا الحالة — url موقّع جوه audio نفسه + عنوان وصورة غلاف اختيارية
+  out.audio = a ? {
+    id: a.id,
+    url: fileUrl(a.id),
+    durationMs: Number(a.durationMs) || 0,
+    title: a.title || null,
+    artworkUrl: a.artworkId ? fileUrl(a.artworkId) : null,
+    name: a.name || '',
+    mime: a.mime || '',
+    size: Number(a.size) || 0
+  } : null;
   out.audioUrl = a ? (fileUrl(a.id)) : (out.audioUrl || null);
   return out;
 }
@@ -4879,7 +4889,17 @@ const server = http.createServer(async (req, res) => {
         const am = fileMeta[audioId];
         if (!am) return fail(res, 400, 'audio_file_not_found');
         if (!String(am.mime || '').startsWith('audio/')) return fail(res, 400, 'not_audio');
-        audio = { id: audioId, name: am.name || '', mime: am.mime || '', size: Number(am.size) || 0, durationMs: Number(am.durationMs) || 0 };
+        // 4.129: حدود المزيكا — 10 ميجا و5 دقايق
+        const amSize = Number(am.size) || 0;
+        if (amSize > 10 * 1024 * 1024) return fail(res, 400, 'audio_too_large');
+        const amDur = Number(am.durationMs) || 0;
+        if (amDur > 300000) return fail(res, 400, 'audio_too_long');
+        const audioTitle = String(body.audioTitle || (body.audio && body.audio.title) || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 120);
+        const artworkId = String(body.audioArtworkFileId || (body.audio && body.audio.artworkFileId) || '').trim();
+        if (artworkId && !fileMeta[artworkId]) return fail(res, 400, 'artwork_file_not_found');
+        audio = { id: audioId, name: am.name || '', mime: am.mime || '', size: amSize, durationMs: amDur };
+        if (audioTitle) audio.title = audioTitle;
+        if (artworkId) audio.artworkId = artworkId;
       }
       let audioUrl = null;
       if (!audio) {
