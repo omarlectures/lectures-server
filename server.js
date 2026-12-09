@@ -401,6 +401,8 @@ function migratePosts() {
   let changed = false;
   for (const post of posts) {
     if (!post.audience || !['public', 'friends', 'close'].includes(post.audience)) { post.audience = 'public'; changed = true; }
+    if (post.audienceInclude !== undefined && !Array.isArray(post.audienceInclude)) { post.audienceInclude = []; changed = true; }
+    if (post.audienceExclude !== undefined && !Array.isArray(post.audienceExclude)) { post.audienceExclude = []; changed = true; }
     if (!post.reactions || typeof post.reactions !== 'object' || Array.isArray(post.reactions)) {
       const m = {};
       for (const uid of (Array.isArray(post.likes) ? post.likes : [])) m[uid] = 'like';
@@ -779,6 +781,32 @@ function postAudience(post) {
   return ['public', 'friends', 'close'].includes(a) ? a : 'public';
 }
 
+// ===== قوائم الجمهور بالاسم: مضمونين ومستثنيين (زي واتس) =====
+const AUDIENCE_LIST_MAX = 200;
+
+function audienceIds(post, key) {
+  const list = (post && Array.isArray(post[key])) ? post[key] : [];
+  const out = [];
+  for (const v of list) {
+    const id = String(v || '').trim();
+    if (id && out.indexOf(id) < 0) out.push(id);
+  }
+  return out;
+}
+
+function cleanAudienceIds(raw, me) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  for (const v of raw.slice(0, AUDIENCE_LIST_MAX)) {
+    const id = String(v || '').trim();
+    if (!id || id === me.id) continue;
+    if (out.indexOf(id) >= 0) continue;
+    if (!userById(id)) continue;
+    out.push(id);
+  }
+  return out;
+}
+
 function reactionMap(post) {
   if (!post.reactions || typeof post.reactions !== 'object' || Array.isArray(post.reactions)) {
     post.reactions = {};
@@ -839,6 +867,8 @@ function postVisibleTo(post, me) {
   if (!post || !me) return false;
   if (post.uid === me.id) return true;
   if (blockBetweenIds(post.uid, me.id)) return false;
+  if (audienceIds(post, 'audienceExclude').indexOf(me.id) >= 0) return false;
+  if (audienceIds(post, 'audienceInclude').indexOf(me.id) >= 0) return true;
   const a = postAudience(post);
   if (a === 'public') return true;
   if (a === 'friends') return friendIdsOf(post.uid).indexOf(me.id) >= 0;
@@ -917,6 +947,10 @@ function postPayload(post, me) {
     comments: (post.comments || []).length,
     shares: Number(post.shares) || 0,
     audience: postAudience(post),
+    audienceIncludeCount: audienceIds(post, 'audienceInclude').length,
+    audienceExcludeCount: audienceIds(post, 'audienceExclude').length,
+    audienceInclude: post.uid === me.id ? audienceIds(post, 'audienceInclude') : undefined,
+    audienceExclude: post.uid === me.id ? audienceIds(post, 'audienceExclude') : undefined,
     pageId: post.pageId || null,
     page: post.pageId ? (function () {
       const pg = pageById(post.pageId);
@@ -1249,7 +1283,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.24',
+    ver: '3.25',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2104,7 +2138,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.24', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.25', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -2804,6 +2838,8 @@ const server = http.createServer(async (req, res) => {
       if (!text && !images.length) return fail(res, 400, 'empty_post');
       const asked = String(body.audience || '').trim();
       const audience = ['public', 'friends', 'close'].includes(asked) ? asked : 'public';
+      const audienceInclude = cleanAudienceIds(body.audienceInclude || body.include, me);
+      const audienceExclude = cleanAudienceIds(body.audienceExclude || body.exclude, me);
       let pageId = null;
       if (body.pageId) {
         const pg = pageById(String(body.pageId));
@@ -2814,6 +2850,7 @@ const server = http.createServer(async (req, res) => {
       const post = {
         id: newId(), uid: me.id, text: text, images: images,
         audience: audience, pageId: pageId, likes: [], reactions: {}, comments: [],
+        audienceInclude: audienceInclude, audienceExclude: audienceExclude,
         createdAt: new Date().toISOString()
       };
       posts.push(post);
