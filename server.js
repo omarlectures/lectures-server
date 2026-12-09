@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.118';
+const SERVER_VER = '4.119';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -2001,6 +2001,8 @@ const ADMIN_HTML = `<!doctype html>
       <label>تأكيد كلمة السر</label>
       <input id="pass2" type="password" autocomplete="new-password" placeholder="••••••••">
       <p class="hint">٨ حروف على الأقل. احفظها في مكان آمن، مفيش استرجاع بكلمة سر تانية.</p>
+      <label>مفتاح التهيئة (ADMIN_SETUP_KEY)</label>
+      <input id="setupKey" type="password" autocomplete="off" placeholder="سيبها فاضية لو السيرفر مش بيطلبها">
     </div>
     <div style="margin-top:16px"><button class="primary" id="authBtn">دخول</button></div>
   </div>
@@ -2273,9 +2275,13 @@ const ADMIN_HTML = `<!doctype html>
     if (state.needsSetup) {
       if (p1.length < 8) { err('كلمة السر ٨ حروف على الأقل'); return; }
       if (p1 !== p2) { err('كلمتين السر مش زي بعض'); return; }
-      api('/api/admin/setup', { method:'POST', body:{ password:p1 } }).then(function(r){
+      var sk = $('setupKey') ? $('setupKey').value : '';
+      api('/api/admin/setup', { method:'POST', body:{ password:p1, setupKey:sk } }).then(function(r){
         token = r.token; localStorage.setItem(TOKEN_KEY, token); state.needsSetup = false; enterPanel(); ok('اتعملت كلمة السر');
-      }).catch(function(e){ err(e.message); });
+      }).catch(function(e){
+        if (e.status === 403) { err('التهيئة مقفولة: محتاج مفتاح التهيئة من إعدادات السيرفر (ADMIN_SETUP_KEY) أو تدخل بحساب صاحب التطبيق.'); return; }
+        err(e.message);
+      });
     } else {
       api('/api/admin/login', { method:'POST', body:{ password:p1 } }).then(function(r){
         token = r.token; localStorage.setItem(TOKEN_KEY, token); enterPanel(); ok('أهلاً بيك');
