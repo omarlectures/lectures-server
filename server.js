@@ -1220,7 +1220,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.21',
+    ver: '3.22',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2075,7 +2075,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.21', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.22', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -2206,11 +2206,11 @@ const server = http.createServer(async (req, res) => {
         if (!room) return fail(res, 404, 'room_not_found');
         if (body.delete) { deleteRoomById(room.id); return send(res, 200, { ok: true }); }
         if (typeof body.name === 'string') {
-          const n = body.name.trim().slice(0, 60);
+          const n = body.name.trim().slice(0, 100000);
           if (n.length < 2) return fail(res, 400, 'name_invalid');
           room.name = n;
         }
-        if (typeof body.description === 'string') room.description = body.description.trim().slice(0, 160);
+        if (typeof body.description === 'string') room.description = body.description.trim().slice(0, 200000);
         if (typeof body.emoji === 'string' && body.emoji.trim()) room.emoji = body.emoji.trim().slice(0, 8);
         saveRooms();
         return send(res, 200, { ok: true });
@@ -3348,11 +3348,11 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req);
       if (!body) return fail(res, 400, 'bad_json');
       if (typeof body.name === 'string') {
-        const n = body.name.trim();
-        if (n.length < 2 || n.length > 60) return fail(res, 400, 'name_invalid');
+        const n = body.name.trim().slice(0, 100000);
+        if (n.length < 2) return fail(res, 400, 'name_invalid');
         room.name = n;
       }
-      if (typeof body.description === 'string') room.description = body.description.trim().slice(0, 160);
+      if (typeof body.description === 'string') room.description = body.description.trim().slice(0, 200000);
       if (typeof body.onlyAdmins === 'boolean') room.onlyAdmins = body.onlyAdmins;
       if (typeof body.type === 'string') {
         if (!['group', 'channel'].includes(body.type)) return fail(res, 400, 'bad_type');
@@ -3577,11 +3577,11 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/rooms' && req.method === 'POST') {
       const body = await readJsonBody(req);
       if (!body) return fail(res, 400, 'bad_json');
-      const name = String(body.name || '').trim();
-      if (name.length < 2 || name.length > 60) return fail(res, 400, 'name_invalid');
+      const name = String(body.name || '').trim().slice(0, 100000);
+      if (name.length < 2) return fail(res, 400, 'name_invalid');
       const room = {
         id: newId(), kind: 'room', name,
-        description: String(body.description || '').trim().slice(0, 160),
+        description: String(body.description || '').trim().slice(0, 200000),
         emoji: String(body.emoji || '📚').slice(0, 8),
         members: [me.id], admins: [me.id], code: newCode(), onlyAdmins: false,
         createdBy: me.id, createdAt: new Date().toISOString()
