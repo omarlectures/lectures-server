@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.126';
+const SERVER_VER = '4.127';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -782,6 +782,47 @@ function pickColor(seed) {
   return COLORS[h % COLORS.length];
 }
 
+// 4.127: الحضور وآخر ظهور — كل واحد بيتحكم في ظهوره بإعداد lastSeen بتاعه
+function isOnline(uid) {
+  const k = String(uid);
+  if (eventSockets.has(k) && eventSockets.get(k).size > 0) return true;
+  if (typeof callSockets !== 'undefined' && callSockets.has(k) && callSockets.get(k).size > 0) return true;
+  return false;
+}
+function lastSeenVisibleTo(owner, viewer) {
+  if (!owner) return null;
+  if (viewer && String(viewer.id) === String(owner.id)) return owner.lastSeenAt || null;
+  const mode = privacyOf(owner).lastSeen || 'everyone';
+  if (mode === 'nobody') return null;
+  if (mode === 'custom') return null;
+  if (mode === 'contacts') return (viewer && hasDmWith(owner.id, viewer.id)) ? (owner.lastSeenAt || null) : null;
+  return owner.lastSeenAt || null;
+}
+function touchLastSeen(u) {
+  if (!u) return;
+  const now = Date.now();
+  const prev = u.lastSeenAt ? Date.parse(u.lastSeenAt) : 0;
+  if (!prev || now - prev > 60000) {
+    u.lastSeenAt = new Date(now).toISOString();
+    try { saveUsers(); } catch (e) { }
+  }
+}
+function emitPresence(uid) {
+  const u = userById(uid);
+  if (!u) return;
+  const peers = new Set();
+  for (const r of rooms) {
+    const mem = (r.members || []).map(String);
+    if (mem.indexOf(String(uid)) < 0) continue;
+    for (const x of mem) if (String(x) !== String(uid)) peers.add(String(x));
+  }
+  for (const p of peers) {
+    const viewer = userById(p);
+    if (!viewer) continue;
+    const ls = lastSeenVisibleTo(u, viewer);
+    emitToUid(p, { t: 'presence', uid: String(uid), online: isOnline(uid), lastSeenAt: ls });
+  }
+}
 function publicUser(u, viewer) {
   const showPhoto = photoVisibleTo(u, viewer);
   return {
@@ -815,6 +856,8 @@ function publicUser(u, viewer) {
     followingCount: Array.isArray(u.following) ? u.following.length : 0,
     following: !!(viewer && viewer.id !== u.id && Array.isArray(u.following) && u.following.indexOf(viewer.id) >= 0),
     mine: !!(viewer && viewer.id === u.id),
+    lastSeenAt: lastSeenVisibleTo(u, viewer),
+    online: (lastSeenVisibleTo(u, viewer) !== null) ? isOnline(u.id) : false,
     createdAt: u.createdAt,
     hasPassword: (viewer && viewer.id === u.id) ? !!u.hash : undefined
   };
@@ -851,7 +894,7 @@ function privacyOf(u) {
   const cur = (u && u.privacy) || {};
   const ls = typeof cur.lastSeen === 'string' ? cur.lastSeen : 'everyone';
   return {
-    lastSeen: (ls === 'nobody' || ls === 'custom') ? ls : 'everyone',
+    lastSeen: (ls === 'nobody' || ls === 'custom' || ls === 'contacts') ? ls : 'everyone',
     profilePhoto: normVis(cur.profilePhoto, false),
     statusAudience: normVis(cur.statusAudience, true),
     readReceipts: cur.readReceipts !== false
@@ -1592,6 +1635,14 @@ function authUser(req, url) {
 function roomById(id) { return rooms.find((r) => r.id === id) || null; }
 function userById(id) { return users.find((u) => u.id === id) || null; }
 
+// 4.127: رسالة نظام (إضافة/إزالة عضو) — type:"system" والعرض رمادي في التطبيق
+function appendSystemMessage(room, actor, text) {
+  const idx = roomIndex[room.id] || [];
+  const id = idx.length ? idx[idx.length - 1].id + 1 : 1;
+  const msg = { id: id, room: room.id, uid: actor.id, type: 'system', text: String(text || '').slice(0, 200), createdAt: new Date().toISOString() };
+  appendMessage(room.id, msg);
+  return msg;
+}
 function appendMessage(roomId, msg) {
   if (SB_ON) {
     const key = 'msgs:' + roomId;
@@ -3639,6 +3690,7 @@ const server = http.createServer(async (req, res) => {
     if (mFilePub && req.method === 'GET') return serveFile(req, res, mFilePub[1]);
     const me = authUser(req, url);
     if (!me) return fail(res, 401, 'unauthorized');
+    touchLastSeen(me);
 
     // 4.125: حد لكل مستخدم فوق حد الـIP — الرسائل والرفع والتقارير
     if (req.method === 'POST') {
@@ -3965,7 +4017,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/search' && req.method === 'GET') {
       const q = String(url.searchParams.get('q') || '').trim();
       const limit = Math.min(parseInt(url.searchParams.get('limit') || '20', 10) || 20, 50);
-      if (q.length < 2) return send(res, 200, { q: q, users: [], posts: [], count: 0 });
+      if (q.length < 2) return send(res, 200, { q: q, users: [], posts: [], people: [], rooms: [], messages: [], count: 0 });
       const ql = q.toLowerCase();
       const foundUsers = users.filter((u) => {
         const n = String(u.displayName || '').toLowerCase();
@@ -3976,12 +4028,43 @@ const server = http.createServer(async (req, res) => {
       foundPosts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
       foundPosts = foundPosts.slice(0, limit);
       const foundPages = pages.filter((x) => String(x.name || '').toLowerCase().indexOf(ql) >= 0).slice(0, limit).map((x) => pagePayload(x, me));
+      // 4.127: بحث داخل الغرف والرسائل (عربي: تشكيل وألف/همزة/تاء مربوطة بيتوحّدوا)
+      const norm = (s) => String(s || '').toLowerCase()
+        .replace(/[\u064B-\u065F\u0670]/g, '')
+        .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+        .replace(/\u0649/g, '\u064A')
+        .replace(/\u0629/g, '\u0647')
+        .replace(/\s+/g, ' ');
+      const qn = norm(q);
+      const myRooms = rooms.filter((r) => canAccessRoom(r, me));
+      const foundRooms = myRooms.filter((r) => norm(r.name).indexOf(qn) >= 0 || norm(r.description).indexOf(qn) >= 0).slice(0, limit).map((r) => roomPayload(r, me));
+      const foundMsgs = [];
+      for (const r of myRooms) {
+        const list = messagesOf(r.id, 0, 400);
+        for (let i = list.length - 1; i >= 0 && foundMsgs.length < limit; i--) {
+          const m = list[i];
+          if (!m || m.deleted || m.type === 'system') continue;
+          if (norm(m.text).indexOf(qn) < 0) continue;
+          foundMsgs.push({
+            roomId: r.id,
+            roomName: r.name || '',
+            messageId: m.id,
+            text: String(m.text || '').slice(0, 200),
+            createdAt: m.createdAt,
+            senderName: (userById(m.uid) || {}).displayName || ''
+          });
+        }
+        if (foundMsgs.length >= limit) break;
+      }
       return send(res, 200, {
         q: q,
         users: foundUsers,
+        people: foundUsers,
+        rooms: foundRooms,
+        messages: foundMsgs,
         posts: foundPosts.map((x) => postPayload(x, me)),
         pages: foundPages,
-        count: foundUsers.length + foundPosts.length + foundPages.length
+        count: foundUsers.length + foundPosts.length + foundPages.length + foundRooms.length + foundMsgs.length
       });
     }
 
@@ -4529,7 +4612,7 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req);
       if (!body) return fail(res, 400, 'bad_json');
       const cur = privacyOf(me);
-      if (typeof body.lastSeen === 'string') cur.lastSeen = (body.lastSeen === 'nobody' || body.lastSeen === 'custom') ? body.lastSeen : 'everyone';
+      if (typeof body.lastSeen === 'string') cur.lastSeen = ['everyone', 'contacts', 'nobody', 'custom'].includes(body.lastSeen) ? body.lastSeen : 'everyone';
       if (body.profilePhoto !== undefined) {
         const pv = normVis(body.profilePhoto, false);
         const badPv = [].concat(pv.ids || [], pv.close || []).filter((id) => !userById(id));
@@ -4956,6 +5039,21 @@ const server = http.createServer(async (req, res) => {
         );
         return send(res, 200, { members: list });
       }
+      if (act === 'members' && req.method === 'POST') {
+        if (!isRoomAdmin(room, me)) return fail(res, 403, 'not_admin');
+        const body = await readJsonBody(req);
+        if (!body) return fail(res, 400, 'bad_json');
+        const target = userById(String(body.uid || ''));
+        if (!target) return fail(res, 404, 'user_not_found');
+        if (!Array.isArray(room.members)) room.members = [];
+        if (room.members.indexOf(target.id) >= 0) return send(res, 200, { ok: true, added: false, members: room.members.slice() });
+        room.members.push(target.id);
+        if (Array.isArray(room.bans)) room.bans = room.bans.filter((x) => x !== target.id);
+        if (Array.isArray(room.requests)) room.requests = room.requests.filter((x) => x.uid !== target.id);
+        saveRooms();
+        const sysMsg = appendSystemMessage(room, me, (me.displayName || me.username || '') + ' أضاف ' + (target.displayName || target.username || ''));
+        return send(res, 200, { ok: true, added: true, members: room.members.slice(), systemMessage: messagePayload(sysMsg, me) });
+      }
       if (act === 'join' && req.method === 'POST') {
         if (room.kind === 'dm') return fail(res, 400, 'dm_room');
         if ((room.bans || []).includes(me.id)) return fail(res, 403, 'banned');
@@ -5280,6 +5378,23 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
+    const mMemberOne = /^\/api\/rooms\/([^/]+)\/members\/([^/]+)$/.exec(p);
+    if (mMemberOne && req.method === 'DELETE') {
+      const room = roomById(mMemberOne[1]);
+      if (!room) return fail(res, 404, 'room_not_found');
+      if (!canAccessRoom(room, me)) return fail(res, 403, 'not_member');
+      if (!isRoomAdmin(room, me)) return fail(res, 403, 'not_admin');
+      const target = userById(mMemberOne[2]);
+      if (!target) return fail(res, 404, 'user_not_found');
+      if (room.createdBy === target.id) return fail(res, 400, 'cannot_remove_owner');
+      if (!Array.isArray(room.members)) room.members = [];
+      if (room.members.indexOf(target.id) < 0) return send(res, 200, { ok: true, removed: false, members: room.members.slice() });
+      room.members = room.members.filter((x) => x !== target.id);
+      saveRooms();
+      const sysMsg = appendSystemMessage(room, me, (me.displayName || me.username || '') + ' أزال ' + (target.displayName || target.username || ''));
+      return send(res, 200, { ok: true, removed: true, members: room.members.slice(), systemMessage: messagePayload(sysMsg, me) });
+    }
+
     const mReact = /^\/api\/rooms\/([^/]+)\/messages\/(\d+)\/react$/.exec(p);
     if (mReact && req.method === 'POST') {
       const room = roomById(mReact[1]);
@@ -5299,7 +5414,10 @@ const server = http.createServer(async (req, res) => {
       if (!Object.keys(msg.reactions).length) delete msg.reactions;
       rewriteMessages(room.id, list);
       const reacts = reactionsOf(msg, me);
-      emitRoomEvent(room, { t: 'message_react', roomId: room.id, messageId: mid, reactions: reacts });
+      // 4.127: mine بيتحسب لكل مستلم على حدة، مش للي عمل التفاعل
+      for (const ruid of roomMemberIds(room)) {
+        emitToUid(ruid, { t: 'message_react', roomId: room.id, messageId: mid, reactions: reactionsOf(msg, { id: ruid }) });
+      }
       return send(res, 200, { ok: true, messageId: mid, reactions: reacts });
     }
 
@@ -5577,9 +5695,15 @@ function attachEventSignaling(server) {
     ws.isAlive = true;
     ws.on('pong', () => { ws.isAlive = true; });
     try { ws.send(JSON.stringify({ t: 'ready', uid: uid })); } catch (e) { }
+    try { const eu = userById(uid); if (eu) { eu.lastSeenAt = new Date().toISOString(); saveUsers(); } } catch (e) { }
+    try { emitPresence(uid); } catch (e) { }
     ws.on('close', () => {
       const set = eventSockets.get(uid);
       if (set) { set.delete(ws); if (!set.size) eventSockets.delete(uid); }
+      if (!isOnline(uid)) {
+        try { const eu = userById(uid); if (eu) { eu.lastSeenAt = new Date().toISOString(); saveUsers(); } } catch (e) { }
+        try { emitPresence(uid); } catch (e) { }
+      }
     });
     ws.on('error', () => { });
   });
