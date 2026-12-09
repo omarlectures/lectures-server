@@ -1,12 +1,13 @@
 name: keepalive
 
-# Keeps the Supabase free project from pausing after 7 days with no activity.
-# It calls one endpoint on our own server that performs a single read-only
-# query against Supabase. No writes, no data created.
+# Keeps the Supabase free project from pausing after 7 days of low activity.
+# Supabase's docs say "a few user requests to the database each day" is enough,
+# so this runs every 6 hours. It calls one endpoint on our own server that does
+# a single read-only query against Supabase. No writes, no data created.
 
 on:
   schedule:
-    - cron: '17 4 * * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 jobs:
