@@ -1534,7 +1534,7 @@ function deleteRoomById(id) {
   return true;
 }
 
-function isGibberishText(t) {
+function isGibberishMsg(t) {
   const s = String(t == null ? '' : t).trim();
   if (!s) return false;
   const chars = Array.from(s.replace(/[\s\p{P}\p{S}]/gu, ''));
@@ -2413,13 +2413,13 @@ const server = http.createServer(async (req, res) => {
           const list = messagesOf(r.id, 0, 1000000).slice();
           const keep = [];
           const drop = [];
-          for (const m of list) { if (isGibberishText(m.text)) drop.push(m); else keep.push(m); }
+          for (const m of list) { if (isGibberishMsg(m.text)) drop.push(m); else keep.push(m); }
           if (!drop.length) continue;
           roomHits.push({ roomId: String(r.id), roomName: String(r.name || ''), dropped: drop.length, samples: drop.slice(0, 5).map((m) => String(m.text || '').slice(0, 40)) });
           bump('messages', drop.length);
           if (!dry) { rewriteRoomMessages(r.id, keep); bump('notifications', purgeNotifsForRoom(r.id)); }
         }
-        const junkRooms = rooms.filter((r) => isGibberishText(r.name));
+        const junkRooms = rooms.filter((r) => isGibberishMsg(r.name));
         for (const r of junkRooms) {
           bump('rooms', 1);
           bump('messages', messagesOf(r.id, 0, 1000000).length);
@@ -2429,7 +2429,7 @@ const server = http.createServer(async (req, res) => {
       }
       if (what === 'probe') {
         const strs = Array.isArray(body.strings) ? body.strings.map((x) => String(x)) : [];
-        return send(res, 200, { ok: true, ver: '3.33', results: strs.map((x) => ({ s: x, gib: isGibberishText(x), chars: Array.from(String(x).replace(/[\s\p{P}\p{S}]/gu, '')) })) });
+        return send(res, 200, { ok: true, ver: '3.33', results: strs.map((x) => ({ s: x, gib: isGibberishMsg(x), chars: Array.from(String(x).replace(/[\s\p{P}\p{S}]/gu, '')) })) });
       }
       if (what === 'users') {
         const names = Array.isArray(body.usernames) ? body.usernames.map((x) => String(x || '').replace(/^@/, '').trim().toLowerCase()).filter(Boolean) : [];
