@@ -983,6 +983,9 @@ function postPayload(post, me) {
     audienceExcludeCount: audienceIds(post, 'audienceExclude').length,
     audienceInclude: post.uid === me.id ? audienceIds(post, 'audienceInclude') : undefined,
     audienceExclude: post.uid === me.id ? audienceIds(post, 'audienceExclude') : undefined,
+    archivedAt: post.archivedAt || null,
+    trashedAt: post.trashedAt || null,
+    editedAt: post.editedAt || null,
     pageId: post.pageId || null,
     page: post.pageId ? (function () {
       const pg = pageById(post.pageId);
@@ -1319,7 +1322,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.33',
+    ver: '3.34',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2425,11 +2428,11 @@ const server = http.createServer(async (req, res) => {
           bump('messages', messagesOf(r.id, 0, 1000000).length);
           if (!dry) { purgeNotifsForRoom(r.id); deleteRoomById(r.id); }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.33', what, counts, rooms: roomHits, junkRooms: junkRooms.map((r) => ({ id: String(r.id), name: String(r.name || '') })) });
+        return send(res, 200, { ok: true, dry, ver: '3.34', what, counts, rooms: roomHits, junkRooms: junkRooms.map((r) => ({ id: String(r.id), name: String(r.name || '') })) });
       }
       if (what === 'probe') {
         const strs = Array.isArray(body.strings) ? body.strings.map((x) => String(x)) : [];
-        return send(res, 200, { ok: true, ver: '3.33', results: strs.map((x) => ({ s: x, gib: isGibberishMsg(x), chars: Array.from(String(x).replace(/[\s\p{P}\p{S}]/gu, '')) })) });
+        return send(res, 200, { ok: true, ver: '3.34', results: strs.map((x) => ({ s: x, gib: isGibberishMsg(x), chars: Array.from(String(x).replace(/[\s\p{P}\p{S}]/gu, '')) })) });
       }
       if (what === 'members') {
         const fixed = [];
@@ -2442,7 +2445,7 @@ const server = http.createServer(async (req, res) => {
           bump('memberships', drop.length);
           if (!dry) { r.members = keep; saveRooms(); }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.33', what, counts, rooms: fixed });
+        return send(res, 200, { ok: true, dry, ver: '3.34', what, counts, rooms: fixed });
       }
       if (what === 'users') {
         const names = Array.isArray(body.usernames) ? body.usernames.map((x) => String(x || '').replace(/^@/, '').trim().toLowerCase()).filter(Boolean) : [];
@@ -2498,7 +2501,7 @@ const server = http.createServer(async (req, res) => {
             bump('users', 1);
           }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.33', what, counts, targets: targets.map((u) => ({ id: String(u.id), username: String(u.username || ''), displayName: String(u.displayName || '') })), keptRooms });
+        return send(res, 200, { ok: true, dry, ver: '3.34', what, counts, targets: targets.map((u) => ({ id: String(u.id), username: String(u.username || ''), displayName: String(u.displayName || '') })), keptRooms });
       }
       return fail(res, 400, 'unknown_what');
     }
@@ -2618,7 +2621,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, count: list.length, crashes: list });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.33', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.34', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -3304,7 +3307,8 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/posts' && req.method === 'GET') {
       const limit = Math.min(parseInt(url.searchParams.get('limit') || '30', 10) || 30, 100);
       const before = url.searchParams.get('before') || '';
-      let list = posts.filter((x) => postVisibleTo(x, me));
+      const wantArchived = url.searchParams.get('archived') === '1';
+      let list = posts.filter((x) => postVisibleTo(x, me) && !x.trashedAt && (wantArchived ? !!x.archivedAt : !x.archivedAt));
       list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
       if (before) list = list.filter((x) => new Date(x.createdAt) < new Date(before));
       list = list.slice(0, limit);
@@ -3412,11 +3416,49 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, deletedId: String(c.id), comments: out.comments, count: out.count });
     }
 
-    const mPostOne = /^\/api\/posts\/([^/]+)(\/(view|viewers|delete|like|comments|react|reactions|report|notify|save|share))?$/.exec(p);
+    const mPostOne = /^\/api\/posts\/([^/]+)(\/(view|viewers|delete|like|comments|react|reactions|report|notify|save|share|archive|unarchive|trash|restore|audience))?$/.exec(p);
     if (mPostOne) {
       const post = posts.find((x) => x.id === mPostOne[1]);
       if (!post) return fail(res, 404, 'post_not_found');
       const act = mPostOne[3] || '';
+      if (!act && req.method === 'PATCH') {
+        if (post.uid !== me.id) return fail(res, 403, 'not_yours');
+        const body = await readJsonBody(req);
+        if (!body) return fail(res, 400, 'bad_json');
+        if (body.text !== undefined) {
+          const text = String(body.text || '').slice(0, 2000).trim();
+          if (!text && !(post.images || []).length) return fail(res, 400, 'empty_post');
+          post.text = text;
+          post.editedAt = new Date().toISOString();
+        }
+        savePosts();
+        return send(res, 200, { ok: true, post: postPayload(post, me) });
+      }
+      if (act === 'audience' && req.method === 'POST') {
+        if (post.uid !== me.id) return fail(res, 403, 'not_yours');
+        const body = await readJsonBody(req);
+        if (!body) return fail(res, 400, 'bad_json');
+        const asked = String(body.audience || '').trim();
+        if (asked && !['public', 'friends', 'close'].includes(asked)) return fail(res, 400, 'bad_audience');
+        if (asked) post.audience = asked;
+        if (body.include !== undefined || body.audienceInclude !== undefined) post.audienceInclude = cleanAudienceIds(body.audienceInclude !== undefined ? body.audienceInclude : body.include, me);
+        if (body.exclude !== undefined || body.audienceExclude !== undefined) post.audienceExclude = cleanAudienceIds(body.audienceExclude !== undefined ? body.audienceExclude : body.exclude, me);
+        post.audienceUpdatedAt = new Date().toISOString();
+        savePosts();
+        return send(res, 200, { ok: true, post: postPayload(post, me) });
+      }
+      if ((act === 'archive' || act === 'unarchive') && req.method === 'POST') {
+        if (post.uid !== me.id) return fail(res, 403, 'not_yours');
+        if (act === 'archive') post.archivedAt = new Date().toISOString(); else delete post.archivedAt;
+        savePosts();
+        return send(res, 200, { ok: true, archived: !!post.archivedAt, post: postPayload(post, me) });
+      }
+      if ((act === 'trash' || act === 'restore') && req.method === 'POST') {
+        if (post.uid !== me.id) return fail(res, 403, 'not_yours');
+        if (act === 'trash') post.trashedAt = new Date().toISOString(); else delete post.trashedAt;
+        savePosts();
+        return send(res, 200, { ok: true, trashed: !!post.trashedAt, post: postPayload(post, me) });
+      }
       if (act === 'view' && req.method === 'POST') {
         const n = addView('post', post.id, me.id);
         return send(res, 200, { views: n, viewedByMe: true });
