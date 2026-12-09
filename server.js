@@ -2981,7 +2981,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: turnAdded });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '4.107', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '4.108', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -3710,7 +3710,10 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req);
       if (!body) return fail(res, 400, 'bad_json');
       const text = String(body.text || '').slice(0, 2000).trim();
-      const ids = Array.isArray(body.fileIds) ? body.fileIds.slice(0, 4) : [];
+      // 4.108: more than 4 attachments = clear error, not a silent trim
+      const rawPostIds = Array.isArray(body.fileIds) ? body.fileIds : [];
+      if (rawPostIds.length > 4) return fail(res, 400, 'media_too_many');
+      const ids = rawPostIds.slice(0, 4);
       const images = [];
       const mediaIds = [];
       for (const rawFid of ids) {
@@ -3991,7 +3994,10 @@ const server = http.createServer(async (req, res) => {
         }
         // 4.107: مرفقات التعليق — لحد 4 مرفقات، صور أو فيديو
         const commentMedia = [];
-        const rawCommentIds = Array.isArray(body.fileIds) ? body.fileIds.slice(0, 4) : [];
+        // 4.108: more than 4 attachments = clear error, not a silent trim
+        const rawIds = Array.isArray(body.fileIds) ? body.fileIds : [];
+        if (rawIds.length > 4) return fail(res, 400, 'media_too_many');
+        const rawCommentIds = rawIds.slice(0, 4);
         for (const rawFid of rawCommentIds) {
           const fid = String(rawFid || '').trim();
           const fm = fid ? fileMeta[fid] : null;
