@@ -2912,7 +2912,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: turnAdded });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '4.104', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '4.105', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -4954,8 +4954,9 @@ function attachCallSignaling(server) {
           }
           if (!busy) { }
         }
-        liveCalls.set(callId, { from: uid, to: to, state: 'ringing', at: Date.now() });
-        const delivered = callSend(to, { t: 'invite', callId: callId, from: uid, fromName: String(me.displayName || me.username || ''), audioOnly: true });
+        const wantVideo = (m.video === true) || (m.audioOnly === false) || (String(m.kind || '') === 'video');
+        liveCalls.set(callId, { from: uid, to: to, state: 'ringing', at: Date.now(), video: wantVideo });
+        const delivered = callSend(to, { t: 'invite', callId: callId, from: uid, fromName: String(me.displayName || me.username || ''), audioOnly: !wantVideo, video: wantVideo });
         if (!delivered) {
           pushInteraction(to, 'call', { title: 'مكالمة واردة', body: String(me.displayName || me.username || 'TOPY One') + ' بيتصل بيك', userId: uid });
         }
