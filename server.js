@@ -663,8 +663,9 @@ function postPayload(post, me) {
   };
 }
 
-function commentPayload(c) {
+function commentPayload(c, me, postUid) {
   const u = userById(c.uid);
+  const isMine = !!(me && c.uid === me.id);
   return {
     id: c.id,
     uid: c.uid,
@@ -673,8 +674,14 @@ function commentPayload(c) {
     color: u ? (u.color || null) : null,
     text: c.text,
     createdAt: c.createdAt,
-    mine: false
+    mine: isMine,
+    canDelete: !!(me && (isMine || postUid === me.id))
   };
+}
+
+function commentsPayloadOf(post, me) {
+  const list = (post.comments || []).slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  return { comments: list.map((c) => commentPayload(c, me, post.uid)), count: list.length };
 }
 
 function deletePostById(id) {
@@ -1641,7 +1648,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.6', users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.7', users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -2043,6 +2050,23 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, report: { id: rec.id, type: rec.type, targetId: rec.targetId, at: rec.at } });
     }
 
+    const mCommentOne = /^\/api\/posts\/([^/]+)\/comments\/([^/]+?)(\/delete)?$/.exec(p);
+    if (mCommentOne && (req.method === 'DELETE' || (req.method === 'POST' && mCommentOne[3]))) {
+      const post = posts.find((x) => x.id === mCommentOne[1]);
+      if (!post) return fail(res, 404, 'post_not_found');
+      if (!postVisibleTo(post, me)) return fail(res, 403, 'not_allowed');
+      const list = Array.isArray(post.comments) ? post.comments : [];
+      const i = list.findIndex((c) => String(c.id) === String(mCommentOne[2]));
+      if (i < 0) return fail(res, 404, 'comment_not_found');
+      const c = list[i];
+      if (c.uid !== me.id && post.uid !== me.id) return fail(res, 403, 'not_yours');
+      list.splice(i, 1);
+      post.comments = list;
+      savePosts();
+      const out = commentsPayloadOf(post, me);
+      return send(res, 200, { ok: true, deletedId: String(c.id), comments: out.comments, count: out.count });
+    }
+
     const mPostOne = /^\/api\/posts\/([^/]+)(\/(view|viewers|delete|like|comments|react|report|notify|save))?$/.exec(p);
     if (mPostOne) {
       const post = posts.find((x) => x.id === mPostOne[1]);
@@ -2111,8 +2135,7 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, { ok: true, saved: want, count: savedPosts[me.id].length });
       }
       if (act === 'comments' && req.method === 'GET') {
-        const list = (post.comments || []).slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
-        return send(res, 200, { comments: list.map((c) => commentPayload(c)), count: list.length });
+        return send(res, 200, commentsPayloadOf(post, me));
       }
       if (act === 'comments' && req.method === 'POST') {
         const body = await readJsonBody(req);
@@ -2124,7 +2147,8 @@ const server = http.createServer(async (req, res) => {
         post.comments.push(c);
         savePosts();
         notifyPostWatchers(post, me, 'comment', text);
-        return send(res, 200, { comment: commentPayload(c), count: post.comments.length });
+        const out = commentsPayloadOf(post, me);
+        return send(res, 200, { comment: commentPayload(c, me, post.uid), comments: out.comments, count: out.count });
       }
       if (act === 'delete' && req.method === 'POST') {
         if (post.uid !== me.id) return fail(res, 403, 'not_yours');
