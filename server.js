@@ -480,6 +480,13 @@ function publicUser(u, viewer) {
     birthYear: (typeof u.birthYear === 'number' ? u.birthYear : null),
     gender: u.gender || null, bio: u.bio || null,
     category: u.category || null,
+    city: u.city || null,
+    hometown: u.hometown || null,
+    relationshipStatus: u.relationshipStatus || null,
+    work: Array.isArray(u.work) ? u.work : [],
+    education: Array.isArray(u.education) ? u.education : [],
+    hobbies: Array.isArray(u.hobbies) ? u.hobbies : [],
+    interests: Array.isArray(u.interests) ? u.interests : [],
     links: Array.isArray(u.links) ? u.links : [],
     cover: showPhoto ? (u.cover || null) : null,
     coverUrl: showPhoto && u.cover ? ((fileMeta[u.cover] ? '/files/' + u.cover : String(u.cover))) : null,
@@ -612,6 +619,38 @@ function cleanLinks(v) {
     if (!t) continue;
     out.push(t.slice(0, 300));
     if (out.length >= 5) break;
+  }
+  return out;
+}
+
+function cleanTextList(v, maxItems, maxLen) {
+  const arr = Array.isArray(v) ? v : [];
+  const out = [];
+  for (const raw of arr) {
+    const t = String(raw == null ? '' : raw).trim().slice(0, maxLen);
+    if (!t) continue;
+    if (out.indexOf(t) >= 0) continue;
+    out.push(t);
+    if (out.length >= maxItems) break;
+  }
+  return out;
+}
+
+function cleanRecordList(v, fields, maxItems, maxLen) {
+  const arr = Array.isArray(v) ? v : [];
+  const out = [];
+  for (const raw of arr) {
+    if (!raw || typeof raw !== 'object') continue;
+    const rec = {};
+    let any = false;
+    for (const f of fields) {
+      const t = String(raw[f] == null ? '' : raw[f]).trim().slice(0, maxLen);
+      rec[f] = t;
+      if (t) any = true;
+    }
+    if (!any) continue;
+    out.push(rec);
+    if (out.length >= maxItems) break;
   }
   return out;
 }
@@ -1792,7 +1831,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.10', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.11', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -2705,6 +2744,13 @@ const server = http.createServer(async (req, res) => {
       }
       if (body.links !== undefined) me.links = cleanLinks(body.links);
       if (typeof body.category === 'string') me.category = body.category.trim().slice(0, 30) || null;
+      if (typeof body.city === 'string') me.city = body.city.trim().slice(0, 80) || null;
+      if (typeof body.hometown === 'string') me.hometown = body.hometown.trim().slice(0, 80) || null;
+      if (typeof body.relationshipStatus === 'string') me.relationshipStatus = body.relationshipStatus.trim().slice(0, 40) || null;
+      if (body.work !== undefined) me.work = cleanRecordList(body.work, ['title', 'company', 'from', 'to'], 10, 80);
+      if (body.education !== undefined) me.education = cleanRecordList(body.education, ['school', 'degree', 'from', 'to'], 10, 80);
+      if (body.hobbies !== undefined) me.hobbies = cleanTextList(body.hobbies, 10, 80);
+      if (body.interests !== undefined) me.interests = cleanTextList(body.interests, 10, 80);
       saveUsers();
       return send(res, 200, { user: publicUser(me, me) });
     }
