@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.110';
+const SERVER_VER = '4.111';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -532,6 +532,17 @@ function unreadNotifs(uid) {
 function followersOf(uid) {
   return users.filter((u) => Array.isArray(u.following) && u.following.indexOf(uid) >= 0).map((u) => u.id);
 }
+// 4.111: mutual friends = accounts both the viewer and that user follow
+function mutualFollowingCount(viewer, other) {
+  if (!viewer || !other) return 0;
+  const mine = Array.isArray(viewer.following) ? viewer.following : [];
+  const theirs = Array.isArray(other.following) ? other.following : [];
+  if (!mine.length || !theirs.length) return 0;
+  const set = new Set(mine);
+  let n = 0;
+  for (const id of theirs) { if (id !== viewer.id && id !== other.id && set.has(id)) n++; }
+  return n;
+}
 
 function themeOf(u) {
   const t = (u && u.theme) || {};
@@ -680,7 +691,11 @@ function publicUser(u, viewer) {
     avatar: showPhoto ? (u.avatar || null) : null,
     avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? '/files/' + u.avatar : String(u.avatar)) : null,
     phone: (viewer && viewer.id === u.id) ? (u.phone || null) : null,
-    birthYear: (typeof u.birthYear === 'number' ? u.birthYear : null),
+    birthYear: (privAllows(u, viewer, 'birthday') && typeof u.birthYear === 'number') ? u.birthYear : null,
+    birthday: privAllows(u, viewer, 'birthday') ? (u.birthday || null) : null,
+    birthdayShowYear: u.birthdayShowYear !== false,
+    relationshipSince: u.relationshipSince || null,
+    family: Array.isArray(u.family) ? u.family : [],
     gender: u.gender || null, bio: privAllows(u, viewer, 'bio') ? (u.bio || null) : null,
     canSeeBio: privAllows(u, viewer, 'bio'),
     canSeePhotos: privAllows(u, viewer, 'photos'),
@@ -756,7 +771,7 @@ function normPrivField(v) {
 }
 function privacySettingsOf(u) {
   const p = (u && u.privacy) || {};
-  return { bio: normPrivField(p.bio), photos: normPrivField(p.photos), addMe: normPrivField(p.addMe), callMe: normPrivField(p.callMe) };
+  return { bio: normPrivField(p.bio), photos: normPrivField(p.photos), addMe: normPrivField(p.addMe), callMe: normPrivField(p.callMe), birthday: normPrivField(p.birthday) };
 }
 function hasDmWith(ownerId, viewerId) {
   if (!ownerId || !viewerId) return false;
@@ -921,6 +936,35 @@ function cleanTextList(v, maxItems, maxLen) {
   return out;
 }
 
+// 4.111: date-only value, YYYY-MM-DD, null when not valid
+function cleanDateOnly(v) {
+  const s = String(v == null ? '' : v).trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  const y = Number(s.slice(0, 4));
+  const m = Number(s.slice(5, 7));
+  const d = Number(s.slice(8, 10));
+  const nowY = new Date().getFullYear();
+  if (y < 1900 || y > nowY) return null;
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+  return s;
+}
+// 4.111: family list, uid kept only when the account exists
+function cleanFamily(v) {
+  if (!Array.isArray(v)) return null;
+  const out = [];
+  for (const raw of v) {
+    if (!raw || typeof raw !== 'object') return null;
+    const name = String(raw.name == null ? '' : raw.name).trim().slice(0, 60);
+    if (!name) return null;
+    const rec = { name: name, relation: String(raw.relation == null ? '' : raw.relation).trim().slice(0, 30) };
+    const uid = String(raw.uid == null ? '' : raw.uid).trim();
+    if (uid && userById(uid)) rec.uid = uid;
+    out.push(rec);
+    if (out.length >= 10) break;
+  }
+  return out;
+}
 function cleanRecordList(v, fields, maxItems, maxLen) {
   const arr = Array.isArray(v) ? v : [];
   const out = [];
@@ -3452,6 +3496,27 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { count: ids.length, ids: ids, users: ids.map((id) => userBrief(userById(id))).filter(Boolean) });
     }
 
+    // 4.111: mutual friend counts for a whole list of uids in one pass (friends row)
+    if (p === '/api/mutual-friends' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const uids = Array.isArray(body.uids) ? body.uids.slice(0, 200) : [];
+      const mine = new Set(Array.isArray(me.following) ? me.following : []);
+      const counts = {};
+      for (const raw of uids) {
+        const id = String(raw || '').trim();
+        if (!id || counts[id] !== undefined) continue;
+        const other = userById(id);
+        if (!other) { counts[id] = 0; continue; }
+        let n = 0;
+        for (const f of (Array.isArray(other.following) ? other.following : [])) {
+          if (f !== me.id && f !== other.id && mine.has(f)) n++;
+        }
+        counts[id] = n;
+      }
+      return send(res, 200, { counts: counts });
+    }
+
     const mUserOne = /^\/api\/users\/([^/]+)(\/(follow|unfollow|followers|following|block|unblock))?$/.exec(p);
     if (mUserOne) {
       const other = userById(mUserOne[1]);
@@ -3463,6 +3528,7 @@ const server = http.createServer(async (req, res) => {
         pu.blockedMe = hasBlocked(other, me.id);
         return send(res, 200, {
           user: pu,
+          mutualFriendsCount: mutualFollowingCount(me, other),
           followersCount: followersOf(other.id).length,
           followingCount: Array.isArray(other.following) ? other.following.length : 0,
           following: !!(Array.isArray(other.following) && other.following.indexOf(me.id) >= 0),
@@ -4128,7 +4194,7 @@ const server = http.createServer(async (req, res) => {
       if (typeof body.allowReshare === 'boolean') cur.statusAudience.allowReshare = body.allowReshare;
       if (typeof body.readReceipts === 'boolean') cur.readReceipts = body.readReceipts;
       const exSrc = (body.exceptions && typeof body.exceptions === 'object') ? body.exceptions : {};
-      for (const f of ['bio', 'photos', 'addMe', 'callMe']) {
+      for (const f of ['bio', 'photos', 'addMe', 'callMe', 'birthday']) {
         if (body[f] === undefined && exSrc[f] === undefined) continue;
         if (typeof body[f] === 'string' && !PRIV_MODES.includes(body[f])) return send(res, 400, { ok: false, error: 'bad_value', field: f, allowed: PRIV_MODES });
         const bm = (body[f] && typeof body[f] === 'object') ? String(body[f].mode || '') : '';
@@ -4232,8 +4298,9 @@ const server = http.createServer(async (req, res) => {
       if (body.birthYear === null) me.birthYear = null;
       else if (typeof body.birthYear === 'number') {
         const y = Math.trunc(body.birthYear);
-        if (y < 1900 || y > 2025) return fail(res, 400, 'birth_year_invalid');
+        if (y < 1900 || y > new Date().getFullYear()) return fail(res, 400, 'birth_year_invalid');
         me.birthYear = y;
+        if (me.birthday) me.birthday = String(y) + String(me.birthday).slice(4);
       }
       if (typeof body.gender === 'string') me.gender = ['male', 'female', 'other'].includes(body.gender) ? body.gender : null;
       if (typeof body.bio === 'string') me.bio = body.bio.trim().slice(0, 200) || null;
@@ -4263,6 +4330,32 @@ const server = http.createServer(async (req, res) => {
       if (typeof body.city === 'string') me.city = body.city.trim().slice(0, 80) || null;
       if (typeof body.hometown === 'string') me.hometown = body.hometown.trim().slice(0, 80) || null;
       if (typeof body.relationshipStatus === 'string') me.relationshipStatus = body.relationshipStatus.trim().slice(0, 40) || null;
+      if (body.birthday !== undefined) {
+        if (body.birthday === null || body.birthday === '') { me.birthday = null; me.birthYear = null; }
+        else {
+          const bd = cleanDateOnly(body.birthday);
+          if (!bd) return fail(res, 400, 'birthday_invalid');
+          me.birthday = bd;
+          me.birthYear = Number(bd.slice(0, 4));
+        }
+      }
+      if (typeof body.birthdayShowYear === 'boolean') me.birthdayShowYear = body.birthdayShowYear;
+      if (body.relationshipSince !== undefined) {
+        if (body.relationshipSince === null || body.relationshipSince === '') me.relationshipSince = null;
+        else {
+          const rs = cleanDateOnly(body.relationshipSince);
+          if (!rs) return fail(res, 400, 'relationship_since_invalid');
+          me.relationshipSince = rs;
+        }
+      }
+      if (body.family !== undefined) {
+        if (body.family === null) me.family = [];
+        else {
+          const fam = cleanFamily(body.family);
+          if (!fam) return fail(res, 400, 'family_invalid');
+          me.family = fam;
+        }
+      }
       if (body.work !== undefined) me.work = cleanRecordList(body.work, ['title', 'company', 'from', 'to'], 10, 80);
       if (body.education !== undefined) me.education = cleanRecordList(body.education, ['school', 'degree', 'from', 'to'], 10, 80);
       if (body.hobbies !== undefined) me.hobbies = cleanTextList(body.hobbies, 10, 80);
