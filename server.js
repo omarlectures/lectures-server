@@ -393,6 +393,16 @@ function migratePosts() {
   }
   if (changed) savePosts();
 }
+// الحالة ممكن يكون معاها صوت (مزيكا/فويس) اختياري
+function statusOut(st) {
+  if (!st || typeof st !== 'object') return st;
+  const out = Object.assign({}, st);
+  const a = (out.audio && out.audio.id) ? out.audio : null;
+  out.audio = a ? { id: a.id, name: a.name || '', mime: a.mime || '', size: Number(a.size) || 0, durationMs: Number(a.durationMs) || 0 } : null;
+  out.audioUrl = a ? ('/files/' + a.id) : (out.audioUrl || null);
+  return out;
+}
+
 function activeStatuses() {
   const now = Date.now();
   const alive = statuses.filter((st) => new Date(st.expiresAt).getTime() > now);
@@ -1145,7 +1155,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.14',
+    ver: '3.15',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2000,7 +2010,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.14', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.15', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -3028,7 +3038,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/statuses' && req.method === 'POST') {
       const body = await readJsonBody(req);
       if (!body) return fail(res, 400, 'bad_json');
-      const type = ['text', 'image', 'video'].includes(body.type) ? body.type : 'text';
+      const type = ['text', 'image', 'video', 'audio'].includes(body.type) ? body.type : 'text';
       const text = String(body.text || '').slice(0, 300).trim();
       let file = null;
       if (body.fileId) {
@@ -3036,8 +3046,26 @@ const server = http.createServer(async (req, res) => {
         if (!fm) return fail(res, 400, 'file_not_found');
         file = { id: body.fileId, name: fm.name, mime: fm.mime, size: fm.size };
       }
-      if (type === 'text' && !text) return fail(res, 400, 'empty_status');
-      if (type !== 'text' && !file) return fail(res, 400, 'file_required');
+      // صوت اختياري (مزيكا من جهاز المستخدم) — بيترفع من نفس مسار /api/upload
+      let audio = null;
+      const audioId = String(body.audioFileId || body.audioId || (body.audio && body.audio.id) || '').trim();
+      if (audioId) {
+        const am = fileMeta[audioId];
+        if (!am) return fail(res, 400, 'audio_file_not_found');
+        if (!String(am.mime || '').startsWith('audio/')) return fail(res, 400, 'not_audio');
+        audio = { id: audioId, name: am.name || '', mime: am.mime || '', size: Number(am.size) || 0, durationMs: Number(am.durationMs) || 0 };
+      }
+      let audioUrl = null;
+      if (!audio) {
+        const givenUrl = String(body.audioUrl || '').trim();
+        if (givenUrl) {
+          if (!/^(\/files\/[^\s]+|https?:\/\/\S+)$/.test(givenUrl)) return fail(res, 400, 'bad_audio_url');
+          audioUrl = givenUrl.slice(0, 500);
+        }
+      }
+      if (type === 'text' && !text && !audio && !audioUrl) return fail(res, 400, 'empty_status');
+      if (type === 'audio' && !audio && !audioUrl) return fail(res, 400, 'audio_required');
+      if (type !== 'text' && type !== 'audio' && !file) return fail(res, 400, 'file_required');
       const now = Date.now();
       // مدة الحالة: 6/12/24/48/72 ساعة، والافتراضي ٢٤
       const askedHours = Number(body.hours || body.durationHours);
@@ -3047,9 +3075,11 @@ const server = http.createServer(async (req, res) => {
         createdAt: new Date(now).toISOString(),
         expiresAt: new Date(now + hours * 3600 * 1000).toISOString()
       };
+      if (audio) st.audio = audio;
+      if (audioUrl) st.audioUrl = audioUrl;
       statuses.push(st);
       saveStatuses();
-      return send(res, 200, { status: st });
+      return send(res, 200, { status: statusOut(st) });
     }
 
     const mStatusReact = /^\/api\/statuses\/([^/]+)\/react$/.exec(p);
@@ -3096,7 +3126,7 @@ const server = http.createServer(async (req, res) => {
         if (!u) continue;
         if (!statusVisibleTo(u, me)) continue;
         items.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
-        groups.push({ user: publicUser(u, me), items, seen: !!(reads['status_' + uid] && reads['status_' + uid][me.id]) });
+        groups.push({ user: publicUser(u, me), items: items.map(statusOut), seen: !!(reads['status_' + uid] && reads['status_' + uid][me.id]) });
       }
       for (const g of groups) {
         for (const st of g.items) {
