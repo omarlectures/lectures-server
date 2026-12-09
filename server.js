@@ -390,7 +390,9 @@ function userBriefAt(u, atOwner, targetId) {
 }
 
 function userBrief(u) {
-  return u ? { id: u.id, username: u.username, displayName: u.displayName, avatar: u.avatar || null, color: u.color || null } : null;
+  return u ? { id: u.id, username: u.username, displayName: u.displayName, avatar: u.avatar || null,
+    avatarUrl: u.avatar ? (fileMeta[u.avatar] ? '/files/' + u.avatar : String(u.avatar)) : null,
+    color: u.color || null } : null;
 }
 function saveReports() { writeJson(path.join(DATA, 'reports.json'), reports); }
 function saveSaved() { writeJson(path.join(DATA, 'saved.json'), savedPosts); }
@@ -974,7 +976,11 @@ function commentPayload(c, me, postUid) {
     name: u ? u.displayName : '؟',
     avatar: u ? (u.avatar || null) : null,
     color: u ? (u.color || null) : null,
-    text: c.text,
+    type: c.audio ? 'voice' : 'text',
+    text: c.text || '',
+    audio: c.audio ? { id: c.audio.id, name: c.audio.name || '', mime: c.audio.mime || '', size: Number(c.audio.size) || 0, durationMs: Number(c.audio.durationMs) || 0 } : null,
+    audioUrl: c.audio ? ('/files/' + c.audio.id) : (c.audioUrl || null),
+    durationMs: c.audio ? (Number(c.audio.durationMs) || 0) : 0,
     createdAt: c.createdAt,
     mine: isMine,
     canDelete: !!(me && (isMine || postUid === me.id)),
@@ -1283,7 +1289,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.25',
+    ver: '3.26',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2138,7 +2144,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.25', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.26', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -2533,6 +2539,8 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/me' && req.method === 'GET') {
       const u = publicUser(me, me);
       u.avatar = me.avatar || null;
+      u.cover = me.cover || null;
+      u.coverUrl = me.cover ? (fileMeta[me.cover] ? '/files/' + me.cover : String(me.cover)) : null;
       u.avatarUrl = me.avatar ? (fileMeta[me.avatar] ? '/files/' + me.avatar : String(me.avatar)) : null;
       u.email = me.email || null;
       u.hasPassword = !!(me.hash && me.salt);
@@ -2620,16 +2628,22 @@ const server = http.createServer(async (req, res) => {
         });
       }
       if (act === 'followers' && req.method === 'GET') {
-        const ids = followersOf(other.id);
+        const all = followersOf(other.id);
+        const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 1), 200);
+        const offset = Math.max(parseInt(url.searchParams.get('offset') || '0', 10) || 0, 0);
+        const ids = all.slice(offset, offset + limit);
         return send(res, 200, {
-          count: ids.length,
+          count: all.length, total: all.length, offset: offset, limit: limit,
           users: ids.map((id) => { const f = userById(id); return userBriefAt(f, f, other.id); }).filter(Boolean)
         });
       }
       if (act === 'following' && req.method === 'GET') {
-        const ids = Array.isArray(other.following) ? other.following : [];
+        const all = Array.isArray(other.following) ? other.following : [];
+        const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 1), 200);
+        const offset = Math.max(parseInt(url.searchParams.get('offset') || '0', 10) || 0, 0);
+        const ids = all.slice(offset, offset + limit);
         return send(res, 200, {
-          count: ids.length,
+          count: all.length, total: all.length, offset: offset, limit: limit,
           users: ids.map((id) => userBriefAt(userById(id), other, id)).filter(Boolean)
         });
       }
@@ -3046,14 +3060,26 @@ const server = http.createServer(async (req, res) => {
         const body = await readJsonBody(req);
         if (!body) return fail(res, 400, 'bad_json');
         const text = String(body.text || '').slice(0, 1000).trim();
-        if (!text) return fail(res, 400, 'empty_comment');
+        let audio = null;
+        const audioId = String(body.file || body.fileId || body.audioFileId || body.audioId || (body.audio && body.audio.id) || '').trim();
+        if (audioId) {
+          const am = fileMeta[audioId];
+          if (!am) return fail(res, 400, 'audio_file_not_found');
+          if (!String(am.mime || '').startsWith('audio/')) return fail(res, 400, 'not_audio');
+          const rawDur = Number(body.durationMs || body.audioDurationMs || (body.audio && body.audio.durationMs) || am.durationMs) || 0;
+          const dur = Math.min(Math.max(Math.round(rawDur), 0), 600000);
+          audio = { id: audioId, name: am.name || '', mime: am.mime || '', size: Number(am.size) || 0, durationMs: dur };
+        }
+        if (!text && !audio) return fail(res, 400, 'empty_comment');
         if (!Array.isArray(post.comments)) post.comments = [];
         const c = { id: newId(), uid: me.id, text: text, createdAt: new Date().toISOString() };
+        if (audio) { c.audio = audio; c.audioUrl = '/files/' + audio.id; }
         post.comments.push(c);
         savePosts();
-        notifyPostWatchers(post, me, 'comment', text);
-        if (post.uid !== me.id) addNotif(post.uid, { type: 'comment', actorUid: me.id, postId: post.id, pageId: post.pageId || null, text: text });
-        if (post.uid !== me.id) pushInteraction(post.uid, 'comment', { title: ((me.displayName || me.username || 'TOPY One') + ' • تعليق'), body: text, postId: post.id });
+        const label = text || 'رسالة صوتية';
+        notifyPostWatchers(post, me, 'comment', label);
+        if (post.uid !== me.id) addNotif(post.uid, { type: 'comment', actorUid: me.id, postId: post.id, pageId: post.pageId || null, text: label });
+        if (post.uid !== me.id) pushInteraction(post.uid, 'comment', { title: ((me.displayName || me.username || 'TOPY One') + ' • تعليق'), body: label, postId: post.id });
         const out = commentsPayloadOf(post, me);
         return send(res, 200, { comment: commentPayload(c, me, post.uid), comments: out.comments, count: out.count });
       }
@@ -3109,6 +3135,8 @@ const server = http.createServer(async (req, res) => {
       saveUsers();
       const u = publicUser(me, me);
       u.avatar = me.avatar || null;
+      u.cover = me.cover || null;
+      u.coverUrl = me.cover ? (fileMeta[me.cover] ? '/files/' + me.cover : String(me.cover)) : null;
       u.avatarUrl = me.avatar ? (fileMeta[me.avatar] ? '/files/' + me.avatar : String(me.avatar)) : null;
       u.email = me.email || null;
       u.hasPassword = !!(me.hash && me.salt);
@@ -3241,12 +3269,13 @@ const server = http.createServer(async (req, res) => {
           me.avatar = body.avatar;
         }
       }
-      if (body.cover === null) me.cover = null;
-      else if (typeof body.cover === 'string') {
-        if (!body.cover) me.cover = null;
+      const coverVal = (body.cover !== undefined) ? body.cover : body.coverUrl;
+      if (coverVal === null) me.cover = null;
+      else if (typeof coverVal === 'string') {
+        if (!coverVal) me.cover = null;
         else {
-          if (!fileMeta[body.cover] && !/^https?:\/\//.test(body.cover)) return fail(res, 400, 'file_not_found');
-          me.cover = body.cover.slice(0, 300);
+          if (!fileMeta[coverVal] && !/^https?:\/\//.test(coverVal)) return fail(res, 400, 'file_not_found');
+          me.cover = coverVal.slice(0, 300);
         }
       }
       if (body.links !== undefined) me.links = cleanLinks(body.links);
