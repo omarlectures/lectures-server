@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.115';
+const SERVER_VER = '4.116';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -246,7 +246,7 @@ function mediaPayload(ids) {
     const fm = fileMeta[fid];
     if (!fm) continue;
     const m = String(fm.mime || '');
-    out.push({ id: fid, kind: m.indexOf('video/') === 0 ? 'video' : 'image', mime: m, size: Number(fm.size) || 0, url: '/files/' + fid, width: Number(fm.width) || 0, height: Number(fm.height) || 0, durationMs: Number(fm.durationMs) || 0 });
+    out.push({ id: fid, kind: m.indexOf('video/') === 0 ? 'video' : 'image', mime: m, size: Number(fm.size) || 0, url: fileUrl(fid), width: Number(fm.width) || 0, height: Number(fm.height) || 0, durationMs: Number(fm.durationMs) || 0 });
   }
   return out;
 }
@@ -568,7 +568,7 @@ function userBriefAt(u, atOwner, targetId) {
 
 function userBrief(u) {
   return u ? { id: u.id, username: u.username, displayName: u.displayName, avatar: u.avatar || null,
-    avatarUrl: u.avatar ? (fileMeta[u.avatar] ? '/files/' + u.avatar : String(u.avatar)) : null,
+    avatarUrl: u.avatar ? (fileMeta[u.avatar] ? fileUrl(u.avatar) : String(u.avatar)) : null,
     color: u.color || null } : null;
 }
 function saveReports() { writeJson(path.join(DATA, 'reports.json'), reports); }
@@ -597,7 +597,7 @@ function statusOut(st) {
   const out = Object.assign({}, st);
   const a = (out.audio && out.audio.id) ? out.audio : null;
   out.audio = a ? { id: a.id, name: a.name || '', mime: a.mime || '', size: Number(a.size) || 0, durationMs: Number(a.durationMs) || 0 } : null;
-  out.audioUrl = a ? ('/files/' + a.id) : (out.audioUrl || null);
+  out.audioUrl = a ? (fileUrl(a.id)) : (out.audioUrl || null);
   return out;
 }
 
@@ -689,7 +689,7 @@ function publicUser(u, viewer) {
   return {
     id: u.id, username: u.username, displayName: u.displayName, color: u.color,
     avatar: showPhoto ? (u.avatar || null) : null,
-    avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? '/files/' + u.avatar : String(u.avatar)) : null,
+    avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? fileUrl(u.avatar) : String(u.avatar)) : null,
     phone: (viewer && viewer.id === u.id) ? (u.phone || null) : null,
     birthYear: (privAllows(u, viewer, 'birthday') && typeof u.birthYear === 'number') ? u.birthYear : null,
     birthday: privAllows(u, viewer, 'birthday') ? (u.birthday || null) : null,
@@ -712,7 +712,7 @@ function publicUser(u, viewer) {
     interests: Array.isArray(u.interests) ? u.interests : [],
     links: Array.isArray(u.links) ? u.links : [],
     cover: showPhoto ? (u.cover || null) : null,
-    coverUrl: showPhoto && u.cover ? ((fileMeta[u.cover] ? '/files/' + u.cover : String(u.cover))) : null,
+    coverUrl: showPhoto && u.cover ? ((fileMeta[u.cover] ? fileUrl(u.cover) : String(u.cover))) : null,
     followersCount: followersOf(u.id).length,
     followingCount: Array.isArray(u.following) ? u.following.length : 0,
     following: !!(viewer && viewer.id !== u.id && Array.isArray(u.following) && u.following.indexOf(viewer.id) >= 0),
@@ -865,7 +865,7 @@ function viewersOf(type, id) {
       displayName: u.displayName || null,
       name: u.displayName || null,
       avatar: showPhoto ? (u.avatar || null) : null,
-      avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? '/files/' + u.avatar : String(u.avatar)) : null,
+      avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? fileUrl(u.avatar) : String(u.avatar)) : null,
       color: u.color || null,
       viewedAt: v.at || null,
       at: v.at || null
@@ -890,7 +890,7 @@ function statusViewersList(status) {
       displayName: u.displayName || null,
       name: u.displayName || null,
       avatar: showPhoto ? (u.avatar || null) : null,
-      avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? '/files/' + u.avatar : String(u.avatar)) : null,
+      avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? fileUrl(u.avatar) : String(u.avatar)) : null,
       color: u.color || null,
       viewedAt: v.at || null,
       at: v.at || null
@@ -1048,7 +1048,7 @@ function pagePayload(page, me) {
   const owner = userById(page.ownerUid);
   const mediaUrl = (v) => {
     if (!v) return null;
-    if (fileMeta[v]) return '/files/' + v;
+    if (fileMeta[v]) return fileUrl(v);
     return String(v);
   };
   const followers = Array.isArray(page.followers) ? page.followers : [];
@@ -1239,7 +1239,7 @@ function postPayload(post, me) {
   const u = userById(post.uid);
   const images = (post.images || []).map((fid) => {
     const fm = fileMeta[fid];
-    return fm ? { id: fid, name: fm.name, mime: fm.mime, size: fm.size } : null;
+    return fm ? { id: fid, name: fm.name, mime: fm.mime, size: fm.size, url: fileUrl(fid) } : null;
   }).filter(Boolean);
   const list = views[viewKey('post', post.id)] || [];
   return {
@@ -1274,7 +1274,7 @@ function postPayload(post, me) {
     pageId: post.pageId || null,
     page: post.pageId ? (function () {
       const pg = pageById(post.pageId);
-      return pg ? { id: pg.id, name: pg.name, avatar: pg.avatar || null, avatarUrl: pg.avatar ? ((fileMeta[pg.avatar] ? '/files/' + pg.avatar : pg.avatar)) : null } : null;
+      return pg ? { id: pg.id, name: pg.name, avatar: pg.avatar || null, avatarUrl: pg.avatar ? ((fileMeta[pg.avatar] ? fileUrl(pg.avatar) : pg.avatar)) : null } : null;
     })() : null,
     reactions: reactionCounts(post),
     myReaction: myReactionOf(post, me),
@@ -1297,7 +1297,7 @@ function commentPayload(c, me, postUid) {
     type: c.audio ? 'voice' : 'text',
     text: c.text || '',
     audio: c.audio ? { id: c.audio.id, name: c.audio.name || '', mime: c.audio.mime || '', size: Number(c.audio.size) || 0, durationMs: Number(c.audio.durationMs) || 0 } : null,
-    audioUrl: c.audio ? ('/files/' + c.audio.id) : (c.audioUrl || null),
+    audioUrl: c.audio ? (fileUrl(c.audio.id)) : (c.audioUrl || null),
     durationMs: c.audio ? (Number(c.audio.durationMs) || 0) : 0,
     media: mediaPayload(c.media),
     createdAt: c.createdAt,
@@ -1544,7 +1544,7 @@ function roomPayload(room, me) {
         displayName: other.displayName || null,
         name: other.displayName || null,
         avatar: showPeerPhoto ? (other.avatar || null) : null,
-        avatarUrl: (showPeerPhoto && other.avatar) ? (fileMeta[other.avatar] ? '/files/' + other.avatar : String(other.avatar)) : null,
+        avatarUrl: (showPeerPhoto && other.avatar) ? (fileMeta[other.avatar] ? fileUrl(other.avatar) : String(other.avatar)) : null,
         color: other.color || null
       };
     }
@@ -1663,7 +1663,7 @@ function adminUserBrief(uid) {
     uid: u.id,
     name: u.displayName || u.username || '',
     username: u.username || '',
-    avatar: u.avatar ? (fileMeta[u.avatar] ? '/files/' + u.avatar : String(u.avatar)) : null
+    avatar: u.avatar ? (fileMeta[u.avatar] ? fileUrl(u.avatar) : String(u.avatar)) : null
   };
 }
 function adminReportPayload(r) {
@@ -1689,8 +1689,8 @@ function adminReportPayload(r) {
     post: post ? {
       id: post.id,
       text: String(post.text || '').slice(0, 500),
-      imageUrl: (Array.isArray(post.images) && post.images.length && fileMeta[post.images[0]]) ? ('/files/' + post.images[0]) : null,
-      images: (Array.isArray(post.images) ? post.images : []).filter((fid) => !!fileMeta[fid]).map((fid) => '/files/' + fid),
+      imageUrl: (Array.isArray(post.images) && post.images.length && fileMeta[post.images[0]]) ? (fileUrl(post.images[0])) : null,
+      images: (Array.isArray(post.images) ? post.images : []).filter((fid) => !!fileMeta[fid]).map((fid) => fileUrl(fid)),
       authorUid: post.uid,
       authorName: postAuthor ? (postAuthor.displayName || postAuthor.username || '') : '',
       url: postUrl(post),
@@ -2465,6 +2465,71 @@ function shareImgUrl(post, idx) {
   return PUBLIC_BASE + '/p/' + post.id + '/img/' + idx + '?s=' + shareImgSig(post.id, idx);
 }
 
+// ===== 4.116: روابط /files بتتوقّع (HMAC + صلاحية) والتوكن بقى إلزامي اختياري =====
+// FILES_AUTH=off | soft | enforce
+//   off     = زي الأول بالظبط
+//   soft    = التوقيع والتوكن شغالين، والزائر بيعدّي بس بيتعدّ (الافتراضي دلوقتي)
+//   enforce = لازم توكن صحيح أو توقيع صحيح، غير كده 401
+const FILES_AUTH_MODE = (function () {
+  const m = String(process.env.FILES_AUTH || '').toLowerCase().trim();
+  if (m === 'off' || m === 'soft' || m === 'enforce') return m;
+  return String(process.env.FILE_AUTH_REQUIRED || '') === '1' ? 'enforce' : 'soft';
+})();
+const FILE_URL_TTL = (function () {
+  const n = Number(process.env.FILE_URL_TTL || 0);
+  return (n >= 3600 && n <= 2592000) ? Math.floor(n) : 604800;
+})();
+const FILE_URL_BUCKET = 86400;
+let fileUrlKeyCache = null;
+let filesAnonCount = 0;
+let filesAnonLast = null;
+
+function fileUrlKey() {
+  if (fileUrlKeyCache) return fileUrlKeyCache;
+  let base = String(process.env.FILE_URL_SECRET || '').trim();
+  if (!base) {
+    try {
+      const kp = path.join(DATA, 'fileurl.key');
+      if (!fs.existsSync(kp)) {
+        try { fs.mkdirSync(DATA, { recursive: true }); } catch (e) { }
+        fs.writeFileSync(kp, crypto.randomBytes(32).toString('hex'));
+      }
+      base = String(fs.readFileSync(kp, 'utf8') || '').trim();
+    } catch (e) { base = ''; }
+  }
+  if (!base) base = crypto.randomBytes(32).toString('hex');
+  fileUrlKeyCache = crypto.createHash('sha256').update('files-v1:' + base).digest();
+  return fileUrlKeyCache;
+}
+
+function fileSig(id, exp) {
+  return crypto.createHmac('sha256', fileUrlKey()).update(String(id) + '.' + String(exp)).digest('hex').slice(0, 32);
+}
+
+// التوقيع ثابت خلال اليوم عشان كاش الكلاينت ما يتلغيش مع كل طلب.
+function fileUrl(id, ttlSec) {
+  const ttl = Number(ttlSec) > 0 ? Number(ttlSec) : FILE_URL_TTL;
+  const exp = Math.floor(Date.now() / (FILE_URL_BUCKET * 1000)) * FILE_URL_BUCKET + ttl;
+  return '/files/' + id + '?s=' + exp + '.' + fileSig(id, exp);
+}
+
+// ok | expired | bad | none
+function fileSigState(id, s) {
+  const raw = String(s || '');
+  if (!raw) return 'none';
+  const i = raw.indexOf('.');
+  if (i < 1) return 'bad';
+  const exp = Number(raw.slice(0, i));
+  const given = raw.slice(i + 1);
+  if (!isFinite(exp) || exp <= 0) return 'bad';
+  const want = fileSig(id, exp);
+  if (given.length !== want.length) return 'bad';
+  let same = false;
+  try { same = crypto.timingSafeEqual(Buffer.from(given), Buffer.from(want)); } catch (e) { same = false; }
+  if (!same) return 'bad';
+  return (exp * 1000 < Date.now()) ? 'expired' : 'ok';
+}
+
 function appOpenButton(path) {
   const fallback = encodeURIComponent(PUBLIC_BASE + '/');
   return '<a href="intent://' + path + '#Intent;scheme=topyone;package=com.omar.lectures;S.browser_fallback_url=' + fallback + ';end" ' +
@@ -2522,16 +2587,24 @@ function profileSharePage(user) {
   return h;
 }
 
-// قراءة الملفات: بتقبل Authorization: Bearer أو ?t=token (3.35).
-// FILE_AUTH_REQUIRED=1 بيخلّي التوكن إلزامي — سيبه مقفول لحد ما الكلاينت يبعت الهيدر.
-const FILE_AUTH_REQUIRED = String(process.env.FILE_AUTH_REQUIRED || '') === '1';
+// قراءة الملفات: بتقبل Authorization: Bearer أو ?t=token (3.35) أو توقيع ?s= (4.116).
+// FILE_AUTH_REQUIRED=1 لسه شغال كاختصار لـ FILES_AUTH=enforce.
+const FILE_AUTH_REQUIRED = FILES_AUTH_MODE === 'enforce';
 
 async function serveFile(req, res, id) {
   const meta = fileMeta[id];
   if (!meta) return fail(res, 404, 'file_not_found');
+  const fUrl = new URL(req.url, 'http://' + (req.headers.host || 'localhost'));
   let meFile = null;
-  try { meFile = authUser(req, new URL(req.url, 'http://' + (req.headers.host || 'localhost'))); } catch (e) { meFile = null; }
-  if (FILE_AUTH_REQUIRED && !meFile) return fail(res, 401, 'unauthorized');
+  try { meFile = authUser(req, fUrl); } catch (e) { meFile = null; }
+  const fSigState = fileSigState(id, fUrl.searchParams.get('s'));
+  if (fSigState === 'bad') return fail(res, 403, 'bad_signature');
+  const fSigned = fSigState === 'ok';
+  if (!meFile && !fSigned) {
+    if (FILES_AUTH_MODE === 'enforce') return fail(res, 401, 'unauthorized');
+    filesAnonCount++;
+    filesAnonLast = { id: id, at: new Date().toISOString(), referer: String(req.headers.referer || '').slice(0, 120) };
+  }
   if (SB_ON) {
     try {
       const r = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + meta.stored, { headers: sbHeaders() });
@@ -3089,7 +3162,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: turnAdded });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: SERVER_VER, maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: SERVER_VER, maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, filesAuth: FILES_AUTH_MODE, filesAnon: filesAnonCount, filesAnonLast: filesAnonLast, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -3516,8 +3589,8 @@ const server = http.createServer(async (req, res) => {
       const u = publicUser(me, me);
       u.avatar = me.avatar || null;
       u.cover = me.cover || null;
-      u.coverUrl = me.cover ? (fileMeta[me.cover] ? '/files/' + me.cover : String(me.cover)) : null;
-      u.avatarUrl = me.avatar ? (fileMeta[me.avatar] ? '/files/' + me.avatar : String(me.avatar)) : null;
+      u.coverUrl = me.cover ? (fileMeta[me.cover] ? fileUrl(me.cover) : String(me.cover)) : null;
+      u.avatarUrl = me.avatar ? (fileMeta[me.avatar] ? fileUrl(me.avatar) : String(me.avatar)) : null;
       u.email = me.email || null;
       u.hasPassword = !!(me.hash && me.salt);
       return send(res, 200, {
@@ -4044,7 +4117,7 @@ const server = http.createServer(async (req, res) => {
             displayName: u ? (u.displayName || null) : null,
             name: u ? (u.displayName || u.username || '') : '',
             avatar: showPhoto ? (u.avatar || null) : null,
-            avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? '/files/' + u.avatar : String(u.avatar)) : null,
+            avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? fileUrl(u.avatar) : String(u.avatar)) : null,
             color: u ? (u.color || null) : null,
             type: String(m[uid] || 'like'),
             reactedAt: at[uid] || null,
@@ -4144,7 +4217,7 @@ const server = http.createServer(async (req, res) => {
         if (!text && !audio && !commentMedia.length) return fail(res, 400, 'empty_comment');
         if (!Array.isArray(post.comments)) post.comments = [];
         const c = { id: newId(), uid: me.id, text: text, createdAt: new Date().toISOString() };
-        if (audio) { c.audio = audio; c.audioUrl = '/files/' + audio.id; }
+        if (audio) { c.audio = audio; c.audioUrl = fileUrl(audio.id); }
         if (commentMedia.length) c.media = commentMedia;
         post.comments.push(c);
         savePosts();
@@ -4208,8 +4281,8 @@ const server = http.createServer(async (req, res) => {
       const u = publicUser(me, me);
       u.avatar = me.avatar || null;
       u.cover = me.cover || null;
-      u.coverUrl = me.cover ? (fileMeta[me.cover] ? '/files/' + me.cover : String(me.cover)) : null;
-      u.avatarUrl = me.avatar ? (fileMeta[me.avatar] ? '/files/' + me.avatar : String(me.avatar)) : null;
+      u.coverUrl = me.cover ? (fileMeta[me.cover] ? fileUrl(me.cover) : String(me.cover)) : null;
+      u.avatarUrl = me.avatar ? (fileMeta[me.avatar] ? fileUrl(me.avatar) : String(me.avatar)) : null;
       u.email = me.email || null;
       u.hasPassword = !!(me.hash && me.salt);
       return send(res, 200, { user: u });
@@ -4934,7 +5007,7 @@ const server = http.createServer(async (req, res) => {
         if (Array.isArray(body.fileIds)) {
           for (const fid of body.fileIds.slice(0, 10)) {
             const fm = fileMeta[fid];
-            if (fm) files.push({ id: fid, name: fm.name, mime: fm.mime, size: fm.size, durationMs: fm.durationMs || 0, wave: waveToText(fm.wave) });
+            if (fm) files.push({ id: fid, name: fm.name, mime: fm.mime, size: fm.size, durationMs: fm.durationMs || 0, wave: waveToText(fm.wave), url: fileUrl(fid) });
           }
         }
         if (!file && files.length === 1) file = files[0];
@@ -5170,7 +5243,7 @@ const server = http.createServer(async (req, res) => {
       if (!finalDur && String(safeMime).indexOf('video/') === 0) finalDur = mp4DurationMs(buf);
       fileMeta[id] = { id, name, mime: safeMime, size: buf.length, durationMs: finalDur, wave: wave, stored, uploadedBy: me.id, createdAt: new Date().toISOString(), width: dims.width || 0, height: dims.height || 0 };
       saveFiles();
-      return send(res, 200, { fileId: id, name, mime: safeMime, size: buf.length, durationMs: finalDur, wave: wave, width: dims.width || 0, height: dims.height || 0 });
+      return send(res, 200, { fileId: id, name, mime: safeMime, size: buf.length, durationMs: finalDur, wave: wave, width: dims.width || 0, height: dims.height || 0, url: fileUrl(id) });
     }
 
     const mFile = /^\/files\/([^/]+)$/.exec(p);
