@@ -120,6 +120,7 @@ let statuses = [];
 let adminSessions = {};
 let views = {};
 let posts = [];
+let pages = [];
 let reports = [];
 let savedPosts = {};
 let postNotifs = {};
@@ -233,6 +234,8 @@ function loadState() {
   adminSessions = readJson(path.join(DATA, 'adminsess.json'), {});
   views = readJson(path.join(DATA, 'views.json'), {});
   posts = readJson(path.join(DATA, 'posts.json'), []);
+  pages = readJson(path.join(DATA, 'pages.json'), []);
+  if (!Array.isArray(pages)) pages = [];
   reports = readJson(path.join(DATA, 'reports.json'), []);
   savedPosts = readJson(path.join(DATA, 'saved.json'), {});
   postNotifs = readJson(path.join(DATA, 'postnotif.json'), {});
@@ -298,6 +301,7 @@ function saveFiles() { writeJson(path.join(DATA, 'files.json'), fileMeta); }
 function saveStatuses() { writeJson(path.join(DATA, 'statuses.json'), statuses); }
 function saveViews() { writeJson(path.join(DATA, 'views.json'), views); }
 function savePosts() { writeJson(path.join(DATA, 'posts.json'), posts); }
+function savePages() { writeJson(path.join(DATA, 'pages.json'), pages); }
 function saveReports() { writeJson(path.join(DATA, 'reports.json'), reports); }
 function saveSaved() { writeJson(path.join(DATA, 'saved.json'), savedPosts); }
 function savePostNotifs() { writeJson(path.join(DATA, 'postnotif.json'), postNotifs); }
@@ -522,6 +526,62 @@ function seenCountFor(room, msgId, ownerId) {
   return n;
 }
 
+// ===== الصفحات =====
+function cleanLinks(v) {
+  const arr = Array.isArray(v) ? v : [];
+  const out = [];
+  for (const raw of arr) {
+    const t = String(raw == null ? '' : raw).trim();
+    if (!t) continue;
+    out.push(t.slice(0, 300));
+    if (out.length >= 5) break;
+  }
+  return out;
+}
+
+function pageFollowerCount(page) {
+  return Array.isArray(page.followers) ? page.followers.length : 0;
+}
+
+function pagePayload(page, me) {
+  const owner = userById(page.ownerUid);
+  const mediaUrl = (v) => {
+    if (!v) return null;
+    if (fileMeta[v]) return '/files/' + v;
+    return String(v);
+  };
+  const followers = Array.isArray(page.followers) ? page.followers : [];
+  return {
+    id: page.id,
+    name: page.name,
+    category: page.category || '',
+    bio: page.bio || '',
+    avatar: page.avatar || null,
+    cover: page.cover || null,
+    avatarUrl: mediaUrl(page.avatar),
+    coverUrl: mediaUrl(page.cover),
+    links: Array.isArray(page.links) ? page.links : [],
+    ownerUid: page.ownerUid,
+    ownerName: owner ? (owner.displayName || owner.username || '') : '',
+    createdAt: page.createdAt,
+    followerCount: followers.length,
+    following: !!(me && followers.indexOf(me.id) >= 0),
+    mine: !!(me && page.ownerUid === me.id),
+    posts: posts.filter((x) => x && x.pageId === page.id).length
+  };
+}
+
+function pageById(id) { return pages.find((x) => x.id === id) || null; }
+
+function followingPagesOf(uid) {
+  const out = [];
+  for (const page of pages) {
+    const f = Array.isArray(page.followers) ? page.followers : [];
+    if (f.indexOf(uid) >= 0) out.push(page.id);
+  }
+  return out;
+}
+
 // ===== تفاعلات المنشور: سبعة أنواع =====
 const REACTIONS = ['like', 'love', 'care', 'haha', 'wow', 'sad', 'angry'];
 const REACTION_AR = { like: 'لايك', love: 'قلب', care: 'اهتمام', haha: 'ضحك', wow: 'مفاجأة', sad: 'حزين', angry: 'غاضب' };
@@ -654,6 +714,11 @@ function postPayload(post, me) {
     likedByMe: !!myReactionOf(post, me),
     comments: (post.comments || []).length,
     audience: postAudience(post),
+    pageId: post.pageId || null,
+    page: post.pageId ? (function () {
+      const pg = pageById(post.pageId);
+      return pg ? { id: pg.id, name: pg.name, avatar: pg.avatar || null, avatarUrl: pg.avatar ? ((fileMeta[pg.avatar] ? '/files/' + pg.avatar : pg.avatar)) : null } : null;
+    })() : null,
     reactions: reactionCounts(post),
     myReaction: myReactionOf(post, me),
     saved: postSavedBy(me.id, post.id),
@@ -1648,7 +1713,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.7', users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.8', users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -1918,6 +1983,27 @@ const server = http.createServer(async (req, res) => {
       for (const po of myPosts) { const k = viewKey('post', po.id); if (views[k]) delete views[k]; }
       if (myPosts.length) { posts = posts.filter((x) => !x || x.uid !== me.id); savePosts(); saveViews(); }
 
+      // صفحاته تروح معاه، وأي متابعة ليه تتشال من أي صفحة
+      const myPages = pages.filter((x) => x && x.ownerUid === me.id);
+      if (myPages.length) {
+        const pageIds = myPages.map((x) => x.id);
+        pages = pages.filter((x) => !x || pageIds.indexOf(x.id) < 0);
+        posts = posts.filter((x) => !x || !x.pageId || pageIds.indexOf(x.pageId) < 0);
+        savePages();
+        savePosts();
+      }
+      let pageTouched = false;
+      for (const page of pages) {
+        if (Array.isArray(page.followers) && page.followers.indexOf(me.id) >= 0) {
+          page.followers = page.followers.filter((u) => u !== me.id);
+          pageTouched = true;
+        }
+      }
+      if (pageTouched) savePages();
+      // ومحفوظاته وإشعارات المنشورات بتاعته
+      if (savedPosts[me.id]) { delete savedPosts[me.id]; saveSaved(); }
+      if (postNotifs[me.id]) { delete postNotifs[me.id]; savePostNotifs(); }
+
       const fids = Object.keys(fileMeta).filter((k) => fileMeta[k] && fileMeta[k].uploadedBy === me.id);
       if (me.avatar && fids.indexOf(me.avatar) < 0) fids.push(me.avatar);
       for (const fid of fids) {
@@ -1983,7 +2069,105 @@ const server = http.createServer(async (req, res) => {
       u.avatar = me.avatar || null;
       u.email = me.email || null;
       u.hasPassword = !!(me.hash && me.salt);
-      return send(res, 200, { user: u, privacy: privacyOf(me) });
+      return send(res, 200, { user: u, privacy: privacyOf(me), followingPages: followingPagesOf(me.id) });
+    }
+
+    // ===== الصفحات =====
+    if (p === '/api/pages' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const name = String(body.name || '').trim();
+      if (name.length < 2 || name.length > 60) return fail(res, 400, 'name_invalid');
+      const avatar = body.avatar ? String(body.avatar).slice(0, 300) : null;
+      const cover = body.cover ? String(body.cover).slice(0, 300) : null;
+      const page = {
+        id: newId(),
+        name: name,
+        category: String(body.category || '').trim().slice(0, 30),
+        bio: String(body.bio || '').trim().slice(0, 500),
+        avatar: avatar,
+        cover: cover,
+        links: cleanLinks(body.links),
+        ownerUid: me.id,
+        createdAt: new Date().toISOString(),
+        followers: []
+      };
+      pages.push(page);
+      savePages();
+      return send(res, 200, { page: pagePayload(page, me) });
+    }
+
+    if (p === '/api/pages' && req.method === 'GET') {
+      const limit = Math.min(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 100);
+      const q = String(url.searchParams.get('q') || '').trim().toLowerCase();
+      const mine = url.searchParams.get('mine') === '1';
+      const following = url.searchParams.get('following') === '1';
+      let list = pages.slice();
+      if (mine) list = list.filter((x) => x.ownerUid === me.id);
+      if (following) list = list.filter((x) => (x.followers || []).indexOf(me.id) >= 0);
+      if (q) list = list.filter((x) => String(x.name || '').toLowerCase().indexOf(q) >= 0);
+      list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      list = list.slice(0, limit);
+      return send(res, 200, { pages: list.map((x) => pagePayload(x, me)), count: list.length });
+    }
+
+    const mPageOne = /^\/api\/pages\/([^/]+)(\/(posts|follow|unfollow|followers))?$/.exec(p);
+    if (mPageOne) {
+      const page = pageById(mPageOne[1]);
+      if (!page) return fail(res, 404, 'page_not_found');
+      const act = mPageOne[3] || '';
+      if (!act && req.method === 'GET') return send(res, 200, { page: pagePayload(page, me) });
+      if (!act && (req.method === 'PATCH' || req.method === 'POST')) {
+        if (page.ownerUid !== me.id) return fail(res, 403, 'not_yours');
+        const body = await readJsonBody(req);
+        if (!body) return fail(res, 400, 'bad_json');
+        if (typeof body.name === 'string') {
+          const n = body.name.trim();
+          if (n.length < 2 || n.length > 60) return fail(res, 400, 'name_invalid');
+          page.name = n;
+        }
+        if (typeof body.category === 'string') page.category = body.category.trim().slice(0, 30);
+        if (typeof body.bio === 'string') page.bio = body.bio.trim().slice(0, 500);
+        if (typeof body.avatar === 'string') page.avatar = body.avatar ? body.avatar.slice(0, 300) : null;
+        if (typeof body.cover === 'string') page.cover = body.cover ? body.cover.slice(0, 300) : null;
+        if (body.links !== undefined) page.links = cleanLinks(body.links);
+        savePages();
+        return send(res, 200, { page: pagePayload(page, me) });
+      }
+      if (act === 'follow' && req.method === 'POST') {
+        if (page.ownerUid === me.id) return fail(res, 400, 'own_page');
+        const body = await readJsonBody(req);
+        const on = body && (body.on === false || body.on === 'false') ? false : true;
+        if (!Array.isArray(page.followers)) page.followers = [];
+        const i = page.followers.indexOf(me.id);
+        if (on && i < 0) page.followers.push(me.id);
+        if (!on && i >= 0) page.followers.splice(i, 1);
+        savePages();
+        return send(res, 200, { ok: true, following: on, followerCount: pageFollowerCount(page), pageId: page.id });
+      }
+      if (act === 'unfollow' && req.method === 'POST') {
+        if (!Array.isArray(page.followers)) page.followers = [];
+        const i = page.followers.indexOf(me.id);
+        if (i >= 0) { page.followers.splice(i, 1); savePages(); }
+        return send(res, 200, { ok: true, following: false, followerCount: pageFollowerCount(page), pageId: page.id });
+      }
+      if (act === 'followers' && req.method === 'GET') {
+        const list = (page.followers || []).map((uid) => {
+          const u = userById(uid);
+          return u ? { id: u.id, name: u.displayName, avatar: u.avatar || null } : null;
+        }).filter(Boolean);
+        return send(res, 200, { count: list.length, followers: list });
+      }
+      if (act === 'posts' && req.method === 'GET') {
+        const limit = Math.min(parseInt(url.searchParams.get('limit') || '30', 10) || 30, 100);
+        const before = url.searchParams.get('before') || '';
+        let list = posts.filter((x) => x && x.pageId === page.id && postVisibleTo(x, me));
+        list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        if (before) list = list.filter((x) => new Date(x.createdAt) < new Date(before));
+        list = list.slice(0, limit);
+        return send(res, 200, { page: pagePayload(page, me), posts: list.map((x) => postPayload(x, me)), count: list.length });
+      }
+      return fail(res, 400, 'bad_action');
     }
 
     // ===== المنشورات (فيد الرئيسية: نص + صور بس، مفيش فيديو في المرحلة دي) =====
@@ -2013,9 +2197,16 @@ const server = http.createServer(async (req, res) => {
       if (!text && !images.length) return fail(res, 400, 'empty_post');
       const asked = String(body.audience || '').trim();
       const audience = ['public', 'friends', 'close'].includes(asked) ? asked : 'public';
+      let pageId = null;
+      if (body.pageId) {
+        const pg = pageById(String(body.pageId));
+        if (!pg) return fail(res, 404, 'page_not_found');
+        if (pg.ownerUid !== me.id) return fail(res, 403, 'page_not_yours');
+        pageId = pg.id;
+      }
       const post = {
         id: newId(), uid: me.id, text: text, images: images,
-        audience: audience, likes: [], reactions: {}, comments: [],
+        audience: audience, pageId: pageId, likes: [], reactions: {}, comments: [],
         createdAt: new Date().toISOString()
       };
       posts.push(post);
@@ -2040,12 +2231,13 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req);
       if (!body) return fail(res, 400, 'bad_json');
       const type = String(body.type || 'post');
-      if (!['post', 'image', 'status', 'message', 'user'].includes(type)) return fail(res, 400, 'bad_type');
+      if (!['post', 'image', 'status', 'message', 'user', 'page'].includes(type)) return fail(res, 400, 'bad_type');
       const targetId = String(body.id || body.targetId || body.postId || body.fileId || '').trim();
       if (!targetId) return fail(res, 400, 'id_required');
       if (type === 'post' && !posts.find((x) => x.id === targetId)) return fail(res, 404, 'post_not_found');
       if (type === 'status' && !statuses.find((x) => x.id === targetId)) return fail(res, 404, 'status_not_found');
       if (type === 'user' && !userById(targetId)) return fail(res, 404, 'user_not_found');
+      if (type === 'page' && !pageById(targetId)) return fail(res, 404, 'page_not_found');
       const rec = createReport(type, targetId, me, body);
       return send(res, 200, { ok: true, report: { id: rec.id, type: rec.type, targetId: rec.targetId, at: rec.at } });
     }
