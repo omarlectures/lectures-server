@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.116';
+const SERVER_VER = '4.117';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -2713,6 +2713,20 @@ function cleanupTestData() {
       backup.messages[id] = Array.isArray(msgs) ? msgs.slice() : [];
       rep.messages += backup.messages[id].length;
       if (deleteRoomById(id)) { rep.rooms += 1; rep.roomIds.push(id); }
+    }
+
+    // 4.117: غرف صاحبها اتحذف ومفيش فيها عضو موجود = حمل ميت، بتتشال
+    for (const room of rooms.slice()) {
+      if (!room || room.kind === 'dm' || !room.id) continue;
+      const members = Array.isArray(room.members) ? room.members : [];
+      const alive = members.filter((id) => userById(id));
+      const creatorGone = !!room.createdBy && !userById(room.createdBy);
+      if (!creatorGone || alive.length > 0) continue;
+      backup.rooms.push(room);
+      const msgs = messagesOf(room.id, 0, 1000000);
+      backup.messages[room.id] = Array.isArray(msgs) ? msgs.slice() : [];
+      rep.messages += backup.messages[room.id].length;
+      if (deleteRoomById(room.id)) { rep.rooms += 1; rep.roomIds.push(room.id); }
     }
 
     // 4.104: DM rooms whose member accounts no longer exist are dead weight — drop them
