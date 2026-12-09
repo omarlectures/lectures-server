@@ -2900,7 +2900,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: turnAdded });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '4.102', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '4.103', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -3201,6 +3201,8 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, profileSharePage(uPub), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60' });
     }
 
+    const mFilePub = /^\/files\/([^/]+)$/.exec(p);
+    if (mFilePub && req.method === 'GET') return serveFile(req, res, mFilePub[1]);
     const me = authUser(req, url);
     if (!me) return fail(res, 401, 'unauthorized');
 
