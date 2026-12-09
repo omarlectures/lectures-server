@@ -129,14 +129,15 @@ let posts = [];
 let pages = [];
 let notifs = {};
 let reports = [];
-// ===== crash reports (3.27) =====
+// ===== تقارير الكراش (3.27) =====
+// مفتاح ثابت لقراءة التقارير: من متغير البيئة CRASH_ADMIN_KEY وإلا القيمة الافتراضية دي
 const CRASH_KEY = String(process.env.CRASH_ADMIN_KEY || '350a392ff5b77298');
 let crashes = [];
 function saveCrashes() {
   try { writeJson(path.join(DATA, 'crashes.json'), crashes); } catch (e) { }
   if (SB_ON) { cache.set('crashes', crashes); scheduleSave('crashes', crashes); }
 }
-et savedPosts = {};
+let savedPosts = {};
 let postNotifs = {};
 let settings = Object.assign({}, DEFAULT_SETTINGS);
 
@@ -2153,15 +2154,20 @@ const server = http.createServer(async (req, res) => {
     if (p === '/' && req.method === 'GET') {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
-    // ===== crash reports (3.27) =====
+    // ===== تقارير الكراش (3.27) =====
+    // التطبيق يبعت التقرير هنا من غير توكن، وآخر 50 تقرير بنحتفظ بيهم.
     if (p === '/api/crash' && req.method === 'POST') {
       const body = await readJsonBody(req);
       if (!body || typeof body !== 'object' || Array.isArray(body)) return fail(res, 400, 'bad_body');
       const clip = (v, n) => String(v == null ? '' : v).slice(0, n);
       let trail = [];
-      if (Array.isArray(body.trail)) trail = body.trail.slice(-40).map((x) => clip(typeof x === 'string' ? x : JSON.stringify(x), 400));
+      if (Array.isArray(body.trail)) {
+        trail = body.trail.slice(-40).map((x) => clip(typeof x === 'string' ? x : JSON.stringify(x), 400));
+      }
       let extra = body.extra === undefined ? null : body.extra;
-      try { if (extra != null && JSON.stringify(extra).length > 4000) extra = { truncated: clip(JSON.stringify(extra), 4000) }; } catch (e) { extra = null; }
+      try {
+        if (extra != null && JSON.stringify(extra).length > 4000) extra = { truncated: clip(JSON.stringify(extra), 4000) };
+      } catch (e) { extra = null; }
       const vcode = Number(body.versionCode);
       const rec = {
         id: 'cr_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
@@ -2183,7 +2189,7 @@ const server = http.createServer(async (req, res) => {
       crashes.push(rec);
       if (crashes.length > 50) crashes = crashes.slice(-50);
       saveCrashes();
-      console.log('crash: ' + rec.kind + ' ' + rec.version + ' / ' + rec.screen + ' / ' + rec.message.slice(0, 80));
+      console.log('كراش جديد: ' + rec.kind + ' ' + rec.version + ' / ' + rec.screen + ' / ' + rec.message.slice(0, 80));
       return send(res, 200, { ok: true, id: rec.id, count: crashes.length });
     }
     if (p === '/api/crash/list' && req.method === 'GET') {
