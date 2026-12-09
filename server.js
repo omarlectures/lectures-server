@@ -216,7 +216,13 @@ function notifyPush(room, msg) {
   try {
     if (!fcmServiceAccount()) return;
     const members = Array.isArray(room.members) ? room.members : [];
-    const targets = members.filter((id) => id !== msg.uid);
+    const mutedNow = (uid) => {
+      const pr = (room.prefs && room.prefs[uid]) || {};
+      if (pr.mutedForever === true) return true;
+      if (pr.mutedUntil && new Date(pr.mutedUntil).getTime() > Date.now()) return true;
+      return pr.muted === true && !pr.mutedUntil && pr.mutedForever !== true;
+    };
+    const targets = members.filter((id) => id !== msg.uid && !mutedNow(id));
     if (!targets.length) return;
     const sender = userById(msg.uid);
     const senderName = (sender && (sender.displayName || sender.username)) || 'TOPY One';
@@ -1071,9 +1077,15 @@ function roomPayload(room, me) {
     subtitle = other ? '@' + other.username : '';
   }
   const myPrefs = (room.prefs && room.prefs[me.id]) || {};
+  const mutedForever = myPrefs.mutedForever === true;
+  const mutedUntil = myPrefs.mutedUntil || null;
+  const mutedNow = mutedForever || (!!mutedUntil && new Date(mutedUntil).getTime() > Date.now()) || (myPrefs.muted === true && !mutedUntil && !mutedForever);
   return {
-    muted: !!myPrefs.muted,
+    muted: mutedNow,
+    mutedUntil: mutedUntil,
+    mutedForever: mutedForever,
     archived: !!myPrefs.archived,
+    hidden: !!myPrefs.hidden,
     id: room.id,
     kind: room.kind || 'room',
     name: room.name,
@@ -1155,7 +1167,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.15',
+    ver: '3.16',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2010,7 +2022,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.15', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.16', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -2970,25 +2982,67 @@ const server = http.createServer(async (req, res) => {
       if (!body) return fail(res, 400, 'bad_json');
       if (!room.prefs) room.prefs = {};
       const mine = room.prefs[me.id] || {};
-      if (typeof body.muted === 'boolean') mine.muted = body.muted;
+      if (typeof body.muted === 'boolean') {
+        mine.muted = body.muted;
+        if (!body.muted) { mine.mutedUntil = null; mine.mutedForever = false; }
+      }
+      const muteHours = (body.muteHours !== undefined && body.muteHours !== null) ? Number(body.muteHours) : null;
+      if (muteHours !== null) {
+        if (!isFinite(muteHours) || muteHours <= 0 || muteHours > 24 * 365) return fail(res, 400, 'bad_mute_hours');
+        mine.muted = true;
+        mine.mutedForever = false;
+        mine.mutedUntil = new Date(Date.now() + muteHours * 3600 * 1000).toISOString();
+      }
+      if (body.muteForever === true) { mine.muted = true; mine.mutedForever = true; mine.mutedUntil = null; }
+      if (body.muteForever === false) mine.mutedForever = false;
+      if (typeof body.mutedUntil === 'string' && body.mutedUntil) {
+        const t = new Date(body.mutedUntil);
+        if (isNaN(t.getTime())) return fail(res, 400, 'bad_muted_until');
+        mine.muted = true;
+        mine.mutedForever = false;
+        mine.mutedUntil = t.toISOString();
+      }
+      if (body.mutedUntil === null) mine.mutedUntil = null;
       if (typeof body.archived === 'boolean') mine.archived = body.archived;
+      if (typeof body.hidden === 'boolean') mine.hidden = body.hidden;
       mine.updatedAt = new Date().toISOString();
       room.prefs[me.id] = mine;
       saveRooms();
-      return send(res, 200, { prefs: mine });
+      return send(res, 200, { prefs: mine, room: roomPayload(room, me) });
     }
 
-    // حذف غرفة أو مجموعة: المالك بس، ومش على الرسائل الخاصة
+    // حذف غرفة: المالك بيمسحها للكل، وأي عضو بيشيلها من لسته بس (خروج)
     const mRoomDelete = /^\/api\/rooms\/([^/]+)\/delete$/.exec(p);
-    if (mRoomDelete && req.method === 'POST') {
-      const room = roomById(mRoomDelete[1]);
+    const mRoomDelRest = (!mRoomDelete && req.method === 'DELETE') ? /^\/api\/rooms\/([^/]+)$/.exec(p) : null;
+    if ((mRoomDelete && req.method === 'POST') || mRoomDelRest) {
+      const delId = (mRoomDelete || mRoomDelRest)[1];
+      const room = roomById(delId);
       if (!room) return fail(res, 404, 'room_not_found');
-      if (room.kind === 'dm') return fail(res, 400, 'dm_room');
-      if (room.createdBy !== me.id) return fail(res, 403, 'owner_only');
-      const msgCount = (roomIndex[room.id] || []).length;
-      console.error('room_delete', room.id, 'by', me.id, 'msgs', msgCount);
-      deleteRoomById(room.id);
-      return send(res, 200, { ok: true });
+      const hideForMe = () => {
+        if (!room.prefs) room.prefs = {};
+        const mine = room.prefs[me.id] || {};
+        mine.hidden = true;
+        mine.hiddenAt = new Date().toISOString();
+        room.prefs[me.id] = mine;
+        saveRooms();
+      };
+      if (room.kind === 'dm') {
+        // المحادثة الخاصة مش بتتمسح من عند الطرف التاني — بتتشال من لستة اللي طلب
+        hideForMe();
+        return send(res, 200, { ok: true, left: true, dm: true });
+      }
+      if (room.createdBy === me.id) {
+        const msgCount = (roomIndex[room.id] || []).length;
+        console.error('room_delete', room.id, 'by', me.id, 'msgs', msgCount);
+        deleteRoomById(room.id);
+        return send(res, 200, { ok: true, deleted: true });
+      }
+      // عضو عادي: خروج، الغرفة بتفضل شغالة لباقي الأعضاء
+      room.members = (room.members || []).filter((u) => u !== me.id);
+      room.admins = (room.admins || []).filter((u) => u !== me.id);
+      hideForMe();
+      console.error('room_leave', room.id, 'by', me.id);
+      return send(res, 200, { ok: true, left: true });
     }
 
     if (p === '/api/me/profile' && req.method === 'POST') {
@@ -3166,7 +3220,9 @@ const server = http.createServer(async (req, res) => {
       const room = rooms.find((r) => r.kind !== 'dm' && (r.code || '').toUpperCase() === code);
       if (!room) return fail(res, 404, 'code_not_found');
       room.members = room.members || [];
-      if (!room.members.includes(me.id)) { room.members.push(me.id); saveRooms(); }
+      if (!room.members.includes(me.id)) { room.members.push(me.id); }
+      if (room.prefs && room.prefs[me.id] && room.prefs[me.id].hidden) { room.prefs[me.id].hidden = false; }
+      saveRooms();
       return send(res, 200, { room: roomPayload(room, me) });
     }
 
@@ -3396,8 +3452,10 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (p === '/api/rooms' && req.method === 'GET') {
+      const hiddenByMe = (r) => !!(r && r.prefs && r.prefs[me.id] && r.prefs[me.id].hidden);
       const list = rooms
         .filter((r) => (r.kind === 'dm' ? isMember(r, me) : true))
+        .filter((r) => !hiddenByMe(r))
         .map((r) => roomPayload(r, me));
       list.sort((a, b) => (b.lastMessage ? b.lastMessage.id : 0) - (a.lastMessage ? a.lastMessage.id : 0));
       return send(res, 200, { rooms: list });
@@ -3459,7 +3517,9 @@ const server = http.createServer(async (req, res) => {
         if (room.onlyAdmins && !isRoomAdmin(room, me)) return fail(res, 403, 'admins_only');
         if (!isMember(room, me) && room.kind !== 'dm') {
           room.members = room.members || [];
-          if (!room.members.includes(me.id)) { room.members.push(me.id); saveRooms(); }
+          if (!room.members.includes(me.id)) { room.members.push(me.id); }
+          if (room.prefs && room.prefs[me.id] && room.prefs[me.id].hidden) { room.prefs[me.id].hidden = false; }
+          saveRooms();
         }
         let files = [];
         if (Array.isArray(body.fileIds)) {
