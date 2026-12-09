@@ -2880,24 +2880,27 @@ const server = http.createServer(async (req, res) => {
       const meTurn = authUser(req, url);
       if (!meTurn) return fail(res, 401, 'unauthorized');
       const ice = [{ urls: process.env.STUN_URL || 'stun:stun.l.google.com:19302' }];
-      const turnUrl = String(process.env.TURN_URL || '');
+      const turnUrls = String(process.env.TURN_URL || '').split(',').map((s) => s.trim()).filter(Boolean);
       const turnSecret = String(process.env.TURN_SECRET || '');
-      const turnUser = String(process.env.TURN_USER || '');
-      const turnPass = String(process.env.TURN_PASS || '');
+      const turnUser = String(process.env.TURN_USER || process.env.TURN_USERNAME || '');
+      const turnPass = String(process.env.TURN_PASS || process.env.TURN_CREDENTIAL || '');
       let ttl = 3600;
-      if (turnUrl && turnSecret) {
+      let turnAdded = false;
+      if (turnUrls.length && turnSecret) {
         ttl = Math.max(60, Math.min(Number(process.env.TURN_TTL_SECONDS) || 3600, 43200));
         const exp = Math.floor(Date.now() / 1000) + ttl;
         const username = exp + ':' + meTurn.id;
         const credential = crypto.createHmac('sha1', turnSecret).update(username).digest('base64');
-        ice.push({ urls: turnUrl, username: username, credential: credential });
-      } else if (turnUrl && turnUser && turnPass) {
-        ice.push({ urls: turnUrl, username: turnUser, credential: turnPass });
+        ice.push({ urls: turnUrls, username: username, credential: credential });
+        turnAdded = true;
+      } else if (turnUrls.length && turnUser && turnPass) {
+        ice.push({ urls: turnUrls, username: turnUser, credential: turnPass });
+        turnAdded = true;
       }
-      return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: !!turnUrl });
+      return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: turnAdded });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '4.101', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '4.102', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
