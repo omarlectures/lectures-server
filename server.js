@@ -856,7 +856,9 @@ function commentPayload(c, me, postUid) {
     text: c.text,
     createdAt: c.createdAt,
     mine: isMine,
-    canDelete: !!(me && (isMine || postUid === me.id))
+    canDelete: !!(me && (isMine || postUid === me.id)),
+    likeCount: Array.isArray(c.likes) ? c.likes.length : 0,
+    likedByMe: !!(me && Array.isArray(c.likes) && c.likes.indexOf(me.id) >= 0)
   };
 }
 
@@ -1831,7 +1833,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.11', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.12', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -2491,6 +2493,27 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, report: { id: rec.id, type: rec.type, targetId: rec.targetId, at: rec.at } });
     }
 
+    const mCommentLike = /^\/api\/posts\/([^/]+)\/comments\/([^/]+)\/like$/.exec(p);
+    if (mCommentLike && req.method === 'POST') {
+      const post = posts.find((x) => x.id === mCommentLike[1]);
+      if (!post) return fail(res, 404, 'post_not_found');
+      if (!postVisibleTo(post, me)) return fail(res, 403, 'not_allowed');
+      const list = Array.isArray(post.comments) ? post.comments : [];
+      const c = list.find((x) => String(x.id) === String(mCommentLike[2]));
+      if (!c) return fail(res, 404, 'comment_not_found');
+      if (!Array.isArray(c.likes)) c.likes = [];
+      const i = c.likes.indexOf(me.id);
+      if (i >= 0) c.likes.splice(i, 1); else c.likes.push(me.id);
+      savePosts();
+      return send(res, 200, {
+        ok: true,
+        commentId: String(c.id),
+        likeCount: c.likes.length,
+        likedByMe: i < 0,
+        likes: c.likes.length
+      });
+    }
+
     const mCommentOne = /^\/api\/posts\/([^/]+)\/comments\/([^/]+?)(\/delete)?$/.exec(p);
     if (mCommentOne && (req.method === 'DELETE' || (req.method === 'POST' && mCommentOne[3]))) {
       const post = posts.find((x) => x.id === mCommentOne[1]);
@@ -2508,7 +2531,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, deletedId: String(c.id), comments: out.comments, count: out.count });
     }
 
-    const mPostOne = /^\/api\/posts\/([^/]+)(\/(view|viewers|delete|like|comments|react|report|notify|save))?$/.exec(p);
+    const mPostOne = /^\/api\/posts\/([^/]+)(\/(view|viewers|delete|like|comments|react|reactions|report|notify|save))?$/.exec(p);
     if (mPostOne) {
       const post = posts.find((x) => x.id === mPostOne[1]);
       if (!post) return fail(res, 404, 'post_not_found');
@@ -2532,8 +2555,10 @@ const server = http.createServer(async (req, res) => {
         if (!REACTIONS.includes(type)) return fail(res, 400, 'bad_reaction');
         if (!postVisibleTo(post, me)) return fail(res, 403, 'not_allowed');
         const m = reactionMap(post);
+        if (!post.reactionAt || typeof post.reactionAt !== 'object') post.reactionAt = {};
         const before = m[me.id] || null;
-        if (before === type) delete m[me.id]; else m[me.id] = type;
+        if (before === type) { delete m[me.id]; delete post.reactionAt[me.id]; }
+        else { m[me.id] = type; post.reactionAt[me.id] = new Date().toISOString(); }
         post.reactions = m;
         savePosts();
         const counts = reactionCounts(post);
@@ -2545,6 +2570,29 @@ const server = http.createServer(async (req, res) => {
           reactions: counts, total: Object.keys(m).length,
           myReaction: m[me.id] || null,
           likes: Object.keys(m).length, likedByMe: !!m[me.id]
+        });
+      }
+      if (act === 'reactions' && req.method === 'GET') {
+        if (!postVisibleTo(post, me)) return fail(res, 404, 'post_not_found');
+        const m = reactionMap(post);
+        const at = (post.reactionAt && typeof post.reactionAt === 'object') ? post.reactionAt : {};
+        const people = [];
+        for (const uid of Object.keys(m)) {
+          const u = userById(uid);
+          people.push({
+            uid: uid,
+            name: u ? (u.displayName || u.username || '') : '',
+            avatar: u ? (photoVisibleTo(u, me) ? (u.avatar || null) : null) : null,
+            type: String(m[uid] || 'like'),
+            at: at[uid] || null
+          });
+        }
+        people.sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
+        return send(res, 200, {
+          counts: reactionCounts(post),
+          total: people.length,
+          people: people.slice(0, 200),
+          myReaction: myReactionOf(post, me)
         });
       }
       if (act === 'report' && req.method === 'POST') {
