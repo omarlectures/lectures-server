@@ -1364,7 +1364,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.35',
+    ver: '3.36',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2171,7 +2171,65 @@ function postSharePage(post) {
     for (const k of REACTIONS) if (counts[k]) parts.push(counts[k] + ' ' + REACTION_AR[k]);
     if (parts.length) h += '<div style="color:#8b93a7;font-size:13px;margin-top:8px">' + escHtml(parts.join(' · ')) + '</div>';
     h += '<div style="color:#8b93a7;font-size:13px;margin-top:6px">' + ((post.comments || []).length) + ' تعليق</div>';
+    h += appOpenButton('p/' + post.id);
   }
+  h += '</div>' + foot;
+  return h;
+}
+
+function appOpenButton(path) {
+  const fallback = encodeURIComponent(PUBLIC_BASE + '/');
+  return '<a href="intent://' + path + '#Intent;scheme=topyone;package=com.omar.lectures;S.browser_fallback_url=' + fallback + ';end" ' +
+    'style="display:inline-block;margin-top:16px;padding:11px 20px;border-radius:12px;background:#7B3DFF;color:#fff;text-decoration:none;font-weight:700">افتح في التطبيق</a>';
+}
+
+function profileSharePage(user) {
+  const head = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">';
+  const foot = '<p style="margin-top:28px"><a style="color:#7B3DFF;text-decoration:none" href="' + PUBLIC_BASE + '">TOPY One</a></p></body></html>';
+  if (!user) {
+    return head + '<title>الملف الشخصي غير موجود</title></head><body style="font-family:system-ui;background:#0f1115;color:#eee;padding:32px;text-align:center">' +
+      '<h2>الملف الشخصي غير موجود</h2><p>ممكن الرابط غلط أو الحساب اتحذف.</p>' + foot;
+  }
+  const name = user.displayName || user.username || 'TOPY One';
+  const uname = String(user.username || '');
+  const bio = String(user.bio || '').slice(0, 300);
+  const ava = (user.avatar && fileMeta[user.avatar]) ? (PUBLIC_BASE + '/u/' + encodeURIComponent(uname) + '/avatar') : '';
+  const minePosts = posts.filter((x) => x.uid === user.id && !x.trashedAt && !x.archivedAt && postAudience(x) === 'public');
+  minePosts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  const shown = minePosts.slice(0, 12);
+  const desc = bio || ('ملف ' + name + ' على TOPY One');
+  let h = head + '<title>' + escHtml(name) + ' • TOPY One</title>' +
+    '<meta name="description" content="' + escHtml(desc) + '">' +
+    '<meta property="og:type" content="profile">' +
+    '<meta property="og:site_name" content="TOPY One">' +
+    '<meta property="og:title" content="' + escHtml(name) + '">' +
+    '<meta property="og:description" content="' + escHtml(desc) + '">' +
+    '<meta property="og:url" content="' + PUBLIC_BASE + '/u/' + encodeURIComponent(uname) + '">';
+  if (ava) h += '<meta property="og:image" content="' + ava + '"><meta name="twitter:card" content="summary">';
+  h += '</head><body style="font-family:system-ui;background:#0f1115;color:#eee;margin:0;padding:24px">' +
+    '<div style="max-width:620px;margin:0 auto;background:#171a21;border:1px solid #262b36;border-radius:16px;padding:20px">' +
+    '<div style="display:flex;align-items:center;gap:14px">';
+  if (ava) h += '<img src="' + ava + '" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover">';
+  else h += '<div style="width:64px;height:64px;border-radius:50%;background:' + escHtml(user.color || '#7B3DFF') + '"></div>';
+  h += '<div><div style="font-weight:700;font-size:19px">' + escHtml(name) + '</div>' +
+    '<div style="color:#8b93a7;font-size:14px">@' + escHtml(uname) + '</div></div></div>';
+  if (bio) h += '<p style="white-space:pre-wrap;line-height:1.8;margin:14px 0 0;color:#c9d0e0">' + escHtml(bio) + '</p>';
+  if (user.city) h += '<div style="color:#8b93a7;font-size:13px;margin-top:8px">' + escHtml(String(user.city)) + '</div>';
+  h += '<div style="color:#8b93a7;font-size:13px;margin-top:8px">' + minePosts.length + ' منشور عام</div>';
+  if (shown.length) {
+    h += '<div style="margin-top:16px;border-top:1px solid #262b36;padding-top:12px">';
+    for (const post of shown) {
+      const txt = String(post.text || '').replace(/\s+/g, ' ').slice(0, 140);
+      const fid = (post.images || []).find((x) => fileMeta[x]);
+      h += '<a href="' + PUBLIC_BASE + '/p/' + post.id + '" style="display:flex;gap:10px;align-items:center;padding:10px 0;text-decoration:none;color:#eee;border-bottom:1px solid #20242e">';
+      if (fid) h += '<img src="' + PUBLIC_BASE + '/p/' + post.id + '/img/0" alt="" style="width:52px;height:52px;border-radius:10px;object-fit:cover">';
+      h += '<div><div style="font-size:14px;line-height:1.7">' + escHtml(txt || '(صورة)') + '</div>' +
+        '<div style="color:#8b93a7;font-size:12px;margin-top:2px">' + escHtml(new Date(post.createdAt).toLocaleDateString('ar-EG')) + '</div></div></a>';
+    }
+    h += '</div>';
+  }
+  h += appOpenButton('u/' + uname);
   h += '</div>' + foot;
   return h;
 }
@@ -2508,11 +2566,11 @@ const server = http.createServer(async (req, res) => {
           bump('messages', messagesOf(r.id, 0, 1000000).length);
           if (!dry) { purgeNotifsForRoom(r.id); deleteRoomById(r.id); }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.35', what, counts, rooms: roomHits, junkRooms: junkRooms.map((r) => ({ id: String(r.id), name: String(r.name || '') })) });
+        return send(res, 200, { ok: true, dry, ver: '3.36', what, counts, rooms: roomHits, junkRooms: junkRooms.map((r) => ({ id: String(r.id), name: String(r.name || '') })) });
       }
       if (what === 'probe') {
         const strs = Array.isArray(body.strings) ? body.strings.map((x) => String(x)) : [];
-        return send(res, 200, { ok: true, ver: '3.35', results: strs.map((x) => ({ s: x, gib: isGibberishMsg(x), chars: Array.from(String(x).replace(/[\s\p{P}\p{S}]/gu, '')) })) });
+        return send(res, 200, { ok: true, ver: '3.36', results: strs.map((x) => ({ s: x, gib: isGibberishMsg(x), chars: Array.from(String(x).replace(/[\s\p{P}\p{S}]/gu, '')) })) });
       }
       if (what === 'members') {
         const fixed = [];
@@ -2525,7 +2583,7 @@ const server = http.createServer(async (req, res) => {
           bump('memberships', drop.length);
           if (!dry) { r.members = keep; saveRooms(); }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.35', what, counts, rooms: fixed });
+        return send(res, 200, { ok: true, dry, ver: '3.36', what, counts, rooms: fixed });
       }
       if (what === 'users') {
         const names = Array.isArray(body.usernames) ? body.usernames.map((x) => String(x || '').replace(/^@/, '').trim().toLowerCase()).filter(Boolean) : [];
@@ -2581,7 +2639,7 @@ const server = http.createServer(async (req, res) => {
             bump('users', 1);
           }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.35', what, counts, targets: targets.map((u) => ({ id: String(u.id), username: String(u.username || ''), displayName: String(u.displayName || '') })), keptRooms });
+        return send(res, 200, { ok: true, dry, ver: '3.36', what, counts, targets: targets.map((u) => ({ id: String(u.id), username: String(u.username || ''), displayName: String(u.displayName || '') })), keptRooms });
       }
       return fail(res, 400, 'unknown_what');
     }
@@ -2701,7 +2759,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, count: list.length, crashes: list });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.35', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.36', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -2969,8 +3027,24 @@ const server = http.createServer(async (req, res) => {
     const mPubPost = /^\/p\/([A-Za-z0-9-]{6,})$/.exec(p);
     if (mPubPost && req.method === 'GET') {
       const post = posts.find((x) => x.id === mPubPost[1]);
-      if (!post) return send(res, 404, postSharePage(null), { 'Content-Type': 'text/html; charset=utf-8' });
+      const hidden = !post || !!post.trashedAt || !!post.archivedAt || postAudience(post) !== 'public';
+      if (hidden) return send(res, 404, postSharePage(null), { 'Content-Type': 'text/html; charset=utf-8' });
       return send(res, 200, postSharePage(post), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60' });
+    }
+
+    // ===== صفحة عامة للبروفايل (3.36): قراءة بس، من غير توكن =====
+    const mPubAvatar = /^\/u\/([A-Za-z0-9_.-]{2,24})\/avatar$/.exec(p);
+    if (mPubAvatar && req.method === 'GET') {
+      const uAva = users.find((x) => String(x.username || '').toLowerCase() === mPubAvatar[1].toLowerCase());
+      const fidAva = (uAva && uAva.avatar && fileMeta[uAva.avatar]) ? uAva.avatar : null;
+      if (!fidAva) return fail(res, 404, 'not_found');
+      return servePublicFile(res, fileMeta[fidAva]);
+    }
+    const mPubUser = /^\/u\/([A-Za-z0-9_.-]{2,24})$/.exec(p);
+    if (mPubUser && req.method === 'GET') {
+      const uPub = users.find((x) => String(x.username || '').toLowerCase() === mPubUser[1].toLowerCase());
+      if (!uPub) return send(res, 404, profileSharePage(null), { 'Content-Type': 'text/html; charset=utf-8' });
+      return send(res, 200, profileSharePage(uPub), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60' });
     }
 
     const me = authUser(req, url);
