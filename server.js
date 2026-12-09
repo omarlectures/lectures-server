@@ -136,6 +136,42 @@ let reports = [];
 const CRASH_KEY = String(process.env.CRASH_ADMIN_KEY || '').trim();
 let crashes = [];
 const crashHits = new Map();
+// ===== rate limiting عام (3.35) =====
+const rlHits = new Map();
+function clientIp(req) {
+  const xf = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  return xf || (req.socket && req.socket.remoteAddress) || 'unknown';
+}
+function rateLimit(key, max, windowMs) {
+  const now = Date.now();
+  let arr = rlHits.get(key);
+  if (!arr) { arr = []; rlHits.set(key, arr); }
+  while (arr.length && now - arr[0] > windowMs) arr.shift();
+  if (arr.length >= max) return false;
+  arr.push(now);
+  if (rlHits.size > 5000) {
+    for (const kv of rlHits.entries()) { if (!kv[1].length || now - kv[1][kv[1].length - 1] > 3600000) rlHits.delete(kv[0]); }
+  }
+  return true;
+}
+function sniffUploadMime(buf) {
+  const b = buf;
+  const at = (a, z) => b.slice(a, z).toString('latin1');
+  if (b.length > 3 && b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return 'image/jpeg';
+  if (b.length > 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) return 'image/png';
+  if (b.length > 6 && at(0, 4) === 'GIF8') return 'image/gif';
+  if (b.length > 12 && at(0, 4) === 'RIFF' && at(8, 12) === 'WEBP') return 'image/webp';
+  if (b.length > 4 && at(0, 4) === '%PDF') return 'application/pdf';
+  if (b.length > 4 && (at(0, 3) === 'ID3' || (b[0] === 0xFF && (b[1] & 0xE0) === 0xE0))) return 'audio/mpeg';
+  if (b.length > 4 && at(0, 4) === 'fLaC') return 'audio/flac';
+  if (b.length > 4 && at(0, 4) === 'OggS') return 'audio/ogg';
+  if (b.length > 12 && at(0, 4) === 'RIFF' && at(8, 12) === 'WAVE') return 'audio/wav';
+  if (b.length > 12 && at(4, 8) === 'ftyp') return 'video/mp4';
+  if (b.length > 4 && at(0, 4) === '\x1a\x45\xdf\xa3') return 'video/webm';
+  if (b.length > 4 && at(0, 4) === 'MThd') return 'audio/midi';
+  return '';
+}
+
 function crashRateOk(ip) {
   const now = Date.now();
   const w = crashHits.get(ip);
@@ -1118,9 +1154,15 @@ function joinPage(room) {
 
 function send(res, status, body, headers) {
   const h = Object.assign({
-    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Origin': PUBLIC_BASE,
+    'Vary': 'Origin',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-File-Name, X-Duration-Ms',
-    'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS'
+    'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'no-referrer',
+    'Permissions-Policy': 'geolocation=(), microphone=(), camera=()',
+    'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'
   }, headers || {});
   if (typeof body === 'object' && body !== null) {
     const s = JSON.stringify(body);
@@ -1322,7 +1364,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.34',
+    ver: '3.35',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2048,6 +2090,12 @@ function escHtml(s) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+function safeServeMime(mime) {
+  const m = String(mime || '').toLowerCase();
+  if (/^(image\/(jpeg|png|gif|webp)|audio\/(mpeg|mp4|ogg|wav|flac|midi|aac)|video\/(mp4|webm)|application\/pdf)$/.test(m)) return m;
+  return 'application/octet-stream';
+}
+
 async function servePublicFile(res, meta) {
   if (SB_ON) {
     try {
@@ -2055,7 +2103,8 @@ async function servePublicFile(res, meta) {
       if (!r.ok) return fail(res, 404, 'file_missing');
       const buf = Buffer.from(await r.arrayBuffer());
       res.writeHead(200, {
-        'Content-Type': meta.mime || 'application/octet-stream',
+        'Content-Type': safeServeMime(meta.mime),
+        'X-Content-Type-Options': 'nosniff',
         'Cache-Control': 'public, max-age=86400',
         'Content-Length': buf.length
       });
@@ -2067,7 +2116,8 @@ async function servePublicFile(res, meta) {
   try {
     const buf = fs.readFileSync(path.join(UPLOADS, meta.stored));
     res.writeHead(200, {
-      'Content-Type': meta.mime || 'application/octet-stream',
+      'Content-Type': safeServeMime(meta.mime),
+      'X-Content-Type-Options': 'nosniff',
       'Cache-Control': 'public, max-age=86400',
       'Content-Length': buf.length
     });
@@ -2126,16 +2176,24 @@ function postSharePage(post) {
   return h;
 }
 
+// قراءة الملفات: بتقبل Authorization: Bearer أو ?t=token (3.35).
+// FILE_AUTH_REQUIRED=1 بيخلّي التوكن إلزامي — سيبه مقفول لحد ما الكلاينت يبعت الهيدر.
+const FILE_AUTH_REQUIRED = String(process.env.FILE_AUTH_REQUIRED || '') === '1';
+
 async function serveFile(req, res, id) {
   const meta = fileMeta[id];
   if (!meta) return fail(res, 404, 'file_not_found');
+  let meFile = null;
+  try { meFile = authUser(req, new URL(req.url, 'http://' + (req.headers.host || 'localhost'))); } catch (e) { meFile = null; }
+  if (FILE_AUTH_REQUIRED && !meFile) return fail(res, 401, 'unauthorized');
   if (SB_ON) {
     try {
       const r = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + meta.stored, { headers: sbHeaders() });
       if (!r.ok) return fail(res, 404, 'file_missing');
       const buf = Buffer.from(await r.arrayBuffer());
       res.writeHead(200, {
-        'Content-Type': meta.mime || 'application/octet-stream',
+        'Content-Type': safeServeMime(meta.mime),
+        'X-Content-Type-Options': 'nosniff',
         'Content-Disposition': 'inline; filename="' + encodeURIComponent(meta.name) + '"',
         'Cache-Control': 'private, max-age=86400',
         'Content-Length': buf.length
@@ -2149,7 +2207,8 @@ async function serveFile(req, res, id) {
   let stat;
   try { stat = fs.statSync(p); } catch (e) { return fail(res, 404, 'file_missing'); }
   const headers = {
-    'Content-Type': meta.mime || 'application/octet-stream',
+    'Content-Type': safeServeMime(meta.mime),
+    'X-Content-Type-Options': 'nosniff',
     'Content-Disposition': 'inline; filename="' + encodeURIComponent(meta.name) + '"',
     'Cache-Control': 'private, max-age=86400',
     'Accept-Ranges': 'bytes'
@@ -2361,6 +2420,27 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method === 'OPTIONS') return send(res, 204, '');
 
+  // ===== rate limits (3.35) =====
+  try {
+    const ip = clientIp(req);
+    const tooMany = (name, max, win) => !rateLimit(name + ':' + ip, max, win);
+    if (req.method === 'POST' && (p === '/api/login' || p === '/api/register') && tooMany('auth', 12, 60000)) {
+      return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
+    }
+    if (req.method === 'POST' && (p === '/api/admin/login' || p === '/api/admin/setup') && tooMany('adminauth', 8, 60000)) {
+      return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
+    }
+    if (p === '/api/upload' && req.method === 'POST' && tooMany('upload', 40, 60000)) {
+      return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
+    }
+    if (req.method === 'POST' && (/\/comments$/.test(p) || /\/messages$/.test(p) || /^\/api\/posts$/.test(p) || /^\/api\/statuses$/.test(p)) && tooMany('write', 80, 60000)) {
+      return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
+    }
+    if (req.method === 'POST' && /^\/api\/reports$/.test(p) && tooMany('report', 20, 60000)) {
+      return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
+    }
+  } catch (e) { }
+
   try {
     if (p === '/' && req.method === 'GET') {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
@@ -2428,11 +2508,11 @@ const server = http.createServer(async (req, res) => {
           bump('messages', messagesOf(r.id, 0, 1000000).length);
           if (!dry) { purgeNotifsForRoom(r.id); deleteRoomById(r.id); }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.34', what, counts, rooms: roomHits, junkRooms: junkRooms.map((r) => ({ id: String(r.id), name: String(r.name || '') })) });
+        return send(res, 200, { ok: true, dry, ver: '3.35', what, counts, rooms: roomHits, junkRooms: junkRooms.map((r) => ({ id: String(r.id), name: String(r.name || '') })) });
       }
       if (what === 'probe') {
         const strs = Array.isArray(body.strings) ? body.strings.map((x) => String(x)) : [];
-        return send(res, 200, { ok: true, ver: '3.34', results: strs.map((x) => ({ s: x, gib: isGibberishMsg(x), chars: Array.from(String(x).replace(/[\s\p{P}\p{S}]/gu, '')) })) });
+        return send(res, 200, { ok: true, ver: '3.35', results: strs.map((x) => ({ s: x, gib: isGibberishMsg(x), chars: Array.from(String(x).replace(/[\s\p{P}\p{S}]/gu, '')) })) });
       }
       if (what === 'members') {
         const fixed = [];
@@ -2445,7 +2525,7 @@ const server = http.createServer(async (req, res) => {
           bump('memberships', drop.length);
           if (!dry) { r.members = keep; saveRooms(); }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.34', what, counts, rooms: fixed });
+        return send(res, 200, { ok: true, dry, ver: '3.35', what, counts, rooms: fixed });
       }
       if (what === 'users') {
         const names = Array.isArray(body.usernames) ? body.usernames.map((x) => String(x || '').replace(/^@/, '').trim().toLowerCase()).filter(Boolean) : [];
@@ -2501,7 +2581,7 @@ const server = http.createServer(async (req, res) => {
             bump('users', 1);
           }
         }
-        return send(res, 200, { ok: true, dry, ver: '3.34', what, counts, targets: targets.map((u) => ({ id: String(u.id), username: String(u.username || ''), displayName: String(u.displayName || '') })), keptRooms });
+        return send(res, 200, { ok: true, dry, ver: '3.35', what, counts, targets: targets.map((u) => ({ id: String(u.id), username: String(u.username || ''), displayName: String(u.displayName || '') })), keptRooms });
       }
       return fail(res, 400, 'unknown_what');
     }
@@ -2621,7 +2701,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, count: list.length, crashes: list });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.34', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.35', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -4433,17 +4513,28 @@ const server = http.createServer(async (req, res) => {
       }
       const buf = await readBody(req, MAX_UPLOAD);
       if (!buf.length) return fail(res, 400, 'empty_file');
+      const sniffed = sniffUploadMime(buf);
+      if (!sniffed) return fail(res, 415, 'unsupported_file_type');
+      if (/^(text\/html|image\/svg|application\/javascript|text\/javascript)/i.test(mime)) return fail(res, 415, 'unsupported_file_type');
+      let safeMimeCheck = mime;
+      if (!/^(image|audio|video|application)\//.test(mime)) safeMimeCheck = sniffed;
+      else if (mime.split('/')[0] !== sniffed.split('/')[0]) {
+        if (mime.indexOf('audio/') === 0 && sniffed === 'video/mp4') safeMimeCheck = 'audio/mp4';
+        else if (mime.indexOf('audio/') === 0 && sniffed === 'video/webm') safeMimeCheck = 'audio/webm';
+        else safeMimeCheck = sniffed;
+      }
       if (buf.length > MAX_UPLOAD) {
         return send(res, 413, { error: 'file_too_large', maxUploadMb: MAX_UPLOAD_MB, maxUploadBytes: MAX_UPLOAD });
       }
       const id = newId();
+      const safeMime = safeMimeCheck;
       const ext = (path.extname(name) || '').slice(0, 10);
       let stored = id + ext;
       if (SB_ON) {
         const key = 'files/' + id + ext;
         const up = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + key, {
           method: 'POST',
-          headers: sbHeaders({ 'Content-Type': mime, 'x-upsert': 'true' }),
+          headers: sbHeaders({ 'Content-Type': safeMime, 'x-upsert': 'true' }),
           body: buf
         });
         if (!up.ok) {
@@ -4458,9 +4549,9 @@ const server = http.createServer(async (req, res) => {
       } else {
         fs.writeFileSync(path.join(UPLOADS, id + ext), buf);
       }
-      fileMeta[id] = { id, name, mime, size: buf.length, durationMs, stored, uploadedBy: me.id, createdAt: new Date().toISOString() };
+      fileMeta[id] = { id, name, mime: safeMime, size: buf.length, durationMs, stored, uploadedBy: me.id, createdAt: new Date().toISOString() };
       saveFiles();
-      return send(res, 200, { fileId: id, name, mime, size: buf.length, durationMs });
+      return send(res, 200, { fileId: id, name, mime: safeMime, size: buf.length, durationMs });
     }
 
     const mFile = /^\/files\/([^/]+)$/.exec(p);
