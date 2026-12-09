@@ -121,6 +121,7 @@ let adminSessions = {};
 let views = {};
 let posts = [];
 let pages = [];
+let notifs = {};
 let reports = [];
 let savedPosts = {};
 let postNotifs = {};
@@ -236,6 +237,8 @@ function loadState() {
   posts = readJson(path.join(DATA, 'posts.json'), []);
   pages = readJson(path.join(DATA, 'pages.json'), []);
   if (!Array.isArray(pages)) pages = [];
+  notifs = readJson(path.join(DATA, 'notifs.json'), {});
+  if (!notifs || typeof notifs !== 'object' || Array.isArray(notifs)) notifs = {};
   reports = readJson(path.join(DATA, 'reports.json'), []);
   savedPosts = readJson(path.join(DATA, 'saved.json'), {});
   postNotifs = readJson(path.join(DATA, 'postnotif.json'), {});
@@ -302,6 +305,70 @@ function saveStatuses() { writeJson(path.join(DATA, 'statuses.json'), statuses);
 function saveViews() { writeJson(path.join(DATA, 'views.json'), views); }
 function savePosts() { writeJson(path.join(DATA, 'posts.json'), posts); }
 function savePages() { writeJson(path.join(DATA, 'pages.json'), pages); }
+function saveNotifs() { writeJson(path.join(DATA, 'notifs.json'), notifs); }
+
+function notifListOf(uid) {
+  if (!Array.isArray(notifs[uid])) notifs[uid] = [];
+  return notifs[uid];
+}
+
+function addNotif(uid, rec) {
+  if (!uid) return;
+  const list = notifListOf(uid);
+  list.unshift({
+    id: newId(),
+    type: String(rec.type || ''),
+    at: new Date().toISOString(),
+    read: false,
+    actorUid: rec.actorUid || null,
+    postId: rec.postId || null,
+    pageId: rec.pageId || null,
+    text: String(rec.text || '').slice(0, 140)
+  });
+  if (list.length > 200) notifs[uid] = list.slice(0, 200);
+  saveNotifs();
+}
+
+function notifPayload(n, viewer) {
+  const u = n.actorUid ? userById(n.actorUid) : null;
+  return {
+    id: n.id,
+    type: n.type,
+    at: n.at,
+    read: !!n.read,
+    actorUid: n.actorUid || null,
+    actorName: u ? (u.displayName || u.username || '') : '',
+    actorAvatar: u ? (u.avatar || null) : null,
+    postId: n.postId || null,
+    pageId: n.pageId || null,
+    text: n.text || '',
+    postUrl: n.postId ? (PUBLIC_BASE + '/p/' + n.postId) : null
+  };
+}
+
+function unreadNotifs(uid) {
+  return notifListOf(uid).filter((n) => !n.read).length;
+}
+
+// ===== متابعة المستخدمين + الثيم =====
+function followersOf(uid) {
+  return users.filter((u) => Array.isArray(u.following) && u.following.indexOf(uid) >= 0).map((u) => u.id);
+}
+
+function themeOf(u) {
+  const t = (u && u.theme) || {};
+  const mode = ['light', 'dark', 'system'].includes(String(t.mode)) ? String(t.mode) : 'system';
+  const col = (v, d) => (typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v)) ? v : d;
+  return {
+    mode: mode,
+    primary: col(t.primary, DEFAULT_SETTINGS.primaryColor),
+    accent: col(t.accent, DEFAULT_SETTINGS.accentColor)
+  };
+}
+
+function userBrief(u) {
+  return u ? { id: u.id, username: u.username, displayName: u.displayName, avatar: u.avatar || null, color: u.color || null } : null;
+}
 function saveReports() { writeJson(path.join(DATA, 'reports.json'), reports); }
 function saveSaved() { writeJson(path.join(DATA, 'saved.json'), savedPosts); }
 function savePostNotifs() { writeJson(path.join(DATA, 'postnotif.json'), postNotifs); }
@@ -410,6 +477,14 @@ function publicUser(u, viewer) {
     avatar: showPhoto ? (u.avatar || null) : null, phone: u.phone || null,
     birthYear: (typeof u.birthYear === 'number' ? u.birthYear : null),
     gender: u.gender || null, bio: u.bio || null,
+    category: u.category || null,
+    links: Array.isArray(u.links) ? u.links : [],
+    cover: showPhoto ? (u.cover || null) : null,
+    coverUrl: showPhoto && u.cover ? ((fileMeta[u.cover] ? '/files/' + u.cover : String(u.cover))) : null,
+    followersCount: followersOf(u.id).length,
+    followingCount: Array.isArray(u.following) ? u.following.length : 0,
+    following: !!(viewer && viewer.id !== u.id && Array.isArray(u.following) && u.following.indexOf(viewer.id) >= 0),
+    mine: !!(viewer && viewer.id === u.id),
     createdAt: u.createdAt,
     hasPassword: (viewer && viewer.id === u.id) ? !!u.hash : undefined
   };
@@ -1713,7 +1788,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.8', users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.9', users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -2069,7 +2144,138 @@ const server = http.createServer(async (req, res) => {
       u.avatar = me.avatar || null;
       u.email = me.email || null;
       u.hasPassword = !!(me.hash && me.salt);
-      return send(res, 200, { user: u, privacy: privacyOf(me), followingPages: followingPagesOf(me.id) });
+      return send(res, 200, {
+        user: u,
+        privacy: privacyOf(me),
+        followingPages: followingPagesOf(me.id),
+        theme: themeOf(me),
+        following: (Array.isArray(me.following) ? me.following : []).map((id) => userBrief(userById(id))).filter(Boolean),
+        followers: followersOf(me.id).map((id) => userBrief(userById(id))).filter(Boolean),
+        unreadNotifications: unreadNotifs(me.id)
+      });
+    }
+
+    // ===== الثيم =====
+    if (p === '/api/me/theme' && (req.method === 'POST' || req.method === 'PATCH')) {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const next = themeOf(me);
+      if (typeof body.mode === 'string') {
+        const m = body.mode.trim().toLowerCase();
+        if (!['light', 'dark', 'system'].includes(m)) return fail(res, 400, 'bad_mode');
+        next.mode = m;
+      }
+      for (const k of ['primary', 'accent']) {
+        if (typeof body[k] === 'string') {
+          if (!/^#[0-9a-fA-F]{6}$/.test(body[k].trim())) return fail(res, 400, 'bad_color');
+          next[k] = body[k].trim();
+        }
+      }
+      me.theme = next;
+      saveUsers();
+      return send(res, 200, { ok: true, theme: themeOf(me) });
+    }
+
+    // ===== متابعة مستخدم =====
+    const mUserOne = /^\/api\/users\/([^/]+)(\/(follow|unfollow|followers|following))?$/.exec(p);
+    if (mUserOne) {
+      const other = userById(mUserOne[1]);
+      if (!other) return fail(res, 404, 'user_not_found');
+      const act = mUserOne[3] || '';
+      if (!act && req.method === 'GET') {
+        return send(res, 200, {
+          user: publicUser(other, me),
+          followersCount: followersOf(other.id).length,
+          followingCount: Array.isArray(other.following) ? other.following.length : 0,
+          following: !!(Array.isArray(other.following) && other.following.indexOf(me.id) >= 0)
+        });
+      }
+      if (act === 'follow' && req.method === 'POST') {
+        if (other.id === me.id) return fail(res, 400, 'self_follow');
+        if (!Array.isArray(me.following)) me.following = [];
+        if (me.following.indexOf(other.id) < 0) {
+          me.following.push(other.id);
+          saveUsers();
+          addNotif(other.id, { type: 'follow', actorUid: me.id });
+        }
+        return send(res, 200, {
+          ok: true, following: true,
+          followersCount: followersOf(other.id).length,
+          followingCount: me.following.length
+        });
+      }
+      if (act === 'unfollow' && req.method === 'POST') {
+        if (!Array.isArray(me.following)) me.following = [];
+        const i = me.following.indexOf(other.id);
+        if (i >= 0) { me.following.splice(i, 1); saveUsers(); }
+        return send(res, 200, {
+          ok: true, following: false,
+          followersCount: followersOf(other.id).length,
+          followingCount: me.following.length
+        });
+      }
+      if (act === 'followers' && req.method === 'GET') {
+        const ids = followersOf(other.id);
+        return send(res, 200, { count: ids.length, users: ids.map((id) => userBrief(userById(id))).filter(Boolean) });
+      }
+      if (act === 'following' && req.method === 'GET') {
+        const ids = Array.isArray(other.following) ? other.following : [];
+        return send(res, 200, { count: ids.length, users: ids.map((id) => userBrief(userById(id))).filter(Boolean) });
+      }
+      return fail(res, 400, 'bad_action');
+    }
+
+    // ===== البحث =====
+    if (p === '/api/search' && req.method === 'GET') {
+      const q = String(url.searchParams.get('q') || '').trim();
+      const limit = Math.min(parseInt(url.searchParams.get('limit') || '20', 10) || 20, 50);
+      if (q.length < 2) return send(res, 200, { q: q, users: [], posts: [], count: 0 });
+      const ql = q.toLowerCase();
+      const foundUsers = users.filter((u) => {
+        const n = String(u.displayName || '').toLowerCase();
+        const un = String(u.username || '').toLowerCase();
+        return n.indexOf(ql) >= 0 || un.indexOf(ql) >= 0;
+      }).slice(0, limit).map((u) => publicUser(u, me));
+      let foundPosts = posts.filter((x) => x && postAudience(x) === 'public' && postVisibleTo(x, me) && String(x.text || '').toLowerCase().indexOf(ql) >= 0);
+      foundPosts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      foundPosts = foundPosts.slice(0, limit);
+      const foundPages = pages.filter((x) => String(x.name || '').toLowerCase().indexOf(ql) >= 0).slice(0, limit).map((x) => pagePayload(x, me));
+      return send(res, 200, {
+        q: q,
+        users: foundUsers,
+        posts: foundPosts.map((x) => postPayload(x, me)),
+        pages: foundPages,
+        count: foundUsers.length + foundPosts.length + foundPages.length
+      });
+    }
+
+    // ===== الإشعارات =====
+    if (p === '/api/notifications' && req.method === 'GET') {
+      const limit = Math.min(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 100);
+      const list = notifListOf(me.id);
+      return send(res, 200, {
+        notifications: list.slice(0, limit).map((n) => notifPayload(n, me)),
+        count: Math.min(list.length, limit),
+        total: list.length,
+        unread: list.filter((n) => !n.read).length
+      });
+    }
+
+    if (p === '/api/notifications/read' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const list = notifListOf(me.id);
+      let changed = 0;
+      if (body.all === true || body.all === 'true') {
+        for (const n of list) if (!n.read) { n.read = true; changed++; }
+      } else {
+        const ids = Array.isArray(body.ids) ? body.ids.map((x) => String(x)) : (body.id ? [String(body.id)] : []);
+        for (const n of list) {
+          if (!n.read && ids.indexOf(String(n.id)) >= 0) { n.read = true; changed++; }
+        }
+      }
+      if (changed) saveNotifs();
+      return send(res, 200, { ok: true, marked: changed, unread: list.filter((n) => !n.read).length });
     }
 
     // ===== الصفحات =====
@@ -2288,7 +2494,10 @@ const server = http.createServer(async (req, res) => {
         post.reactions = m;
         savePosts();
         const counts = reactionCounts(post);
-        if (before !== type) notifyPostWatchers(post, me, 'reaction', type);
+        if (before !== type) {
+          notifyPostWatchers(post, me, 'reaction', type);
+          if (post.uid !== me.id) addNotif(post.uid, { type: 'reaction', actorUid: me.id, postId: post.id, pageId: post.pageId || null, text: (REACTION_AR[type] || type) });
+        }
         return send(res, 200, {
           reactions: counts, total: Object.keys(m).length,
           myReaction: m[me.id] || null,
@@ -2339,6 +2548,7 @@ const server = http.createServer(async (req, res) => {
         post.comments.push(c);
         savePosts();
         notifyPostWatchers(post, me, 'comment', text);
+        if (post.uid !== me.id) addNotif(post.uid, { type: 'comment', actorUid: me.id, postId: post.id, pageId: post.pageId || null, text: text });
         const out = commentsPayloadOf(post, me);
         return send(res, 200, { comment: commentPayload(c, me, post.uid), comments: out.comments, count: out.count });
       }
@@ -2482,6 +2692,15 @@ const server = http.createServer(async (req, res) => {
           me.avatar = body.avatar;
         }
       }
+      if (typeof body.cover === 'string') {
+        if (!body.cover) me.cover = null;
+        else {
+          if (!fileMeta[body.cover] && !/^https?:\/\//.test(body.cover)) return fail(res, 400, 'file_not_found');
+          me.cover = body.cover.slice(0, 300);
+        }
+      }
+      if (body.links !== undefined) me.links = cleanLinks(body.links);
+      if (typeof body.category === 'string') me.category = body.category.trim().slice(0, 30) || null;
       saveUsers();
       return send(res, 200, { user: publicUser(me, me) });
     }
