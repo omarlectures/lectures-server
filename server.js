@@ -612,7 +612,11 @@ function publicUser(u, viewer) {
     avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? '/files/' + u.avatar : String(u.avatar)) : null,
     phone: (viewer && viewer.id === u.id) ? (u.phone || null) : null,
     birthYear: (typeof u.birthYear === 'number' ? u.birthYear : null),
-    gender: u.gender || null, bio: u.bio || null,
+    gender: u.gender || null, bio: privAllows(u, viewer, 'bio') ? (u.bio || null) : null,
+    canSeeBio: privAllows(u, viewer, 'bio'),
+    canSeePhotos: privAllows(u, viewer, 'photos'),
+    canAdd: privAllows(u, viewer, 'addMe'),
+    canCall: privAllows(u, viewer, 'callMe'),
     category: u.category || null,
     city: u.city || null,
     hometown: u.hometown || null,
@@ -671,8 +675,39 @@ function privacyOf(u) {
   };
 }
 
+const PRIV_MODES = ['everyone', 'contacts', 'nobody'];
+function cleanNames(x) {
+  return Array.isArray(x) ? x.filter((s) => typeof s === 'string').map((s) => String(s).trim().toLowerCase()).filter(Boolean).slice(0, 200) : [];
+}
+function normPrivField(v) {
+  if (typeof v === 'string') return { mode: PRIV_MODES.includes(v) ? v : 'everyone', allow: [], deny: [] };
+  const o = (v && typeof v === 'object') ? v : {};
+  const mode = PRIV_MODES.includes(String(o.mode)) ? String(o.mode) : 'everyone';
+  return { mode: mode, allow: cleanNames(o.allow), deny: cleanNames(o.deny) };
+}
+function privacySettingsOf(u) {
+  const p = (u && u.privacy) || {};
+  return { bio: normPrivField(p.bio), photos: normPrivField(p.photos), addMe: normPrivField(p.addMe), callMe: normPrivField(p.callMe) };
+}
+function hasDmWith(ownerId, viewerId) {
+  if (!ownerId || !viewerId) return false;
+  return rooms.some((r) => r.kind === 'dm' && (r.members || []).includes(ownerId) && (r.members || []).includes(viewerId));
+}
+function privAllows(u, viewer, field) {
+  if (!u) return false;
+  if (viewer && viewer.id === u.id) return true;
+  const st = privacySettingsOf(u)[field] || { mode: 'everyone', allow: [], deny: [] };
+  const vname = viewer ? String(viewer.username || '').toLowerCase() : '';
+  if (vname && st.deny.includes(vname)) return false;
+  if (vname && st.allow.includes(vname)) return true;
+  if (st.mode === 'everyone') return true;
+  if (st.mode === 'nobody') return false;
+  if (!viewer) return false;
+  return hasDmWith(u.id, viewer.id);
+}
 function photoVisibleTo(owner, viewer) {
   if (!owner) return false;
+  if (!privAllows(owner, viewer, 'photos')) return false;
   const p = privacyOf(owner).profilePhoto;
   if (viewer && viewer.id === owner.id) return true;
   if (p.mode === 'everyone') return true;
@@ -2858,7 +2893,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: !!turnUrl });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '4.96', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '4.97', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -3944,7 +3979,12 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true });
     }
 
-    if (p === '/api/me/privacy' && req.method === 'POST') {
+    if (p === '/api/me/privacy' && req.method === 'GET') {
+      const cur = privacyOf(me);
+      const st = privacySettingsOf(me);
+      return send(res, 200, { ok: true, privacy: Object.assign({}, cur, st), settings: st, modes: PRIV_MODES });
+    }
+    if (p === '/api/me/privacy' && (req.method === 'POST' || req.method === 'PUT')) {
       const body = await readJsonBody(req);
       if (!body) return fail(res, 400, 'bad_json');
       const cur = privacyOf(me);
@@ -3963,9 +4003,22 @@ const server = http.createServer(async (req, res) => {
       }
       if (typeof body.allowReshare === 'boolean') cur.statusAudience.allowReshare = body.allowReshare;
       if (typeof body.readReceipts === 'boolean') cur.readReceipts = body.readReceipts;
+      const exSrc = (body.exceptions && typeof body.exceptions === 'object') ? body.exceptions : {};
+      for (const f of ['bio', 'photos', 'addMe', 'callMe']) {
+        if (body[f] === undefined && exSrc[f] === undefined) continue;
+        let next = normPrivField(cur[f]);
+        if (body[f] !== undefined) next = normPrivField(body[f]);
+        const ex = exSrc[f];
+        if (ex && typeof ex === 'object') {
+          next = { mode: next.mode, allow: cleanNames(ex.allow), deny: cleanNames(ex.deny) };
+        }
+        const bad = [].concat(next.allow, next.deny).filter((nm) => !users.some((x) => String(x.username || '').toLowerCase() === nm));
+        if (bad.length) return send(res, 400, { ok: false, error: 'unknown_username', field: f, usernames: bad.slice(0, 20) });
+        cur[f] = next;
+      }
       me.privacy = cur;
       saveUsers();
-      return send(res, 200, { privacy: cur });
+      return send(res, 200, { ok: true, privacy: Object.assign({}, cur, privacySettingsOf(me)), settings: privacySettingsOf(me) });
     }
 
     const mPrefs = /^\/api\/rooms\/([^/]+)\/prefs$/.exec(p);
@@ -4647,6 +4700,12 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { starred: on });
     }
 
+    const mCanCall = /^\/api\/can-call\/([^/]+)$/.exec(p);
+    if (mCanCall && req.method === 'GET') {
+      const target = userById(mCanCall[1]);
+      if (!target) return fail(res, 404, 'user_not_found');
+      return send(res, 200, { ok: true, canCall: privAllows(target, me, 'callMe') });
+    }
     const mMsgOne = /^\/api\/rooms\/([^/]+)\/messages\/(\d+)(?:\/(edit|delete))?$/.exec(p);
     if (mMsgOne) {
       const room = roomById(mMsgOne[1]);
@@ -4735,6 +4794,8 @@ const server = http.createServer(async (req, res) => {
       if (!other) return fail(res, 404, 'user_not_found');
       if (other.id === me.id) return fail(res, 400, 'self_dm');
       if (blockBetweenIds(me.id, other.id)) return fail(res, 403, 'blocked');
+      const hadDm = rooms.some((r) => r.kind === 'dm' && (r.members || []).includes(me.id) && (r.members || []).includes(other.id));
+      if (!hadDm && !privAllows(other, me, 'addMe')) return fail(res, 403, 'not_allowed');
       let room = rooms.find((r) => r.kind === 'dm' && (r.members || []).includes(me.id) && (r.members || []).includes(other.id));
       if (!room) {
         room = { id: newId(), kind: 'dm', name: 'dm', description: '', emoji: '💬', members: [me.id, other.id], createdBy: me.id, createdAt: new Date().toISOString() };
