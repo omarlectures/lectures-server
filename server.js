@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.120';
+const SERVER_VER = '4.121';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -3585,6 +3585,8 @@ const server = http.createServer(async (req, res) => {
 
       for (const t of Object.keys(sessions)) { if (sessions[t] === me.id) delete sessions[t]; }
       saveSessions();
+      // 4.121: توكن الدفع بتاع الحساب المحذوف ميفضلش متسجل — كان بيفضل في العدّاد للأبد
+      if (pushTokens[me.id]) { delete pushTokens[me.id]; savePushTokens(); }
 
       users = users.filter((u) => u.id !== me.id);
       saveUsers();
