@@ -561,19 +561,26 @@ function publicUser(u, viewer) {
 // قاعدة ظهور واحدة: { mode: everyone|custom|close|nobody, ids: [..], close: [..] }
 function normVis(v, withClose) {
   const out = { mode: 'everyone', ids: [], close: [] };
+  if (withClose) { out.exceptIds = []; out.allowReshare = true; }
+  const allowed = withClose ? ['everyone', 'custom', 'close', 'nobody', 'except'] : ['everyone', 'custom', 'close', 'nobody'];
+  const clean = (x) => (Array.isArray(x) ? x.filter((i) => typeof i === 'string').slice(0, 500) : []);
   if (typeof v === 'string') {
     const m = v === 'contacts' ? 'everyone' : v;
-    out.mode = ['everyone', 'custom', 'close', 'nobody'].includes(m) ? m : 'everyone';
+    out.mode = allowed.includes(m) ? m : 'everyone';
     if (out.mode === 'close' && !withClose) out.mode = 'custom';
     return out;
   }
   if (v && typeof v === 'object') {
     const m = String(v.mode || 'everyone');
-    out.mode = ['everyone', 'custom', 'close', 'nobody'].includes(m) ? m : 'everyone';
+    out.mode = allowed.includes(m) ? m : 'everyone';
     if (out.mode === 'close' && !withClose) out.mode = 'custom';
-    const clean = (x) => (Array.isArray(x) ? x.filter((i) => typeof i === 'string').slice(0, 500) : []);
     out.ids = clean(v.ids);
     out.close = clean(v.close);
+    if (withClose) {
+      out.exceptIds = clean(v.exceptIds !== undefined ? v.exceptIds : v.ids);
+      if (out.mode !== 'except') out.exceptIds = out.exceptIds.filter(() => false);
+      out.allowReshare = v.allowReshare !== false;
+    }
   }
   return out;
 }
@@ -607,6 +614,7 @@ function statusVisibleTo(owner, viewer) {
   if (p.mode === 'nobody') return false;
   if (!viewer) return false;
   if (p.mode === 'close') return p.close.includes(viewer.id);
+  if (p.mode === 'except') return !(p.exceptIds || []).includes(viewer.id);
   return p.ids.includes(viewer.id);
 }
 
@@ -1311,7 +1319,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.31',
+    ver: '3.33',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -1525,6 +1533,57 @@ function deleteRoomById(id) {
   else { try { fs.unlinkSync(path.join(MSG_DIR, id + '.jsonl')); } catch (e) { } }
   return true;
 }
+
+function isGibberishText(t) {
+  const s = String(t == null ? '' : t).trim();
+  if (!s) return false;
+  const chars = Array.from(s.replace(/[\s\p{P}\p{S}]/gu, ''));
+  if (!chars.length || chars.length > 40) return false;
+  const freq = new Map();
+  for (const c of chars) freq.set(c, (freq.get(c) || 0) + 1);
+  let top = 0;
+  for (const v of freq.values()) if (v > top) top = v;
+  return top >= 3 && top / chars.length >= 0.7;
+}
+
+function rewriteRoomMessages(roomId, list) {
+  if (SB_ON) { cache.set('msgs:' + roomId, list); scheduleSave('msgs:' + roomId, list); }
+  else {
+    const f = path.join(MSG_DIR, roomId + '.jsonl');
+    fs.writeFileSync(f, list.map((m) => JSON.stringify(m)).join('\n') + (list.length ? '\n' : ''));
+  }
+  roomIndex[roomId] = list.map((m) => ({ id: m.id, uid: m.uid, text: String(m.text || '').slice(0, 140), type: m.type }));
+  roomLast[roomId] = list.length ? list[list.length - 1] : null;
+}
+
+function purgeNotifsForRoom(roomId) {
+  let n = 0;
+  for (const uid of Object.keys(notifs)) {
+    const arr = notifs[uid];
+    if (!Array.isArray(arr)) continue;
+    const before = arr.length;
+    notifs[uid] = arr.filter((x) => !(x && String(x.roomId || x.room || x.room_id || '') === String(roomId)));
+    n += before - notifs[uid].length;
+  }
+  if (n) saveNotifs();
+  return n;
+}
+
+function purgeUserNotifs(uid) {
+  let n = 0;
+  if (notifs[uid]) { n += notifs[uid].length; delete notifs[uid]; saveNotifs(); }
+  for (const k of Object.keys(notifs)) {
+    const arr = notifs[k];
+    if (!Array.isArray(arr)) continue;
+    const before = arr.length;
+    notifs[k] = arr.filter((x) => !(x && (String(x.from || x.fromId || x.uid || '') === String(uid))));
+    n += before - notifs[k].length;
+  }
+  saveNotifs();
+  return n;
+}
+
+const ADMIN_PURGE_CODE =
 
 function deleteMessageById(roomId, messageId) {
   const list = messagesOf(roomId, 0, 1000000).slice();
@@ -2340,6 +2399,92 @@ const server = http.createServer(async (req, res) => {
       }
       return fail(res, 405, 'method_not_allowed');
     }
+    // ===== admin purge: gibberish messages + delete users (3.32) =====
+    if (p === '/api/admin/purge' && CRASH_KEY && String(req.headers['x-admin'] || '') === CRASH_KEY && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const dry = !!body.dry;
+      const what = String(body.what || 'gibberish');
+      const counts = {};
+      const bump = (k, n) => { counts[k] = (counts[k] || 0) + n; };
+      if (what === 'gibberish') {
+        const roomHits = [];
+        for (const r of rooms.slice()) {
+          const list = messagesOf(r.id, 0, 1000000).slice();
+          const keep = [];
+          const drop = [];
+          for (const m of list) { if (isGibberishText(m.text)) drop.push(m); else keep.push(m); }
+          if (!drop.length) continue;
+          roomHits.push({ roomId: String(r.id), roomName: String(r.name || ''), dropped: drop.length, samples: drop.slice(0, 5).map((m) => String(m.text || '').slice(0, 40)) });
+          bump('messages', drop.length);
+          if (!dry) { rewriteRoomMessages(r.id, keep); bump('notifications', purgeNotifsForRoom(r.id)); }
+        }
+        const junkRooms = rooms.filter((r) => isGibberishText(r.name));
+        for (const r of junkRooms) {
+          bump('rooms', 1);
+          bump('messages', messagesOf(r.id, 0, 1000000).length);
+          if (!dry) { purgeNotifsForRoom(r.id); deleteRoomById(r.id); }
+        }
+        return send(res, 200, { ok: true, dry, ver: '3.33', what, counts, rooms: roomHits, junkRooms: junkRooms.map((r) => ({ id: String(r.id), name: String(r.name || '') })) });
+      }
+      if (what === 'users') {
+        const names = Array.isArray(body.usernames) ? body.usernames.map((x) => String(x || '').replace(/^@/, '').trim().toLowerCase()).filter(Boolean) : [];
+        if (!names.length) return fail(res, 400, 'no_usernames');
+        const targets = users.filter((u) => names.indexOf(String(u.username || '').toLowerCase()) >= 0);
+        const tids = targets.map((u) => String(u.id));
+        const keptRooms = [];
+        for (const tid of tids) {
+          const myRooms = rooms.filter((r) => (r.members || []).map(String).indexOf(tid) >= 0);
+          for (const r of myRooms.slice()) {
+            const others = (r.members || []).map(String).filter((x) => x !== tid);
+            const realOthers = others.filter((id) => { const u = userById(id); return !!(u && String(u.username || '').trim()); });
+            if ((r.kind || 'room') === 'dm' && realOthers.length === 0) {
+              bump('rooms', 1);
+              bump('messages', messagesOf(r.id, 0, 1000000).length);
+              if (!dry) { purgeNotifsForRoom(r.id); deleteRoomById(r.id); }
+            } else {
+              const list = messagesOf(r.id, 0, 1000000).slice();
+              const keep = list.filter((m) => String(m.uid || '') !== tid);
+              const dropN = list.length - keep.length;
+              bump('messages', dropN);
+              bump('memberships', 1);
+              if (!dry) { rewriteRoomMessages(r.id, keep); r.members = (r.members || []).filter((x) => String(x) !== tid); saveRooms(); }
+              keptRooms.push({ roomId: String(r.id), name: String(r.name || ''), kind: String(r.kind || 'room'), removedMessages: dropN, remainingMembers: (r.members || []).length, remainingMessages: (dry ? list.length - dropN : keep.length) });
+            }
+          }
+          if (!dry) {
+            users = users.filter((u) => String(u.id) !== tid);
+            saveUsers();
+            for (const k of Object.keys(sessions)) { if (sessions[k] && String(sessions[k].uid || sessions[k].userId || '') === tid) delete sessions[k]; }
+            saveSessions();
+            for (const k of Object.keys(reads)) { if (String(k) === tid) { delete reads[k]; bump('reads', 1); } }
+            saveReads();
+            for (const k of Object.keys(pushTokens)) { if (String(k) === tid) { delete pushTokens[k]; bump('pushTokens', 1); } }
+            savePushTokens();
+            for (const k of Object.keys(views)) { const v = views[k]; if (v && typeof v === 'object' && Array.isArray(v.by)) { const before = v.by.length; v.by = v.by.filter((x) => String(x) !== tid); if (v.by.length !== before) bump('views', before - v.by.length); } }
+            saveViews();
+            const beforeSaved = Object.keys(savedPosts).length;
+            for (const k of Object.keys(savedPosts)) { const arr = savedPosts[k]; if (Array.isArray(arr)) savedPosts[k] = arr.filter((x) => String(x && x.uid || '') !== tid); }
+            if (Object.keys(savedPosts).length !== beforeSaved) saveSaved();
+            const beforeStatuses = statuses.length;
+            statuses = statuses.filter((x) => String(x && x.uid || '') !== tid);
+            if (statuses.length !== beforeStatuses) { bump('statuses', beforeStatuses - statuses.length); saveStatuses(); }
+            bump('notifications', purgeUserNotifs(tid));
+            let unfollowed = 0;
+            for (const u of users) {
+              for (const f of ['followers', 'following', 'blocked', 'blockedBy']) {
+                if (Array.isArray(u[f])) { const b = u[f].length; u[f] = u[f].filter((x) => String(x) !== tid); unfollowed += b - u[f].length; }
+              }
+            }
+            for (const pg of pages) { if (Array.isArray(pg.followers)) { const b = pg.followers.length; pg.followers = pg.followers.filter((x) => String(x) !== tid); unfollowed += b - pg.followers.length; } }
+            if (unfollowed) { bump('followRows', unfollowed); saveUsers(); savePages(); }
+            bump('users', 1);
+          }
+        }
+        return send(res, 200, { ok: true, dry, ver: '3.33', what, counts, targets: targets.map((u) => ({ id: String(u.id), username: String(u.username || ''), displayName: String(u.displayName || '') })), keptRooms });
+      }
+      return fail(res, 400, 'unknown_what');
+    }
     // ===== calls signaling (3.30) =====
     if (p === '/api/calls' && req.method === 'POST') {
       const meCall = authUser(req, url);
@@ -2456,7 +2601,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, count: list.length, crashes: list });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.31', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.33', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -3476,8 +3621,19 @@ const server = http.createServer(async (req, res) => {
       if (!body) return fail(res, 400, 'bad_json');
       const cur = privacyOf(me);
       if (typeof body.lastSeen === 'string') cur.lastSeen = (body.lastSeen === 'nobody' || body.lastSeen === 'custom') ? body.lastSeen : 'everyone';
-      if (body.profilePhoto !== undefined) cur.profilePhoto = normVis(body.profilePhoto, false);
-      if (body.statusAudience !== undefined) cur.statusAudience = normVis(body.statusAudience, true);
+      if (body.profilePhoto !== undefined) {
+        const pv = normVis(body.profilePhoto, false);
+        const badPv = [].concat(pv.ids || [], pv.close || []).filter((id) => !userById(id));
+        if (badPv.length) return send(res, 400, { ok: false, error: 'invalid_ids', field: 'profilePhoto', invalidIds: badPv.slice(0, 20) });
+        cur.profilePhoto = pv;
+      }
+      if (body.statusAudience !== undefined) {
+        const sv = normVis(body.statusAudience, true);
+        const badSv = [].concat(sv.ids || [], sv.close || [], sv.exceptIds || []).filter((id) => !userById(id));
+        if (badSv.length) return send(res, 400, { ok: false, error: 'invalid_ids', field: 'statusAudience', invalidIds: badSv.slice(0, 20) });
+        cur.statusAudience = sv;
+      }
+      if (typeof body.allowReshare === 'boolean') cur.statusAudience.allowReshare = body.allowReshare;
       if (typeof body.readReceipts === 'boolean') cur.readReceipts = body.readReceipts;
       me.privacy = cur;
       saveUsers();
