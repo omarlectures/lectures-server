@@ -771,9 +771,24 @@ function closeIdsOf(uid) {
   return u ? (privacyOf(u).statusAudience.close || []) : [];
 }
 
+// ===== الحظر =====
+function blockedIds(u) {
+  return (u && Array.isArray(u.blocked)) ? u.blocked.filter((x) => typeof x === 'string') : [];
+}
+function hasBlocked(u, otherId) {
+  return blockedIds(u).indexOf(String(otherId)) >= 0;
+}
+function blockBetweenIds(aId, bId) {
+  if (!aId || !bId || String(aId) === String(bId)) return false;
+  const a = userById(aId);
+  const b = userById(bId);
+  return hasBlocked(a, bId) || hasBlocked(b, aId);
+}
+
 function postVisibleTo(post, me) {
   if (!post || !me) return false;
   if (post.uid === me.id) return true;
+  if (blockBetweenIds(post.uid, me.id)) return false;
   const a = postAudience(post);
   if (a === 'public') return true;
   if (a === 'friends') return friendIdsOf(post.uid).indexOf(me.id) >= 0;
@@ -885,7 +900,7 @@ function commentPayload(c, me, postUid) {
 }
 
 function commentsPayloadOf(post, me) {
-  const list = (post.comments || []).slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  const list = (post.comments || []).filter((c) => !blockBetweenIds(c.uid, me.id)).slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
   return { comments: list.map((c) => commentPayload(c, me, post.uid)), count: list.length };
 }
 
@@ -1169,7 +1184,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.17',
+    ver: '3.18',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2024,7 +2039,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.17', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.18', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -2455,17 +2470,27 @@ const server = http.createServer(async (req, res) => {
     }
 
     // ===== متابعة مستخدم =====
-    const mUserOne = /^\/api\/users\/([^/]+)(\/(follow|unfollow|followers|following))?$/.exec(p);
+    if (p === '/api/me/blocked' && req.method === 'GET') {
+      const ids = blockedIds(me);
+      return send(res, 200, { count: ids.length, ids: ids, users: ids.map((id) => userBrief(userById(id))).filter(Boolean) });
+    }
+
+    const mUserOne = /^\/api\/users\/([^/]+)(\/(follow|unfollow|followers|following|block|unblock))?$/.exec(p);
     if (mUserOne) {
       const other = userById(mUserOne[1]);
       if (!other) return fail(res, 404, 'user_not_found');
       const act = mUserOne[3] || '';
       if (!act && req.method === 'GET') {
+        const pu = publicUser(other, me);
+        pu.isBlocked = hasBlocked(me, other.id);
+        pu.blockedMe = hasBlocked(other, me.id);
         return send(res, 200, {
-          user: publicUser(other, me),
+          user: pu,
           followersCount: followersOf(other.id).length,
           followingCount: Array.isArray(other.following) ? other.following.length : 0,
-          following: !!(Array.isArray(other.following) && other.following.indexOf(me.id) >= 0)
+          following: !!(Array.isArray(other.following) && other.following.indexOf(me.id) >= 0),
+          isBlocked: hasBlocked(me, other.id),
+          blockedMe: hasBlocked(other, me.id)
         });
       }
       if (act === 'follow' && req.method === 'POST') {
@@ -2500,6 +2525,28 @@ const server = http.createServer(async (req, res) => {
       if (act === 'following' && req.method === 'GET') {
         const ids = Array.isArray(other.following) ? other.following : [];
         return send(res, 200, { count: ids.length, users: ids.map((id) => userBrief(userById(id))).filter(Boolean) });
+      }
+      if (act === 'block' && req.method === 'POST') {
+        if (other.id === me.id) return fail(res, 400, 'self_block');
+        if (!Array.isArray(me.blocked)) me.blocked = [];
+        if (me.blocked.indexOf(other.id) < 0) me.blocked.push(other.id);
+        if (Array.isArray(me.following)) {
+          const i = me.following.indexOf(other.id);
+          if (i >= 0) me.following.splice(i, 1);
+        }
+        if (Array.isArray(other.following)) {
+          const j = other.following.indexOf(me.id);
+          if (j >= 0) other.following.splice(j, 1);
+        }
+        saveUsers();
+        return send(res, 200, { ok: true, blocked: true, isBlocked: true, userId: other.id, count: blockedIds(me).length });
+      }
+      if (act === 'unblock' && req.method === 'POST') {
+        if (!Array.isArray(me.blocked)) me.blocked = [];
+        const i = me.blocked.indexOf(other.id);
+        if (i >= 0) me.blocked.splice(i, 1);
+        saveUsers();
+        return send(res, 200, { ok: true, blocked: false, isBlocked: false, userId: other.id, count: blockedIds(me).length });
       }
       return fail(res, 400, 'bad_action');
     }
@@ -2876,6 +2923,7 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, commentsPayloadOf(post, me));
       }
       if (act === 'comments' && req.method === 'POST') {
+        if (blockBetweenIds(post.uid, me.id)) return fail(res, 403, 'blocked');
         const body = await readJsonBody(req);
         if (!body) return fail(res, 400, 'bad_json');
         const text = String(body.text || '').slice(0, 1000).trim();
@@ -3185,6 +3233,7 @@ const server = http.createServer(async (req, res) => {
         const u = userById(uid);
         if (!u) continue;
         if (!statusVisibleTo(u, me)) continue;
+        if (blockBetweenIds(u.id, me.id)) continue;
         items.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
         groups.push({ user: publicUser(u, me), items: items.map(statusOut), seen: !!(reads['status_' + uid] && reads['status_' + uid][me.id]) });
       }
@@ -3519,6 +3568,10 @@ const server = http.createServer(async (req, res) => {
             durationMs: meta.durationMs || 0, width: meta.width || 0, height: meta.height || 0
           };
         }
+        if (room.kind === 'dm') {
+          const peer = (room.members || []).find((x) => x !== me.id);
+          if (peer && blockBetweenIds(me.id, peer)) return fail(res, 403, 'blocked');
+        }
         if ((room.bans || []).includes(me.id)) return fail(res, 403, 'banned');
         if (room.onlyAdmins && !isRoomAdmin(room, me)) return fail(res, 403, 'admins_only');
         if (!isMember(room, me) && room.kind !== 'dm') {
@@ -3675,6 +3728,7 @@ const server = http.createServer(async (req, res) => {
       const other = userById(mDm[1]);
       if (!other) return fail(res, 404, 'user_not_found');
       if (other.id === me.id) return fail(res, 400, 'self_dm');
+      if (blockBetweenIds(me.id, other.id)) return fail(res, 403, 'blocked');
       let room = rooms.find((r) => r.kind === 'dm' && (r.members || []).includes(me.id) && (r.members || []).includes(other.id));
       if (!room) {
         room = { id: newId(), kind: 'dm', name: 'dm', description: '', emoji: '💬', members: [me.id, other.id], createdBy: me.id, createdAt: new Date().toISOString() };
