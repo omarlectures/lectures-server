@@ -2471,6 +2471,18 @@ function cleanupTestData() {
       if (deleteRoomById(id)) { rep.rooms += 1; rep.roomIds.push(id); }
     }
 
+    // 4.104: DM rooms whose member accounts no longer exist are dead weight — drop them
+    for (const room of rooms.slice()) {
+      if (!room || room.kind !== 'dm' || !room.id) continue;
+      const members = Array.isArray(room.members) ? room.members : [];
+      if (members.length >= 2 && members.every((id) => userById(id))) continue;
+      backup.rooms.push(room);
+      const msgs = messagesOf(room.id, 0, 1000000);
+      backup.messages[room.id] = Array.isArray(msgs) ? msgs.slice() : [];
+      rep.messages += backup.messages[room.id].length;
+      if (deleteRoomById(room.id)) { rep.rooms += 1; rep.roomIds.push(room.id); }
+    }
+
     const delUserIds = [];
     for (const u of users.slice()) {
       if (!u || !u.id) continue;
@@ -2900,7 +2912,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: turnAdded });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '4.103', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '4.104', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
