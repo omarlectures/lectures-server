@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.130';
+const SERVER_VER = '4.131';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -1897,7 +1897,8 @@ function turnStatus() {
     provider: turnProviderName() || 'none',
     cached: !!turnCache.ice,
     exp: turnCache.exp ? new Date(turnCache.exp).toISOString() : null,
-    lastError: turnLastError
+    lastError: turnLastError,
+    openrelay: String(process.env.OPENRELAY || '1') !== '0'
   };
 }
 function adminStatsPayload() {
@@ -3499,7 +3500,18 @@ const server = http.createServer(async (req, res) => {
         turn = null;
       }
       if (turn && turn.ice) ice.push(turn.ice);
-      const payload = { ok: true, iceServers: ice, ttl: turn ? turn.ttl : 3600, turn: !!turn };
+      // 4.131: Open Relay (Metered) كخيار TURN إضافي مجاني — 20 جيجا/شهر بمفتاح عام مشترك.
+      // بيتحط بعد كريدنشال حسابنا، ولو حسابنا فشل بيفضل شغال لوحده عشان الصوت يعدّي.
+      let openrelay = false;
+      if (String(process.env.OPENRELAY || '1') !== '0') {
+        ice.push({
+          urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:80?transport=tcp', 'turn:openrelay.metered.ca:443', 'turns:openrelay.metered.ca:443?transport=tcp'],
+          username: 'openrelayproject',
+          credential: 'openrelayproject'
+        });
+        openrelay = true;
+      }
+      const payload = { ok: true, iceServers: ice, ttl: turn ? turn.ttl : 3600, turn: !!((turn && turn.ice) || openrelay) };
       if (turn && turn.ice) {
         payload.urls = turn.ice.urls;
         payload.username = turn.ice.username;
