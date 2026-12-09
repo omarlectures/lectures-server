@@ -1049,6 +1049,7 @@ function postPayload(post, me) {
     createdAt: post.createdAt,
     views: list.length,
     viewedByMe: list.some((v) => v.uid === me.id),
+    isSaved: postSavedBy(me.id, post.id),
     likes: Object.keys(reactionMap(post)).length,
     likedByMe: !!myReactionOf(post, me),
     comments: (post.comments || []).length,
@@ -2857,7 +2858,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: !!turnUrl });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '4.95', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '4.96', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -3810,12 +3811,15 @@ const server = http.createServer(async (req, res) => {
         savePostNotifs();
         return send(res, 200, { ok: true, notify: on, postId: post.id });
       }
-      if (act === 'save' && req.method === 'POST') {
-        const body = await readJsonBody(req);
-        if (!body) return fail(res, 400, 'bad_json');
+      if (act === 'save' && (req.method === 'POST' || req.method === 'DELETE')) {
         if (!postVisibleTo(post, me)) return fail(res, 403, 'not_allowed');
         const cur = postSavedBy(me.id, post.id);
-        const want = (body.saved === true || body.saved === 'true') ? true : ((body.saved === false || body.saved === 'false') ? false : !cur);
+        let want = !cur;
+        if (req.method === 'POST') {
+          const body = await readJsonBody(req);
+          if (!body) return fail(res, 400, 'bad_json');
+          want = (body.saved === true || body.saved === 'true') ? true : ((body.saved === false || body.saved === 'false') ? false : !cur);
+        }
         const list = Array.isArray(savedPosts[me.id]) ? savedPosts[me.id].filter((x) => x !== post.id) : [];
         if (want) list.unshift(post.id);
         savedPosts[me.id] = list.slice(0, 500);
