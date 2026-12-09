@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.129';
+const SERVER_VER = '4.130';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -1814,6 +1814,92 @@ function appStorageBytes() {
   }
   return n;
 }
+// ===== 4.130: TURN — بيانات مؤقتة من المزوّد =====
+// لو مفيش أي مفاتيح في env الدالة turnIceFor بترجع null والسيرفر بيرجع STUN بس (نفس سلوك 4.129 بالظبط).
+const TURN_CF_BASE = String(process.env.TURN_CF_BASE || 'https://rtc.live.cloudflare.com').replace(/\/+$/, '');
+const TURN_METERED_BASE = String(process.env.TURN_METERED_BASE || (process.env.METERED_DOMAIN ? ('https://' + String(process.env.METERED_DOMAIN).replace(/^https?:\/\//, '')) : 'https://global.relay.metered.ca')).replace(/\/+$/, '');
+let turnCache = { ice: null, exp: 0, provider: '' };
+let turnLastError = '';
+function turnEnv(name) { return String(process.env[name] || '').trim(); }
+function turnUrlsFromEnv() { return String(process.env.TURN_URL || '').split(',').map((s) => s.trim()).filter(Boolean); }
+function turnProviderName() {
+  if (turnEnv('TURN_CF_KEY_ID') && turnEnv('TURN_CF_API_TOKEN')) return 'cloudflare';
+  if (turnEnv('METERED_API_KEY') || turnEnv('METERED_TURN_API_KEY')) return 'metered';
+  if (turnUrlsFromEnv().length && turnEnv('TURN_SECRET')) return 'hmac';
+  if (turnUrlsFromEnv().length && (turnEnv('TURN_USER') || turnEnv('TURN_USERNAME')) && (turnEnv('TURN_PASS') || turnEnv('TURN_CREDENTIAL'))) return 'static';
+  return '';
+}
+function turnTtl() {
+  const asked = Number(process.env.TURN_TTL_SECONDS) || 3600;
+  return Math.max(60, Math.min(asked, 43200));
+}
+function normTurnIce(entry) {
+  if (!entry || !entry.urls) return null;
+  const urls = (Array.isArray(entry.urls) ? entry.urls : String(entry.urls).split(',')).map((s) => String(s).trim()).filter(Boolean);
+  if (!urls.length) return null;
+  const out = { urls: urls };
+  if (entry.username) out.username = String(entry.username);
+  if (entry.credential) out.credential = String(entry.credential);
+  return out;
+}
+async function turnIceFor(meId) {
+  const prov = turnProviderName();
+  if (!prov) return null;
+  const ttl = turnTtl();
+  if (prov === 'hmac') {
+    const exp = Math.floor(Date.now() / 1000) + ttl;
+    const username = exp + ':' + meId;
+    const credential = crypto.createHmac('sha1', turnEnv('TURN_SECRET')).update(username).digest('base64');
+    return { provider: 'hmac', ttl: ttl, ice: { urls: turnUrlsFromEnv(), username: username, credential: credential } };
+  }
+  if (prov === 'static') {
+    const username = turnEnv('TURN_USER') || turnEnv('TURN_USERNAME');
+    const credential = turnEnv('TURN_PASS') || turnEnv('TURN_CREDENTIAL');
+    return { provider: 'static', ttl: ttl, ice: { urls: turnUrlsFromEnv(), username: username, credential: credential } };
+  }
+  // مزوّدين بيرجعوا بيانات مؤقتة — بنكاش النتيجة لحد ما تنتهي
+  const now = Date.now();
+  if (turnCache.ice && turnCache.provider === prov && turnCache.exp > now + 120000) {
+    return { provider: prov, ttl: Math.max(60, Math.floor((turnCache.exp - now) / 1000)), ice: turnCache.ice };
+  }
+  let ice = null;
+  let lifeMs = 0;
+  if (prov === 'cloudflare') {
+    const r = await fetch(TURN_CF_BASE + '/v1/turn/keys/' + encodeURIComponent(turnEnv('TURN_CF_KEY_ID')) + '/credentials/generate', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + turnEnv('TURN_CF_API_TOKEN'), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ttl: ttl })
+    });
+    if (!r.ok) throw new Error('cloudflare ' + r.status);
+    const j = await r.json();
+    const is = (j && j.iceServers) || null;
+    ice = normTurnIce(Array.isArray(is) ? is[0] : is);
+    lifeMs = ttl * 1000;
+  } else {
+    const r = await fetch(TURN_METERED_BASE + '/api/v1/turn/credentials?apiKey=' + encodeURIComponent(turnEnv('METERED_API_KEY') || turnEnv('METERED_TURN_API_KEY')), { headers: { Accept: 'application/json' } });
+    if (!r.ok) throw new Error('metered ' + r.status);
+    const j = await r.json();
+    const list = Array.isArray(j) ? j : ((j && j.iceServers) || []);
+    const entries = list.map(normTurnIce).filter((x) => x && x.username && x.urls.some((u) => /^turns?:/.test(u)));
+    if (!entries.length) throw new Error('metered no-turn');
+    const urls = [];
+    for (const e of entries) for (const u of e.urls) if (/^turns?:/.test(u) && urls.indexOf(u) < 0) urls.push(u);
+    ice = { urls: urls, username: entries[0].username, credential: entries[0].credential };
+    lifeMs = Math.min(ttl, 3600) * 1000;
+  }
+  if (!ice) throw new Error('no-ice');
+  turnCache = { ice: ice, exp: now + lifeMs, provider: prov };
+  turnLastError = '';
+  return { provider: prov, ttl: ttl, ice: ice };
+}
+function turnStatus() {
+  return {
+    provider: turnProviderName() || 'none',
+    cached: !!turnCache.ice,
+    exp: turnCache.exp ? new Date(turnCache.exp).toISOString() : null,
+    lastError: turnLastError
+  };
+}
 function adminStatsPayload() {
   let comments = 0;
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
@@ -1844,7 +1930,8 @@ function adminStatsPayload() {
     kvCryptRows: { enc: kvcEncRows, plain: kvcPlainRows, failed: kvcFailRows },
     kvCryptBackfill: kvcBackfill.state,
     kvKeys: SB_ON ? cache.size : 0,
-    uploadQuotaMb: USER_STORAGE_MB
+    uploadQuotaMb: USER_STORAGE_MB,
+    turn: turnStatus()
   };
 }
 function adminUserBrief(uid) {
@@ -3396,30 +3483,29 @@ const server = http.createServer(async (req, res) => {
       const meTurn = authUser(req, url);
       if (!meTurn) return fail(res, 401, 'unauthorized');
       // 4.115: STUN from more than one source - Cloudflare is free and unlimited (no account), Google stays as fallback.
-      // TURN is still not configured: turn:false stays honest until a provider exists.
       const stunList = [];
       const envStun = String(process.env.STUN_URL || '').split(',').map((s) => s.trim()).filter(Boolean);
       for (const u of (envStun.length ? envStun : ['stun:stun.l.google.com:19302'])) stunList.push(u);
       if (stunList.indexOf('stun:stun.cloudflare.com:3478') < 0) stunList.push('stun:stun.cloudflare.com:3478');
-      const ice = stunList.map((u) => ({ urls: u }));
-      const turnUrls = String(process.env.TURN_URL || '').split(',').map((s) => s.trim()).filter(Boolean);
-      const turnSecret = String(process.env.TURN_SECRET || '');
-      const turnUser = String(process.env.TURN_USER || process.env.TURN_USERNAME || '');
-      const turnPass = String(process.env.TURN_PASS || process.env.TURN_CREDENTIAL || '');
-      let ttl = 3600;
-      let turnAdded = false;
-      if (turnUrls.length && turnSecret) {
-        ttl = Math.max(60, Math.min(Number(process.env.TURN_TTL_SECONDS) || 3600, 43200));
-        const exp = Math.floor(Date.now() / 1000) + ttl;
-        const username = exp + ':' + meTurn.id;
-        const credential = crypto.createHmac('sha1', turnSecret).update(username).digest('base64');
-        ice.push({ urls: turnUrls, username: username, credential: credential });
-        turnAdded = true;
-      } else if (turnUrls.length && turnUser && turnPass) {
-        ice.push({ urls: turnUrls, username: turnUser, credential: turnPass });
-        turnAdded = true;
+      // 4.130: كل سيرفر بيرجع urls كـ array (الشكل اللي العميل بيقراه فعلاً) — قبل كده كانت string
+      const ice = stunList.map((u) => ({ urls: [u] }));
+      // 4.130: TURN حقيقي ببيانات مؤقتة. من غير مفاتيح = STUN بس، تمامًا زي 4.129 (تطبيق 4.95 ميتأثرش).
+      let turn = null;
+      try {
+        turn = await turnIceFor(meTurn.id);
+      } catch (e) {
+        const msg = String((e && e.message) || e);
+        turnLastError = /^(cloudflare|metered) \d+$/.test(msg) ? msg : 'provider_error';
+        turn = null;
       }
-      return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: turnAdded });
+      if (turn && turn.ice) ice.push(turn.ice);
+      const payload = { ok: true, iceServers: ice, ttl: turn ? turn.ttl : 3600, turn: !!turn };
+      if (turn && turn.ice) {
+        payload.urls = turn.ice.urls;
+        payload.username = turn.ice.username;
+        payload.credential = turn.ice.credential;
+      }
+      return send(res, 200, payload);
     }
     if (p === '/api/health') {
       // 4.124: /api/health بقى للتشغيل بس — العدادات والإعدادات اتشالت ورا /api/admin/stats
