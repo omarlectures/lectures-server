@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.127';
+const SERVER_VER = '4.128';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -2779,6 +2779,29 @@ function profileSharePage(user) {
 // FILE_AUTH_REQUIRED=1 لسه شغال كاختصار لـ FILES_AUTH=enforce.
 const FILE_AUTH_REQUIRED = FILES_AUTH_MODE === 'enforce';
 
+// 4.128: تحليل هيدر Range — بيرجع {start,end} أو 'invalid' أو null لو مفيش مدى
+function parseRangeHeader(h, total) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(String(h || '').trim());
+  if (!m) return null;
+  const hasS = m[1] !== '';
+  const hasE = m[2] !== '';
+  if (!hasS && !hasE) return null;
+  let start, end;
+  if (!hasS) {
+    const n = parseInt(m[2], 10);
+    if (!isFinite(n) || n <= 0) return 'invalid';
+    start = Math.max(0, total - n);
+    end = total - 1;
+  } else {
+    start = parseInt(m[1], 10);
+    end = hasE ? parseInt(m[2], 10) : total - 1;
+    if (!isFinite(start) || start < 0) return 'invalid';
+    if (!isFinite(end) || end >= total) end = total - 1;
+  }
+  if (start > end || start >= total) return 'invalid';
+  return { start: start, end: end };
+}
+
 async function serveFile(req, res, id) {
   const meta = fileMeta[id];
   if (!meta) return fail(res, 404, 'file_not_found');
@@ -2795,16 +2818,41 @@ async function serveFile(req, res, id) {
   }
   if (SB_ON) {
     try {
-      const r = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + meta.stored, { headers: sbHeaders() });
+      const reqRange = String(req.headers.range || '');
+      const upHeaders = sbHeaders(reqRange ? { Range: reqRange } : {});
+      const r = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + meta.stored, { headers: upHeaders });
       if (!r.ok) return fail(res, 404, 'file_missing');
-      const buf = Buffer.from(await r.arrayBuffer());
-      res.writeHead(200, {
+      const base = {
         'Content-Type': safeServeMime(meta.mime),
         'X-Content-Type-Options': 'nosniff',
         'Content-Disposition': 'inline; filename="' + encodeURIComponent(meta.name) + '"',
         'Cache-Control': 'private, max-age=86400',
-        'Content-Length': buf.length
-      });
+        'Accept-Ranges': 'bytes'
+      };
+      const upRange = r.headers.get('content-range');
+      const buf = Buffer.from(await r.arrayBuffer());
+      // لو التخزين نفسه رجّع 206 نمرّره زي ما هو
+      if (r.status === 206 && upRange) {
+        base['Content-Range'] = upRange;
+        base['Content-Length'] = buf.length;
+        res.writeHead(206, base);
+        return res.end(buf);
+      }
+      // غير كده نقصّه إحنا
+      const pr = parseRangeHeader(reqRange, buf.length);
+      if (pr === 'invalid') {
+        res.writeHead(416, { 'Content-Range': 'bytes */' + buf.length, 'Accept-Ranges': 'bytes' });
+        return res.end();
+      }
+      if (pr) {
+        const slice = buf.slice(pr.start, pr.end + 1);
+        base['Content-Range'] = 'bytes ' + pr.start + '-' + pr.end + '/' + buf.length;
+        base['Content-Length'] = slice.length;
+        res.writeHead(206, base);
+        return res.end(slice);
+      }
+      base['Content-Length'] = buf.length;
+      res.writeHead(200, base);
       return res.end(buf);
     } catch (e) {
       return fail(res, 500, 'file_error');
@@ -2820,20 +2868,13 @@ async function serveFile(req, res, id) {
     'Cache-Control': 'private, max-age=86400',
     'Accept-Ranges': 'bytes'
   };
-  const range = req.headers.range;
-  if (range) {
-    const m = /bytes=(\d*)-(\d*)/.exec(range);
-    if (m) {
-      let start = m[1] ? parseInt(m[1], 10) : 0;
-      let end = m[2] ? parseInt(m[2], 10) : stat.size - 1;
-      if (isNaN(start) || start < 0) start = 0;
-      if (isNaN(end) || end >= stat.size) end = stat.size - 1;
-      if (start > end) { res.writeHead(416, { 'Content-Range': 'bytes */' + stat.size }); return res.end(); }
-      headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + stat.size;
-      headers['Content-Length'] = end - start + 1;
-      res.writeHead(206, headers);
-      return fs.createReadStream(p, { start, end }).pipe(res);
-    }
+  const pr = parseRangeHeader(req.headers.range, stat.size);
+  if (pr === 'invalid') { res.writeHead(416, { 'Content-Range': 'bytes */' + stat.size, 'Accept-Ranges': 'bytes' }); return res.end(); }
+  if (pr) {
+    headers['Content-Range'] = 'bytes ' + pr.start + '-' + pr.end + '/' + stat.size;
+    headers['Content-Length'] = pr.end - pr.start + 1;
+    res.writeHead(206, headers);
+    return fs.createReadStream(p, { start: pr.start, end: pr.end }).pipe(res);
   }
   headers['Content-Length'] = stat.size;
   res.writeHead(200, headers);
