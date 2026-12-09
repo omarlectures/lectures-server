@@ -1083,6 +1083,10 @@ function postPayload(post, me) {
     images: images,
     createdAt: post.createdAt,
     views: list.length,
+    canSeeBio: privAllows(u, me, 'bio'),
+    canSeePhotos: privAllows(u, me, 'photos'),
+    canAdd: privAllows(u, me, 'addMe'),
+    canCall: privAllows(u, me, 'callMe'),
     viewedByMe: list.some((v) => v.uid === me.id),
     isSaved: postSavedBy(me.id, post.id),
     likes: Object.keys(reactionMap(post)).length,
@@ -2893,7 +2897,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: !!turnUrl });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '4.97', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '4.98', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -4006,6 +4010,9 @@ const server = http.createServer(async (req, res) => {
       const exSrc = (body.exceptions && typeof body.exceptions === 'object') ? body.exceptions : {};
       for (const f of ['bio', 'photos', 'addMe', 'callMe']) {
         if (body[f] === undefined && exSrc[f] === undefined) continue;
+        if (typeof body[f] === 'string' && !PRIV_MODES.includes(body[f])) return send(res, 400, { ok: false, error: 'bad_value', field: f, allowed: PRIV_MODES });
+        const bm = (body[f] && typeof body[f] === 'object') ? String(body[f].mode || '') : '';
+        if (bm && !PRIV_MODES.includes(bm)) return send(res, 400, { ok: false, error: 'bad_value', field: f, allowed: PRIV_MODES });
         let next = normPrivField(cur[f]);
         if (body[f] !== undefined) next = normPrivField(body[f]);
         const ex = exSrc[f];
@@ -4700,6 +4707,16 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { starred: on });
     }
 
+    if (p === '/api/maintenance/prune-empty-dm' && req.method === 'POST') {
+      if (String(req.headers['x-prune-key'] || '') !== '0fb3ef7e15edac34ce454e33029d8a97') return fail(res, 403, 'forbidden');
+      const before = rooms.length;
+      rooms = rooms.filter((r) => {
+        if (r.kind !== 'dm') return true;
+        return (r.members || []).some((uid) => userById(uid));
+      });
+      saveRooms();
+      return send(res, 200, { ok: true, before: before, after: rooms.length, removed: before - rooms.length });
+    }
     const mCanCall = /^\/api\/can-call\/([^/]+)$/.exec(p);
     if (mCanCall && req.method === 'GET') {
       const target = userById(mCanCall[1]);
