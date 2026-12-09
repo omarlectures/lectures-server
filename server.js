@@ -15,7 +15,9 @@ const DATA = path.join(ROOT, 'data');
 const UPLOADS = path.join(DATA, 'uploads');
 const MSG_DIR = path.join(DATA, 'messages');
 const PORT = Number(process.env.PORT || 8080);
-const MAX_UPLOAD = 100 * 1024 * 1024;
+// أقصى حجم للملف الواحد: Supabase Free بيقفل الملف على 50 ميجا، فده السقف الحقيقي
+const MAX_UPLOAD_MB = 50;
+const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -1077,7 +1079,9 @@ function publicSettings() {
     banner: settings.banner || '',
     bannerOn: !!settings.bannerOn,
     privacyAr: settings.privacyAr || '',
-    privacyEn: settings.privacyEn || ''
+    privacyEn: settings.privacyEn || '',
+    maxUploadMb: MAX_UPLOAD_MB,
+    maxUploadBytes: MAX_UPLOAD
   };
 }
 
@@ -1788,7 +1792,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.9', users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.10', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -3272,8 +3276,15 @@ const server = http.createServer(async (req, res) => {
       name = name.replace(/[\u0000-\u001f]/g, '').slice(0, 120) || 'file';
       const mime = String(req.headers['content-type'] || 'application/octet-stream').split(';')[0];
       const durationMs = parseInt(req.headers['x-duration-ms'] || '0', 10) || 0;
+      const declared = parseInt(req.headers['content-length'] || '0', 10) || 0;
+      if (declared > MAX_UPLOAD) {
+        return send(res, 413, { error: 'file_too_large', maxUploadMb: MAX_UPLOAD_MB, maxUploadBytes: MAX_UPLOAD });
+      }
       const buf = await readBody(req, MAX_UPLOAD);
       if (!buf.length) return fail(res, 400, 'empty_file');
+      if (buf.length > MAX_UPLOAD) {
+        return send(res, 413, { error: 'file_too_large', maxUploadMb: MAX_UPLOAD_MB, maxUploadBytes: MAX_UPLOAD });
+      }
       const id = newId();
       const ext = (path.extname(name) || '').slice(0, 10);
       let stored = id + ext;
@@ -3285,7 +3296,11 @@ const server = http.createServer(async (req, res) => {
           body: buf
         });
         if (!up.ok) {
-          console.error('فشل رفع الملف:', up.status, await up.text());
+          const upText = await up.text();
+          console.error('فشل رفع الملف:', up.status, upText);
+          if (up.status === 413 || /too large|exceeded the maximum allowed size/i.test(upText)) {
+            return send(res, 413, { error: 'file_too_large', maxUploadMb: MAX_UPLOAD_MB, maxUploadBytes: MAX_UPLOAD });
+          }
           return fail(res, 500, 'upload_failed');
         }
         stored = key;
@@ -3302,7 +3317,9 @@ const server = http.createServer(async (req, res) => {
 
     return fail(res, 404, 'not_found');
   } catch (err) {
-    if (String(err && err.message) === 'too_large') return fail(res, 413, 'too_large');
+    if (String(err && err.message) === 'too_large') {
+      return send(res, 413, { error: 'file_too_large', maxUploadMb: MAX_UPLOAD_MB, maxUploadBytes: MAX_UPLOAD });
+    }
     console.error('خطأ في الطلب:', err && err.message);
     return fail(res, 500, 'server_error');
   }
