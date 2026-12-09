@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.111';
+const SERVER_VER = '4.112';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -705,6 +705,7 @@ function publicUser(u, viewer) {
     city: u.city || null,
     hometown: u.hometown || null,
     relationshipStatus: u.relationshipStatus || null,
+    relationshipStatusCode: u.relationshipStatusCode || null,
     work: Array.isArray(u.work) ? u.work : [],
     education: Array.isArray(u.education) ? u.education : [],
     hobbies: Array.isArray(u.hobbies) ? u.hobbies : [],
@@ -960,6 +961,59 @@ function cleanFamily(v) {
     const rec = { name: name, relation: String(raw.relation == null ? '' : raw.relation).trim().slice(0, 30) };
     const uid = String(raw.uid == null ? '' : raw.uid).trim();
     if (uid && userById(uid)) rec.uid = uid;
+    out.push(rec);
+    if (out.length >= 10) break;
+  }
+  return out;
+}
+// 4.112: relationship status is a fixed set - one stable code per option, Arabic stays the stored value
+const REL_STATUSES = [
+  { code: 'single', ar: 'أعزب' },
+  { code: 'in_relationship', ar: 'مرتبط' },
+  { code: 'engaged', ar: 'مخطوب' },
+  { code: 'married', ar: 'متزوج' },
+  { code: 'civil_marriage', ar: 'زواج مدني' },
+  { code: 'domestic_partnership', ar: 'شراكة أسرية' },
+  { code: 'open_relationship', ar: 'في علاقة مفتوحة' },
+  { code: 'complicated', ar: 'علاقة معقدة' },
+  { code: 'separated', ar: 'منفصل' },
+  { code: 'divorced', ar: 'مطلق' },
+  { code: 'widowed', ar: 'أرمل' }
+];
+// {code, ar} for a known option, null for empty, 'invalid' for an unknown code
+function relStatusFromInput(v) {
+  const s = String(v == null ? '' : v).trim();
+  if (!s) return null;
+  const byCode = REL_STATUSES.find((x) => x.code === s);
+  if (byCode) return { code: byCode.code, ar: byCode.ar };
+  const byAr = REL_STATUSES.find((x) => x.ar === s);
+  if (byAr) return { code: byAr.code, ar: byAr.ar };
+  // legacy free Arabic text from an older client: accepted as-is, no code
+  if (!/^[a-z_]+$/.test(s)) return { code: null, ar: s.slice(0, 40) };
+  return 'invalid';
+}
+const EDU_TYPES = ['institute', 'school', 'university'];
+const EDU_AR = { 'معهد': 'institute', 'مدرسة': 'school', 'جامعة': 'university' };
+// array of education entries with an optional validated type, 'invalid' for a bad type
+function cleanEducation(v) {
+  if (!Array.isArray(v)) return 'invalid';
+  const out = [];
+  for (const raw of v) {
+    if (!raw || typeof raw !== 'object') continue;
+    const rec = {
+      school: String(raw.school == null ? '' : raw.school).trim().slice(0, 80),
+      degree: String(raw.degree == null ? '' : raw.degree).trim().slice(0, 80),
+      from: String(raw.from == null ? '' : raw.from).trim().slice(0, 80),
+      to: String(raw.to == null ? '' : raw.to).trim().slice(0, 80),
+      type: ''
+    };
+    let t = String(raw.type == null ? '' : raw.type).trim().toLowerCase();
+    if (EDU_AR[t]) t = EDU_AR[t];
+    if (t) {
+      if (EDU_TYPES.indexOf(t) < 0) return 'invalid';
+      rec.type = t;
+    }
+    if (!rec.school && !rec.degree && !rec.from && !rec.to) continue;
     out.push(rec);
     if (out.length >= 10) break;
   }
@@ -4329,7 +4383,17 @@ const server = http.createServer(async (req, res) => {
       if (typeof body.category === 'string') me.category = body.category.trim().slice(0, 30) || null;
       if (typeof body.city === 'string') me.city = body.city.trim().slice(0, 80) || null;
       if (typeof body.hometown === 'string') me.hometown = body.hometown.trim().slice(0, 80) || null;
-      if (typeof body.relationshipStatus === 'string') me.relationshipStatus = body.relationshipStatus.trim().slice(0, 40) || null;
+      const rsInput = (body.relationshipStatusCode !== undefined) ? body.relationshipStatusCode
+        : (body.relationshipStatus !== undefined ? body.relationshipStatus : undefined);
+      if (rsInput !== undefined) {
+        if (rsInput === null || rsInput === '') { me.relationshipStatus = null; me.relationshipStatusCode = null; }
+        else {
+          const rs = relStatusFromInput(rsInput);
+          if (rs === 'invalid') return fail(res, 400, 'relationship_status_invalid');
+          me.relationshipStatus = rs ? rs.ar : null;
+          me.relationshipStatusCode = rs ? rs.code : null;
+        }
+      }
       if (body.birthday !== undefined) {
         if (body.birthday === null || body.birthday === '') { me.birthday = null; me.birthYear = null; }
         else {
@@ -4357,7 +4421,14 @@ const server = http.createServer(async (req, res) => {
         }
       }
       if (body.work !== undefined) me.work = cleanRecordList(body.work, ['title', 'company', 'from', 'to'], 10, 80);
-      if (body.education !== undefined) me.education = cleanRecordList(body.education, ['school', 'degree', 'from', 'to'], 10, 80);
+      if (body.education !== undefined) {
+        if (body.education === null) me.education = [];
+        else {
+          const edu = cleanEducation(body.education);
+          if (!Array.isArray(edu)) return fail(res, 400, 'education_type_invalid');
+          me.education = edu;
+        }
+      }
       if (body.hobbies !== undefined) me.hobbies = cleanTextList(body.hobbies, 10, 80);
       if (body.interests !== undefined) me.interests = cleanTextList(body.interests, 10, 80);
       saveUsers();
