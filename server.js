@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.124';
+const SERVER_VER = '4.125';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -206,6 +206,17 @@ let sessions = {};
 let reads = {};
 let receipts = {};
 let fileMeta = {};
+// 4.125: سقف تخزين لكل مستخدم (ميجا) — يمنع توكن مسروق إنه يملأ المخزن
+const USER_STORAGE_MB = Number(process.env.USER_STORAGE_MB || 150);
+const USER_STORAGE_BYTES = USER_STORAGE_MB * 1024 * 1024;
+function userStorageBytes(uid) {
+  let n = 0;
+  for (const k of Object.keys(fileMeta)) {
+    const f = fileMeta[k];
+    if (f && f.uploadedBy === uid) n += (Number(f.size) || 0);
+  }
+  return n;
+}
 let statuses = [];
 let adminSessions = {};
 let views = {};
@@ -1751,7 +1762,8 @@ function adminStatsPayload() {
     kvCrypt: KVC_ON ? 'on' : 'off',
     kvCryptRows: { enc: kvcEncRows, plain: kvcPlainRows, failed: kvcFailRows },
     kvCryptBackfill: kvcBackfill.state,
-    kvKeys: SB_ON ? cache.size : 0
+    kvKeys: SB_ON ? cache.size : 0,
+    uploadQuotaMb: USER_STORAGE_MB
   };
 }
 function adminUserBrief(uid) {
@@ -3608,6 +3620,17 @@ const server = http.createServer(async (req, res) => {
     const me = authUser(req, url);
     if (!me) return fail(res, 401, 'unauthorized');
 
+    // 4.125: حد لكل مستخدم فوق حد الـIP — الرسائل والرفع والتقارير
+    if (req.method === 'POST') {
+      let lim = null;
+      if (p === '/api/upload') lim = ['uploadU', 25, 60000];
+      else if (/^\/api\/reports$/.test(p)) lim = ['reportU', 10, 60000];
+      else if (/\/comments$/.test(p) || /\/messages$/.test(p) || /^\/api\/posts$/.test(p) || /^\/api\/statuses$/.test(p)) lim = ['writeU', 60, 60000];
+      if (lim && !rateLimit(lim[0] + ':u:' + me.id, lim[1], lim[2])) {
+        return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
+      }
+    }
+
     if (p === '/api/delete-account' && req.method === 'POST') {
       const me = authUser(req, url);
       if (!me) return fail(res, 401, 'unauthorized');
@@ -5371,6 +5394,11 @@ const server = http.createServer(async (req, res) => {
       if (declared > MAX_UPLOAD) {
         return send(res, 413, { error: 'file_too_large', maxUploadMb: MAX_UPLOAD_MB, maxUploadBytes: MAX_UPLOAD });
       }
+      // 4.125: سقف التخزين لكل مستخدم — بيتحسب من الملفات المسجّلة باسمه
+      const usedBytes = userStorageBytes(me.id);
+      if (usedBytes + Math.max(declared, 0) > USER_STORAGE_BYTES) {
+        return send(res, 403, { error: 'storage_quota', usedMb: Math.round((usedBytes / (1024 * 1024)) * 10) / 10, limitMb: USER_STORAGE_MB });
+      }
       const buf = await readBody(req, MAX_UPLOAD);
       if (!buf.length) return fail(res, 400, 'empty_file');
       const sniffed = sniffUploadMime(buf);
@@ -5385,6 +5413,9 @@ const server = http.createServer(async (req, res) => {
       }
       if (buf.length > MAX_UPLOAD) {
         return send(res, 413, { error: 'file_too_large', maxUploadMb: MAX_UPLOAD_MB, maxUploadBytes: MAX_UPLOAD });
+      }
+      if (usedBytes + buf.length > USER_STORAGE_BYTES) {
+        return send(res, 403, { error: 'storage_quota', usedMb: Math.round((usedBytes / (1024 * 1024)) * 10) / 10, limitMb: USER_STORAGE_MB });
       }
       const id = newId();
       const safeMime = safeMimeCheck;
