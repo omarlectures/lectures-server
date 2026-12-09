@@ -1404,6 +1404,18 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/health') {
       return send(res, 200, { ok: true, ver: '3.5', users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
+    // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
+    if (p === '/api/keepalive' && req.method === 'GET') {
+      if (!SB_ON) return send(res, 200, { ok: true, storage: 'local', time: new Date().toISOString() });
+      try {
+        const kr = await fetch(SB_URL + '/rest/v1/kv?select=key&limit=1', { headers: sbHeaders() });
+        if (!kr.ok) return send(res, 503, { ok: false, storage: 'supabase', status: kr.status, time: new Date().toISOString() });
+        const krows = await kr.json();
+        return send(res, 200, { ok: true, storage: 'supabase', rows: (krows || []).length, time: new Date().toISOString() });
+      } catch (e) {
+        return send(res, 503, { ok: false, storage: 'supabase', error: String((e && e.message) || e), time: new Date().toISOString() });
+      }
+    }
     if (p === '/api/settings' && req.method === 'GET') {
       return send(res, 200, { settings: publicSettings() });
     }
