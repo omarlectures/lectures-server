@@ -496,7 +496,9 @@ function publicUser(u, viewer) {
   const showPhoto = photoVisibleTo(u, viewer);
   return {
     id: u.id, username: u.username, displayName: u.displayName, color: u.color,
-    avatar: showPhoto ? (u.avatar || null) : null, phone: u.phone || null,
+    avatar: showPhoto ? (u.avatar || null) : null,
+    avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? '/files/' + u.avatar : String(u.avatar)) : null,
+    phone: u.phone || null,
     birthYear: (typeof u.birthYear === 'number' ? u.birthYear : null),
     gender: u.gender || null, bio: u.bio || null,
     category: u.category || null,
@@ -1167,7 +1169,7 @@ function adminStatsPayload() {
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
   const bytes = appStorageBytes();
   return {
-    ver: '3.16',
+    ver: '3.17',
     users: users.length,
     posts: posts.length,
     statuses: statuses.length,
@@ -2022,7 +2024,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, statusPage(req), { 'Content-Type': 'text/html; charset=utf-8' });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '3.16', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '3.17', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -2417,6 +2419,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/me' && req.method === 'GET') {
       const u = publicUser(me, me);
       u.avatar = me.avatar || null;
+      u.avatarUrl = me.avatar ? (fileMeta[me.avatar] ? '/files/' + me.avatar : String(me.avatar)) : null;
       u.email = me.email || null;
       u.hasPassword = !!(me.hash && me.salt);
       return send(res, 200, {
@@ -2939,6 +2942,7 @@ const server = http.createServer(async (req, res) => {
       saveUsers();
       const u = publicUser(me, me);
       u.avatar = me.avatar || null;
+      u.avatarUrl = me.avatar ? (fileMeta[me.avatar] ? '/files/' + me.avatar : String(me.avatar)) : null;
       u.email = me.email || null;
       u.hasPassword = !!(me.hash && me.salt);
       return send(res, 200, { user: u });
@@ -3062,14 +3066,16 @@ const server = http.createServer(async (req, res) => {
       }
       if (typeof body.gender === 'string') me.gender = ['male', 'female', 'other'].includes(body.gender) ? body.gender : null;
       if (typeof body.bio === 'string') me.bio = body.bio.trim().slice(0, 200) || null;
-      if (typeof body.avatar === 'string') {
+      if (body.avatar === null) me.avatar = null;
+      else if (typeof body.avatar === 'string') {
         if (!body.avatar) me.avatar = null;
         else {
           if (!fileMeta[body.avatar]) return fail(res, 400, 'file_not_found');
           me.avatar = body.avatar;
         }
       }
-      if (typeof body.cover === 'string') {
+      if (body.cover === null) me.cover = null;
+      else if (typeof body.cover === 'string') {
         if (!body.cover) me.cover = null;
         else {
           if (!fileMeta[body.cover] && !/^https?:\/\//.test(body.cover)) return fail(res, 400, 'file_not_found');
