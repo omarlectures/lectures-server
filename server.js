@@ -2897,7 +2897,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, iceServers: ice, ttl: ttl, turn: !!turnUrl });
     }
     if (p === '/api/health') {
-      return send(res, 200, { ok: true, ver: '4.99', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
+      return send(res, 200, { ok: true, ver: '4.100', maxUploadMb: MAX_UPLOAD_MB, users: users.length, rooms: rooms.length, storage: SB_ON ? 'supabase' : 'local', cleanup: cleanupSummary(), kvKeys: SB_ON ? cache.size : 0, time: new Date().toISOString() });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -4655,9 +4655,9 @@ const server = http.createServer(async (req, res) => {
         let loc = null;
         if (type === 'location') {
           const l = body.location || {};
-          const lat = Number(l.lat), lon = Number(l.lon);
+          const lat = Number(l.lat !== undefined ? l.lat : l.latitude), lon = Number(l.lon !== undefined ? l.lon : (l.lng !== undefined ? l.lng : l.longitude));
           if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return fail(res, 400, 'location_required');
-          loc = { lat, lon, label: String(l.label || '').slice(0, 120) };
+          loc = { lat, lon, label: String(l.label || l.name || l.address || '').slice(0, 120) };
         }
         if (type !== 'text' && type !== 'post' && type !== 'contact' && type !== 'location' && !file && !files.length) return fail(res, 400, 'file_required');
         const idx = roomIndex[room.id] || [];
