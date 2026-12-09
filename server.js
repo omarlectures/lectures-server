@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.113';
+const SERVER_VER = '4.114';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -4358,8 +4358,10 @@ const server = http.createServer(async (req, res) => {
         me.birthYear = y;
         if (me.birthday) me.birthday = String(y) + String(me.birthday).slice(4);
       }
-      if (typeof body.gender === 'string') me.gender = ['male', 'female', 'other'].includes(body.gender) ? body.gender : null;
-      if (typeof body.bio === 'string') me.bio = body.bio.trim().slice(0, 200) || null;
+      if (body.gender === null) me.gender = null;
+      else if (typeof body.gender === 'string') me.gender = ['male', 'female', 'other'].includes(body.gender) ? body.gender : null;
+      if (body.bio === null) me.bio = null;
+      else if (typeof body.bio === 'string') me.bio = body.bio.trim().slice(0, 200) || null;
       if (body.avatar === null) me.avatar = null;
       else if (typeof body.avatar === 'string') {
         if (!body.avatar) me.avatar = null;
@@ -4382,9 +4384,12 @@ const server = http.createServer(async (req, res) => {
         }
       }
       if (body.links !== undefined) me.links = cleanLinks(body.links);
-      if (typeof body.category === 'string') me.category = body.category.trim().slice(0, 30) || null;
-      if (typeof body.city === 'string') me.city = body.city.trim().slice(0, 80) || null;
-      if (typeof body.hometown === 'string') me.hometown = body.hometown.trim().slice(0, 80) || null;
+      if (body.category === null) me.category = null;
+      else if (typeof body.category === 'string') me.category = body.category.trim().slice(0, 30) || null;
+      if (body.city === null) me.city = null;
+      else if (typeof body.city === 'string') me.city = body.city.trim().slice(0, 80) || null;
+      if (body.hometown === null) me.hometown = null;
+      else if (typeof body.hometown === 'string') me.hometown = body.hometown.trim().slice(0, 80) || null;
       const rsInput = (body.relationshipStatusCode !== undefined) ? body.relationshipStatusCode
         : (body.relationshipStatus !== undefined ? body.relationshipStatus : undefined);
       if (rsInput !== undefined) {
