@@ -22,7 +22,7 @@ const PORT = Number(process.env.PORT || 8080);
 const MAX_UPLOAD_MB = 50;
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.114';
+const SERVER_VER = '4.115';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -3062,7 +3062,13 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/turn-credentials' && req.method === 'GET') {
       const meTurn = authUser(req, url);
       if (!meTurn) return fail(res, 401, 'unauthorized');
-      const ice = [{ urls: process.env.STUN_URL || 'stun:stun.l.google.com:19302' }];
+      // 4.115: STUN from more than one source - Cloudflare is free and unlimited (no account), Google stays as fallback.
+      // TURN is still not configured: turn:false stays honest until a provider exists.
+      const stunList = [];
+      const envStun = String(process.env.STUN_URL || '').split(',').map((s) => s.trim()).filter(Boolean);
+      for (const u of (envStun.length ? envStun : ['stun:stun.l.google.com:19302'])) stunList.push(u);
+      if (stunList.indexOf('stun:stun.cloudflare.com:3478') < 0) stunList.push('stun:stun.cloudflare.com:3478');
+      const ice = stunList.map((u) => ({ urls: u }));
       const turnUrls = String(process.env.TURN_URL || '').split(',').map((s) => s.trim()).filter(Boolean);
       const turnSecret = String(process.env.TURN_SECRET || '');
       const turnUser = String(process.env.TURN_USER || process.env.TURN_USERNAME || '');
