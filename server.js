@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.134';
+const SERVER_VER = '4.135';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -1830,7 +1830,7 @@ function appStorageBytes() {
   let n = 0;
   for (const k of Object.keys(fileMeta)) {
     const fm = fileMeta[k];
-    if (fm && isFinite(Number(fm.size))) n += Number(fm.size);
+    if (fm && fm.backend !== 'b2' && isFinite(Number(fm.size))) n += Number(fm.size);
   }
   return n;
 }
@@ -2008,6 +2008,163 @@ async function gifSearch(q, limN) {
   gifCache.set(ck, { at: now, items: items });
   return items;
 }
+// ===== 4.135: نسخة احتياطية على Backblaze B2 — عمر ما بيقفش شغل لو B2 وقع =====
+// Supabase هو التخزين الأساسي زي ما هو. B2 بيتاخد نسخة تانية، وبيبقى بديل للقراءة
+// لو الملف الأصلي مش موجود. لو المتغيرات مش موجودة، كله بيتقفل ومفيش أي تأثير.
+const B2_KEY_ID = String(process.env.B2_KEY_ID || '').trim();
+const B2_APP_KEY = String(process.env.B2_APP_KEY || '').trim();
+const B2_BUCKET = String(process.env.B2_BUCKET || 'topy-one-media').trim();
+const B2_ENDPOINT = String(process.env.B2_ENDPOINT || 'https://s3.us-west-004.backblazeb2.com').replace(/\/+$/, '');
+const B2_REGION = String(process.env.B2_REGION || (/([a-z]{2}-[a-z]+-\d{3})/.exec(B2_ENDPOINT) || [])[1] || 'us-west-004');
+const B2_ON = !!(B2_KEY_ID && B2_APP_KEY && B2_BUCKET);
+const B2_FREE_MB = Number(process.env.B2_FREE_MB || 10240);
+const b2State = { pending: 0, backed: 0, failed: 0, lastError: '', lastAt: '', usage: null, usageAt: 0 };
+const b2Queue = [];
+let b2Busy = false;
+
+function b2Sha256(buf) { return crypto.createHash('sha256').update(buf).digest('hex'); }
+function b2Hmac(key, str) { return crypto.createHmac('sha256', key).update(str, 'utf8').digest(); }
+function b2EncodePath(p) {
+  return String(p).split('/').map(function (s) {
+    return encodeURIComponent(s).replace(/[!'()*]/g, function (c) { return '%' + c.charCodeAt(0).toString(16).toUpperCase(); });
+  }).join('/');
+}
+function b2SignedFetch(method, key, body, contentType, query) {
+  const now = new Date();
+  const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, '');
+  const dateStamp = amzDate.slice(0, 8);
+  const payload = body ? Buffer.from(body) : Buffer.alloc(0);
+  const payloadHash = b2Sha256(payload);
+  const host = B2_ENDPOINT.replace(/^https?:\/\//, '');
+  const canonUri = '/' + b2EncodePath(B2_BUCKET + (key ? '/' + key : ''));
+  const canonQuery = query || '';
+  const signHeaders = { host: host, 'x-amz-content-sha256': payloadHash, 'x-amz-date': amzDate };
+  if (contentType) signHeaders['content-type'] = contentType;
+  const signedList = Object.keys(signHeaders).sort();
+  const canonHeaders = signedList.map(function (h) { return h + ':' + String(signHeaders[h]).trim() + '\n'; }).join('');
+  const signedHeaders = signedList.join(';');
+  const canonRequest = [method, canonUri, canonQuery, canonHeaders, signedHeaders, payloadHash].join('\n');
+  const scope = dateStamp + '/' + B2_REGION + '/s3/aws4_request';
+  const stringToSign = ['AWS4-HMAC-SHA256', amzDate, scope, b2Sha256(Buffer.from(canonRequest, 'utf8'))].join('\n');
+  let k = b2Hmac('AWS4' + B2_APP_KEY, dateStamp);
+  k = b2Hmac(k, B2_REGION); k = b2Hmac(k, 's3'); k = b2Hmac(k, 'aws4_request');
+  const signature = crypto.createHmac('sha256', k).update(stringToSign, 'utf8').digest('hex');
+  const sendHeaders = {};
+  Object.keys(signHeaders).forEach(function (h) { if (h !== 'host') sendHeaders[h] = signHeaders[h]; });
+  sendHeaders.authorization = 'AWS4-HMAC-SHA256 Credential=' + B2_KEY_ID + '/' + scope + ', SignedHeaders=' + signedHeaders + ', Signature=' + signature;
+  const ctrl = new AbortController();
+  const timer = setTimeout(function () { ctrl.abort(); }, 20000);
+  const url = B2_ENDPOINT + canonUri + (canonQuery ? '?' + canonQuery : '');
+  const init = { method: method, headers: sendHeaders, signal: ctrl.signal };
+  if (method !== 'GET' && method !== 'HEAD') init.body = payload;
+  return fetch(url, init).finally(function () { clearTimeout(timer); });
+}
+async function readStoredBuf(fm) {
+  if (!fm || !fm.stored) return null;
+  if (SB_ON) {
+    const r = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + fm.stored, { headers: sbHeaders({}) });
+    if (!r.ok) return null;
+    return Buffer.from(await r.arrayBuffer());
+  }
+  try { return fs.readFileSync(path.join(UPLOADS, path.basename(String(fm.stored)))); } catch (e) { return null; }
+}
+function b2Enqueue(id) {
+  if (!B2_ON) return;
+  b2Queue.push(String(id));
+  if (b2Queue.length > 500) b2Queue.shift();
+  b2State.pending = b2Queue.length;
+  b2Pump().catch(function () {});
+}
+async function b2Pump() {
+  if (b2Busy || !B2_ON) return;
+  b2Busy = true;
+  try {
+    while (b2Queue.length) {
+      const id = b2Queue.shift();
+      b2State.pending = b2Queue.length;
+      const fm = fileMeta[id];
+      if (!fm || fm.backend === 'b2' || (fm.b2 && fm.b2.key)) continue;
+      const b2Key = 'media/' + id + (path.extname(fm.stored || '') || '');
+      let ok = false; let lastErr = '';
+      for (let attempt = 0; attempt < 3 && !ok; attempt++) {
+        try {
+          const buf = await readStoredBuf(fm);
+          if (!buf) throw new Error('no source bytes');
+          const r = await b2SignedFetch('PUT', b2Key, buf, fm.mime || 'application/octet-stream');
+          if (!r.ok) throw new Error('b2 put ' + r.status);
+          fm.b2 = { key: b2Key, at: new Date().toISOString(), size: buf.length };
+          ok = true;
+        } catch (e) {
+          lastErr = String((e && e.message) || e);
+          await new Promise(function (r) { setTimeout(r, 400 * (attempt + 1)); });
+        }
+      }
+      b2State.lastAt = new Date().toISOString();
+      if (ok) { b2State.backed++; saveFiles(); }
+      else { b2State.failed++; b2State.lastError = lastErr; }
+    }
+  } finally { b2Busy = false; }
+}
+async function b2Usage(force) {
+  if (!B2_ON) return null;
+  const now = Date.now();
+  if (!force && b2State.usage && (now - b2State.usageAt) < 5 * 60 * 1000) return b2State.usage;
+  let bytes = 0; let objects = 0; let token = ''; let pages = 0; let truncated = false;
+  try {
+    do {
+      let q = 'list-type=2&max-keys=1000';
+      if (token) q += '&continuation-token=' + encodeURIComponent(token);
+      const r = await b2SignedFetch('GET', '', null, null, q);
+      if (!r.ok) throw new Error('b2 list ' + r.status);
+      const xml = await r.text();
+      const keys = xml.match(/<Key>[\s\S]*?<\/Key>/g) || [];
+      const sizes = xml.match(/<Size>\d+<\/Size>/g) || [];
+      objects += keys.length;
+      for (let i = 0; i < sizes.length; i++) bytes += Number(sizes[i].replace(/[^0-9]/g, '')) || 0;
+      truncated = /<IsTruncated>true<\/IsTruncated>/.test(xml);
+      const nt = /<NextContinuationToken>([^<]+)<\/NextContinuationToken>/.exec(xml);
+      token = nt ? nt[1] : '';
+      pages++;
+    } while (truncated && token && pages < 20);
+    b2State.usage = { objects: objects, bytes: bytes, truncated: truncated && pages >= 20 };
+    b2State.usageAt = now;
+    return b2State.usage;
+  } catch (e) {
+    b2State.lastError = String((e && e.message) || e);
+    b2State.usage = { objects: objects, bytes: bytes, error: b2State.lastError };
+    b2State.usageAt = now;
+    return b2State.usage;
+  }
+}
+async function serveFromB2(req, res, meta) {
+  if (!B2_ON || !meta || !meta.b2 || !meta.b2.key) return false;
+  try {
+    const r = await b2SignedFetch('GET', meta.b2.key, null, null);
+    if (!r.ok) return false;
+    const buf = Buffer.from(await r.arrayBuffer());
+    const base = {
+      'Content-Type': safeServeMime(meta.mime),
+      'X-Content-Type-Options': 'nosniff',
+      'Content-Disposition': 'inline; filename="' + encodeURIComponent(meta.name) + '"',
+      'Cache-Control': 'private, max-age=86400',
+      'Accept-Ranges': 'bytes',
+      'X-Backup-Source': 'b2'
+    };
+    const pr = parseRangeHeader(req.headers.range, buf.length);
+    if (pr === 'invalid') { res.writeHead(416, { 'Content-Range': 'bytes */' + buf.length, 'Accept-Ranges': 'bytes' }); res.end(); return true; }
+    if (pr) {
+      const slice = buf.slice(pr.start, pr.end + 1);
+      base['Content-Range'] = 'bytes ' + pr.start + '-' + pr.end + '/' + buf.length;
+      base['Content-Length'] = slice.length;
+      res.writeHead(206, base); res.end(slice); return true;
+    }
+    base['Content-Length'] = buf.length;
+    res.writeHead(200, base); res.end(buf); return true;
+  } catch (e) {
+    b2State.lastError = String((e && e.message) || e);
+    return false;
+  }
+}
 function adminStatsPayload() {
   let comments = 0;
   for (const po of posts) if (po && Array.isArray(po.comments)) comments += po.comments.length;
@@ -2044,6 +2201,7 @@ function adminStatsPayload() {
     storageFreeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - bytes)),
     storageFiles: Object.keys(fileMeta).filter(function (k) { return !!fileMeta[k]; }).length,
     maxUploadMb: MAX_UPLOAD_MB,
+    b2: { on: B2_ON, bucket: B2_ON ? B2_BUCKET : '', backed: b2State.backed, pending: b2State.pending, failed: b2State.failed, lastError: b2State.lastError, lastAt: b2State.lastAt },
     turn: turnStatus()
   };
 }
@@ -3026,12 +3184,21 @@ async function serveFile(req, res, id) {
     filesAnonCount++;
     filesAnonLast = { id: id, at: new Date().toISOString(), referer: String(req.headers.referer || '').slice(0, 120) };
   }
+  // 4.135: الملفات اللي اتحفظت على B2 وقت ما Supabase كان مليان
+  if (meta.backend === 'b2') {
+    if (await serveFromB2(req, res, meta)) return;
+    return fail(res, 404, 'file_missing');
+  }
   if (SB_ON) {
     try {
       const reqRange = String(req.headers.range || '');
       const upHeaders = sbHeaders(reqRange ? { Range: reqRange } : {});
       const r = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + meta.stored, { headers: upHeaders });
-      if (!r.ok) return fail(res, 404, 'file_missing');
+      if (!r.ok) {
+        // 4.135: لو الأصل مش موجود، بنجرب النسخة الاحتياطية
+        if (await serveFromB2(req, res, meta)) return;
+        return fail(res, 404, 'file_missing');
+      }
       const base = {
         'Content-Type': safeServeMime(meta.mime),
         'X-Content-Type-Options': 'nosniff',
@@ -3651,12 +3818,30 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { settings: publicSettings() });
     }
     // ===== أدمن التطبيق (صاحب الحساب فقط عبر ADMIN_UID) =====
-    if (p === '/api/admin/stats' || p === '/api/admin/reports' || p === '/api/admin/storage' || /^\/api\/admin\/reports\/[^/]+\/resolve$/.test(p) || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
+    if (p === '/api/admin/stats' || p === '/api/admin/reports' || p === '/api/admin/storage' || p === '/api/admin/storage/b2' || /^\/api\/admin\/reports\/[^/]+\/resolve$/.test(p) || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
       const meAdmin = authUser(req, url);
       if (!meAdmin) return fail(res, 401, 'unauthorized');
       if (!isAppOwner(meAdmin)) return fail(res, 403, 'forbidden');
       if (p === '/api/admin/stats' && req.method === 'GET') {
         return send(res, 200, { ok: true, stats: adminStatsPayload() });
+      }
+      // 4.135: تقرير استخدام B2 — قراءة فقط
+      if (p === '/api/admin/storage/b2' && req.method === 'GET') {
+        if (!B2_ON) return send(res, 200, { ok: true, b2: { configured: false, reason: 'b2_not_configured' } });
+        const force = String(url.searchParams.get('force') || '') === '1';
+        const u = await b2Usage(force);
+        const usedBytes = (u && u.bytes) || 0;
+        const limitBytes = B2_FREE_MB * 1024 * 1024;
+        return send(res, 200, { ok: true, b2: {
+          configured: true, bucket: B2_BUCKET, endpoint: B2_ENDPOINT, region: B2_REGION,
+          objects: (u && u.objects) || 0, usedBytes: usedBytes, usedMb: mbRound(usedBytes),
+          limitMb: B2_FREE_MB, limitBytes: limitBytes,
+          freeMb: mbRound(Math.max(0, limitBytes - usedBytes)),
+          usedPct: limitBytes ? Math.round((usedBytes / limitBytes) * 1000) / 10 : 0,
+          truncated: !!(u && u.truncated), usageError: (u && u.error) || null,
+          backed: b2State.backed, pending: b2State.pending, failed: b2State.failed,
+          lastError: b2State.lastError || null, lastAt: b2State.lastAt || null
+        } });
       }
       // 4.134: تقرير التخزين — قراءة فقط، مفيش أي مسح
       if (p === '/api/admin/storage' && req.method === 'GET') {
@@ -5931,7 +6116,9 @@ const server = http.createServer(async (req, res) => {
       }
       // 4.134: سقف التخزين الكلي للمشروع — بنرفض قبل ما نرفع أي بايت
       const appUsedPre = appStorageBytes();
-      if (appUsedPre + Math.max(declared, 0) > APP_STORAGE_BYTES) {
+      // 4.135: لو المخزن الأساسي اتملى و B2 متظبط، بنكمل على B2 بدل ما نرفض
+      const appFull = (appUsedPre + Math.max(declared, 0) > APP_STORAGE_BYTES);
+      if (appFull && !B2_ON) {
         return send(res, 507, mediaErrBody('storage_full', {
           usedMb: mbRound(appUsedPre), limitMb: APP_STORAGE_MB, usedBytes: appUsedPre,
           limitBytes: APP_STORAGE_BYTES, freeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - appUsedPre))
@@ -5955,7 +6142,7 @@ const server = http.createServer(async (req, res) => {
       if (usedBytes + buf.length > USER_STORAGE_BYTES) {
         return send(res, 403, mediaErrBody('storage_quota', { usedMb: mbRound(usedBytes), limitMb: USER_STORAGE_MB }));
       }
-      if (appUsedPre + buf.length > APP_STORAGE_BYTES) {
+      if ((appUsedPre + buf.length > APP_STORAGE_BYTES) && !B2_ON) {
         return send(res, 507, mediaErrBody('storage_full', {
           usedMb: mbRound(appUsedPre), limitMb: APP_STORAGE_MB, usedBytes: appUsedPre,
           limitBytes: APP_STORAGE_BYTES, freeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - appUsedPre))
@@ -5965,7 +6152,10 @@ const server = http.createServer(async (req, res) => {
       const safeMime = safeMimeCheck;
       const ext = (path.extname(name) || '').slice(0, 10);
       let stored = id + ext;
-      if (SB_ON) {
+      let backend = 'supabase';
+      let fallbackReason = '';
+      const b2Key = 'media/' + id + ext;
+      if (SB_ON && !appFull) {
         const key = 'files/' + id + ext;
         const up = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + key, {
           method: 'POST',
@@ -5975,30 +6165,58 @@ const server = http.createServer(async (req, res) => {
         if (!up.ok) {
           const upText = await up.text();
           console.error('فشل رفع الملف:', up.status, upText);
-          if (up.status === 413 || /too large|exceeded the maximum allowed size/i.test(upText)) {
+          const tooBig = (up.status === 413 || /too large|exceeded the maximum allowed size/i.test(upText));
+          // 4.134: لو Supabase نفسها رفضت بسبب المساحة، ده مش خطأ سيرفر — قوله بصراحة
+          const quotaHit = (up.status === 402 || up.status === 507 || /quota|storage.*(full|exceed)|exceeded.*(storage|quota)|insufficient/i.test(upText));
+          if (tooBig) {
             return send(res, 413, mediaErrBody('file_too_large', { maxUploadMb: MAX_UPLOAD_MB, maxUploadBytes: MAX_UPLOAD, sizeBytes: buf.length }));
           }
-          // 4.134: لو Supabase نفسها رفضت بسبب المساحة، ده مش خطأ سيرفر — قوله بصراحة
-          if (up.status === 402 || up.status === 507 || /quota|storage.*(full|exceed)|exceeded.*(storage|quota)|insufficient/i.test(upText)) {
+          if (quotaHit && B2_ON) { backend = 'b2'; fallbackReason = 'primary_full'; }
+          else if (quotaHit) {
+            return send(res, 507, mediaErrBody('storage_full', {
+              usedMb: mbRound(appUsedPre), limitMb: APP_STORAGE_MB, usedBytes: appUsedPre,
+              limitBytes: APP_STORAGE_BYTES, freeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - appUsedPre))
+            }));
+          } else {
+            return fail(res, 500, 'upload_failed');
+          }
+        } else {
+          stored = key;
+        }
+      } else if (SB_ON && appFull) {
+        backend = 'b2'; fallbackReason = 'primary_full';
+      } else {
+        fs.writeFileSync(path.join(UPLOADS, id + ext), buf);
+      }
+      if (backend === 'b2') {
+        try {
+          const upB2 = await b2SignedFetch('PUT', b2Key, buf, safeMime || 'application/octet-stream');
+          if (!upB2.ok) throw new Error('b2 put ' + upB2.status);
+          stored = b2Key;
+          b2State.backed++;
+        } catch (e) {
+          b2State.failed++;
+          b2State.lastError = String((e && e.message) || e);
+          if (fallbackReason === 'primary_full') {
             return send(res, 507, mediaErrBody('storage_full', {
               usedMb: mbRound(appUsedPre), limitMb: APP_STORAGE_MB, usedBytes: appUsedPre,
               limitBytes: APP_STORAGE_BYTES, freeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - appUsedPre))
             }));
           }
-          return fail(res, 500, 'upload_failed');
+          backend = 'supabase';
         }
-        stored = key;
-      } else {
-        fs.writeFileSync(path.join(UPLOADS, id + ext), buf);
       }
       // 3.40: الموجة الحقيقية بتيجي في هيدر X-Wave (أرقام 0..100 مفصولة بفاصلة) وبتتخزن مع الملف.
       const wave = parseWaveHeader(req.headers['x-wave']);
       const dims = imageSize(buf) || { width: 0, height: 0 };
       let finalDur = durationMs;
       if (!finalDur && String(safeMime).indexOf('video/') === 0) finalDur = mp4DurationMs(buf);
-      fileMeta[id] = { id, name, mime: safeMime, size: buf.length, durationMs: finalDur, wave: wave, stored, uploadedBy: me.id, createdAt: new Date().toISOString(), width: dims.width || 0, height: dims.height || 0 };
+      fileMeta[id] = { id, name, mime: safeMime, size: buf.length, durationMs: finalDur, wave: wave, stored, uploadedBy: me.id, createdAt: new Date().toISOString(), width: dims.width || 0, height: dims.height || 0, backend: backend };
+      if (backend === 'b2') fileMeta[id].b2 = { key: b2Key, at: new Date().toISOString(), size: buf.length };
       saveFiles();
-      return send(res, 200, { fileId: id, name, mime: safeMime, size: buf.length, durationMs: finalDur, wave: wave, width: dims.width || 0, height: dims.height || 0, url: fileUrl(id) });
+      // 4.135: نسخة احتياطية على B2 في الخلفية — مش بتأخر الرد ومش بتوقّفه
+      if (backend === 'supabase') b2Enqueue(id);
+      return send(res, 200, { fileId: id, name, mime: safeMime, size: buf.length, durationMs: finalDur, wave: wave, width: dims.width || 0, height: dims.height || 0, url: fileUrl(id), backend: backend, storageFallback: fallbackReason || null });
     }
 
     const mFile = /^\/files\/([^/]+)$/.exec(p);
