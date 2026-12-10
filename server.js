@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.194';
+const SERVER_VER = '4.195';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: 'SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMwAAAAAAAAAAAAAA//twwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAARAAAWCgAcHBwcHCoqKioqKjg4ODg4OEdHR0dHR1VVVVVVVWNjY2NjY3FxcXFxcYCAgICAgI6Ojo6OnJycnJycqqqqqqqquLi4uLi4x8fHx8fH1dXV1dXV4+Pj4+Pj8fHx8fHx//////8AAAAATGF2YzYyLjI4AAAAAAAAAAAAAAAAJAVYAAAAAAAAFgrYFjVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7cMQAAA+UgvAVzIAJ9ItiXzzwAE0zA4VMQicxKGwgDGIiQZsQhn4jGHzubgYBlYxnCcGfT+Z+XWnUWyZNGhoZPGiikepZoynfWcK5nkmOGYIJZsuOWgLwIqJiKkXYxBnDXGdtfct33/f9/3/jcORiMRiMSykpKSnp6enp6enp7djAAAAADDw8PDwAAAABGHh4AANAhFIrOR7LDQqBWo4YAoVrwmAwCmYU4S5kQpQmE6DUZrAoxjMAkGbdxEZ5YZ5gGAYGxaA0YUAFBnMjAGDkCu+YQ6GEEyOmL7ObPYv0ii3/6U113GYXgJb0BIDA53F0Bo8eIOqypBmUzN1kbSlSKV/eALbSiVx2tvs9li0AIQqLZestqglEQBUYD+BIGBJhkBglITEYT6B8GDsiSxjUItEcq6btmNz/+3LEFQISSKsC3fmAAk+z30H0DjlCnokJEGArgIhgUIF4YC6AImAcAFoHXACSgNNZLVUktVdFa6m11KetJ6kVX6KHU1bvqV61JzBEpBqZshteVa28xZXYQFOoqOnTg8djWnxJCoWYLtYfk0vYaSbkhZyXqSikKJNqRy9X5feVeYjpKABGBmCnIAAGzAAQAgwCEASMB6AXz+lFAgwToAZBQD0LAEKQTVnXp7l2tXFYyvqudvUelXMb8POyq8VUhTrpH6/rrSKeaYR4etpl+umywpyctN/l5vDlU1NF+4flh9RIiHXdDbVQ0je6QiyNTnU/Gi5pCWH9JG+w17wGj0HFD7e7GUmw0pezpxvrxgwLkuwqyu3JmAiAADMDrFLjAAQBowAIALMAgAFzAewGw/iVaNME3AHgMA8iQP/7cMQUA5MZzPoPoHHKKadfhf0JUQ8kC0KBJRM63Fz93xH0nDXWPVLbtXmLj38gKilVVyltXxVRNtNQG7Hdt93UMuUOKp602P+Ofvwpbpc2BlKdJ/fQrk0mZgkL7nOZqZ80GS9pJ0jbIqS1SOaoUMWWcLN2NWcn0U2uIuCjXAFqjlLycWdtF7tjsRTKMDmEdzAHgA8wA8ACMAZAHjARgOs9d5WOOxpM6cMMBQHM1kdDKrN8lLyMjKx2onG1JShWmyOgLZHd96O2x5ZAY+zOmr10OzDkJS7pfKcErnus1CVhLqXdiLSsyWswcncFouio4YKtAUx7z2W+KrHcw9ZLRmE5i1VE51tMm8FrXuTN0SF4VcqvaV/kJJglYnoYB+AJGASACpgFQCmYCuDKH2fs5J6M0ZEWmBhhe1n/+3LEFAPSCej6D+xqijinX0H9oVEUfn5bavZLZOl+Tjyloe7fkvHIyrYIXnw+mZb5Q8mOB206S5l8y4GpXPPXKGcbYMeIM/qbkGLdocRpN0vrQvl0+5HDXNeS622wr3LSkc9HK0v9yZfQZSLWyUgrTiFIdjelwHvewtrshfeV6eiqRRgnQmCYB8AGmARgCRgE4CgYCYDKnxoNix3E2Y6WAANL3Mhkk5Fr19OL+trvn+kuprjvle+G7rgLo8U/ddfVVMws0NMkbvPU//1tVx8Jv8pETE030ywvxQ1Nub1fivRYm9oK81twdqUDJu7bQM+tX2Qfpq96qeyOPFe7ZnGSQOc9WHbTMZOoMWGqAAAnLe87ZkS6TA9Q3owCsAAMASABzAFADcwCsEwOnhVtT58DFHQqCUpblH79m//7cMQXAhDdYv8P6KqCDyef2f0NUFxHPcux5yEqytRHuszHouucNNZWmmP2IVLq0MVvvquVyOOK90Qz9HfZUVbWeyDWVF3RGK3Sm1CarfW62pEJovFySMYxLRE4CCj2uY9poTE59dJ/EV44ytEYNkRVw1y1OsGMD8DUQMAqmAJgAhgCYBsYBECYnP4LMR3OJhTgWBqrPDEJyjvd0iciJyOR174V1JO7qU/h75eeXn1f3mnmN5ET//+RudhHZTmU81iL7fgr7hPk+bwpIVk5mDVkNFg2+JBiyxxdBJofPIUvD4pNjkERdgkShWikHYojKkRty+1ZkS1TBKw5oDAMxgCwAOYAoAgmAQgrh1orQ2arBGBEYhBlDWfROX0V/VlS+r+i3ZjW9+79KjO9eft8zuwIS1QCNuoW0V3/+3LEI4BPSKr8D+xKgeSUX5XflRAMqOGZ0BqcMYoWVpafDZ4QXZIyHc4yxToeuExJhCKMcIzQ0RThYAGA+OSgYAlBFRddqmugDXHuPZ1fxpdtYOGUwXAQwTD4wBYFbOkCahjAOgIECgEQiAB1FmwwACA4qqdlbI1bXM+9JqGnWqPqCI6URmf7IQ45AjF7BDXcdC0mNkVIS9kfeJADmkuLiJq1Oi8IoYVnb56OqipuciFEvPva4o+9Iw6qSYw05jz1agBAB3l+9I2KmmOdBgxGCgBmBwemAEgqxzXrWWYA6BABYAjGQAZVFqkBgcEH3d8mtGRqOutVexa6ZaoKu9/d+1+rGDbLciuZbQn1pFGBKs6UvVPpReBNOkyWQaPPHL/HpNT5FShiCBYTNeLcavYBCLHaeZ8vzinzTP/7cMQ8As4orPyu/KiBqKGfgd+VEDCRIYTBUADAsOgIConI6NcQUAfxkAgIAAVWZsb6AQNHaIuhPVv3/t+Z1EPRu9L6SImP2ydq9GlRaWe/3W1m6PlEPToUtZ1ig0tI9tz0gNXa9yF8MKWh5xAvIpM3Pe9oYt48tbXLmd6RrMNX9AHh2MGADMDBDFQXw5ut6TMAGAkCUApKgAQlOzx24vIL+7dey6NSxVpvITRLtoPq+h9TL6qjKKNqHjc/OL0bnAyMPvVPHhVsdLHnBIyDCn5EiBl3KtuaZtYSS1C1uEj3CW5ahrBYUqpYtY+cc820NP7hRyBWM1awkrDYBBcYDiAIQXU5E55UMArAjRAATDoASkozNwIpP3sk9Udi6rs72bX5+66Bt7qu7/nVEYaxrLrEJKvUEmzpx+//+3LEYAJOuKr6DvxIwcQVH1XflRgjQVceSWUHoCFbCGE1zFi7KHW2OMvS6eOThdDrAuAkTxl+eoILMG3vOzkXTUNic4GiDMHABMBhLMAGBpDmZYhUwFgCgAoBeKABiHNeDK4fkF//vZNEarcelzTOrqu1CiiuuxZ2k7u7ajCKrdiIfXXUXNtIExe0XY+qm1xUuZSGVKQecDDTwZqc6plLBsAC1w5YueYYZJLSpz45p9p+FzYFCiK395bljLzfX7GiAGBIKiYwAUELNf0WmDARwGEEACiCNeDpv4BAcc9KEUzP1tTtR/Sq+9fv+na75R33/1U+lu6/ah+/m2GL+TLAQoVOtoUgfWcFZkamYMmqJlqg/Va5ufT7s9/uQAA3oiq7ztiXtcNp5QWGYkAREGzACAN400dNROVOAv/7cMR/Ag78qvgO/EjBnKGf5c+VEI1Ixkb6Q3L7HTAzUOSKi4AUK3tldbtLVdcgv1YXbLocJ4u2eACntPFq/EBhA6zJJQUuuaL3nrwKE20KX7P/oA7sv7zOWM7MDKBbw4AsFgAIZAGDAEQNc0YxKyO3LMAMRvYA7cMAQXZ0po+btuur6qvOifjl0pZ02fXcgM4F0ckpUeS1tXS1C1OiFrLbiGh7ebUnoHf0KgAAKyvvM6SH0hDlv2AxbEgqMC8wDAE+NdzalzqHYxUdBAEj2wxrcPyy25ck6OcyqmimcUd3pOmpgxI/yEXch+pVtC9s7W1U45IPjEFxVaCOBWppcjWt7surGdhvZzlCAAHFQotJ49wp38R7OPcExQABoJFUUGAcgmJqejKsYF2A4mAMADQFAA0hGHs4hyX/+3LEoYJLuCsBLn9IAVmP4CX9FUj2OnZyvdndJVad7Fne4NHdTN3hvVtudaZTohhfs2nnU5DmNohnsdHVilK8/lWrgn0drN3IlSVy7WsyqRXJhQQGCUY0XLJYDawsMNDFip+mLssMFu7t7ExBTUUzLjEwMKqqqqqqqqqqqqrtiVv4l+YAQAOGFjiAxgQ4BqLAOoNAhzAzgvo7ifuZOJkwMdxnMKgsMEQVMBAGLJpjssh+olTeM+WuHpoWzIZ16aUnyWmb8YJ7p10obNLW3wMWOw3BPVbjZ5mrqSLleJM6XimnhrbirZKvjOTNmqoxLeVnPSjYeRC9a7SIvuFu+FjmLahlNcStXN2tGvEt6wNhVmYO6xv47hnYmTnADRYYmH6MynIqgJMZAAAAPrKmkk/z/Oo6ZgxBHl6Gzv/7cMTZgAvUKvsOf2gCFaufac+JGIeGAmDabqlFx1ToKAMTdyNxgAO2UiGd3ctGbK3Z5VRXc7Lrx7rEuvFUsExS73JDtRXQ5LVl1RpJj8rQ6pTrITtfYN3NxsjkZsZVzqRtrCCcwAoAsMK9DfjAiwFMIAaDAHQIEwRoMIOcr6czCzgTYwKMBpMBAALjAHQBcwAwAGMADAA0H10P3hPIZiFVUUxaqbHIVDyIYjoSogqqDC2RGq7mK6Op3S4TZVuzPrR+cxlLZskz+IrndUkuhQlN9pSqQql210Ig4kozummYhJ18NIZi84vm/J1Mjj95wIeRyw6ha2A8nW0Ha+RDAuSi1khkthJ3EL+hhhw0BBgBIBeYT0F8mA/ALBgFYAGYBUA4GCWhapwWmnwd6pCZWDAYjhWYQAkYHgP/+3LE8AAVHc7sD/UKiXEP4PXtCUyYCAAiouuHPWiMR1RllU6kO7PUuktSHMt1Goz039u6oNaNBOij2dHqZaKRzX5kprdBjq7SRrSOMdLqxEetCqUpENdqXoyoximLUqEdVsxrLersZ9XZdk1RTUIVpkOXuYyGu66p7xXbVjOFcOF1ACkIq7qSt2FKwIID1feMpkMwkAjEpDMDuB/DUWZC0wloDGMCHAOzAMgBQwBUAFAwAYW3VO1yX/lfhdIul03mZS8NyPLmf0R+WZX4bfbpDxqvP7/Jl0kL2Mp9nZ5HS1qL57JG/levlNTTpQMMPF3C8Eio595EWe43MBQyAkLEyLLj1yEtMBRL72IrMlHsqAlUha1XiDppGAEVnptyZWKxg8HmNiEYJGEKmjmRsBhZ4GeYFEAfGAhgC//7cMT/g9UyBOoPlHHCdD0dQf6VUZgDgAMYAaAAgYAATEa/GM7Mtbp2JZ0VCVZrI11S67BhGs6s5j3mRUYqOgqqdL6Pts7pexfl9ZEVZN6lyVTStHRdD3bTdDI5zkZ1qPcndyrd7MrVUj3dVxR7t5lrRC94bT11pebRQtUAABiRZbcxE24IIzAA4PG4AyybTBQcMnj0wVwIiM5Hg8TDUANQwMcBBMBSAGDAKQAkwBIAAMAFAAUJa7I3hnusi/SP5Ph2b97D77ehfP+nCh5nNswX3P/z/4d4tO0i8vhGkL7W4Xop/ekdnVnbenAa31pbzJf32O7n9I/nynSh4bQ2uHbabvfMus0nt2ugWqAlYlVrR90FVxADDBJlPlZ8z0tDBJFNIEgwiMLVMxEkdDFGQR8wTwBcMCNAJzD/+3LE7gIRuTruznxowkIz3aXPlRgSgBQwCsANMAUADAAABJDuxbKxLoqtyzTM66L3fGJa8Ee+9croldwFlCC56mK7/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -3622,9 +3622,8 @@ const ADMIN_HTML = `<!doctype html>
 
     <div class="card hidden" id="tab-bars">
       <h2>الأشرطة</h2>
-      <p class="hint">الشريط السفلي: خمس قوائم، كل واحدة باسم وأيقونة ووجهة.</p>
+      <p class="hint">الشريط العلوي (الشعار وأربع شرائح) والشريط السفلي (خمس قوائم).</p>
       <div id="navList" class="aset"></div>
-      <p class="hint" style="margin-top:14px">شرائح الشريط العلوي (خمس شرائح) لسه ما اتبنتش، وهتتظبط من هنا.</p>
     </div>
 
     <div class="card hidden" id="tab-fontsounds">
@@ -3969,6 +3968,14 @@ const ADMIN_HTML = `<!doctype html>
   var FONT_CHOICES = [['default','افتراضيًا'],['caviardreams','CaviarDreams.ttf'],['pacifico','Pacifico.ttf'],['sansation','Sansation-Regular.ttf'],['walkway','Walkway Bold.ttf'],['custom','مخصص']];
   var SOUND_CHOICES = [['default','صوت التطبيق'],['none','لا شيء'],['s1','نغمة ١'],['s2','نغمة ٢'],['s3','نغمة ٣'],['s4','نغمة ٤'],['custom','مخصص']];
   var NAV_ICONS = [['feed','المنشورات'],['chat','المحادثات'],['status','يومك'],['search','بحث'],['person','شخص'],['people','أشخاص'],['bell','جرس'],['bell_off','جرس مكتوم'],['bookmark','علامة'],['heart','قلب'],['heart_outline','قلب مفرّغ'],['star','نجمة'],['globe','كرة أرضية'],['gallery','ألبوم صور'],['photo','صورة'],['camera','كاميرا'],['video','فيديو'],['mic','ميكروفون'],['call','هاتف'],['clock','ساعة'],['hash','وسم'],['folder','مجلد'],['doc','ملف'],['gear','إعدادات'],['flag','علم'],['archive','أرشيف'],['download','تنزيل'],['link','رابط'],['moon','قمر'],['sun','شمس'],['radio','راديو'],['reels','ريلز'],['plus','زائد'],['send','إرسال'],['more','المزيد']];
+  // 4.195: مفردات شاشات الترتيب. التطبيق بيملك القايمة دي، واللوحة بتعرضها وبتخزن نصين لكل شاشة بس.
+  // السهم الخلفي وزرار الكتابة في الملف مش موجودين هنا بالقصد.
+  var ARRANGE_PARTS = {
+    profile: [['profile_top_actions','أزرار أعلى الملف','أيقونات التعديل والبحث والإعدادات والقائمة فوق الملف'],['profile_cover','الغلاف والصورة','صورة الغلاف والصورة الشخصية'],['profile_followers','سطر المتابعين','عدد المتابعين وعدد اللي بيتابعهم'],['profile_bio','النبذة','النص التعريفي اللي كتبه صاحب الملف'],['profile_tags','الوسوم','الفئة والحالة الاجتماعية والمدينة'],['profile_buttons','أزرار الملف','تعديل ومشاركة على ملفك، متابعة ورسالة على ملف غيرك'],['profile_tabs','تابات الملف','الكل / معلومات / الصور'],['profile_details','كروت المعلومات','العمل والتعليم والهوايات والاهتمامات واللينكات مع أقلام التعديل']],
+    chats: [['chats_header','عنوان المحادثات','اسم التطبيق واليوزر تحته، والدوس عليه بيفتح ملفك'],['chats_settings','زرار الإعدادات','بيفتح إعدادات التطبيق'],['chats_tabs','تابات المحادثات','المحادثات / الأصدقاء / بكود'],['chats_stories','شريط اليوميات','دواير اليوميات، أولها يومك أنت'],['chats_new','زرار الغرفة الجديدة','بيفتح إنشاء غرفة']],
+    statuses: [['statuses_title','عنوان اليوميات','اسم السكشن اللي فوق، واللي feature_name بيغيّره'],['statuses_actions','أزرار اليوميات','البحث وقائمة النقاط التلاتة'],['statuses_mine','قسم يومك','عنوان قسمك مع قفل الخصوصية'],['statuses_add','بطاقة إضافة يومك','بتنشئ يومية جديدة'],['statuses_recent','أحدث اليوميات','عنوان قسم الناس'],['statuses_hidden','اليوميات المخفية','قايمة اللي كتمتهم']],
+    profile_menu: [['profile_menu_edit','تعديل الملف','يفتح شاشة تعديل بيانات الملف'],['profile_menu_archive','الأرشيف','يفتح المنشورات المؤرشفة'],['profile_menu_stats','لوحة المعلومات','يفتح إحصائيات الملف'],['profile_menu_qr','رمز QR للملف','يعرض كود الملف للمشاركة'],['profile_menu_viewas','عرض كما يظهر للآخرين','يفتح الملف في وضع المعاينة'],['profile_menu_copy','نسخ رابط الصفحة','ينسخ رابط الملف'],['profile_menu_privacy','الخصوصية','يفتح صفحة الخصوصية في الإعدادات'],['profile_menu_notify','إيقاف الإشعارات','يفتح ويقفل إشعارات التطبيق']]
+  };
   var NAV_TARGETS = [['','الافتراضي'],['feed','المنشورات'],['search','بحث'],['statuses','يومك'],['chats','المحادثات'],['profile','حسابي'],['radio','الراديو'],['tasbih','السبحة'],['settings','الإعدادات'],['theme','الوضع الليلي'],['external','رابط خارجي']];
   var COLOUR_ROWS = [
     ['theme_bg','لون الخلفية','الفاضي = لون التطبيق المدمج.','grad'],
@@ -4070,6 +4077,35 @@ const ADMIN_HTML = `<!doctype html>
     h += appStatusHtml(key) + '</div></div>';
     return h;
   }
+  function topLogoRow(s){
+    var u = String(s.top_logo_url || '');
+    var h = '<div class="item"><div class="t">شعار الشريط العلوي</div>';
+    h += '<div class="m" style="margin-bottom:8px">صورة PNG أو JPEG أو WebP، ٥٠٠ كيلو كحد أقصى.</div>';
+    if (u) h += '<img src="' + esc(u) + '" alt="" style="max-height:64px;border-radius:8px;display:block;margin-bottom:10px">';
+    h += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">';
+    h += '<input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp" style="max-width:260px">';
+    h += '<button type="button" class="small primary" id="logoUp">ارفع الشعار</button>';
+    if (u) h += '<button type="button" class="small" id="logoDel">امسح الشعار</button>';
+    h += '</div><div style="margin-top:10px">' + appStatusHtml('top_logo') + '</div></div>';
+    return h;
+  }
+  function topRow(s, i){
+    var pre = 'top_item_' + i;
+    var h = '<div class="item top-slot" draggable="true" data-top="' + i + '"><div class="t" style="cursor:grab">⋮⋮ الشريحة ' + i + '</div>';
+    h += '<div class="m" style="margin-bottom:8px">اسحب الصف من العنوان عشان ترتب الشرائح.</div>';
+    h += '<label style="display:flex;gap:10px;align-items:center;margin:0 0 10px;color:var(--text)"><input id="in-' + pre + '_on" type="checkbox"' + (s[pre + '_on'] === true ? ' checked' : '') + ' style="width:auto"> الشريحة ظاهرة</label>';
+    h += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">';
+    h += '<select id="in-' + pre + '_icon"><option value="">بدون أيقونة</option>';
+    for (var k = 0; k < NAV_ICONS.length; k++) h += '<option value="' + esc(NAV_ICONS[k][0]) + '"' + (String(s[pre + '_icon'] || '') === NAV_ICONS[k][0] ? ' selected' : '') + '>' + esc(NAV_ICONS[k][1]) + '</option>';
+    h += '</select>';
+    h += '<select id="in-' + pre + '_target">';
+    for (var t = 0; t < NAV_TARGETS.length; t++) h += '<option value="' + esc(NAV_TARGETS[t][0]) + '"' + (String(s[pre + '_target'] || '') === NAV_TARGETS[t][0] ? ' selected' : '') + '>' + esc(NAV_TARGETS[t][1]) + '</option>';
+    h += '</select>';
+    h += '<input id="in-' + pre + '_url" type="text" maxlength="300" placeholder="الرابط" value="' + esc(String(s[pre + '_url'] || '')) + '" style="max-width:240px">';
+    h += '</div>';
+    h += '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="small primary" data-atop="' + i + '">حفظ</button>' + appStatusHtml(pre) + '</div></div>';
+    return h;
+  }
   function navRow(s, i){
     var pre = 'nav_item_' + i;
     var h = '<div class="item"><div class="t">الشريط السفلي — العنصر ' + i + '</div>';
@@ -4150,6 +4186,17 @@ const ADMIN_HTML = `<!doctype html>
     h += soundRow(s, 'outgoing', 'نغمة الرسائل الصادرة');
     var fBox = $('fontSoundList'); if (fBox) fBox.innerHTML = h;
     h = '';
+    h += topLogoRow(s);
+    var topOrder = [];
+    for (var t1 = 1; t1 <= 4; t1++) topOrder.push(t1);
+    topOrder.sort(function(a, b){
+      var oa = Number(s['top_item_' + a + '_order']); var ob = Number(s['top_item_' + b + '_order']);
+      if (!isFinite(oa)) oa = a; if (!isFinite(ob)) ob = b;
+      return oa - ob || a - b;
+    });
+    h += '<div class="item" style="padding-bottom:0"><div class="t">الشريط العلوي</div><div class="m">أربع شرائح، ترتيبها بالسحب.</div></div>';
+    for (var t2 = 0; t2 < topOrder.length; t2++) h += topRow(s, topOrder[t2]);
+    h += '<div class="item" style="padding-bottom:0"><div class="t">الشريط السفلي</div><div class="m">خمس قوائم، كل واحدة باسم وأيقونة ووجهة.</div></div>';
     for (var n = 1; n <= 5; n++) h += navRow(s, n);
     var nBox = $('navList'); if (nBox) nBox.innerHTML = h;
     bindAppSettings();
@@ -4208,6 +4255,47 @@ const ADMIN_HTML = `<!doctype html>
     } else body[key] = String(el && el.value || '');
     appPost(body, key);
   }
+  function appSaveTop(i){
+    var pre = 'top_item_' + i;
+    var onEl = $('in-' + pre + '_on');
+    var body = {};
+    body[pre + '_on'] = !!(onEl && onEl.checked);
+    body[pre + '_icon'] = String(($('in-' + pre + '_icon') || {}).value || '');
+    body[pre + '_target'] = String(($('in-' + pre + '_target') || {}).value || '');
+    body[pre + '_url'] = String(($('in-' + pre + '_url') || {}).value || '');
+    appSetStatus(pre, 'بيتحفظ…', false);
+    api('/api/admin/settings', { method: 'POST', body: body }).then(function(d){
+      state.data.settings = d.settings;
+      renderAppSettings();
+      appSetStatus(pre, 'اتحفظ', false);
+    }).catch(function(e){ appSetStatus(pre, appErrText(e), true); });
+  }
+  function saveTopOrders(){
+    var rows = document.querySelectorAll('#navList .top-slot');
+    var body = {};
+    for (var i = 0; i < rows.length; i++) body['top_item_' + rows[i].getAttribute('data-top') + '_order'] = i + 1;
+    api('/api/admin/settings', { method: 'POST', body: body }).then(function(d){
+      state.data.settings = d.settings;
+      renderAppSettings();
+    }).catch(function(e){ err(appErrText(e)); });
+  }
+  function bindTopDrag(){
+    var rows = document.querySelectorAll('#navList .top-slot');
+    var dragged = null;
+    for (var i = 0; i < rows.length; i++) {
+      (function(row){
+        row.addEventListener('dragstart', function(ev){ dragged = row; if (ev.dataTransfer) { ev.dataTransfer.effectAllowed = 'move'; try { ev.dataTransfer.setData('text/plain', 'x'); } catch (e) { } } });
+        row.addEventListener('dragover', function(ev){ ev.preventDefault(); });
+        row.addEventListener('drop', function(ev){
+          ev.preventDefault();
+          if (!dragged || dragged === row) return;
+          row.parentNode.insertBefore(dragged, row);
+          dragged = null;
+          saveTopOrders();
+        });
+      })(rows[i]);
+    }
+  }
   function appSaveNav(i){
     var pre = 'nav_item_' + i;
     var body = {};
@@ -4222,6 +4310,8 @@ const ADMIN_HTML = `<!doctype html>
     if (code === 'font_too_large') return 'الملف أكبر من ٢ ميجا';
     if (code === 'sound_not_audio') return 'الملف ده مش MP3 أو WAV سليم';
     if (code === 'sound_too_large') return 'الملف أكبر من ٥٠٠ كيلو';
+    if (code === 'logo_not_image') return 'الملف ده مش صورة PNG أو JPEG أو WebP';
+    if (code === 'logo_too_large') return 'الصورة أكبر من ٥٠٠ كيلو';
     if (code === 'empty_file') return 'الملف فاضي';
     if (code === 'rate_limited') return 'محاولات كتير، استنى دقيقة';
     if (code === 'upload_failed') return 'الرفع فشل، جرب تاني';
@@ -4291,6 +4381,24 @@ const ADMIN_HTML = `<!doctype html>
     });
     els = list.querySelectorAll('button[data-aset]');
     for (var i = 0; i < els.length; i++) els[i].addEventListener('click', function(ev){ appSaveSimple(ev.currentTarget.getAttribute('data-aset')); });
+    els = list.querySelectorAll('button[data-atop]');
+    for (var ti = 0; ti < els.length; ti++) els[ti].addEventListener('click', function(ev){ appSaveTop(parseInt(ev.currentTarget.getAttribute('data-atop'), 10)); });
+    var lgUp = list.querySelector('#logoUp');
+    if (lgUp) lgUp.addEventListener('click', function(){
+      var inp = $('logoFile');
+      var f = inp && inp.files && inp.files[0];
+      if (!f) { appSetStatus('top_logo', 'اختار صورة الأول', true); return; }
+      appUpload('/api/owner/logo', f, 'top_logo', function(d){ state.data.settings = d.settings; renderAppSettings(); appSetStatus('top_logo', 'اترفع', false); });
+    });
+    var lgDel = list.querySelector('#logoDel');
+    if (lgDel) lgDel.addEventListener('click', function(){
+      appSetStatus('top_logo', 'بيمسح…', false);
+      fetch('/api/owner/logo', { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token } })
+        .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) { var e = new Error(j.error || ('http_' + r.status)); e.status = r.status; throw e; } return j; }); })
+        .then(function(d){ state.data.settings = d.settings; renderAppSettings(); appSetStatus('top_logo', 'اتمسح', false); })
+        .catch(function(e){ appSetStatus('top_logo', appUploadErr(e.message), true); });
+    });
+    bindTopDrag();
     els = list.querySelectorAll('button[data-anav]');
     for (var j = 0; j < els.length; j++) els[j].addEventListener('click', function(ev){ appSaveNav(parseInt(ev.currentTarget.getAttribute('data-anav'), 10)); });
     els = list.querySelectorAll('button[data-apick]');
