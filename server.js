@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.162';
+const SERVER_VER = '4.163';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -1332,11 +1332,20 @@ function viewersOf(type, id) {
   return out;
 }
 
+// 4.163: صاحب الحالة مش مشاهد لنفسه — الاستثناء وقت القراءة، فالقديم اللي اتسجل برضه مش بيتحسب
+function statusViewCount(st) {
+  if (!st) return 0;
+  const list = views[viewKey('status', st.id)] || [];
+  let n = 0;
+  for (const v of list) { if (String(v.uid) !== String(st.uid)) n++; }
+  return n;
+}
 function statusViewersList(status) {
   const list = views[viewKey('status', status.id)] || [];
   const owner = userById(status.uid);
   const out = [];
   for (const v of list) {
+    if (String(v.uid) === String(status.uid)) continue;
     const u = userById(v.uid);
     if (!u) continue;
     const showPhoto = photoVisibleTo(u, owner);
@@ -6665,7 +6674,7 @@ const server = http.createServer(async (req, res) => {
       }
       for (const g of groups) {
         for (const st of g.items) {
-          st.views = viewCount('status', st.id);
+          st.views = statusViewCount(st);
           st.reactions = Array.isArray(st.reactions) ? st.reactions : [];
           if (g.user.id === me.id) st.viewers = statusViewersList(st);
         }
@@ -6688,7 +6697,8 @@ const server = http.createServer(async (req, res) => {
       if (act === 'viewers' && req.method === 'GET') {
         if (st.uid !== me.id) return fail(res, 403, 'not_yours');
         const users = statusViewersList(st);
-        return send(res, 200, { count: users.length, users: users });
+        // 4.163: count = عدد الصفوف بالظبط (صاحب الحالة مش منهم)، وviews/viewers أسماء بديلة للعميل
+        return send(res, 200, { ok: true, count: users.length, views: users.length, users: users, viewers: users });
       }
       if ((act === 'react' || act === 'unreact') && req.method === 'POST') {
         // 3.39: التفاعل على الحالة بيتحفظ على السيرفر (emoji + نص)، ومحدش بيتفاعل مع حالة مش مسموح له يشوفها.
@@ -6728,11 +6738,17 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, { ok: true, highlighted: act === 'highlight', status: statusOut(st) });
       }
       if (act === 'seen' && req.method === 'POST') {
+        // 4.163: صاحب الحالة مش بيتسجل مشاهدة لنفسه — 200 بالعدد الحالي من غير أي تغيير
+        if (String(st.uid) === String(me.id)) {
+          const nOwn = statusViewCount(st);
+          return send(res, 200, { ok: true, views: nOwn, count: nOwn, self: true });
+        }
         if (!reads['status_' + st.uid]) reads['status_' + st.uid] = {};
         reads['status_' + st.uid][me.id] = Date.now();
         saveReads();
-        const n = addView('status', st.id, me.id);
-        return send(res, 200, { ok: true, views: n });
+        addView('status', st.id, me.id);
+        const n = statusViewCount(st);
+        return send(res, 200, { ok: true, views: n, count: n });
       }
       return fail(res, 405, 'method_not_allowed');
     }
