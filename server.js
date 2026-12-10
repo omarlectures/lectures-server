@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.153';
+const SERVER_VER = '4.154';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -3696,8 +3696,13 @@ function isTestAccount(u) {
 // بيدور مرة واحدة بس (علامة على الديسك)، والشرط ضيّق: اسم TEST ... (temporary) + مفيش أي محتوى + متعمل في آخر 48 ساعة.
 let tempCleanupInfo = null;
 function cleanupTempAccountsOnce() {
+  // 4.154: العلامة بتتقرأ من نفس مخزن البيانات (Supabase KV على السيرفر)، مش من ملف على الديسك —
+  // الديسك بيتمسح مع كل نشر، فكان التنظيف بيعيد نفسه كل مرة.
   const marker = path.join(DATA, 'temp-cleanup-4152.json');
-  try { if (fs.existsSync(marker)) { tempCleanupInfo = readJson(marker, null) || { at: null, removed: 0 }; return; } } catch (e) { }
+  try {
+    const prev = readJson(marker, null);
+    if (prev && typeof prev === 'object') { tempCleanupInfo = prev; return; }
+  } catch (e) { }
   const info = { at: new Date().toISOString(), removed: 0, ids: [], usernames: [] };
   try {
     const cutoff = Date.now() - 48 * 3600 * 1000;
