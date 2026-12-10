@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.179';
+const SERVER_VER = '4.180';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -6072,6 +6072,25 @@ const server = http.createServer(async (req, res) => {
       if (lim && !rateLimit(lim[0] + ':u:' + me.id, lim[1], lim[2])) {
         return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
       }
+    }
+
+    // 4.180: طريق النجدة لكلمة سر اللوحة — صاحب التطبيق بس، من توكن حسابه في التطبيق
+    // لو الكلمة اتنسيت، مفيش طريقة تانية: /api/admin/setup بيرفض لو الكلمة متعينة،
+    // و/api/admin/password محتاج جلسة لوحة أصلًا.
+    if (p === '/api/owner/panel-password' && req.method === 'POST') {
+      if (!rateLimit('panelpw:ip:' + clientIp(req), 8, 60000)) return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
+      if (!rateLimit('panelpw:u:' + me.id, 5, 60000)) return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
+      if (!isAppOwner(me)) return fail(res, 403, 'forbidden');
+      const bodyPwReset = await readJsonBody(req);
+      if (!bodyPwReset) return fail(res, 400, 'bad_json');
+      const newPanelPw = String(bodyPwReset.password || bodyPwReset.newPassword || '');
+      if (newPanelPw.length < 8) return fail(res, 400, 'password_short');
+      if (newPanelPw.length > 200) return fail(res, 400, 'password_too_long');
+      await setAdminPassword(newPanelPw);
+      // الكلمة اتغيرت، فكل جلسات اللوحة القديمة بتتقفل وكل واحد يدخل بالجديدة
+      adminSessions = {};
+      saveAdminSessions();
+      return send(res, 200, { ok: true });
     }
 
     if (p === '/api/delete-account' && req.method === 'POST') {
