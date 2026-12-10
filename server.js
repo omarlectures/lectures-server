@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.174';
+const SERVER_VER = '4.175';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -3348,7 +3348,8 @@ const ADMIN_HTML = `<!doctype html>
   <!-- اللوحة -->
   <div id="panel" class="hidden">
     <div class="tabs">
-      <button data-tab="brand" class="on">الهوية</button>
+      <button data-tab="overview" class="on">النظرة العامة</button>
+      <button data-tab="brand">الهوية</button>
       <button data-tab="banner">البانر</button>
       <button data-tab="privacy">الخصوصية</button>
       <button data-tab="users">المستخدمون</button>
@@ -3358,7 +3359,15 @@ const ADMIN_HTML = `<!doctype html>
       <button data-tab="security">الأمان</button>
     </div>
 
-    <div class="card" id="tab-brand">
+    <div class="card" id="tab-overview">
+      <h2>النظرة العامة</h2>
+      <p class="hint" id="dashVer">أرقام التطبيق دلوقتي.</p>
+      <div id="dashGrid"></div>
+      <div style="margin-top:16px" id="dashStorage"></div>
+      <div style="margin-top:12px" id="dashB2"></div>
+    </div>
+
+    <div class="card hidden" id="tab-brand">
       <h2>هوية التطبيق</h2>
       <p class="hint">الاسم والألوان اللي التطبيق بيستخدمها. التطبيق بيقرأها أول ما يفتح.</p>
       <label>اسم التطبيق</label>
@@ -3545,7 +3554,7 @@ const ADMIN_HTML = `<!doctype html>
 
   function loadData(){
     return api('/api/admin/data').then(function(d){
-      state.data = d; setMode(); renderBrand(); renderBanner(); renderPrivacy(); renderRooms(); renderMsgRooms();
+      state.data = d; setMode(); renderBrand(); renderBanner(); renderPrivacy(); renderRooms(); renderMsgRooms(); loadDashboard();
     }).catch(function(e){
       if (e.status === 401) { localStorage.removeItem(TOKEN_KEY); token=''; show('panel', false); show('authScreen', true); err('الجلسة انتهت، دخل تاني.'); }
       else err(e.message);
@@ -3670,6 +3679,46 @@ const ADMIN_HTML = `<!doctype html>
         });
       }
     }).catch(function(e){ err(e.message); });
+  }
+
+  // ===== 4.175: النظرة العامة =====
+  function dashTile(label, value, hint){
+    return '<div class="item" style="margin:0">'
+      + '<div class="m">' + esc(label) + '</div>'
+      + '<div class="t" style="font-size:22px">' + esc(String(value)) + '</div>'
+      + (hint ? '<div class="m">' + esc(hint) + '</div>' : '')
+      + '</div>';
+  }
+  function dashBar(pct){
+    var p = Math.max(0, Math.min(100, Number(pct) || 0));
+    return '<div style="height:10px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:8px">'
+      + '<div style="height:100%;width:' + p + '%;background:linear-gradient(135deg,var(--primary),var(--accent))"></div></div>';
+  }
+  function loadDashboard(){
+    $('dashGrid').innerHTML = '<p class="hint">بيحمّل…</p>';
+    api('/api/admin/stats').then(function(d){
+      var s = d.stats;
+      $('dashGrid').innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">'
+        + dashTile('المستخدمون', s.users, '')
+        + dashTile('المنشورات', s.posts, '')
+        + dashTile('الحالات', s.statuses, '')
+        + dashTile('الغرف', s.rooms, '')
+        + dashTile('الصفحات', s.pages, '')
+        + dashTile('التعليقات', s.comments, '')
+        + dashTile('بلاغات مفتوحة', s.reportsOpen, 'من ' + s.reportsTotal + ' إجمالي')
+        + dashTile('أجهزة الإشعارات', s.pushV2, '')
+        + '</div>';
+      $('dashVer').textContent = 'إصدار السيرفر ' + s.ver + ' · البيانات في ' + (s.storage === 'supabase' ? 'Supabase' : 'السيرفر');
+    }).catch(function(e){ $('dashGrid').innerHTML = ''; err(e.message); });
+    api('/api/admin/storage').then(function(d){
+      var st = d.storage;
+      $('dashStorage').innerHTML = '<div class="m">تخزين التطبيق: ' + st.usedMb + ' ميجا من ' + st.limitMb + ' (' + st.usedPct + '%) · ' + st.files + ' ملف · أقصى حجم للملف ' + st.maxUploadMb + ' ميجا</div>' + dashBar(st.usedPct);
+    }).catch(function(e){ $('dashStorage').innerHTML = ''; err(e.message); });
+    api('/api/admin/storage/b2').then(function(d){
+      var b = d.b2;
+      if (!b || !b.configured) { $('dashB2').innerHTML = '<div class="m">النسخ الاحتياطي على Backblaze مش متظبط.</div>'; return; }
+      $('dashB2').innerHTML = '<div class="m">Backblaze: ' + b.usedMb + ' ميجا من ' + b.limitMb + ' (' + b.usedPct + '%) · ' + b.objects + ' ملف · مرفوع ' + (b.backed || 0) + ' · مستني ' + (b.pending || 0) + ' · فشل ' + (b.failed || 0) + '</div>' + dashBar(b.usedPct);
+    }).catch(function(e){ $('dashB2').innerHTML = ''; err(e.message); });
   }
 
   // ===== 4.174: تبويب البلاغات =====
@@ -3946,7 +3995,8 @@ const ADMIN_HTML = `<!doctype html>
       var b = ev.currentTarget, t = b.getAttribute('data-tab');
       for (var j=0;j<tabBtns.length;j++) tabBtns[j].classList.remove('on');
       b.classList.add('on');
-      ['brand','banner','privacy','users','reports','rooms','msgs','security'].forEach(function(x){ show('tab-' + x, x === t); });
+      ['overview','brand','banner','privacy','users','reports','rooms','msgs','security'].forEach(function(x){ show('tab-' + x, x === t); });
+      if (t === 'overview') loadDashboard();
       if (t === 'users') loadUsers($('userQ').value.trim());
       if (t === 'reports') loadReports();
       if (t === 'msgs' && $('msgRoom').value) loadMessages($('msgRoom').value);
