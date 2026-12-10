@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.164';
+const SERVER_VER = '4.165';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -4618,6 +4618,23 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/settings' && req.method === 'GET') {
       return send(res, 200, { settings: publicSettings() });
     }
+    // ===== 4.165: سياسة الخصوصية من السيرفر — نسخة وتاريخ ونص، وفاضية لحد ما تتكتب =====
+    // مفيش أي نص متولّد هنا: اللي بيتكتب في اللوحة هو اللي بيتقرأ، ولو مفيش نص بيرجع فاضي
+    if (p === '/api/legal/privacy' && req.method === 'GET') {
+      const lg = settings.legal || {};
+      const arTxt = String(settings.privacyAr || '');
+      const enTxt = String(settings.privacyEn || '');
+      return send(res, 200, {
+        ok: true,
+        version: Number(lg.version || 0),
+        updatedAt: lg.updatedAt || null,
+        filled: !!(arTxt.trim() || enTxt.trim()),
+        title: 'سياسة الخصوصية',
+        titleEn: 'Privacy Policy',
+        text: arTxt,
+        textEn: enTxt
+      });
+    }
     // ===== أدمن التطبيق (صاحب الحساب فقط عبر ADMIN_UID) =====
     if (p === '/api/admin/stats' || p === '/api/admin/reports' || p === '/api/admin/storage' || p === '/api/admin/storage/b2' || /^\/api\/admin\/users\/[^/]+\/verify$/.test(p) || /^\/api\/admin\/reports\/[^/]+\/resolve$/.test(p) || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
       const meAdmin = authUser(req, url);
@@ -4841,6 +4858,11 @@ const server = http.createServer(async (req, res) => {
         if (typeof body.bannerOn === 'boolean') next.bannerOn = body.bannerOn;
         if (typeof body.privacyAr === 'string') next.privacyAr = body.privacyAr.slice(0, 20000);
         if (typeof body.privacyEn === 'string') next.privacyEn = body.privacyEn.slice(0, 20000);
+        // 4.165: النسخة بتزيد لوحدها لما نص السياسة يتغير فعلاً — حفظ من غير تغيير مبيغيّرهاش
+        if (next.privacyAr !== (settings.privacyAr || '') || next.privacyEn !== (settings.privacyEn || '')) {
+          const prevLegal = settings.legal || {};
+          next.legal = { version: Number(prevLegal.version || 0) + 1, updatedAt: new Date().toISOString() };
+        }
         await saveSettings(next);
         return send(res, 200, { settings: publicSettings() });
       }
