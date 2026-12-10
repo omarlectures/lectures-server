@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.203';
+const SERVER_VER = '4.204';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -142,6 +142,14 @@ const DEFAULT_SETTINGS = {
   bannerOn: false,
   privacyAr: "آخر تحديث: ديسمبر 2026\n\nما نجمعه\nبيانات الحساب: اسم المستخدم، الاسم الظاهر، وصورة الملف إن أضفتها. النبذة والنوع اختياريان ولا يظهران إلا إذا كتبتهما.\nالمحتوى الذي تنشره: المنشورات والحالات والرسائل والصور التي ترفعها.\nبيانات التشغيل: نوع الجهاز وإصدار التطبيق ومعرّف الإشعارات، لكي يعمل التطبيق وتصل الإشعارات.\nسجلات الأعطال: أخطاء التطبيق، دون محتوى رسائلك.\n\nكيف نستخدمها\nلتشغيل التطبيق: توصيل الرسائل، وعرض المنشورات والحالات، وتشغيل الراديو.\nلإرسال الإشعارات التي تخصك.\nلإصلاح الأعطال وتحسين الأداء.\n\nما لا نفعله\nلا نبيع بياناتك.\nلا نعرض إعلانات من طرف ثالث.\nلا نقرأ رسائلك لأغراض إعلانية.\n\nمن يرى ماذا\nمنشوراتك وحالاتك: حسب إعدادات الخصوصية التي تختارها.\nرسائلك: أنت ومن ترسل له فقط.\nصورتك: حسب إعداد «من يرى صورتي».\n\nالتخزين\nتُخزَّن بياناتك على خوادمنا، والصور والوسائط تُخزَّن عند مزوّد استضافة الوسائط.\n\nحقوقك\nتعديل أو حذف منشوراتك وحالاتك ورسائلك.\nتغيير من يرى صورتك وحالتك من الإعدادات.\nحذف حسابك بالكامل من الإعدادات، ويُحذف معه محتواك.\n\nالأطفال\nالتطبيق غير مخصص لمن هم دون 13 عامًا.\n\nالتغييرات\nإذا تغيّرت هذه السياسة نحدّث التاريخ أعلاه، ويظهر التغيير داخل التطبيق.\n\nللتواصل\nراسلنا من داخل التطبيق.",
   privacyEn: "Last updated: December 2026\n\nWhat we collect\nAccount data: username, display name, and your profile photo if you add one. Your bio and gender are optional and appear only if you write them.\nContent you post: posts, statuses, messages, and the images you upload.\nOperational data: device type, app version, and notification identifier, so the app works and notifications reach you.\nCrash logs: app errors, without the content of your messages.\n\nHow we use it\nTo run the app: delivering messages, showing posts and statuses, and playing the radio.\nTo send you notifications that concern you.\nTo fix crashes and improve performance.\n\nWhat we do not do\nWe do not sell your data.\nWe do not show third-party ads.\nWe do not read your messages for advertising.\n\nWho sees what\nYour posts and statuses: according to the privacy settings you choose.\nYour messages: only you and the person you send them to.\nYour photo: according to the \"who can see my photo\" setting.\n\nStorage\nYour data is stored on our servers, and images and media are stored with a media hosting provider.\n\nYour rights\nEdit or delete your posts, statuses, and messages.\nChange who can see your photo and status from Settings.\nDelete your account entirely from Settings, and your content is deleted with it.\n\nChildren\nThe app is not intended for anyone under 13.\n\nChanges\nIf this policy changes we update the date above, and the change appears inside the app.\n\nContact\nWrite to us from inside the app.",
+  arrange_profile_order: '',
+  arrange_profile_hidden: '',
+  arrange_chats_order: '',
+  arrange_chats_hidden: '',
+  arrange_statuses_order: '',
+  arrange_statuses_hidden: '',
+  arrange_profile_menu_order: '',
+  arrange_profile_menu_hidden: '',
   legal: { version: 1, updatedAt: '2026-12-11T00:00:00.000Z' },
   legalTerms: { version: 1, updatedAt: '2026-12-11T00:00:00.000Z' },
   terms_ar: "آخر تحديث: ديسمبر 2026\n\nالحساب\nأنت مسؤول عن حسابك وعن كلمة السر الخاصة به.\nيجب أن تكون المعلومات التي تسجّلها صحيحة.\n\nالمحتوى\nالمحتوى الذي تنشره يبقى ملكك.\nبنشرك المحتوى تمنحنا حق استضافته وعرضه داخل التطبيق فقط، بالقدر اللازم لتشغيل الخدمة.\n\nالممنوع\nالإساءة أو التهديد أو التنمّر.\nانتحال شخصية غيرك.\nالمحتوى المخالف للقانون أو المحرّض عليه.\nنشر رسائل مزعجة أو محتوى جنسي أو عنيف.\nمحاولة اختراق التطبيق أو العبث بخوادمه.\n\nما يحق لنا\nإزالة أي محتوى يخالف هذه الشروط.\nإيقاف أو إغلاق أي حساب يخالفها.\nتعديل الميزات أو إيقافها، وإبلاغك بالتغييرات المهمة.\n\nالخدمة كما هي\nالتطبيق يُقدَّم كما هو. نعمل على أن يظل يعمل، لكننا لا نضمن انقطاعًا صفريًا.\n\nالتغييرات\nقد نحدّث هذه الشروط، ويظهر التغيير داخل التطبيق مع تحديث التاريخ.\n\nالقانون\nتخضع هذه الشروط لقوانين جمهورية مصر العربية.",
@@ -2605,6 +2613,14 @@ function publicSettings() {
     // 4.181: إعدادات التطبيق — بتتقرأ من GET /api/settings بلا توكن
     app_description: String(settings.app_description || ''),
     feature_name: String(settings.feature_name || ''),
+    arrange_profile_order: String(settings.arrange_profile_order || ''),
+    arrange_profile_hidden: String(settings.arrange_profile_hidden || ''),
+    arrange_chats_order: String(settings.arrange_chats_order || ''),
+    arrange_chats_hidden: String(settings.arrange_chats_hidden || ''),
+    arrange_statuses_order: String(settings.arrange_statuses_order || ''),
+    arrange_statuses_hidden: String(settings.arrange_statuses_hidden || ''),
+    arrange_profile_menu_order: String(settings.arrange_profile_menu_order || ''),
+    arrange_profile_menu_hidden: String(settings.arrange_profile_menu_hidden || ''),
     top_logo_url: settings.top_logo_file ? '/api/app/logo?v=' + String(settings.top_logo_file).slice(0, 8) : '',
     top_item_1_on: settings.top_item_1_on === true,
     top_item_1_order: Number.isInteger(settings.top_item_1_order) ? settings.top_item_1_order : 1,
@@ -3739,7 +3755,9 @@ const ADMIN_HTML = `<!doctype html>
 
     <div class="card hidden" id="tab-lists">
       <h2>القوائم</h2>
-      <p class="hint">بناء قوائم من صورة وعنوان ووصف ووجهة، ترتيب بالسحب، وإضافة وحذف. لسه ما اتبنى.</p>
+      <p class="hint">ترتيب أجزاء الشاشات وإخفاؤها. الترتيب بالسهمين، والإخفاء بالخانة. الجزء اللي مش في الترتيب بيرجع آخر الشاشة، مش بيختفي.</p>
+      <div id="arrangeBox" class="aset"></div>
+      <p class="hint" style="margin-top:18px;font-weight:700;color:var(--text)">التغيير بيبان في التطبيق أول ما يفتحه من جديد، مش وهو شغال.</p>
     </div>
 
     <div class="card hidden" id="tab-notifs">
@@ -4307,6 +4325,105 @@ const ADMIN_HTML = `<!doctype html>
     for (var n = 1; n <= 5; n++) h += navRow(s, n);
     var nBox = $('navList'); if (nBox) nBox.innerHTML = h;
     bindAppSettings();
+  }
+  var ARRANGE = [
+    { k:'profile', t:'الملف الشخصي', note:'', parts:[
+      ['top_actions','أزرار أعلى الملف',1,''],['cover','الغلاف والصورة',1,''],['followers','سطر المتابعين',0,''],
+      ['bio','النبذة',0,''],['tags','الوسوم',0,''],['buttons','أزرار الملف',0,''],['tabs','تابات الملف',0,''],
+      ['details','كروت المعلومات',1,'']] },
+    { k:'chats', t:'المحادثات', note:'كل حاجة هنا ثابتة، تقدر تخفيها بس، مفيش ترتيب.', parts:[
+      ['header','عنوان المحادثات',1,''],['settings','زرار الإعدادات',1,'ده الطريق الوحيد لإعدادات التطبيق — لو خفيته مفيش إعدادات'],
+      ['tabs','تابات المحادثات',1,'لو خفيتها مش هتقدر تتنقل بين المحادثات والأصدقاء'],['new','زرار الغرفة الجديدة',1,'']] },
+    { k:'statuses', t:'اليوميات', note:'', parts:[
+      ['title','عنوان اليوميات',1,''],['actions','أزرار اليوميات',1,''],['mine','قسم يومك',0,''],
+      ['add','بطاقة إضافة يومك',0,''],['recent','أحدث اليوميات',0,''],['hidden','اليوميات المخفية',0,'ده الطريق الوحيد للي كتمتهم']] },
+    { k:'profile_menu', t:'قائمة الملف', note:'', parts:[
+      ['edit','تعديل الملف',0,''],['archive','الأرشيف',0,''],['dashboard','لوحة المعلومات',0,''],['qr','رمز QR للملف',0,''],
+      ['preview','عرض كما يظهر للآخرين',0,''],['copy','نسخ رابط الصفحة',0,''],['privacy','الخصوصية',0,''],
+      ['legal','الشروط والأحكام',0,''],['notify','إيقاف الإشعارات',0,'']] }
+  ];
+  var ARR_STATE = null;
+  function arrSplit(v){ return String(v || '').split(',').map(function(x){ return x.trim(); }).filter(function(x){ return x; }); }
+  function arrInit(){
+    var s = state.data.settings || {};
+    ARR_STATE = {};
+    for (var i = 0; i < ARRANGE.length; i++) {
+      var g = ARRANGE[i], known = [];
+      for (var p = 0; p < g.parts.length; p++) known.push(g.parts[p][0]);
+      var order = [], seen = {};
+      var saved = arrSplit(s['arrange_' + g.k + '_order']);
+      for (var a = 0; a < saved.length; a++) if (known.indexOf(saved[a]) >= 0 && !seen[saved[a]]) { order.push(saved[a]); seen[saved[a]] = 1; }
+      for (var b = 0; b < known.length; b++) if (!seen[known[b]]) order.push(known[b]);
+      var hid = arrSplit(s['arrange_' + g.k + '_hidden']).filter(function(x){ return known.indexOf(x) >= 0; });
+      ARR_STATE[g.k] = { order: order, hidden: hid };
+    }
+  }
+  function arrMove(k, idx, dir){
+    var st = ARR_STATE[k];
+    var to = idx + dir;
+    if (to < 0 || to >= st.order.length) return;
+    var tmp = st.order[idx]; st.order[idx] = st.order[to]; st.order[to] = tmp;
+    renderArrange();
+  }
+  function arrToggle(k, id, on){
+    var st = ARR_STATE[k];
+    var i = st.hidden.indexOf(id);
+    if (on && i < 0) st.hidden.push(id);
+    if (!on && i >= 0) st.hidden.splice(i, 1);
+  }
+  function arrSave(k){
+    var st = ARR_STATE[k];
+    var body = {};
+    body['arrange_' + k + '_order'] = st.order.join(',');
+    body['arrange_' + k + '_hidden'] = st.hidden.join(',');
+    appSetStatus('arr_' + k, 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('arr_' + k, 'اتحفظ — هيبان في التطبيق أول ما يفتح', false); })
+      .catch(function(e){ appSetStatus('arr_' + k, appErrText(e), true); });
+  }
+  function renderArrange(){
+    if (!ARR_STATE) arrInit();
+    var box = $('arrangeBox');
+    if (!box) return;
+    var h = '';
+    for (var i = 0; i < ARRANGE.length; i++) {
+      var g = ARRANGE[i], st = ARR_STATE[g.k];
+      var meta = {};
+      for (var p = 0; p < g.parts.length; p++) meta[g.parts[p][0]] = g.parts[p];
+      h += '<div class="item"><div class="t">' + esc(g.t) + '</div>';
+      if (g.note) h += '<div class="m" style="margin-bottom:8px">' + esc(g.note) + '</div>';
+      for (var r = 0; r < st.order.length; r++) {
+        var id = st.order[r], pm = meta[id] || [id, id, 1, ''];
+        var pinned = !!pm[2], hidden = st.hidden.indexOf(id) >= 0;
+        h += '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)">';
+        h += '<div style="flex:1 1 160px;min-width:140px"><div>' + esc(pm[1]) + '</div>';
+        if (pinned) h += '<div class="m">ثابت — يتخفي بس، مش بيتحرك</div>';
+        if (pm[3]) h += '<div class="m" style="color:var(--warn,#e0b341)">' + esc(pm[3]) + '</div>';
+        h += '</div>';
+        if (!pinned) {
+          h += '<button type="button" class="small" data-arrup="' + esc(g.k) + '|' + r + '"' + (r === 0 ? ' disabled' : '') + '>▲</button>';
+          h += '<button type="button" class="small" data-arrdown="' + esc(g.k) + '|' + r + '"' + (r === st.order.length - 1 ? ' disabled' : '') + '>▼</button>';
+        }
+        h += '<label style="display:flex;align-items:center;gap:6px;margin:0;white-space:nowrap"><input type="checkbox" style="width:auto" data-arrhide="' + esc(g.k) + '|' + esc(id) + '"' + (hidden ? ' checked' : '') + '> مخفي</label>';
+        h += '</div>';
+      }
+      h += '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="small primary" data-arrsave="' + esc(g.k) + '">حفظ</button>' + appStatusHtml('arr_' + g.k) + '</div></div>';
+    }
+    box.innerHTML = h;
+    var els = box.querySelectorAll('button[data-arrup]');
+    for (var u = 0; u < els.length; u++) els[u].addEventListener('click', function(ev){
+      var q = ev.currentTarget.getAttribute('data-arrup').split('|'); arrMove(q[0], parseInt(q[1], 10), -1);
+    });
+    els = box.querySelectorAll('button[data-arrdown]');
+    for (var dn = 0; dn < els.length; dn++) els[dn].addEventListener('click', function(ev){
+      var q = ev.currentTarget.getAttribute('data-arrdown').split('|'); arrMove(q[0], parseInt(q[1], 10), 1);
+    });
+    els = box.querySelectorAll('input[data-arrhide]');
+    for (var hd = 0; hd < els.length; hd++) els[hd].addEventListener('change', function(ev){
+      var q = ev.currentTarget.getAttribute('data-arrhide').split('|'); arrToggle(q[0], q[1], ev.currentTarget.checked);
+    });
+    els = box.querySelectorAll('button[data-arrsave]');
+    for (var sv = 0; sv < els.length; sv++) els[sv].addEventListener('click', function(ev){ arrSave(ev.currentTarget.getAttribute('data-arrsave')); });
   }
   function appApplyPreset(i){
     var p = PRESETS[i];
@@ -4977,6 +5094,7 @@ const ADMIN_HTML = `<!doctype html>
     if (id === 'appearance' || id === 'fontsounds' || id === 'bars' || id === 'texts' || id === 'behaviour' || id === 'identity' || id === 'screens') renderAppSettings();
     if (id === 'texts') { refreshPolicy(); renderPrivacy(); renderTerms(); }
     if (id === 'screens') renderBanner();
+    if (id === 'lists') renderArrange();
     if (id === 'overview') loadDashboard();
     if (id === 'posts') loadPosts($('postQ').value.trim());
     if (id === 'users') loadUsers($('userQ').value.trim());
@@ -6712,6 +6830,14 @@ const server = http.createServer(async (req, res) => {
         const appSetRules = {
           app_description: { type: 'string', max: 300 },
           feature_name: { type: 'string', max: 30 },
+          arrange_profile_order: { type: 'string', max: 400 },
+          arrange_profile_hidden: { type: 'string', max: 400 },
+          arrange_chats_order: { type: 'string', max: 400 },
+          arrange_chats_hidden: { type: 'string', max: 400 },
+          arrange_statuses_order: { type: 'string', max: 400 },
+          arrange_statuses_hidden: { type: 'string', max: 400 },
+          arrange_profile_menu_order: { type: 'string', max: 400 },
+          arrange_profile_menu_hidden: { type: 'string', max: 400 },
           top_item_1_on: { type: 'bool' },
           top_item_1_order: { type: 'int', min: 1, max: 9 },
           top_item_1_icon: { type: 'icon' },
