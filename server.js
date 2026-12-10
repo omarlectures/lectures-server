@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.191';
+const SERVER_VER = '4.192';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -146,6 +146,7 @@ const DEFAULT_SETTINGS = {
   // 4.181: إعدادات التطبيق — القيم الافتراضية دي هي نفس سلوك التطبيق النهارده،
   // فمفيش أي تغيير للمستخدمين لحد ما يتغيّر الإعداد من اللوحة.
   app_description: '',
+  feature_name: 'الحالات',
   launch_message_title: '',
   launch_message_body: '',
   launch_message_allow_dont_show: true,
@@ -2567,6 +2568,7 @@ function publicSettings() {
     maxUploadBytes: MAX_UPLOAD,
     // 4.181: إعدادات التطبيق — بتتقرأ من GET /api/settings بلا توكن
     app_description: String(settings.app_description || ''),
+    feature_name: String(settings.feature_name || ''),
     launch_message_title: String(settings.launch_message_title || ''),
     launch_message_body: String(settings.launch_message_body || ''),
     launch_message_allow_dont_show: settings.launch_message_allow_dont_show !== false,
@@ -3589,6 +3591,12 @@ const ADMIN_HTML = `<!doctype html>
       <div id="fontSoundList" class="aset"></div>
     </div>
 
+    <div class="card hidden" id="tab-behaviour">
+      <h2>السلوك</h2>
+      <p class="hint">إعدادات بتغيّر تصرف التطبيق نفسه، مش شكله ولا نصوصه.</p>
+      <div id="behaviourList" class="aset"></div>
+    </div>
+
     <div class="card hidden" id="tab-splash">
       <h2>البداية والخلفية</h2>
       <p class="hint">شاشة البداية وخلفية التطبيق هيتظبطوا من هنا. لسه ما اتبنوش.</p>
@@ -3597,7 +3605,8 @@ const ADMIN_HTML = `<!doctype html>
     <div class="card hidden" id="tab-texts">
       <h2>النصوص</h2>
       <p class="hint">كل النصوص اللي المستخدم بيشوفها في التطبيق: شريط الإعلانات وسياسة الخصوصية.</p>
-      <p class="hint" style="font-weight:700;color:var(--text)">شريط الإعلانات</p>
+      <div id="textsList" class="aset"></div>
+      <p class="hint" style="font-weight:700;color:var(--text);margin-top:22px">شريط الإعلانات</p>
       <p class="hint">رسالة قصيرة تظهر أعلى شاشة الرئيسية في التطبيق (مثلاً: صيانة، محاضرة جديدة).</p>
       <label>نص البانر</label>
       <textarea id="banner" maxlength="200" placeholder="مثال: محاضرة الأحد اتأجلت للساعة ٦"></textarea>
@@ -4036,6 +4045,25 @@ const ADMIN_HTML = `<!doctype html>
     h += '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" data-anav="' + i + '">حفظ</button>' + appStatusHtml(pre) + '</div></div>';
     return h;
   }
+  var NAME_CHIPS = ['يومك','لحظاتي','نبض','يوميات','لمحات','الآن','قصتي','عالمك'];
+  function asetSave(key){ return '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" data-aset="' + esc(key) + '">حفظ</button>' + appStatusHtml(key) + '</div></div>'; }
+  function asetTextRow(s, key, title, hint, max){
+    return '<div class="item">' + appRowHead(title, hint) + '<input id="in-' + esc(key) + '" type="text" maxlength="' + max + '" value="' + esc(String(s[key] || '')) + '">' + asetSave(key);
+  }
+  function asetAreaRow(s, key, title, hint, max){
+    return '<div class="item">' + appRowHead(title, hint) + '<textarea id="in-' + esc(key) + '" maxlength="' + max + '" style="min-height:90px">' + esc(String(s[key] || '')) + '</textarea>' + asetSave(key);
+  }
+  function asetBoolRow(s, key, title, hint){
+    return '<div class="item">' + appRowHead(title, hint) + '<label style="display:flex;gap:10px;align-items:center;margin:0;color:var(--text)"><input id="in-' + esc(key) + '" type="checkbox"' + (s[key] === true ? ' checked' : '') + ' style="width:auto"> مفعّل</label>' + asetSave(key);
+  }
+  function asetNameRow(s){
+    var h = '<div class="item">' + appRowHead('اسم قسم الحالات', 'الاسم اللي بيظهر في الشريط السفلي وفي عنوان الصفحة. سيب الخانة فاضية والتطبيق يستخدم اسمه.');
+    h += '<input id="in-feature_name" type="text" maxlength="30" value="' + esc(String(s.feature_name || '')) + '">';
+    h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">';
+    for (var i = 0; i < NAME_CHIPS.length; i++) h += '<button type="button" class="small" data-chip="' + esc(NAME_CHIPS[i]) + '">' + esc(NAME_CHIPS[i]) + '</button>';
+    h += '</div>' + asetSave('feature_name');
+    return h;
+  }
   function renderAppSettings(){
     var s = state.data.settings || {};
     var h = '';
@@ -4050,6 +4078,31 @@ const ADMIN_HTML = `<!doctype html>
     h += '</div>';
     var tBox = $('themeSetList'); if (tBox) tBox.innerHTML = h;
     h = '';
+    var xBox = $('textsList');
+    if (xBox) {
+      var x = '';
+      x += asetTextRow(s, 'app_description', 'وصف التطبيق', 'سطر واحد بيظهر في صفحة المتجر.', 300);
+      x += asetNameRow(s);
+      x += asetTextRow(s, 'launch_message_title', 'عنوان رسالة البداية', 'العنوان اللي بيظهر أول ما التطبيق يفتح. فاضي = مفيش رسالة.', 120);
+      x += asetAreaRow(s, 'launch_message_body', 'نص رسالة البداية', 'التفاصيل تحت العنوان.', 500);
+      x += asetBoolRow(s, 'launch_message_allow_dont_show', 'زر «متظهرهاش تاني»', 'لو مقفول، المستخدم مش هيقدر يخفي رسالة البداية.');
+      x += asetBoolRow(s, 'launch_message_dont_show_default', '«متظهرهاش» متعلمة من الأول', 'لو مفعّل، الخانة بتبقى متعلمة أول مرة.');
+      x += asetTextRow(s, 'exit_message', 'رسالة الخروج', 'رسالة قصيرة تظهر قبل ما التطبيق يقفل.', 200);
+      x += radioRow(s, 'exit_notice_mode', 'إشعار الخروج', 'مفيش، أو نص جاهز، أو النص اللي تحت.', [['off','مفيش'],['default','نص جاهز'],['custom','نص مخصص']]);
+      x += asetAreaRow(s, 'exit_notice_body', 'نص إشعار الخروج', 'بيتستخدم لما تختار «نص مخصص».', 500);
+      x += asetBoolRow(s, 'confirm_exit', 'تأكيد قبل الخروج', 'لو مفعّل، التطبيق يسأل قبل ما يقفل.');
+      xBox.innerHTML = x;
+    }
+    var bBox = $('behaviourList');
+    if (bBox) {
+      var bx = '';
+      bx += asetBoolRow(s, 'keep_screen_on', 'الشاشة تفضل منورة', 'الشاشة ماتقفلش وانت في التطبيق.');
+      bx += asetBoolRow(s, 'allow_screenshots', 'السماح بلقط الشاشة', 'لو مقفول، لقط الشاشة والتسجيل بيتقفلوا في التطبيق.');
+      bx += asetBoolRow(s, 'block_rooted', 'منع الأجهزة المتجذّرة', 'لو مفعّل، التطبيق يرفض يشتغل على جهاز متجذّر.');
+      bx += asetBoolRow(s, 'open_links_in_app', 'فتح اللينكات جوه التطبيق', 'لو مقفول، اللينكات بتفتح في المتصفح.');
+      bx += asetBoolRow(s, 'show_notification_icon', 'أيقونة الإشعار', 'لو مقفول، الإشعار بييجي من غير أيقونة.');
+      bBox.innerHTML = bx;
+    }
     h += fontRow(s);
     h += soundRow(s, 'incoming', 'نغمة الرسائل الواردة');
     h += soundRow(s, 'outgoing', 'نغمة الرسائل الصادرة');
@@ -4098,7 +4151,7 @@ const ADMIN_HTML = `<!doctype html>
     var el = $('in-' + key);
     var body = {};
     if (el && el.type === 'checkbox') body[key] = el.checked === true;
-    else if (key === 'theme_indicator_style' || key === 'theme_mode') {
+    else if (key === 'theme_indicator_style' || key === 'theme_mode' || key === 'exit_notice_mode') {
       var rd = document.querySelector('input[name="rd-' + key + '"]:checked');
       body[key] = rd ? rd.value : '';
     } else if (key.indexOf('theme_') === 0) {
@@ -4189,7 +4242,12 @@ const ADMIN_HTML = `<!doctype html>
     for (var ai = 0; ai < all.length; ai++) bindOneAppList(all[ai]);
   }
   function bindOneAppList(list){
-    var els = list.querySelectorAll('button[data-aset]');
+    var els = list.querySelectorAll('button[data-chip]');
+    for (var ci = 0; ci < els.length; ci++) els[ci].addEventListener('click', function(ev){
+      var f = $('in-feature_name');
+      if (f) f.value = ev.currentTarget.getAttribute('data-chip');
+    });
+    els = list.querySelectorAll('button[data-aset]');
     for (var i = 0; i < els.length; i++) els[i].addEventListener('click', function(ev){ appSaveSimple(ev.currentTarget.getAttribute('data-aset')); });
     els = list.querySelectorAll('button[data-anav]');
     for (var j = 0; j < els.length; j++) els[j].addEventListener('click', function(ev){ appSaveNav(parseInt(ev.currentTarget.getAttribute('data-anav'), 10)); });
@@ -4626,14 +4684,14 @@ const ADMIN_HTML = `<!doctype html>
     { k:'users', label:'المستخدمون', cards:[['users','']] },
     { k:'content', label:'المحتوى', cards:[['reports','البلاغات'],['posts','المنشورات']] },
     { k:'rooms', label:'الغرف', cards:[['rooms','الغرف'],['msgs','الرسائل']] },
-    { k:'app', label:'التطبيق', cards:[['identity','الهوية'],['appearance','المظهر'],['bars','الأشرطة'],['fontsounds','الخط والنغمات'],['splash','البداية والخلفية'],['texts','النصوص'],['lists','القوائم']] },
+    { k:'app', label:'التطبيق', cards:[['identity','الهوية'],['appearance','المظهر'],['bars','الأشرطة'],['fontsounds','الخط والنغمات'],['behaviour','السلوك'],['splash','البداية والخلفية'],['texts','النصوص'],['lists','القوائم']] },
     { k:'notifs', label:'الإشعارات', cards:[['notifs','']] },
     { k:'security', label:'الأمان', cards:[['security','']] }
   ];
-  var ALL_CARDS = ['overview','identity','appearance','bars','fontsounds','splash','texts','lists','notifs','users','reports','posts','rooms','msgs','security'];
+  var ALL_CARDS = ['overview','identity','appearance','bars','fontsounds','behaviour','splash','texts','lists','notifs','users','reports','posts','rooms','msgs','security'];
   function cardEnter(id){
     if (!state.data) state.data = { settings: {}, users: [], rooms: [] };
-    if (id === 'appearance' || id === 'fontsounds' || id === 'bars') renderAppSettings();
+    if (id === 'appearance' || id === 'fontsounds' || id === 'bars' || id === 'texts' || id === 'behaviour') renderAppSettings();
     if (id === 'texts') refreshPolicy();
     if (id === 'overview') loadDashboard();
     if (id === 'posts') loadPosts($('postQ').value.trim());
@@ -6273,7 +6331,7 @@ const server = http.createServer(async (req, res) => {
         // والقيمة الغلط = 400 بأسماء الحقول، مش تجاهل صامت ولا تحويل نوع.
         const appSetRules = {
           app_description: { type: 'string', max: 300 },
-          app_language: { type: 'enum', values: ['ar', 'en'] },
+          feature_name: { type: 'string', max: 30 },
           launch_message_title: { type: 'string', max: 120 },
           launch_message_body: { type: 'string', max: 500 },
           launch_message_allow_dont_show: { type: 'bool' },
