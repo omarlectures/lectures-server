@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.163';
+const SERVER_VER = '4.164';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -6670,7 +6670,8 @@ const server = http.createServer(async (req, res) => {
         if (!statusVisibleTo(u, me)) continue;
         if (blockBetweenIds(u.id, me.id)) continue;
         items.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
-        groups.push({ user: publicUser(u, me), items: items.map(statusOut), seen: !!(reads['status_' + uid] && reads['status_' + uid][me.id]) });
+        // 4.164: حلقة حالاتي عندي دايماً مقفولة (seen=true) من غير ما تتسجل مشاهدة لنفسي
+        groups.push({ user: publicUser(u, me), items: items.map(statusOut), seen: String(uid) === String(me.id) ? true : !!(reads['status_' + uid] && reads['status_' + uid][me.id]) });
       }
       for (const g of groups) {
         for (const st of g.items) {
