@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.166';
+const SERVER_VER = '4.167';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -3304,7 +3304,7 @@ const ADMIN_HTML = `<!doctype html>
     api('/api/admin/state').then(function(s){
       state.needsSetup = s.needsSetup;
       state.authed = s.authed;
-      if (s.storage) { $('modeLine').textContent = 'متصل · ' + (s.storage === 'supabase' ? 'البيانات في Supabase' : 'البيانات على السيرفر'); }
+      $('modeLine').textContent = s.storage ? ('متصل · ' + (s.storage === 'supabase' ? 'البيانات في Supabase' : 'البيانات على السيرفر')) : 'متصل';
       if (!s.needsSetup && !s.authed) { show('authScreen', true); $('authTitle').textContent='دخول لوحة التحكم'; $('authHint').textContent='اكتب كلمة السر الخاصة بلوحة التحكم.'; show('setupExtra', false); }
       else if (s.needsSetup) { show('authScreen', true); $('authTitle').textContent='أول مرة: اعمل كلمة سر للوحة'; $('authHint').textContent='دي كلمة السر اللي هتدخل بيها لوحة التحكم من أي متصفح.'; show('setupExtra', true); $('authBtn').textContent='تعيين كلمة السر'; }
       else { enterPanel(); }
@@ -4753,7 +4753,8 @@ const server = http.createServer(async (req, res) => {
     // 4.118: من غير توكن مش بنقول غير needsSetup — مفيش داعي نعلن تفاصيل السيرفر
     if (p === '/api/admin/state') {
       const stAuthed = adminAuthed(req, url);
-      if (!stAuthed) return send(res, 200, { needsSetup: !adminIsSet(), authed: false });
+      // 4.167: الرد ده لازم يقول التخزين حتى للي مش داخل، وإلا اللوحة تفضل «جارٍ الاتصال…»
+      if (!stAuthed) return send(res, 200, { needsSetup: !adminIsSet(), authed: false, storage: SB_ON ? 'supabase' : 'local' });
       return send(res, 200, {
         needsSetup: false,
         authed: true,
