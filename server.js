@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.150';
+const SERVER_VER = '4.151';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -1076,6 +1076,15 @@ function lastSeenVisibleTo(owner, viewer) {
   if (mode === 'contacts') return (viewer && hasDmWith(owner.id, viewer.id)) ? (owner.lastSeenAt || null) : null;
   return owner.lastSeenAt || null;
 }
+// 4.151: هل الظهور مسموح للشاهد؟ منفصل عن القيمة عشان حد لسه مفتحش يبان online:false مش مخفي خالص
+function lastSeenAllowedTo(owner, viewer) {
+  if (!owner) return false;
+  if (viewer && String(viewer.id) === String(owner.id)) return true;
+  const mode = privacyOf(owner).lastSeen || 'everyone';
+  if (mode === 'nobody' || mode === 'custom') return false;
+  if (mode === 'contacts') return !!(viewer && hasDmWith(owner.id, viewer.id));
+  return true;
+}
 function touchLastSeen(u) {
   if (!u) return;
   const now = Date.now();
@@ -1097,8 +1106,9 @@ function emitPresence(uid) {
   for (const p of peers) {
     const viewer = userById(p);
     if (!viewer) continue;
-    const ls = lastSeenVisibleTo(u, viewer);
-    emitToUid(p, { t: 'presence', uid: String(uid), online: isOnline(uid), lastSeenAt: ls });
+    const allowed = lastSeenAllowedTo(u, viewer);
+    const ls = allowed ? (u.lastSeenAt || null) : null;
+    emitToUid(p, { t: 'presence', uid: String(uid), online: allowed ? isOnline(uid) : false, lastSeenAt: ls });
   }
 }
 function publicUser(u, viewer) {
@@ -1137,11 +1147,11 @@ function publicUser(u, viewer) {
     following: !!(viewer && viewer.id !== u.id && Array.isArray(u.following) && u.following.indexOf(viewer.id) >= 0),
     mine: !!(viewer && viewer.id === u.id),
     followsMe: !!(viewer && viewer.id !== u.id && Array.isArray(u.following) && u.following.indexOf(viewer.id) >= 0),
-    lastSeenAt: lastSeenVisibleTo(u, viewer),
-    online: (lastSeenVisibleTo(u, viewer) !== null) ? isOnline(u.id) : false,
     createdAt: u.createdAt,
     hasPassword: (viewer && viewer.id === u.id) ? !!u.hash : undefined
   };
+  // 4.151: الحضور. لو إعداد lastSeen مخفي، الحقلين مش بيتبعتوا خالص (مش null) عشان التطبيق يخفي السطر
+  if (lastSeenAllowedTo(u, viewer)) { out.lastSeenAt = u.lastSeenAt || null; out.online = isOnline(u.id); }
   return noNullUrls(out);
 }
 
@@ -1552,6 +1562,36 @@ function reactionMap(post) {
   return post.reactions;
 }
 
+// 4.151: ملخص المتفاعلين — آخر ٣ بترتيب reactionAt (الأحدث الأول)، مع احترام خصوصية الصورة والحجب.
+// العدد الكامل بيفضل في likes، والقايمة دي للصور المتراكبة بس.
+function postReactors(post, viewer) {
+  try {
+    const m = reactionMap(post);
+    const at = (post.reactionAt && typeof post.reactionAt === 'object') ? post.reactionAt : {};
+    const uids = Object.keys(m);
+    uids.sort((a, b) => {
+      const ta = Date.parse(at[a] || '') || 0;
+      const tb = Date.parse(at[b] || '') || 0;
+      return tb - ta;
+    });
+    const out = [];
+    for (let i = 0; i < uids.length && out.length < 3; i += 1) {
+      const ru = userById(uids[i]);
+      if (!ru) continue;
+      if (viewer && blockBetweenIds(viewer.id, ru.id)) continue;
+      const showPhoto = photoVisibleTo(ru, viewer);
+      out.push({
+        id: ru.id,
+        name: ru.displayName || ru.username || '',
+        avatar: showPhoto ? (ru.avatar || null) : null,
+        avatarUrl: (showPhoto && ru.avatar) ? (fileMeta[ru.avatar] ? fileUrl(ru.avatar) : String(ru.avatar)) : null,
+        kind: String(m[uids[i]] || 'like')
+      });
+    }
+    return out;
+  } catch (e) { return []; }
+}
+
 function reactionCounts(post) {
   const m = reactionMap(post);
   const out = {};
@@ -1688,6 +1728,8 @@ function postPayload(post, me) {
     isSaved: postSavedBy(me.id, post.id),
     likes: Object.keys(reactionMap(post)).length,
     likedByMe: !!myReactionOf(post, me),
+    // 4.151: آخر ٣ متفاعلين — إضافة بس، والعدد الكامل في likes
+    reactors: postReactors(post, me),
     comments: (post.comments || []).length,
     shares: Number(post.shares) || 0,
     audience: postAudience(post),
@@ -2030,6 +2072,8 @@ function roomPayload(room, me) {
         color: other.color || null,
         verified: other.verified === true
       };
+      // 4.151: نفس قاعدة الظهور في هيدر المحادثة
+      if (lastSeenAllowedTo(other, me)) { peer.lastSeenAt = other.lastSeenAt || null; peer.online = isOnline(other.id); }
     }
   }
   const myPrefs = (room.prefs && room.prefs[me.id]) || {};
