@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.177';
+const SERVER_VER = '4.178';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -3298,7 +3298,7 @@ const ADMIN_HTML = `<!doctype html>
   .pwwrap{position:relative}
   .pwwrap input{padding-left:44px}
   .pweye{position:absolute;left:8px;top:50%;transform:translateY(-50%);background:none;border:0;
-    font-size:17px;cursor:pointer;color:var(--muted);padding:4px;line-height:1}
+    font-size:12px;cursor:pointer;color:var(--muted);padding:4px;line-height:1;font-family:inherit}
   input[type=color]{height:46px;padding:4px}
   textarea{min-height:110px;resize:vertical}
   .row{display:flex;gap:12px;flex-wrap:wrap}
@@ -4169,12 +4169,12 @@ const ADMIN_HTML = `<!doctype html>
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'pweye';
-      b.textContent = '\u{1F441}';
+      b.textContent = 'إظهار';
       b.setAttribute('aria-label', 'إظهار كلمة السر');
       b.onclick = function(){
         var hidden = inp.type === 'password';
         inp.type = hidden ? 'text' : 'password';
-        b.textContent = hidden ? '\u{1F648}' : '\u{1F441}';
+        b.textContent = hidden ? 'إخفاء' : 'إظهار';
       };
       wrap.appendChild(b);
     })(inputs[i]);
