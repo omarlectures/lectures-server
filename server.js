@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.156';
+const SERVER_VER = '4.157';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -259,9 +259,22 @@ let crashes = [];
 const crashHits = new Map();
 // ===== rate limiting عام (3.35) =====
 const rlHits = new Map();
+function normIp(x) {
+  const s = String(x || '').trim();
+  if (!s) return '';
+  const m6 = /^\[([0-9a-fA-F:]+)\](?::\d+)?$/.exec(s);
+  if (m6) return m6[1];
+  const m4 = /^(\d{1,3}(?:\.\d{1,3}){3})(?::\d+)?$/.exec(s);
+  if (m4) return m4[1];
+  return s;
+}
 function clientIp(req) {
-  const xf = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-  return xf || (req.socket && req.socket.remoteAddress) || 'unknown';
+  // 4.157: العنوان الحقيقي هو آخر عنصر في X-Forwarded-For (البروكسي بتاع Render بيضيفه)،
+  // أول عنصر بيجي من العميل نفسه فأي حد كان يلفّ عليه ويعدّي حد الطلبات.
+  const raw = String(req.headers['x-forwarded-for'] || '');
+  const parts = raw.split(',').map(normIp).filter(Boolean);
+  const ip = parts.length ? parts[parts.length - 1] : normIp(req.socket && req.socket.remoteAddress);
+  return ip || 'unknown';
 }
 function rateLimit(key, max, windowMs) {
   const now = Date.now();
@@ -1965,6 +1978,21 @@ function tokenOf(req, url) {
   return token || null;
 }
 
+// 4.157: عمر الجلسة — ٣٠ يوم من آخر استخدام
+const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+// 4.157: إلغاء كل جلسات المستخدم ما عدا الجلسة الحالية (بيتنادى لما كلمة السر تتغير)
+function revokeOtherSessions(uid, keepToken) {
+  let n = 0;
+  for (const t of Object.keys(sessions)) {
+    if (sessions[t] === uid && t !== keepToken) {
+      delete sessions[t];
+      if (sessionMeta[t]) delete sessionMeta[t];
+      n++;
+    }
+  }
+  if (n) { saveSessions(); saveSessionMeta(); }
+  return n;
+}
 function authUser(req, url) {
   const token = tokenOf(req, url);
   if (!token) return null;
@@ -1972,6 +2000,15 @@ function authUser(req, url) {
   if (!uid) return null;
   const meta = sessionMeta[token];
   if (meta) {
+    // 4.157: ٣٠ يوم من غير استخدام = الجلسة انتهت، وبتتجدد مع كل استخدام
+    const seen = Date.parse(meta.lastSeenAt || meta.createdAt || '') || 0;
+    if (seen && Date.now() - seen > SESSION_TTL_MS) {
+      delete sessions[token];
+      delete sessionMeta[token];
+      saveSessions();
+      saveSessionMeta();
+      return null;
+    }
     const last = Date.parse(meta.lastSeenAt || '') || 0;
     if (!last || Date.now() - last > 60000) {
       meta.lastSeenAt = new Date().toISOString();
@@ -4590,6 +4627,8 @@ const server = http.createServer(async (req, res) => {
       if (!body) return fail(res, 400, 'bad_json');
       const username = String(body.username || '').trim().toLowerCase();
       const password = String(body.password || '');
+      // 4.157: عدّاد لكل اسم مستخدم فوق عدّاد الـIP — حساب واحد ما يتضربش من عناوين كتير
+      if (!rateLimit('login:u:' + (username || '-'), 10, 60000)) return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
       const user = users.find((u) => u.username === username);
       if (!user) return fail(res, 401, 'bad_credentials');
       if (hashPassword(password, user.salt) !== user.hash) return fail(res, 401, 'bad_credentials');
@@ -4612,7 +4651,9 @@ const server = http.createServer(async (req, res) => {
       mePw.salt = saltPw;
       mePw.hash = hashPassword(newPw, saltPw);
       saveUsers();
-      return send(res, 200, { ok: true });
+      // 4.157: تغيير كلمة السر بيلغي باقي الجلسات
+      const revokedPw2 = revokeOtherSessions(mePw.id, tokenOf(req, url));
+      return send(res, 200, { ok: true, otherSessionsRevoked: revokedPw2 });
     }
 
     // ===== 4.142: إيميل الحساب (تخزين بس — مفيش إرسال لسه) =====
@@ -5757,7 +5798,9 @@ const server = http.createServer(async (req, res) => {
       me.salt = salt;
       me.hash = hashPassword(next, salt);
       saveUsers();
-      return send(res, 200, { ok: true });
+      // 4.157: تغيير كلمة السر بيلغي باقي الجلسات، الجلسة الحالية بس هي اللي تفضل
+      const revokedPw = revokeOtherSessions(me.id, tokenOf(req, url));
+      return send(res, 200, { ok: true, otherSessionsRevoked: revokedPw });
     }
 
     if (p === '/api/me/privacy' && req.method === 'GET') {
