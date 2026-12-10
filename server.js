@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.142';
+const SERVER_VER = '4.143';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -544,6 +544,7 @@ function loadState() {
   if (!savedPosts || typeof savedPosts !== 'object' || Array.isArray(savedPosts)) savedPosts = {};
   if (!postNotifs || typeof postNotifs !== 'object' || Array.isArray(postNotifs)) postNotifs = {};
   migratePosts();
+  migrateStatusUrls();
   settings = Object.assign({}, DEFAULT_SETTINGS, cache.get('settings') || readJson(path.join(DATA, 'settings.json'), {}));
   loadRoomIndex();
   migrateRooms();
@@ -688,15 +689,65 @@ function addNotif(uid, rec) {
     actorUid: rec.actorUid || null,
     postId: rec.postId || null,
     pageId: rec.pageId || null,
+    // 4.143: مراجع زيادة عشان العميل يعرف يفتح العنصر الصح — إضافة بس
+    statusId: rec.statusId || null,
+    commentId: rec.commentId || null,
+    refType: rec.refType || null,
     text: String(rec.text || '').slice(0, 140)
   });
   if (list.length > 200) notifs[uid] = list.slice(0, 200);
   saveNotifs();
 }
 
+// 4.143: لما حد يلغي تفاعل أو متابعة، الإشعار بيتشال بدل ما يفضل مقلوب
+function removeNotif(uid, match) {
+  if (!uid || !match) return 0;
+  const list = notifListOf(uid);
+  const before = list.length;
+  notifs[uid] = list.filter(function (n) {
+    if (!n) return false;
+    if (match.type && n.type !== match.type) return true;
+    if (match.actorUid && String(n.actorUid) !== String(match.actorUid)) return true;
+    if (match.postId && String(n.postId || '') !== String(match.postId)) return true;
+    if (match.commentId && String(n.commentId || '') !== String(match.commentId)) return true;
+    if (match.statusId && String(n.statusId || '') !== String(match.statusId)) return true;
+    return false;
+  });
+  const removed = before - notifs[uid].length;
+  if (removed) saveNotifs();
+  return removed;
+}
+
+// 4.143: إشارة @ — بسيطة: أسماء المستخدمين الموجودين بس، ومن غير تكرار ولا لنفسك
+function notifyMentions(text, actor, ref) {
+  const raw = String(text || '');
+  if (raw.indexOf('@') < 0 || !actor) return 0;
+  const names = [];
+  const re = /@([a-z0-9_.]{3,24})/gi;
+  let m = null;
+  while ((m = re.exec(raw)) !== null) {
+    const un = String(m[1] || '').toLowerCase();
+    if (un && names.indexOf(un) < 0) names.push(un);
+    if (names.length >= 10) break;
+  }
+  let sent = 0;
+  for (const un of names) {
+    const target = users.find((u) => u && u.username === un);
+    if (!target || String(target.id) === String(actor.id)) continue;
+    addNotif(target.id, {
+      type: 'mention', actorUid: actor.id,
+      postId: (ref && ref.postId) || null, pageId: (ref && ref.pageId) || null,
+      commentId: (ref && ref.commentId) || null, refType: (ref && ref.refType) || 'post',
+      text: raw.slice(0, 100)
+    });
+    sent += 1;
+  }
+  return sent;
+}
+
 function notifPayload(n, viewer) {
   const u = n.actorUid ? userById(n.actorUid) : null;
-  return {
+  const out = {
     id: n.id,
     type: n.type,
     at: n.at,
@@ -706,9 +757,13 @@ function notifPayload(n, viewer) {
     actorAvatar: u ? (u.avatar || null) : null,
     postId: n.postId || null,
     pageId: n.pageId || null,
+    statusId: n.statusId || null,
+    commentId: n.commentId || null,
+    refType: n.refType || null,
     text: n.text || '',
     postUrl: n.postId ? (PUBLIC_BASE + '/p/' + n.postId) : null
   };
+  return noNullUrls(out);
 }
 
 function unreadNotifs(uid) {
@@ -753,10 +808,34 @@ function userBriefAt(u, atOwner, targetId) {
   return b;
 }
 
+// 4.143: العميل المستقر عنده حقول روابط من نوع String غير قابلة للـ null، وnull واحد
+// في أي حقل رابط بيكسر الرد كله (الحالات والفيد). القاعدة: الحقل الرابط بيطلع "" بدل null.
+const NULL_URL_KEYS = ['artworkUrl', 'avatarUrl', 'coverUrl', 'audioUrl', 'thumbnail', 'thumbnailUrl', 'imageUrl', 'videoUrl', 'mediaUrl', 'postUrl', 'url'];
+function normalizeUrlNulls(v, depth) {
+  let changed = false;
+  if (!v || typeof v !== 'object' || depth > 6) return false;
+  if (Array.isArray(v)) {
+    for (const it of v) { if (normalizeUrlNulls(it, depth + 1)) changed = true; }
+    return changed;
+  }
+  for (const k of Object.keys(v)) {
+    const val = v[k];
+    if (val === null && NULL_URL_KEYS.indexOf(k) >= 0) { v[k] = ''; changed = true; continue; }
+    if (val && typeof val === 'object') { if (normalizeUrlNulls(val, depth + 1)) changed = true; }
+  }
+  return changed;
+}
+function noNullUrls(obj) {
+  if (!obj || typeof obj !== 'object') return obj;
+  normalizeUrlNulls(obj, 0);
+  return obj;
+}
+
 function userBrief(u) {
-  return u ? { id: u.id, username: u.username, displayName: u.displayName, avatar: u.avatar || null,
+  if (!u) return null;
+  return noNullUrls({ id: u.id, username: u.username, displayName: u.displayName, avatar: u.avatar || null,
     avatarUrl: u.avatar ? (fileMeta[u.avatar] ? fileUrl(u.avatar) : String(u.avatar)) : null,
-    color: u.color || null, verified: u.verified === true } : null;
+    color: u.color || null, verified: u.verified === true });
 }
 function saveReports() { writeJson(path.join(DATA, 'reports.json'), reports); }
 function saveSaved() { writeJson(path.join(DATA, 'saved.json'), savedPosts); }
@@ -778,6 +857,12 @@ function migratePosts() {
   }
   if (changed) savePosts();
 }
+// 4.143: نضّف صفوف الحالات المخزنة من نفس نوع الـ null، عشان أي عميل قديم يقراها كويس
+function migrateStatusUrls() {
+  let changed = false;
+  for (const st of statuses) { if (normalizeUrlNulls(st, 0)) changed = true; }
+  if (changed) saveStatuses();
+}
 // الحالة ممكن يكون معاها صوت (مزيكا/فويس) اختياري
 function statusOut(st) {
   if (!st || typeof st !== 'object') return st;
@@ -788,14 +873,19 @@ function statusOut(st) {
     id: a.id,
     url: fileUrl(a.id),
     durationMs: Number(a.durationMs) || 0,
-    title: a.title || null,
+    title: a.title || '',
     artworkUrl: a.artworkId ? fileUrl(a.artworkId) : null,
     name: a.name || '',
     mime: a.mime || '',
     size: Number(a.size) || 0
   } : null;
   out.audioUrl = a ? (fileUrl(a.id)) : (out.audioUrl || null);
-  return out;
+  // 4.143: الحقول النصية جوه الحالة مالهاش null برضه
+  out.text = (out.text === null || out.text === undefined) ? '' : String(out.text);
+  if (out.file && typeof out.file === 'object') {
+    out.file = Object.assign({}, out.file, { name: out.file.name || '', mime: out.file.mime || '' });
+  }
+  return noNullUrls(out);
 }
 
 function activeStatuses() {
@@ -924,7 +1014,7 @@ function emitPresence(uid) {
 }
 function publicUser(u, viewer) {
   const showPhoto = photoVisibleTo(u, viewer);
-  return {
+  const out = {
     id: u.id, username: u.username, displayName: u.displayName, color: u.color,
     verified: u.verified === true,
     avatar: showPhoto ? (u.avatar || null) : null,
@@ -961,6 +1051,7 @@ function publicUser(u, viewer) {
     createdAt: u.createdAt,
     hasPassword: (viewer && viewer.id === u.id) ? !!u.hash : undefined
   };
+  return noNullUrls(out);
 }
 
 // قاعدة ظهور واحدة: { mode: everyone|custom|close|nobody, ids: [..], close: [..] }
@@ -1295,7 +1386,7 @@ function pagePayload(page, me) {
     return String(v);
   };
   const followers = Array.isArray(page.followers) ? page.followers : [];
-  return {
+  const out = {
     id: page.id,
     name: page.name,
     category: page.category || '',
@@ -1313,6 +1404,7 @@ function pagePayload(page, me) {
     mine: !!(me && page.ownerUid === me.id),
     posts: posts.filter((x) => x && x.pageId === page.id).length
   };
+  return noNullUrls(out);
 }
 
 function pageById(id) { return pages.find((x) => x.id === id) || null; }
@@ -1485,7 +1577,7 @@ function postPayload(post, me) {
     return fm ? { id: fid, name: fm.name, mime: fm.mime, size: fm.size, url: fileUrl(fid) } : null;
   }).filter(Boolean);
   const list = views[viewKey('post', post.id)] || [];
-  return {
+  const out = {
     id: post.id,
     uid: post.uid,
     authorName: u ? u.displayName : '؟',
@@ -1527,12 +1619,13 @@ function postPayload(post, me) {
     url: postUrl(post),
     mine: post.uid === me.id
   };
+  return noNullUrls(out);
 }
 
 function commentPayload(c, me, postUid) {
   const u = userById(c.uid);
   const isMine = !!(me && c.uid === me.id);
-  return {
+  const out = {
     id: c.id,
     uid: c.uid,
     name: u ? u.displayName : '؟',
@@ -1551,6 +1644,7 @@ function commentPayload(c, me, postUid) {
     likeCount: Array.isArray(c.likes) ? c.likes.length : 0,
     likedByMe: !!(me && Array.isArray(c.likes) && c.likes.indexOf(me.id) >= 0)
   };
+  return noNullUrls(out);
 }
 
 function commentsPayloadOf(post, me) {
@@ -4800,7 +4894,7 @@ const server = http.createServer(async (req, res) => {
       if (act === 'unfollow' && req.method === 'POST') {
         if (!Array.isArray(me.following)) me.following = [];
         const i = me.following.indexOf(other.id);
-        if (i >= 0) { me.following.splice(i, 1); if (me.followingAt && typeof me.followingAt === 'object') delete me.followingAt[other.id]; saveUsers(); }
+        if (i >= 0) { me.following.splice(i, 1); if (me.followingAt && typeof me.followingAt === 'object') delete me.followingAt[other.id]; saveUsers(); removeNotif(other.id, { type: 'follow', actorUid: me.id }); }
         return send(res, 200, {
           ok: true, following: false,
           followersCount: followersOf(other.id).length,
@@ -5093,6 +5187,7 @@ const server = http.createServer(async (req, res) => {
       };
       posts.push(post);
       savePosts();
+      notifyMentions(text, me, { postId: post.id, pageId: post.pageId || null, refType: 'post' });
       return send(res, 200, { post: postPayload(post, me) });
     }
 
@@ -5136,6 +5231,10 @@ const server = http.createServer(async (req, res) => {
       const i = c.likes.indexOf(me.id);
       if (i >= 0) c.likes.splice(i, 1); else c.likes.push(me.id);
       savePosts();
+      if (String(c.uid) !== String(me.id)) {
+        if (i < 0) addNotif(c.uid, { type: 'reaction', actorUid: me.id, postId: post.id, commentId: String(c.id), refType: 'comment', text: 'أعجب بتعليقك' });
+        else removeNotif(c.uid, { type: 'reaction', actorUid: me.id, commentId: String(c.id) });
+      }
       return send(res, 200, {
         ok: true,
         commentId: String(c.id),
@@ -5226,7 +5325,7 @@ const server = http.createServer(async (req, res) => {
         const m = reactionMap(post);
         if (!post.reactionAt || typeof post.reactionAt !== 'object') post.reactionAt = {};
         const before = m[me.id] || null;
-        if (before === type) { delete m[me.id]; delete post.reactionAt[me.id]; }
+        if (before === type) { delete m[me.id]; delete post.reactionAt[me.id]; removeNotif(post.uid, { type: 'reaction', actorUid: me.id, postId: post.id }); }
         else { m[me.id] = type; post.reactionAt[me.id] = new Date().toISOString(); }
         post.reactions = m;
         savePosts();
@@ -5364,6 +5463,7 @@ const server = http.createServer(async (req, res) => {
         const label = text || (audio ? 'رسالة صوتية' : 'مرفق');
         notifyPostWatchers(post, me, 'comment', label);
         if (post.uid !== me.id) addNotif(post.uid, { type: 'comment', actorUid: me.id, postId: post.id, pageId: post.pageId || null, text: label });
+        notifyMentions(text, me, { postId: post.id, pageId: post.pageId || null, commentId: String(c.id), refType: 'comment' });
         if (post.uid !== me.id) pushInteraction(post.uid, 'comment', { title: ((me.displayName || me.username || 'TOPY One') + ' • تعليق'), body: label, postId: post.id });
         const out = commentsPayloadOf(post, me);
         return send(res, 200, { comment: commentPayload(c, me, post.uid), comments: out.comments, count: out.count });
@@ -5782,6 +5882,9 @@ const server = http.createServer(async (req, res) => {
       if (!Array.isArray(st.reactions)) st.reactions = [];
       st.reactions.push({ uid: me.id, emoji: emoji, text: quick, at: new Date().toISOString() });
       saveStatuses();
+      // 4.143: صاحب الحالة بيوصله إشعار تفاعل — ومفيش تكرار لو تفاعل أكتر من مرة
+      removeNotif(st.uid, { type: 'status_reaction', actorUid: me.id, statusId: st.id });
+      addNotif(st.uid, { type: 'status_reaction', actorUid: me.id, statusId: st.id, refType: 'status', text: (emoji || quick || 'تفاعل') });
       return send(res, 200, { ok: true, roomId: room.id, message: messagePayload(msg, me) });
     }
 
@@ -5853,6 +5956,15 @@ const server = http.createServer(async (req, res) => {
           if (!emoji && !rtext) return fail(res, 400, 'empty_reaction');
           const rec = { uid: me.id, emoji: emoji, text: rtext, at: new Date().toISOString() };
           if (ri >= 0) st.reactions[ri] = rec; else st.reactions.push(rec);
+        }
+        if (String(st.uid) !== String(me.id)) {
+          if (act === 'unreact') {
+            removeNotif(st.uid, { type: 'status_reaction', actorUid: me.id, statusId: st.id });
+          } else {
+            removeNotif(st.uid, { type: 'status_reaction', actorUid: me.id, statusId: st.id });
+            const lastR = (st.reactions || []).find((r) => r && String(r.uid) === String(me.id));
+            addNotif(st.uid, { type: 'status_reaction', actorUid: me.id, statusId: st.id, refType: 'status', text: (lastR && (lastR.emoji || lastR.text)) || 'تفاعل' });
+          }
         }
         saveStatuses();
         return send(res, 200, { ok: true, reactions: st.reactions });
