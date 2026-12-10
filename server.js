@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.149';
+const SERVER_VER = '4.150';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -457,9 +457,10 @@ function pushPreview(msg) {
 }
 // ===== 4.147: تفضيلات الإشعارات =====
 // تصنيف ثابت لكل دفعة عشان مفتاح التطبيق يطابقه. أي نوع مش هنا = مش مصنّف = بيتبعت زي الأول.
-const NOTIF_CATEGORIES = ['likes', 'comments', 'follows', 'messages', 'calls', 'mentions'];
+// 4.150: statuses = إشعارات الحالة، افتراضي مفتوح زي الباقي
+const NOTIF_CATEGORIES = ['likes', 'comments', 'follows', 'messages', 'calls', 'mentions', 'statuses'];
 // 4.148: المشاركة تفاعل مع المحتوى، فبتدخل تحت مفتاح likes (مفيش مفتاح سابع)
-const PUSH_TYPE_CATEGORY = { like: 'likes', share: 'likes', comment: 'comments', follow: 'follows', message: 'messages', msg: 'messages', call: 'calls', mention: 'mentions' };
+const PUSH_TYPE_CATEGORY = { like: 'likes', share: 'likes', comment: 'comments', follow: 'follows', message: 'messages', msg: 'messages', call: 'calls', mention: 'mentions', status: 'statuses' };
 function pushCategory(data) {
   if (!data) return null;
   const explicit = String(data.category || '');
@@ -497,6 +498,35 @@ function statusNotifSubscribersOf(authorUid) {
     if (l.indexOf(who) >= 0) out.push(u.id);
   }
   return out;
+}
+// 4.150: دفعة الحالة — للي مفعّلين إشعارات الحالة من صاحبها بس، ومش للي الحالة مش ظاهرة له ولا للي بينهم حجب
+function pushStatusToSubscribers(author, st) {
+  try {
+    if (!author || !st || !author.id) return 0;
+    const subs = statusNotifSubscribersOf(author.id);
+    if (!subs.length) return 0;
+    const name = String(author.displayName || author.username || 'TOPY One');
+    const preview = String(st.text || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    const data = {
+      type: 'status',
+      category: 'statuses',
+      statusId: String(st.id),
+      userId: String(author.id),
+      title: (name + ' • حالة').slice(0, 120),
+      body: (preview || 'حالة جديدة').slice(0, 180)
+    };
+    let sent = 0;
+    for (let i = 0; i < subs.length; i += 1) {
+      const viewer = userById(subs[i]);
+      if (!viewer) continue;
+      if (String(viewer.id) === String(author.id)) continue;
+      if (blockBetweenIds(author.id, viewer.id)) continue;
+      if (!statusVisibleTo(author, viewer)) continue;
+      fcmSendToUser(viewer.id, data).catch(() => { });
+      sent += 1;
+    }
+    return sent;
+  } catch (e) { return 0; }
 }
 async function fcmSendToUser(uid, data) {
   const sa = fcmServiceAccount();
@@ -5995,6 +6025,8 @@ const server = http.createServer(async (req, res) => {
       if (audioPlacement && (audio || audioUrl)) st.audioPlacement = audioPlacement;
       statuses.push(st);
       saveStatuses();
+      // 4.150: الإشعار بيتبعت وقت الإنشاء بس — مفيش مسار تعديل للحالة، فمفيش دفعة تانية
+      pushStatusToSubscribers(me, st);
       return send(res, 200, { status: statusOut(st) });
     }
 
