@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.185';
+const SERVER_VER = '4.186';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -3898,133 +3898,360 @@ const ADMIN_HTML = `<!doctype html>
     }).catch(function(e){ err(e.message); });
   }
 
-  // ===== 4.181: إعدادات التطبيق =====
-  var APP_SETTINGS = [
-    { key:'app_description', label:'وصف التطبيق', hint:'النص اللي بيظهر في «عن التطبيق».', type:'text', max:300 },
-    { key:'launch_message_title', label:'عنوان رسالة الفتح', hint:'عنوان اختياري فوق الرسالة.', type:'text', max:120 },
-    { key:'launch_message_body', label:'نص رسالة الفتح', hint:'لو سيبته فاضي مفيش رسالة خالص هتظهر، حتى لو فيه عنوان.', type:'text', max:500 },
-    { key:'launch_message_allow_dont_show', label:'خيار «عدم العرض مرة أخرى»', hint:'يظهر مربع اختيار يخلي المستخدم يقفل الرسالة نهائي.', type:'bool' },
-    { key:'launch_message_dont_show_default', label:'«عدم العرض» متعلّم من الأول', hint:'المربع يبدأ متعلّم لما الرسالة تظهر.', type:'bool' },
-    { key:'confirm_exit', label:'تأكيد الخروج', hint:'لما يدوس رجوع، التطبيق يسأله إن كان متأكد إنه عايز يخرج.', type:'bool' },
-    { key:'exit_message', label:'رسالة الخروج', hint:'نص سؤال الخروج. سيبها فاضية والنص الافتراضي هو اللي هيظهر.', type:'text', max:200 },
-    { key:'exit_notice_mode', label:'رسالة الوداع عند إغلاق التطبيق', hint:'بتظهر مرة واحدة أول ما المستخدم يقفل التطبيق. «النص الافتراضي» جاي من التطبيق نفسه.', type:'select', options:[['off','مقفول'],['default','النص الافتراضي'],['custom','نص مخصص']] },
-    { key:'exit_notice_body', label:'نص رسالة الوداع', hint:'بيتقرا بس لما تختار «نص مخصص». لو سيبته فاضي، الرسالة بتتعامل كمقفولة.', type:'text', max:500 },
-    { key:'keep_screen_on', label:'إبقاء الشاشة مفتوحة', hint:'الشاشة ما تنطفئش والتطبيق مفتوح.', type:'bool' },
-    { key:'allow_screenshots', label:'السماح بتصوير الشاشة', hint:'لو قفلتها، التطبيق يمنع أخذ سكرين شوت.', type:'bool' },
-    { key:'block_rooted', label:'منع الأجهزة المعمولة روت', hint:'التطبيق يرفض يشتغل على جهاز فيه روت.', type:'bool' },
-    { key:'inactivity_reminder_days', label:'تنبيه بعد كام يوم من غير استخدام', hint:'صفر يعني مقفول. من ٠ لـ ٩٠ يوم.', type:'int', min:0, max:90 },
-    { key:'theme_bg', label:'لون الخلفية', hint:'الفاضي = لون التطبيق المدمج.', type:'color' },
-    { key:'theme_icon', label:'لون الأيقونات', hint:'الفاضي = لون التطبيق المدمج.', type:'color' },
-    { key:'theme_topbar_icon', label:'لون أيقونات الشريط العلوي', hint:'الفاضي = لون التطبيق المدمج.', type:'color' },
-    { key:'theme_tab_active', label:'لون القسم المفتوح', hint:'الفاضي = لون التطبيق المدمج.', type:'color' },
-    { key:'theme_tab_inactive', label:'لون الأقسام المقفولة', hint:'الفاضي = لون التطبيق المدمج.', type:'color' },
-    { key:'theme_divider', label:'لون خط الفصل', hint:'الفاضي = مفيش خط فصل خالص.', type:'color', clearLabel:'لا تُظهر' },
-    { key:'theme_indicator', label:'لون مؤشر القسم', hint:'الفاضي = لون التطبيق المدمج.', type:'color' },
-    { key:'theme_indicator_style', label:'شكل مؤشر القسم', hint:'خط تحت القسم، أو من غير مؤشر.', type:'select', options:[['line','خط'],['none','من غير مؤشر']] },
-    { key:'theme_menu_line', label:'لون خط القائمة', hint:'الفاضي = لون التطبيق المدمج.', type:'color' },
-    { key:'open_links_in_app', label:'فتح الروابط داخل التطبيق', hint:'الروابط تفتح جوه التطبيق مش في المتصفح.', type:'bool' },
-    { key:'show_notification_icon', label:'إظهار أيقونة الإشعارات', hint:'أيقونة صغيرة في شريط الحالة مع الإشعار.', type:'bool' }
+  // ===== 4.186: إعدادات التطبيق =====
+  var SWATCH_FAMILIES = [
+    ['أحمر ووردي', ['FF0000','CC0000','FF3333','E6004C','FF1493','FF69B4','C71585','DB7093','F08080','FFC0CB']],
+    ['برتقالي وأصفر', ['FF4500','FF6600','FF8000','FFA500','FFB347','FFD700','FFFF00','FFFF66','F0E68C','FFFACD']],
+    ['أخضر', ['006400','008000','00A000','00CC00','00FF00','00FF66','00CC66','00AA55','00FF99','7CFC00']],
+    ['أزرق وسماوي', ['000080','0000CD','0000FF','0066CC','6699CC','3399FF','00A5FF','00CCFF','00FFFF','66CCCC']],
+    ['بنفسجي', ['4B0082','663399','800080','9932CC','9400D3','BA55D3','DA70D6','CC66CC','EE82EE','FF00FF']],
+    ['محايد وبني', ['000000','333333','666666','999999','CCCCCC','FFFFFF','F5F5DC','FFFDD0','A52A2A','8B4513']]
   ];
+  var BASE_STRIP = ['FF0000','FF8000','FFD700','00CC00','00FFFF','0066CC','0000FF','800080','FF00FF','FFFFFF','999999','000000'];
+  var FONT_CHOICES = [['default','افتراضيًا'],['caviardreams','CaviarDreams.ttf'],['pacifico','Pacifico.ttf'],['sansation','Sansation-Regular.ttf'],['walkway','Walkway Bold.ttf'],['custom','مخصص']];
+  var SOUND_CHOICES = [['default','صوت التطبيق'],['none','لا شيء'],['s1','نغمة ١'],['s2','نغمة ٢'],['s3','نغمة ٣'],['s4','نغمة ٤'],['custom','مخصص']];
+  var NAV_ICONS = ['feed','chat','status','search','person','people','bell','bell_off','bookmark','heart','heart_outline','star','globe','gallery','photo','camera','video','mic','call','clock','hash','folder','doc','gear','flag','archive','download','link','moon','sun','radio','reels','plus','send','more'];
+  var NAV_TARGETS = [['','الافتراضي'],['feed','المنشورات'],['search','بحث'],['statuses','يومك'],['chats','المحادثات'],['profile','حسابي'],['radio','الراديو'],['tasbih','التسبيح'],['settings','الإعدادات'],['external','رابط خارجي']];
+  var COLOUR_ROWS = [
+    ['theme_bg','لون الخلفية','الفاضي = لون التطبيق المدمج.','grad'],
+    ['theme_icon','لون الأيقونات','الفاضي = لون التطبيق المدمج.',''],
+    ['theme_topbar_icon','لون أيقونات الشريط العلوي','الفاضي = لون التطبيق المدمج.',''],
+    ['theme_tab_active','لون القسم المفتوح','الفاضي = لون التطبيق المدمج.',''],
+    ['theme_tab_inactive','لون الأقسام المقفولة','الفاضي = لون التطبيق المدمج.',''],
+    ['theme_indicator','لون مؤشر القسم','الفاضي = لون التطبيق المدمج.',''],
+    ['theme_menu_line','لون خط القائمة','الفاضي = لون التطبيق المدمج.',''],
+    ['theme_divider','لون خط الفصل','الفاضي = مفيش خط فصل خالص.','hide']
+  ];
+  var FONT_PICKED = null;
+
+  function appHex(v){ var x = String(v || '').toUpperCase(); return /^#([0-9A-F]{6}|[0-9A-F]{8})$/.test(x) ? x : ''; }
+  function appWheelBg(v){ var x = appHex(v); if (!x) return 'conic-gradient(#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000)'; return x.length === 9 ? '#' + x.slice(3) : x; }
+  function appRowHead(label, hint){ return '<div class="t">' + esc(label) + '</div><div class="m" style="margin-bottom:8px">' + esc(hint) + '</div>'; }
+  function appStatusHtml(key){ return '<span class="m" id="st-' + esc(key) + '"></span>'; }
+  function appWheelBtn(key){ return '<button type="button" id="cpb-' + esc(key) + '" data-apick="' + esc(key) + '" title="اختر لون" style="width:38px;height:38px;border-radius:50%;padding:0;border:1px solid rgba(255,255,255,.25);background:' + appWheelBg('') + '"></button>'; }
+  function appHexField(key, val){ return '<input id="in-' + esc(key) + '" type="text" maxlength="9" placeholder="افتراضي" value="' + esc(appHex(val)) + '" style="max-width:150px">'; }
+  function appPickerHtml(key){
+    var h = '<div id="pk-' + esc(key) + '" style="display:none;margin-top:10px;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px">';
+    h += '<div style="display:flex;gap:10px;align-items:flex-start">';
+    h += '<div style="display:flex;flex-direction:column;gap:3px;padding-right:8px;border-right:1px solid rgba(255,255,255,.12)">';
+    for (var b = 0; b < BASE_STRIP.length; b++) h += '<button type="button" data-sw="' + esc(key) + '|' + BASE_STRIP[b] + '" title="#' + BASE_STRIP[b] + '" style="width:22px;height:22px;padding:0;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#' + BASE_STRIP[b] + '"></button>';
+    h += '</div><div style="flex:1;max-height:250px;overflow:auto">';
+    for (var f = 0; f < SWATCH_FAMILIES.length; f++) {
+      h += '<div class="m" style="margin:2px 0 4px">' + esc(SWATCH_FAMILIES[f][0]) + '</div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">';
+      for (var c = 0; c < SWATCH_FAMILIES[f][1].length; c++) {
+        var hexc = SWATCH_FAMILIES[f][1][c];
+        h += '<button type="button" data-sw="' + esc(key) + '|' + hexc + '" title="#' + hexc + '" style="width:22px;height:22px;padding:0;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#' + hexc + '"></button>';
+      }
+      h += '</div>';
+    }
+    h += '</div></div><div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">';
+    h += '<input id="pkhex-' + esc(key) + '" type="text" maxlength="9" placeholder="#RRGGBB" style="max-width:140px">';
+    h += '<button type="button" class="small primary" data-apickok="' + esc(key) + '">تم</button>';
+    h += '<button type="button" class="small" data-aclr="' + esc(key) + '">امسح</button>';
+    h += '</div></div>';
+    return h;
+  }
+  function colourRow(s, key, label, hint, extra){
+    var v = String(s[key] || '');
+    var h = '<div class="item">' + appRowHead(label, hint);
+    h += '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">';
+    h += appHexField(key, v) + appWheelBtn(key);
+    if (extra === 'grad') {
+      h += '<span class="m" style="font-size:18px">←</span>';
+      h += '<label style="display:flex;gap:6px;align-items:center;margin:0"><input id="grad-' + esc(key) + '" type="checkbox" style="width:auto"' + (String(s.theme_bg_2 || '') ? ' checked' : '') + '> تدرّج</label>';
+      h += '<span id="grp-theme_bg_2" style="display:' + (String(s.theme_bg_2 || '') ? 'flex' : 'none') + ';gap:10px;align-items:center">' + appHexField('theme_bg_2', s.theme_bg_2) + appWheelBtn('theme_bg_2') + '</span>';
+    }
+    if (extra === 'hide') {
+      h += '<label style="display:flex;gap:6px;align-items:center;margin:0"><input id="hid-' + esc(key) + '" type="checkbox" style="width:auto"' + (v ? '' : ' checked') + '> لا تُظهر</label>';
+    }
+    h += '</div>' + appPickerHtml(key);
+    h += '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" data-aset="' + esc(key) + '">حفظ</button>' + appStatusHtml(key) + '</div></div>';
+    return h;
+  }
+  function radioRow(s, key, label, hint, opts){
+    var v = String(s[key] || opts[0][0]);
+    var h = '<div class="item">' + appRowHead(label, hint) + '<div style="display:flex;gap:16px;flex-wrap:wrap">';
+    for (var i = 0; i < opts.length; i++) h += '<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="radio" name="rd-' + esc(key) + '" value="' + esc(opts[i][0]) + '"' + (v === opts[i][0] ? ' checked' : '') + ' style="width:auto"> ' + esc(opts[i][1]) + '</label>';
+    h += '</div><div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" data-aset="' + esc(key) + '">حفظ</button>' + appStatusHtml(key) + '</div></div>';
+    return h;
+  }
+  function fontRow(s){
+    var cur = String(s.app_font || 'default');
+    var h = '<div class="item">' + appRowHead('خط التطبيق', 'الخطوط الأربعة جوه التطبيق. «مخصص» محتاج ملف .ttf أو .otf.');
+    for (var i = 0; i < FONT_CHOICES.length; i++) {
+      h += '<label style="display:flex;gap:8px;align-items:center;margin:0 0 6px"><input type="radio" name="rd-font" value="' + esc(FONT_CHOICES[i][0]) + '"' + (cur === FONT_CHOICES[i][0] ? ' checked' : '') + ' style="width:auto"> ' + esc(FONT_CHOICES[i][1]) + '</label>';
+    }
+    h += '<div id="fontBox" style="display:' + (cur === 'custom' ? 'block' : 'none') + ';margin:8px 0">';
+    h += '<button type="button" class="small" data-afpick="1">اختيار ملف</button> <span class="m" id="fontName">' + (String(s.app_font_custom_url || '') ? 'خط مخصص مرفوع بالفعل' : 'لم يتم اختيار أي ملف') + '</span>';
+    h += '<input id="fontFile" type="file" accept=".ttf,.otf" style="display:none">';
+    h += '</div>';
+    h += '<div class="m" style="margin:6px 0">ملف بامتداد .ttf أو .otf، وأقصى حجم ٢ ميجا.</div>';
+    h += '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" data-afont="1">حفظ</button>';
+    if (String(s.app_font_custom_url || '')) h += '<button class="small" data-afdel="1">احذف الخط المرفوع</button>';
+    h += appStatusHtml('app_font') + '</div></div>';
+    return h;
+  }
+  function soundRow(s, slot, label){
+    var key = 'chat_sound_' + slot;
+    var cur = String(s[key] || 'default');
+    var h = '<div class="item">' + appRowHead(label, 'الأربع نغمات من السيرفر، وتقدر تسمعها قبل ما تختار.');
+    for (var i = 0; i < SOUND_CHOICES.length; i++) {
+      var val = SOUND_CHOICES[i][0];
+      h += '<div style="display:flex;gap:10px;align-items:center;margin:0 0 6px">';
+      h += '<label style="display:flex;gap:8px;align-items:center;margin:0;flex:1"><input type="radio" name="rd-' + esc(key) + '" value="' + esc(val) + '"' + (cur === val ? ' checked' : '') + ' style="width:auto"> ' + esc(SOUND_CHOICES[i][1]) + '</label>';
+      if (val !== 'none' && val !== 'default') h += '<button type="button" class="small" data-aplay="' + esc(val === 'custom' ? 'custom-' + slot : val) + '">تشغيل</button>';
+      h += '</div>';
+    }
+    h += '<div id="sndBox-' + esc(slot) + '" style="display:' + (cur === 'custom' ? 'block' : 'none') + ';margin:8px 0">';
+    h += '<button type="button" class="small" data-asndpick="' + esc(slot) + '">اختيار ملف</button> <span class="m" id="sndName-' + esc(slot) + '">' + (String(s[key + '_url'] || '') ? 'نغمة مخصصة مرفوعة بالفعل' : 'لم يتم اختيار أي ملف') + '</span>';
+    h += '<input id="sndFile-' + esc(slot) + '" type="file" accept=".mp3,.wav" style="display:none">';
+    h += '</div>';
+    h += '<div class="m" style="margin:6px 0">MP3 أو WAV، وأقصى حجم ٥٠٠ كيلو.</div>';
+    h += '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" data-asnd="' + esc(slot) + '">حفظ</button>';
+    if (String(s[key + '_url'] || '')) h += '<button class="small" data-asdel="' + esc(slot) + '">احذف النغمة المرفوعة</button>';
+    h += appStatusHtml(key) + '</div></div>';
+    return h;
+  }
+  function navRow(s, i){
+    var pre = 'nav_item_' + i;
+    var h = '<div class="item"><div class="t">الشريط السفلي — العنصر ' + i + '</div>';
+    h += '<div class="m" style="margin-bottom:8px">سيب الاسم فاضي والعنصر يفضل بأيقونته بس.</div>';
+    h += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">';
+    h += '<input id="in-' + pre + '_label" type="text" maxlength="20" placeholder="الاسم" value="' + esc(String(s[pre + '_label'] || '')) + '" style="max-width:160px">';
+    h += '<select id="in-' + pre + '_icon"><option value="">أيقونة التطبيق</option>';
+    for (var k = 0; k < NAV_ICONS.length; k++) h += '<option value="' + esc(NAV_ICONS[k]) + '"' + (String(s[pre + '_icon'] || '') === NAV_ICONS[k] ? ' selected' : '') + '>' + esc(NAV_ICONS[k]) + '</option>';
+    h += '</select>';
+    h += '<select id="in-' + pre + '_target">';
+    for (var t = 0; t < NAV_TARGETS.length; t++) h += '<option value="' + esc(NAV_TARGETS[t][0]) + '"' + (String(s[pre + '_target'] || '') === NAV_TARGETS[t][0] ? ' selected' : '') + '>' + esc(NAV_TARGETS[t][1]) + '</option>';
+    h += '</select>';
+    h += '<input id="in-' + pre + '_url" type="text" maxlength="300" placeholder="الرابط" value="' + esc(String(s[pre + '_url'] || '')) + '" style="display:' + (String(s[pre + '_target'] || '') === 'external' ? 'block' : 'none') + ';max-width:240px">';
+    h += '</div>';
+    h += '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" data-anav="' + i + '">حفظ</button>' + appStatusHtml(pre) + '</div></div>';
+    return h;
+  }
   function renderAppSettings(){
     var s = state.data.settings || {};
-    var html = '';
-    APP_SETTINGS.forEach(function(it){
-      html += '<div class="item" id="row-' + it.key + '">'
-        + '<div class="t">' + esc(it.label) + '</div>'
-        + '<div class="m" style="margin-bottom:8px">' + esc(it.hint) + '</div>';
-      if (it.type === 'bool') {
-        html += '<label style="display:flex;gap:10px;align-items:center;color:var(--text);margin:0">'
-          + '<input id="in-' + it.key + '" type="checkbox" style="width:auto"' + (s[it.key] === true ? ' checked' : '') + '> '
-          + '<span class="m">' + (s[it.key] === true ? 'مفتوح' : 'مقفول') + '</span></label>';
-      } else if (it.type === 'select') {
-        html += '<select id="in-' + it.key + '">';
-        it.options.forEach(function(op){
-          html += '<option value="' + esc(op[0]) + '"' + (String(s[it.key] || '') === op[0] ? ' selected' : '') + '>' + esc(op[1]) + '</option>';
-        });
-        html += '</select>';
-      } else if (it.type === 'color') {
-        var cv = String(s[it.key] || '');
-        var pick = /^#([0-9A-F]{6}|[0-9A-F]{8})$/.test(cv) ? (cv.length === 9 ? '#' + cv.slice(3) : cv) : '#000000';
-        html += '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'
-          + '<input id="cp-' + it.key + '" type="color" value="' + esc(pick) + '" style="width:58px;height:38px;padding:0;border-radius:8px">'
-          + '<input id="in-' + it.key + '" type="text" maxlength="9" placeholder="افتراضي" value="' + esc(cv) + '" style="max-width:150px">'
-          + '</div>';
-      } else if (it.type === 'int') {
-        html += '<input id="in-' + it.key + '" type="text" inputmode="numeric" value="' + esc(String(s[it.key] === undefined ? 0 : s[it.key])) + '">';
-      } else {
-        html += '<input id="in-' + it.key + '" type="text" maxlength="' + it.max + '" value="' + esc(String(s[it.key] || '')) + '">';
-      }
-      html += '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">'
-        + '<button class="small primary" data-aset="' + esc(it.key) + '">حفظ</button>'
-        + (it.type === 'color' ? '<button class="small" data-aclr="' + esc(it.key) + '">' + esc(it.clearLabel || 'امسح') + '</button>' : '')
-        + '<span class="m" id="st-' + it.key + '"></span></div></div>';
-    });
-    $('appSetList').innerHTML = html;
-    var bs = $('appSetList').querySelectorAll('button[data-aset]');
-    for (var i=0;i<bs.length;i++) bs[i].addEventListener('click', onAppSettingSave);
-    var cs = $('appSetList').querySelectorAll('button[data-aclr]');
-    for (var j=0;j<cs.length;j++) cs[j].addEventListener('click', onAppSettingClear);
-    var ps = $('appSetList').querySelectorAll('input[type=color]');
-    for (var k=0;k<ps.length;k++) ps[k].addEventListener('input', function(ev){
-      var kk = ev.currentTarget.id.slice(3);
-      var tx = $('in-' + kk);
-      if (tx) tx.value = String(ev.currentTarget.value).toUpperCase();
-    });
-  }
-  function onAppSettingSave(ev){
-    var key = ev.currentTarget.getAttribute('data-aset');
-    var def = null;
-    for (var i=0;i<APP_SETTINGS.length;i++) if (APP_SETTINGS[i].key === key) def = APP_SETTINGS[i];
-    if (!def) return;
-    var el = $('in-' + key);
-    var value;
-    if (def.type === 'bool') value = el.checked === true;
-    else if (def.type === 'color') {
-      var rawC = String(el.value || '').trim();
-      if (rawC !== '' && !/^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(rawC)) { appSetStatus(key, 'اللون لازم يكون زي ‎#7B3DFF', true); return; }
-      value = rawC === '' ? '' : rawC.toUpperCase();
-    }
-    else if (def.type === 'int') {
-      var raw = String(el.value || '').trim();
-      if (!/^[0-9]+$/.test(raw)) { appSetStatus(key, 'اكتب رقم من ٠ لـ ٩٠', true); return; }
-      value = parseInt(raw, 10);
-      if (value < def.min || value > def.max) { appSetStatus(key, 'من ٠ لـ ٩٠ بس', true); return; }
-    } else value = String(el.value || '');
-    var body = {};
-    body[key] = value;
-    appSetStatus(key, 'بيتحفظ…', false);
-    api('/api/admin/settings', { method:'POST', body:body }).then(function(d){
-      state.data.settings = d.settings;
-      if (key.indexOf('launch_message_') === 0 || key.indexOf('exit_notice_') === 0 || key.indexOf('theme_') === 0) { renderAppSettings(); appSetStatus(key, 'اتحفظ', false); return; }
-      if (def.type === 'bool') {
-        var lbl = el.parentNode.querySelector('span.m');
-        if (lbl) lbl.textContent = value ? 'مفتوح' : 'مقفول';
-      }
-      appSetStatus(key, 'اتحفظ', false);
-    }).catch(function(e){
-      if (e.message === 'bad_setting' || e.message === 'bad_boolean' || e.message === 'bad_integer' || e.message === 'bad_value') appSetStatus(key, 'القيمة دي مش مقبولة', true);
-      else if (e.status === 429) appSetStatus(key, 'محاولات كتير، استنى دقيقة', true);
-      else appSetStatus(key, e.message, true);
-    });
-  }
-  function onAppSettingClear(ev){
-    var key = ev.currentTarget.getAttribute('data-aclr');
-    var body = {};
-    body[key] = '';
-    appSetStatus(key, 'بيتمسح…', false);
-    api('/api/admin/settings', { method:'POST', body:body }).then(function(d){
-      state.data.settings = d.settings;
-      renderAppSettings();
-      appSetStatus(key, 'اتمسح', false);
-    }).catch(function(e){
-      appSetStatus(key, e.message, true);
-    });
+    var h = '';
+    h += '<div class="item">' + appRowHead('نمط الألوان', '«افتراضي» يعني التطبيق يستخدم ألوانه، وألوانك المحفوظة بتفضل زي ما هي.');
+    h += '<div style="display:flex;gap:16px;flex-wrap:wrap">';
+    h += '<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="radio" name="rd-theme_mode" value="default"' + (String(s.theme_mode || 'default') !== 'custom' ? ' checked' : '') + ' style="width:auto"> افتراضي</label>';
+    h += '<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="radio" name="rd-theme_mode" value="custom"' + (String(s.theme_mode || '') === 'custom' ? ' checked' : '') + ' style="width:auto"> مخصص</label>';
+    h += '</div><div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" data-aset="theme_mode">حفظ</button>' + appStatusHtml('theme_mode') + '</div></div>';
+    h += '<div id="colourBox" style="display:' + (String(s.theme_mode || '') === 'custom' ? 'block' : 'none') + '">';
+    for (var c = 0; c < COLOUR_ROWS.length; c++) h += colourRow(s, COLOUR_ROWS[c][0], COLOUR_ROWS[c][1], COLOUR_ROWS[c][2], COLOUR_ROWS[c][3]);
+    h += radioRow(s, 'theme_indicator_style', 'شكل مؤشر القسم', 'خط تحت القسم، أو من غير مؤشر.', [['none','لا شيء'],['line','سطر']]);
+    h += '</div>';
+    h += fontRow(s);
+    h += soundRow(s, 'incoming', 'نغمة الرسائل الواردة');
+    h += soundRow(s, 'outgoing', 'نغمة الرسائل الصادرة');
+    for (var n = 1; n <= 5; n++) h += navRow(s, n);
+    $('appSetList').innerHTML = h;
+    bindAppSettings();
   }
   function appSetStatus(key, text, isErr){
     var el = $('st-' + key);
     if (!el) return;
     el.textContent = text;
     el.style.color = isErr ? 'var(--danger)' : 'var(--accent)';
+  }
+  function appColourSync(key){
+    var t = $('in-' + key);
+    if (!t) return;
+    var hex = appHex(t.value);
+    var w = $('cpb-' + key);
+    if (w) w.style.background = appWheelBg(hex);
+    var ph = $('pkhex-' + key);
+    if (ph) ph.value = hex;
+  }
+  function appErrText(e){
+    var msg = e.message;
+    if (msg === 'bad_setting') return 'القيمة دي مش مقبولة';
+    if (msg === 'read_only') return 'الحقل ده بيتحسب من السيرفر';
+    if (msg === 'font_missing') return 'اختر ملف الخط الأول';
+    if (msg === 'sound_missing') return 'اختر ملف النغمة الأول';
+    if (e.status === 429) return 'محاولات كتير، استنى دقيقة';
+    return msg;
+  }
+  function appPost(body, key, cb){
+    appSetStatus(key, 'بيتحفظ…', false);
+    api('/api/admin/settings', { method: 'POST', body: body }).then(function(d){
+      state.data.settings = d.settings;
+      renderAppSettings();
+      appSetStatus(key, 'اتحفظ', false);
+      if (cb) cb(d);
+    }).catch(function(e){
+      appSetStatus(key, appErrText(e), true);
+    });
+  }
+  function appSaveSimple(key){
+    var el = $('in-' + key);
+    var body = {};
+    if (el && el.type === 'checkbox') body[key] = el.checked === true;
+    else if (key === 'theme_indicator_style' || key === 'theme_mode') {
+      var rd = document.querySelector('input[name="rd-' + key + '"]:checked');
+      body[key] = rd ? rd.value : '';
+    } else if (key.indexOf('theme_') === 0) {
+      var raw = String(el && el.value || '').trim();
+      if (raw !== '' && !appHex(raw)) { appSetStatus(key, 'اللون لازم يكون زي ‎#7B3DFF', true); return; }
+      body[key] = raw === '' ? '' : appHex(raw);
+      if (key === 'theme_bg') {
+        var g = $('grad-theme_bg');
+        var g2 = $('in-theme_bg_2');
+        body.theme_bg_2 = (g && g.checked && g2) ? appHex(g2.value) : '';
+      }
+    } else body[key] = String(el && el.value || '');
+    appPost(body, key);
+  }
+  function appSaveNav(i){
+    var pre = 'nav_item_' + i;
+    var body = {};
+    body[pre + '_label'] = String(($('in-' + pre + '_label') || {}).value || '');
+    body[pre + '_icon'] = String(($('in-' + pre + '_icon') || {}).value || '');
+    body[pre + '_target'] = String(($('in-' + pre + '_target') || {}).value || '');
+    body[pre + '_url'] = String(($('in-' + pre + '_url') || {}).value || '');
+    appPost(body, pre);
+  }
+  function appUploadErr(code){
+    if (code === 'font_not_font') return 'الملف ده مش خط TTF أو OTF سليم';
+    if (code === 'font_too_large') return 'الملف أكبر من ٢ ميجا';
+    if (code === 'sound_not_audio') return 'الملف ده مش MP3 أو WAV سليم';
+    if (code === 'sound_too_large') return 'الملف أكبر من ٥٠٠ كيلو';
+    if (code === 'empty_file') return 'الملف فاضي';
+    if (code === 'rate_limited') return 'محاولات كتير، استنى دقيقة';
+    if (code === 'upload_failed') return 'الرفع فشل، جرب تاني';
+    return code;
+  }
+  function appUpload(url, file, key, then){
+    var fr = new FileReader();
+    fr.onload = function(){
+      appSetStatus(key, 'بيرفع…', false);
+      fetch(url, { method: 'POST', headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/octet-stream', 'X-File-Name': btoa(unescape(encodeURIComponent(file.name))) }, body: fr.result })
+        .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) { var e = new Error(j.error || ('http_' + r.status)); e.status = r.status; throw e; } return j; }); })
+        .then(then).catch(function(e){ appSetStatus(key, appUploadErr(e.message), true); });
+    };
+    fr.onerror = function(){ appSetStatus(key, 'مقدرتش أقرا الملف', true); };
+    fr.readAsArrayBuffer(file);
+  }
+  function appSaveFont(){
+    var rd = document.querySelector('input[name="rd-font"]:checked');
+    var pick = rd ? rd.value : 'default';
+    if (pick !== 'custom') { appPost({ app_font: pick }, 'app_font'); return; }
+    var s = state.data.settings || {};
+    if (!FONT_PICKED && !String(s.app_font_custom_url || '')) { appSetStatus('app_font', 'اختر ملف الخط الأول', true); return; }
+    if (!FONT_PICKED) { appPost({ app_font: 'custom' }, 'app_font'); return; }
+    var file = FONT_PICKED;
+    appUpload('/api/owner/font', file, 'app_font', function(){
+      FONT_PICKED = null;
+      appPost({ app_font: 'custom' }, 'app_font');
+    });
+  }
+  function appSaveSound(slot){
+    var key = 'chat_sound_' + slot;
+    var rd = document.querySelector('input[name="rd-' + key + '"]:checked');
+    var pick = rd ? rd.value : 'default';
+    var body = {};
+    body[key] = pick;
+    if (pick !== 'custom') { appPost(body, key); return; }
+    var s = state.data.settings || {};
+    var fileEl = $('sndFile-' + slot);
+    var file = fileEl && fileEl.files && fileEl.files[0] ? fileEl.files[0] : null;
+    if (!file && !String(s[key + '_url'] || '')) { appSetStatus(key, 'اختر ملف النغمة الأول', true); return; }
+    if (!file) { appPost(body, key); return; }
+    appUpload('/api/owner/sound?slot=' + slot, file, key, function(){
+      appPost(body, key);
+    });
+  }
+  function appPlay(what){
+    var a = new Audio('/api/app/sound/' + what + '?t=' + Date.now());
+    a.play().catch(function(){ appSetStatus('chat_sound_incoming', 'النغمة دي مش موجودة على السيرفر', true); });
+  }
+  function appDeleteFile(url, key){
+    if (!confirm('تحذف الملف المرفوع؟')) return;
+    appSetStatus(key, 'بيتحذف…', false);
+    fetch(url, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token } })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) throw new Error(j.error || ('http_' + r.status)); return j; }); })
+      .then(function(d){ state.data.settings = d.settings; renderAppSettings(); appSetStatus(key, 'اتحذف', false); })
+      .catch(function(e){ appSetStatus(key, appErrText(e), true); });
+  }
+  function bindAppSettings(){
+    var list = $('appSetList');
+    var els = list.querySelectorAll('button[data-aset]');
+    for (var i = 0; i < els.length; i++) els[i].addEventListener('click', function(ev){ appSaveSimple(ev.currentTarget.getAttribute('data-aset')); });
+    els = list.querySelectorAll('button[data-anav]');
+    for (var j = 0; j < els.length; j++) els[j].addEventListener('click', function(ev){ appSaveNav(parseInt(ev.currentTarget.getAttribute('data-anav'), 10)); });
+    els = list.querySelectorAll('button[data-apick]');
+    for (var p = 0; p < els.length; p++) els[p].addEventListener('click', function(ev){ var k = ev.currentTarget.getAttribute('data-apick'); var box = $('pk-' + k); if (box) box.style.display = box.style.display === 'none' ? 'block' : 'none'; });
+    els = list.querySelectorAll('button[data-sw]');
+    for (var w = 0; w < els.length; w++) els[w].addEventListener('click', function(ev){
+      var parts = ev.currentTarget.getAttribute('data-sw').split('|');
+      var k = parts[0];
+      var t = $('in-' + k);
+      if (t) t.value = '#' + parts[1];
+      var ph = $('pkhex-' + k);
+      if (ph) ph.value = '#' + parts[1];
+      appColourSync(k);
+    });
+    els = list.querySelectorAll('button[data-apickok]');
+    for (var o = 0; o < els.length; o++) els[o].addEventListener('click', function(ev){
+      var k = ev.currentTarget.getAttribute('data-apickok');
+      var ph = $('pkhex-' + k);
+      var t = $('in-' + k);
+      if (ph && t) t.value = appHex(ph.value);
+      var box = $('pk-' + k);
+      if (box) box.style.display = 'none';
+      appColourSync(k);
+    });
+    els = list.querySelectorAll('button[data-aclr]');
+    for (var q = 0; q < els.length; q++) els[q].addEventListener('click', function(ev){
+      var k = ev.currentTarget.getAttribute('data-aclr');
+      var t = $('in-' + k);
+      if (t) t.value = '';
+      appColourSync(k);
+      appSaveSimple(k);
+    });
+    els = list.querySelectorAll('button[data-aplay]');
+    for (var y = 0; y < els.length; y++) els[y].addEventListener('click', function(ev){ appPlay(ev.currentTarget.getAttribute('data-aplay')); });
+    els = list.querySelectorAll('button[data-afont]');
+    for (var z = 0; z < els.length; z++) els[z].addEventListener('click', function(){ appSaveFont(); });
+    els = list.querySelectorAll('button[data-afpick]');
+    for (var af = 0; af < els.length; af++) els[af].addEventListener('click', function(){ var f = $('fontFile'); if (f) f.click(); });
+    els = list.querySelectorAll('button[data-afdel]');
+    for (var ad = 0; ad < els.length; ad++) els[ad].addEventListener('click', function(){ appDeleteFile('/api/owner/font', 'app_font'); });
+    els = list.querySelectorAll('button[data-asnd]');
+    for (var as = 0; as < els.length; as++) els[as].addEventListener('click', function(ev){ appSaveSound(ev.currentTarget.getAttribute('data-asnd')); });
+    els = list.querySelectorAll('button[data-asndpick]');
+    for (var ap = 0; ap < els.length; ap++) els[ap].addEventListener('click', function(ev){ var f = $('sndFile-' + ev.currentTarget.getAttribute('data-asndpick')); if (f) f.click(); });
+    els = list.querySelectorAll('button[data-asdel]');
+    for (var asd = 0; asd < els.length; asd++) els[asd].addEventListener('click', function(ev){ var slot = ev.currentTarget.getAttribute('data-asdel'); appDeleteFile('/api/owner/sound?slot=' + slot, 'chat_sound_' + slot); });
+    var inputs = list.querySelectorAll('input[type=text]');
+    for (var it = 0; it < inputs.length; it++) inputs[it].addEventListener('input', function(ev){ var id = ev.currentTarget.id; if (id.indexOf('in-theme_') === 0) appColourSync(id.slice(3)); });
+    var fsel = $('fontFile');
+    if (fsel) fsel.addEventListener('change', function(ev){ var f = ev.target.files && ev.target.files[0]; FONT_PICKED = f || null; var nm = $('fontName'); if (nm) nm.textContent = f ? f.name : 'لم يتم اختيار أي ملف'; });
+    var rds = list.querySelectorAll('input[name="rd-font"]');
+    for (var rf = 0; rf < rds.length; rf++) rds[rf].addEventListener('change', function(ev){ var b = $('fontBox'); if (b) b.style.display = ev.target.value === 'custom' ? 'block' : 'none'; });
+    var rts = list.querySelectorAll('input[name="rd-theme_mode"]');
+    for (var rt = 0; rt < rts.length; rt++) rts[rt].addEventListener('change', function(ev){ var b = $('colourBox'); if (b) b.style.display = ev.target.value === 'custom' ? 'block' : 'none'; });
+    var rss = list.querySelectorAll('input[name^="rd-chat_sound_"]');
+    for (var rs = 0; rs < rss.length; rs++) rss[rs].addEventListener('change', function(ev){
+      var nm2 = ev.target.name.slice(3);
+      var slot = nm2.indexOf('incoming') >= 0 ? 'incoming' : 'outgoing';
+      var b = $('sndBox-' + slot);
+      if (b) b.style.display = ev.target.value === 'custom' ? 'block' : 'none';
+    });
+    var tg = list.querySelectorAll('select[id^="in-nav_item_"]');
+    for (var tgi = 0; tgi < tg.length; tgi++) tg[tgi].addEventListener('change', function(ev){
+      var id = ev.target.id;
+      if (id.indexOf('_target') < 0) return;
+      var pre = id.slice(3, id.length - 7);
+      var u = $('in-' + pre + '_url');
+      if (u) u.style.display = ev.target.value === 'external' ? 'block' : 'none';
+    });
+    var gr = $('grad-theme_bg');
+    if (gr) gr.addEventListener('change', function(ev){ var b = $('grp-theme_bg_2'); if (b) b.style.display = ev.target.checked ? 'flex' : 'none'; });
+    var hd = $('hid-theme_divider');
+    if (hd) hd.addEventListener('change', function(ev){ var t = $('in-theme_divider'); if (ev.target.checked && t) { t.value = ''; appColourSync('theme_divider'); } });
+    for (var cw = 0; cw < COLOUR_ROWS.length; cw++) appColourSync(COLOUR_ROWS[cw][0]);
+    if (state.data.settings && state.data.settings.theme_bg_2) appColourSync('theme_bg_2');
   }
 
   // ===== 4.175: النظرة العامة =====
