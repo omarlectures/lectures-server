@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.167';
+const SERVER_VER = '4.168';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -2951,6 +2951,28 @@ async function consumeRecoveryCode(code) {
   return true;
 }
 
+// ===== 4.167: التحقق بخطوتين على حساب المستخدم العادي =====
+// نفس دوال TOTP بتاعة اللوحة، والسر بيتخزن على سجل المستخدم نفسه (اللي أصلاً في Supabase KV)
+const userChallenges = new Map();
+function userTotpEnabled(u) { return !!(u && u.userTotp && u.userTotp.secret); }
+function userRecoveryLeft(u) {
+  const list = (u && Array.isArray(u.userRecovery)) ? u.userRecovery : [];
+  return list.filter((x) => x && !x.usedAt).length;
+}
+async function consumeUserRecovery(u, code) {
+  const c = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!u || !c) return false;
+  const h = recoveryHash(c);
+  const list = Array.isArray(u.userRecovery) ? u.userRecovery : [];
+  let hit = -1;
+  for (let i = 0; i < list.length; i++) { if (list[i] && list[i].h === h && !list[i].usedAt) { hit = i; break; } }
+  if (hit < 0) return false;
+  list[hit] = { h: h, usedAt: new Date().toISOString() };
+  u.userRecovery = list;
+  saveUsers();
+  return true;
+}
+
 const ADMIN_TTL = 12 * 60 * 60 * 1000;
 
 function saveAdminSessions() { writeJson(path.join(DATA, 'adminsess.json'), adminSessions); }
@@ -4285,6 +4307,12 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && (p === '/api/login' || p === '/api/register') && tooMany('auth', 12, 60000)) {
       return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
     }
+    if (req.method === 'POST' && p === '/api/login/2fa' && tooMany('login2fa', 20, 60000)) {
+      return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
+    }
+    if (req.method === 'POST' && p === '/api/me/password' && tooMany('pwchange', 10, 60000)) {
+      return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
+    }
     if (req.method === 'POST' && (p === '/api/admin/login' || p === '/api/admin/setup') && tooMany('adminauth', 8, 60000)) {
       return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
     }
@@ -5052,8 +5080,33 @@ const server = http.createServer(async (req, res) => {
       const user = users.find((u) => u.username === username);
       if (!user) return fail(res, 401, 'bad_credentials');
       if (hashPassword(password, user.salt) !== user.hash) return fail(res, 401, 'bad_credentials');
+      // 4.167: لو التحقق بخطوتين شغال على الحساب، الباسورد لوحده مبيرجعش توكن
+      if (userTotpEnabled(user)) {
+        const ch = crypto.randomBytes(18).toString('hex');
+        userChallenges.set(ch, { uid: user.id, at: Date.now(), tries: 0, loginBody: body });
+        for (const kv of userChallenges.entries()) if (Date.now() - kv[1].at > 5 * 60 * 1000) userChallenges.delete(kv[0]);
+        return send(res, 200, { twoFactorRequired: true, challenge: ch, expiresInSec: 300 });
+      }
       const token = startSession(req, body, user);
       return send(res, 200, { token, user: publicUser(user, user) });
+    }
+    if (p === '/api/login/2fa' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const cid = String(body.challenge || '');
+      const rec = userChallenges.get(cid);
+      if (!rec) return fail(res, 401, 'challenge_invalid');
+      if (Date.now() - rec.at > 5 * 60 * 1000) { userChallenges.delete(cid); return fail(res, 401, 'challenge_expired'); }
+      if (rec.tries >= 6) { userChallenges.delete(cid); return fail(res, 429, 'too_many_tries'); }
+      rec.tries++;
+      const u2 = userById(rec.uid);
+      if (!u2) { userChallenges.delete(cid); return fail(res, 401, 'challenge_invalid'); }
+      let good2 = totpOk((u2.userTotp || {}).secret, body.code);
+      if (!good2) good2 = await consumeUserRecovery(u2, body.code);
+      if (!good2) return fail(res, 401, 'code_invalid');
+      userChallenges.delete(cid);
+      const token2 = startSession(req, (rec.loginBody && typeof rec.loginBody === 'object') ? rec.loginBody : body, u2);
+      return send(res, 200, { token: token2, user: publicUser(u2, u2) });
     }
 
     // ===== 4.142: كلمة السر =====
@@ -6284,6 +6337,51 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { user: u });
     }
 
+    // ===== 4.167: التحقق بخطوتين على الحساب =====
+    if (p === '/api/me/2fa/status' && req.method === 'GET') {
+      return send(res, 200, { ok: true, enabled: userTotpEnabled(me), pending: !!(me.userTotpPending && me.userTotpPending.secret), recoveryLeft: userRecoveryLeft(me) });
+    }
+    if (p === '/api/me/2fa/setup' && req.method === 'POST') {
+      if (userTotpEnabled(me)) return fail(res, 409, 'already_enabled');
+      if (!rateLimit('user2fa:' + me.id, 10, 3600000)) return send(res, 429, { error: 'rate_limited', retryAfterSec: 600 });
+      const secret = b32Encode(crypto.randomBytes(20));
+      me.userTotpPending = { secret: secret, at: new Date().toISOString() };
+      saveUsers();
+      const label = encodeURIComponent('TOPY One: ' + (me.username || me.id));
+      const otpauth = 'otpauth://totp/' + label + '?secret=' + secret + '&issuer=' + encodeURIComponent('TOPY One') + '&algorithm=SHA1&digits=6&period=30';
+      return send(res, 200, { ok: true, secret: secret, otpauth: otpauth, digits: 6, period: 30 });
+    }
+    if (p === '/api/me/2fa/enable' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const pend = me.userTotpPending;
+      if (!pend || !pend.secret) return fail(res, 400, 'setup_required');
+      if (!totpOk(pend.secret, body.code)) return fail(res, 400, 'code_invalid');
+      const codes = recoveryCodesNew(8);
+      me.userTotp = { secret: pend.secret, enabledAt: new Date().toISOString() };
+      me.userRecovery = codes.map((c) => ({ h: recoveryHash(c), usedAt: null }));
+      delete me.userTotpPending;
+      saveUsers();
+      return send(res, 200, { ok: true, enabled: true, recoveryCodes: codes });
+    }
+    if (p === '/api/me/2fa/disable' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      if (me.hash && me.salt) {
+        if (hashPassword(String(body.password || ''), me.salt) !== me.hash) return fail(res, 401, 'bad_credentials');
+      } else if (!userTotpEnabled(me)) {
+        return send(res, 200, { ok: true, enabled: false });
+      }
+      if (!userTotpEnabled(me)) return send(res, 200, { ok: true, enabled: false });
+      let goodD = totpOk((me.userTotp || {}).secret, body.code);
+      if (!goodD) goodD = await consumeUserRecovery(me, body.code);
+      if (!goodD) return fail(res, 400, 'code_invalid');
+      me.userTotp = null;
+      me.userRecovery = [];
+      delete me.userTotpPending;
+      saveUsers();
+      return send(res, 200, { ok: true, enabled: false });
+    }
     if (p === '/api/me/password' && req.method === 'POST') {
       const body = await readJsonBody(req);
       if (!body) return fail(res, 400, 'bad_json');
