@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.138';
+const SERVER_VER = '4.139';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -687,7 +687,7 @@ function userBriefAt(u, atOwner, targetId) {
 function userBrief(u) {
   return u ? { id: u.id, username: u.username, displayName: u.displayName, avatar: u.avatar || null,
     avatarUrl: u.avatar ? (fileMeta[u.avatar] ? fileUrl(u.avatar) : String(u.avatar)) : null,
-    color: u.color || null } : null;
+    color: u.color || null, verified: u.verified === true } : null;
 }
 function saveReports() { writeJson(path.join(DATA, 'reports.json'), reports); }
 function saveSaved() { writeJson(path.join(DATA, 'saved.json'), savedPosts); }
@@ -857,6 +857,7 @@ function publicUser(u, viewer) {
   const showPhoto = photoVisibleTo(u, viewer);
   return {
     id: u.id, username: u.username, displayName: u.displayName, color: u.color,
+    verified: u.verified === true,
     avatar: showPhoto ? (u.avatar || null) : null,
     avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? fileUrl(u.avatar) : String(u.avatar)) : null,
     phone: (viewer && viewer.id === u.id) ? (u.phone || null) : null,
@@ -1035,6 +1036,7 @@ function viewersOf(type, id) {
       username: u.username || null,
       displayName: u.displayName || null,
       name: u.displayName || null,
+      verified: u.verified === true,
       avatar: showPhoto ? (u.avatar || null) : null,
       avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? fileUrl(u.avatar) : String(u.avatar)) : null,
       color: u.color || null,
@@ -1060,6 +1062,7 @@ function statusViewersList(status) {
       username: u.username || null,
       displayName: u.displayName || null,
       name: u.displayName || null,
+      verified: u.verified === true,
       avatar: showPhoto ? (u.avatar || null) : null,
       avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? fileUrl(u.avatar) : String(u.avatar)) : null,
       color: u.color || null,
@@ -1417,6 +1420,7 @@ function postPayload(post, me) {
     id: post.id,
     uid: post.uid,
     authorName: u ? u.displayName : '؟',
+    authorVerified: !!(u && u.verified === true),
     authorAvatar: u ? (photoVisibleTo(u, me) ? (u.avatar || null) : null) : null,
     authorColor: u ? (u.color || null) : null,
     text: post.text || '',
@@ -1463,6 +1467,7 @@ function commentPayload(c, me, postUid) {
     id: c.id,
     uid: c.uid,
     name: u ? u.displayName : '؟',
+    verified: !!(u && u.verified === true),
     avatar: u ? (u.avatar || null) : null,
     color: u ? (u.color || null) : null,
     type: c.audio ? 'voice' : 'text',
@@ -1564,6 +1569,7 @@ function messagePayload(m, me) {
     durationMs: _dur,
     wave: _wave,
     senderName: u ? u.displayName : '؟',
+    senderVerified: !!(u && u.verified === true),
     senderColor: u ? u.color : '#888',
     senderAvatar: u ? (photoVisibleTo(u, me) ? (u.avatar || null) : null) : null,
     mine: m.uid === me.id,
@@ -1754,7 +1760,8 @@ function roomPayload(room, me) {
         name: other.displayName || null,
         avatar: showPeerPhoto ? (other.avatar || null) : null,
         avatarUrl: (showPeerPhoto && other.avatar) ? (fileMeta[other.avatar] ? fileUrl(other.avatar) : String(other.avatar)) : null,
-        color: other.color || null
+        color: other.color || null,
+        verified: other.verified === true
       };
     }
   }
@@ -2276,6 +2283,7 @@ function adminUserBrief(uid) {
     uid: u.id,
     name: u.displayName || u.username || '',
     username: u.username || '',
+    verified: u.verified === true,
     avatar: u.avatar ? (fileMeta[u.avatar] ? fileUrl(u.avatar) : String(u.avatar)) : null
   };
 }
@@ -3572,7 +3580,7 @@ const server = http.createServer(async (req, res) => {
         const out = rooms.map((r) => {
           const members = (r.members || []).map((id) => {
             const u = userById(id);
-            return u ? { id: String(u.id), username: u.username || '', displayName: u.displayName || '' } : { id: String(id), username: '', displayName: '' };
+            return u ? { id: String(u.id), username: u.username || '', displayName: u.displayName || '', verified: u.verified === true } : { id: String(id), username: '', displayName: '', verified: false };
           });
           const msgs = messagesOf(r.id, 0, 1000000);
           const last = msgs.length ? msgs[msgs.length - 1] : null;
@@ -3888,7 +3896,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { settings: publicSettings() });
     }
     // ===== أدمن التطبيق (صاحب الحساب فقط عبر ADMIN_UID) =====
-    if (p === '/api/admin/stats' || p === '/api/admin/reports' || p === '/api/admin/storage' || p === '/api/admin/storage/b2' || /^\/api\/admin\/reports\/[^/]+\/resolve$/.test(p) || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
+    if (p === '/api/admin/stats' || p === '/api/admin/reports' || p === '/api/admin/storage' || p === '/api/admin/storage/b2' || /^\/api\/admin\/users\/[^/]+\/verify$/.test(p) || /^\/api\/admin\/reports\/[^/]+\/resolve$/.test(p) || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
       const meAdmin = authUser(req, url);
       if (!meAdmin) return fail(res, 401, 'unauthorized');
       if (!isAppOwner(meAdmin)) return fail(res, 403, 'forbidden');
@@ -3915,6 +3923,18 @@ const server = http.createServer(async (req, res) => {
         } });
       }
       // 4.134: تقرير التخزين — قراءة فقط، مفيش أي مسح
+      // 4.139: علامة التوثيق — صاحب التطبيق بس اللي بيقدر يظبطها أو يشيلها
+      const mAVer = /^\/api\/admin\/users\/([^/]+)\/verify$/.exec(p);
+      if (mAVer && req.method === 'POST') {
+        const bodyVer = await readJsonBody(req);
+        if (!bodyVer) return fail(res, 400, 'bad_json');
+        const targetVer = userById(mAVer[1]);
+        if (!targetVer) return fail(res, 404, 'user_not_found');
+        targetVer.verified = (bodyVer.verified === undefined) ? true : !!bodyVer.verified;
+        targetVer.verifiedAt = targetVer.verified ? new Date().toISOString() : null;
+        saveUsers();
+        return send(res, 200, { ok: true, user: { id: targetVer.id, username: targetVer.username, verified: targetVer.verified === true, verifiedAt: targetVer.verifiedAt || null } });
+      }
       if (p === '/api/admin/storage' && req.method === 'GET') {
         const usedNow = appStorageBytes();
         let newest = null; let oldest = null;
@@ -5354,6 +5374,7 @@ const server = http.createServer(async (req, res) => {
           me.education = edu;
         }
       }
+      // 4.139: verified بيتظبط من لوحة الأدمن بس — أي قيمة جاية من هنا بتتطنش
       if (body.hobbies !== undefined) me.hobbies = cleanTextList(body.hobbies, 10, 80);
       if (body.interests !== undefined) me.interests = cleanTextList(body.interests, 10, 80);
       saveUsers();
