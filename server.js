@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.172';
+const SERVER_VER = '4.173';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -2153,6 +2153,87 @@ function authUser(req, url) {
 function roomById(id) { return rooms.find((r) => r.id === id) || null; }
 function userById(id) { return users.find((u) => u.id === id) || null; }
 
+// ===== 4.173: إيقاف حساب مؤقت =====
+// التاريخ في المستقبل = الحساب موقوف. لما يعدّي التاريخ بيرجع لوحده من غير أي تدخل.
+function userSuspended(u) {
+  if (!u || !u.suspendedUntil) return false;
+  const t = Date.parse(u.suspendedUntil);
+  return !!t && t > Date.now();
+}
+function suspendBody(u) {
+  return { error: 'account_suspended', suspendedUntil: u.suspendedUntil || null, suspendedReason: u.suspendedReason || null };
+}
+function killSessionsOf(uid) {
+  let n = 0;
+  for (const t of Object.keys(sessions)) {
+    if (sessions[t] === uid) { delete sessions[t]; if (sessionMeta[t]) delete sessionMeta[t]; n++; }
+  }
+  if (n) { saveSessions(); saveSessionMeta(); }
+  return n;
+}
+function adminUserCounts() {
+  const c = { posts: {}, comments: {}, statuses: {}, messages: {}, reportsOpen: {}, reportsTotal: {} };
+  const bump = (m, k) => { const s = String(k || ''); if (!s) return; m[s] = (m[s] || 0) + 1; };
+  for (const p of posts) { if (!p) continue; bump(c.posts, p.uid); if (Array.isArray(p.comments)) for (const cm of p.comments) if (cm) bump(c.comments, cm.uid); }
+  for (const s of statuses) if (s) bump(c.statuses, s.uid);
+  for (const rid of Object.keys(roomIndex)) { const list = roomIndex[rid] || []; for (const m of list) if (m) bump(c.messages, m.uid); }
+  for (const r of reports) {
+    if (!r) continue;
+    const k = String(r.targetId || '');
+    if (!k) continue;
+    bump(c.reportsTotal, k);
+    if ((r.status || 'open') === 'open') bump(c.reportsOpen, k);
+  }
+  return c;
+}
+function adminUserRow(u, c) {
+  const uid = String(u.id);
+  const g = (m) => (m && m[uid]) || 0;
+  return {
+    id: uid,
+    username: u.username || '',
+    displayName: u.displayName || u.username || '',
+    verified: u.verified === true,
+    avatarUrl: u.avatar ? (fileMeta[u.avatar] ? fileUrl(u.avatar) : String(u.avatar)) : null,
+    createdAt: u.createdAt || null,
+    lastSeenAt: u.lastSeenAt || null,
+    suspended: userSuspended(u),
+    suspendedUntil: u.suspendedUntil || null,
+    suspendedReason: u.suspendedReason || null,
+    isOwner: isAppOwner(u),
+    posts: g(c.posts),
+    comments: g(c.comments),
+    statuses: g(c.statuses),
+    messages: g(c.messages),
+    reportsOpen: g(c.reportsOpen),
+    reportsTotal: g(c.reportsTotal)
+  };
+}
+function adminUserDetail(u) {
+  const c = adminUserCounts();
+  const row = adminUserRow(u, c);
+  row.phone = u.phone || null;
+  row.email = u.email || null;
+  row.emailVerified = !!(u.emailVerified === true || (u.googleSub && u.email));
+  row.google = !!u.googleSub;
+  row.hasPassword = !!(u.hash && u.salt);
+  row.twoFactor = userTotpEnabled(u);
+  row.verifiedAt = u.verifiedAt || null;
+  row.bio = u.bio || null;
+  row.city = u.city || null;
+  row.country = u.country || null;
+  row.work = Array.isArray(u.work) ? u.work : [];
+  row.education = Array.isArray(u.education) ? u.education : [];
+  row.followers = (Array.isArray(u.followers) ? u.followers : []).length;
+  row.following = (Array.isArray(u.following) ? u.following : []).length;
+  row.suspendedAt = u.suspendedAt || null;
+  row.suspendedBy = u.suspendedBy || null;
+  row.sessions = Object.keys(sessions).filter((t) => sessions[t] === u.id).length;
+  row.recentReports = reports.filter((r) => r && String(r.targetId || '') === String(u.id)).slice(-10).reverse()
+    .map((r) => ({ id: r.id, type: r.type, status: r.status || 'open', at: r.at, reason: r.reason || '' }));
+  return row;
+}
+
 // 4.127: رسالة نظام (إضافة/إزالة عضو) — type:"system" والعرض رمادي في التطبيق
 function appendSystemMessage(room, actor, text) {
   const idx = roomIndex[room.id] || [];
@@ -3222,6 +3303,7 @@ const ADMIN_HTML = `<!doctype html>
       <button data-tab="brand" class="on">الهوية</button>
       <button data-tab="banner">البانر</button>
       <button data-tab="privacy">الخصوصية</button>
+      <button data-tab="users">المستخدمون</button>
       <button data-tab="rooms">الغرف</button>
       <button data-tab="msgs">الرسائل</button>
       <button data-tab="security">الأمان</button>
@@ -3271,6 +3353,19 @@ const ADMIN_HTML = `<!doctype html>
         <a class="hint" id="policyPreview" href="/api/legal/privacy" target="_blank" rel="noopener" style="align-self:center">معاينة اللي التطبيق بيقراه</a>
       </div>
       <p class="hint">الإصدار بيزيد لوحده بس لما النص يتغير فعلاً. الحفظ من غير تغيير مبيحركش الإصدار.</p>
+    </div>
+
+    <div class="card hidden" id="tab-users">
+      <h2>المستخدمون</h2>
+      <p class="hint">ابحث بالاسم أو باسم المستخدم، افتح الحساب، ووقّفه أو احذفه.</p>
+      <label>بحث</label>
+      <input id="userQ" type="text" placeholder="اسم أو اسم مستخدم" autocomplete="off">
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="primary small" id="userSearch">بحث</button>
+        <button class="small" id="userClear">مسح البحث</button>
+      </div>
+      <div id="userList" style="margin-top:14px"></div>
+      <div id="userDetail" class="hidden" style="margin-top:16px"></div>
     </div>
 
     <div class="card hidden" id="tab-rooms">
@@ -3499,7 +3594,7 @@ const ADMIN_HTML = `<!doctype html>
       if (!d.messages.length) html = '<p class="hint">مفيش رسائل في الغرفة دي.</p>';
       d.messages.forEach(function(m){
         html += '<div class="msg"><div class="who">' + esc(m.senderName || '؟') + ' · ' + shortDate(m.createdAt) + '</div>'
-          + '<div class="body">' + esc(m.text || (m.file ? ('📎 ' + m.file.name) : '')) + '</div>'
+          + '<div class="body">' + esc(m.text || (m.file ? ('ملف: ' + m.file.name) : '')) + '</div>'
           + '<button class="small danger" data-mid="' + m.id + '" data-room="' + roomId + '">حذف الرسالة</button></div>';
       });
       $('msgList').innerHTML = html;
@@ -3515,6 +3610,106 @@ const ADMIN_HTML = `<!doctype html>
       }
     }).catch(function(e){ err(e.message); });
   }
+
+  // ===== 4.173: تبويب المستخدمين =====
+  function loadUsers(q){
+    $('userList').innerHTML = '<p class="hint">بيحمّل…</p>';
+    api('/api/admin/users?limit=50&q=' + encodeURIComponent(q || '')).then(function(d){
+      renderUserList(d);
+    }).catch(function(e){ $('userList').innerHTML = ''; err(e.message); });
+  }
+  function renderUserList(d){
+    var html = '';
+    if (!d.users || !d.users.length) { html = '<p class="hint">مفيش نتايج.</p>'; }
+    else {
+      html = '<p class="hint">' + d.count + ' من ' + d.total + ' حساب</p>';
+      d.users.forEach(function(u){
+        html += '<div class="item">'
+          + '<div class="flex"><div class="t">' + esc(u.displayName || u.username)
+          + (u.verified ? ' <span class="pill">موثّق</span>' : '')
+          + (u.suspended ? ' <span class="pill">موقوف</span>' : '')
+          + '</div><span class="pill">@' + esc(u.username) + '</span></div>'
+          + '<div class="m">' + u.posts + ' منشور · ' + u.comments + ' تعليق · ' + u.statuses + ' حالة · ' + u.reportsOpen + ' بلاغ مفتوح</div>'
+          + '<div style="margin-top:10px"><button class="small" data-uact="open" data-uid="' + esc(u.id) + '">فتح الحساب</button></div>'
+          + '</div>';
+      });
+    }
+    $('userList').innerHTML = html;
+    wireUserButtons($('userList'));
+  }
+  function wireUserButtons(root){
+    var bs = root.querySelectorAll('button[data-uact]');
+    for (var i=0;i<bs.length;i++) bs[i].addEventListener('click', onUserAction);
+  }
+  function openUser(uid){
+    api('/api/admin/users/' + encodeURIComponent(uid)).then(function(d){
+      var u = d.user, c = u;
+      var html = '<div class="item">'
+        + '<div class="flex"><div class="t">' + esc(u.displayName || u.username) + '</div><span class="pill">@' + esc(u.username) + '</span></div>'
+        + '<div class="m">' + (u.verified ? 'موثّق' : 'مش موثّق') + ' · الحساب اتعمل ' + shortDate(u.createdAt) + ' · آخر ظهور ' + shortDate(u.lastSeenAt) + '</div>'
+        + '<div class="m">' + (c.posts || 0) + ' منشور · ' + (c.comments || 0) + ' تعليق · ' + (c.statuses || 0) + ' حالة · ' + (c.messages || 0) + ' رسالة</div>'
+        + '<div class="m">' + (c.followers || 0) + ' متابع · بيتابع ' + (c.following || 0) + ' · بلاغات ضده ' + (c.reportsOpen || 0) + ' مفتوح من ' + (c.reportsTotal || 0) + '</div>'
+        + '<div class="m">جلسات مفتوحة: ' + (u.sessions || 0) + ' · التحقق بخطوتين: ' + (u.twoFactor ? 'شغال' : 'مقفول') + '</div>';
+      if (u.suspended) html += '<div class="note" style="margin-top:10px">الحساب موقوف لحد ' + shortDate(u.suspendedUntil) + (u.suspendedReason ? ' · السبب: ' + esc(u.suspendedReason) : '') + '</div>';
+      html += '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">'
+        + '<button class="small" data-uact="verify" data-uid="' + esc(u.id) + '" data-on="' + (u.verified ? '1' : '0') + '">' + (u.verified ? 'إلغاء التوثيق' : 'توثيق الحساب') + '</button>';
+      if (u.suspended) html += '<button class="small" data-uact="unsuspend" data-uid="' + esc(u.id) + '">إلغاء الإيقاف</button>';
+      else html += '<button class="small danger" data-uact="suspend" data-uid="' + esc(u.id) + '">إيقاف الحساب</button>';
+      if (!u.isOwner) html += '<button class="small danger" data-uact="delete" data-uid="' + esc(u.id) + '" data-uname="' + esc(u.username) + '">حذف الحساب نهائياً</button>';
+      html += '<button class="small" data-uact="close">إغلاق</button></div></div>';
+      var box = $('userDetail');
+      box.innerHTML = html;
+      box.classList.remove('hidden');
+      wireUserButtons(box);
+    }).catch(function(e){ err(e.message); });
+  }
+  function onUserAction(ev){
+    var b = ev.currentTarget, act = b.getAttribute('data-uact'), uid = b.getAttribute('data-uid');
+    if (act === 'close') { $('userDetail').classList.add('hidden'); return; }
+    if (act === 'open') { openUser(uid); return; }
+    if (act === 'verify') {
+      var on = b.getAttribute('data-on') !== '1';
+      api('/api/admin/users/' + encodeURIComponent(uid) + '/verify', { method:'POST', body:{ verified:on } })
+        .then(function(){ ok(on ? 'اتوثّق الحساب' : 'اتشال التوثيق'); refreshUser(uid); })
+        .catch(function(e){ err(e.message); });
+      return;
+    }
+    if (act === 'suspend') {
+      var d = prompt('الحساب يتوقف كام يوم؟ من ١ لـ ٣٦٥', '7');
+      if (d === null) return;
+      var days = parseInt(d, 10);
+      if (!(days >= 1 && days <= 365)) { err('اكتب رقم من ١ لـ ٣٦٥'); return; }
+      var why = prompt('سبب الإيقاف (اختياري، بيظهر لصاحب الحساب)', '');
+      if (why === null) why = '';
+      api('/api/admin/users/' + encodeURIComponent(uid) + '/suspend', { method:'POST', body:{ days:days, reason:why } })
+        .then(function(r){ ok('اتوقف لحد ' + shortDate(r.user.suspendedUntil)); refreshUser(uid); })
+        .catch(function(e){ err(e.message); });
+      return;
+    }
+    if (act === 'unsuspend') {
+      api('/api/admin/users/' + encodeURIComponent(uid) + '/unsuspend', { method:'POST', body:{} })
+        .then(function(){ ok('اتلغى الإيقاف'); refreshUser(uid); })
+        .catch(function(e){ err(e.message); });
+      return;
+    }
+    if (act === 'delete') {
+      var want = b.getAttribute('data-uname');
+      var typed = prompt('للحذف النهائي اكتب اسم المستخدم زي ما هو: ' + want);
+      if (typed === null) return;
+      if (String(typed).trim().toLowerCase() !== String(want).toLowerCase()) { err('الاسم مش مطابق، مفيش حذف'); return; }
+      api('/api/admin/users/' + encodeURIComponent(uid), { method:'DELETE' })
+        .then(function(){ ok('اتحذف الحساب نهائياً'); $('userDetail').classList.add('hidden'); loadUsers($('userQ').value.trim()); })
+        .catch(function(e){ err(e.message); });
+      return;
+    }
+  }
+  function refreshUser(uid){
+    loadUsers($('userQ').value.trim());
+    if (!$('userDetail').classList.contains('hidden')) openUser(uid);
+  }
+  $('userSearch').addEventListener('click', function(){ loadUsers($('userQ').value.trim()); });
+  $('userClear').addEventListener('click', function(){ $('userQ').value = ''; loadUsers(''); });
+  $('userQ').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') loadUsers($('userQ').value.trim()); });
 
   function findRoom(id){ var r = state.data.rooms.filter(function(x){ return x.id === id; }); return r[0]; }
   function userById(id){ var r = state.data.users.filter(function(x){ return x.id === id; }); return r[0]; }
@@ -3564,7 +3759,8 @@ const ADMIN_HTML = `<!doctype html>
       var b = ev.currentTarget, t = b.getAttribute('data-tab');
       for (var j=0;j<tabBtns.length;j++) tabBtns[j].classList.remove('on');
       b.classList.add('on');
-      ['brand','banner','privacy','rooms','msgs','security'].forEach(function(x){ show('tab-' + x, x === t); });
+      ['brand','banner','privacy','users','rooms','msgs','security'].forEach(function(x){ show('tab-' + x, x === t); });
+      if (t === 'users') loadUsers($('userQ').value.trim());
       if (t === 'msgs' && $('msgRoom').value) loadMessages($('msgRoom').value);
       if (t === 'security') refreshTwoFa();
       if (t === 'privacy') refreshPolicy();
@@ -4748,7 +4944,7 @@ const server = http.createServer(async (req, res) => {
       });
     }
     // ===== أدمن التطبيق (صاحب الحساب فقط عبر ADMIN_UID) =====
-    if (p === '/api/admin/stats' || p === '/api/admin/reports' || p === '/api/admin/storage' || p === '/api/admin/storage/b2' || /^\/api\/admin\/users\/[^/]+\/verify$/.test(p) || /^\/api\/admin\/reports\/[^/]+\/resolve$/.test(p) || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
+    if (p === '/api/admin/stats' || p === '/api/admin/reports' || p === '/api/admin/storage' || p === '/api/admin/storage/b2' || p === '/api/admin/users' || /^\/api\/admin\/users\/[^/]+\/(verify|suspend|unsuspend)$/.test(p) || /^\/api\/admin\/reports\/[^/]+\/resolve$/.test(p) || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
       // 4.172: جسر اللوحة — جلسة اللوحة (كلمة سر + تحقق بخطوتين) بقت كافية للمسارات دي،
       // بدل ما اللوحة تحتاج توكن حساب المالك. نفس الحارس القديم باقي لأي حد تاني.
       let meAdmin = null;
@@ -4836,7 +5032,53 @@ const server = http.createServer(async (req, res) => {
         if (!deletePostById(mAPost[1])) return fail(res, 404, 'post_not_found');
         return send(res, 200, { ok: true, deleted: { post: mAPost[1] } });
       }
+      // 4.173: قائمة المستخدمين + البحث — نفس شكل الصف اللي بيرجع للبحث وللقائمة
+      if (p === '/api/admin/users' && req.method === 'GET') {
+        const q = String(url.searchParams.get('q') || '').trim().toLowerCase();
+        const limit = Math.min(200, Math.max(1, Math.floor(Number(url.searchParams.get('limit')) || 50)));
+        const offset = Math.max(0, Math.floor(Number(url.searchParams.get('offset')) || 0));
+        const countsU = adminUserCounts();
+        let rowsU = users.map((u) => adminUserRow(u, countsU));
+        if (q) rowsU = rowsU.filter((r) => String(r.username || '').toLowerCase().indexOf(q) >= 0 || String(r.displayName || '').toLowerCase().indexOf(q) >= 0 || String(r.id) === q);
+        rowsU.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        const totalU = rowsU.length;
+        const pageU = rowsU.slice(offset, offset + limit);
+        return send(res, 200, { ok: true, q: q, total: totalU, count: pageU.length, users: pageU });
+      }
+      const mASus = /^\/api\/admin\/users\/([^/]+)\/suspend$/.exec(p);
+      if (mASus && req.method === 'POST') {
+        const targetSus = userById(mASus[1]);
+        if (!targetSus) return fail(res, 404, 'user_not_found');
+        if (isAppOwner(targetSus)) return fail(res, 400, 'cannot_suspend_owner');
+        const bodySus = await readJsonBody(req);
+        if (!bodySus) return fail(res, 400, 'bad_json');
+        const daysSus = Math.floor(Number(bodySus.days));
+        if (!(daysSus >= 1 && daysSus <= 365)) return fail(res, 400, 'days_invalid');
+        targetSus.suspendedUntil = new Date(Date.now() + daysSus * 24 * 3600 * 1000).toISOString();
+        targetSus.suspendedReason = String(bodySus.reason || '').slice(0, 300) || null;
+        targetSus.suspendedAt = new Date().toISOString();
+        targetSus.suspendedBy = meAdmin.id || 'panel';
+        saveUsers();
+        const killedSus = killSessionsOf(targetSus.id);
+        return send(res, 200, { ok: true, revokedSessions: killedSus, user: { id: targetSus.id, username: targetSus.username, suspended: true, suspendedUntil: targetSus.suspendedUntil, suspendedReason: targetSus.suspendedReason } });
+      }
+      const mAUn = /^\/api\/admin\/users\/([^/]+)\/unsuspend$/.exec(p);
+      if (mAUn && req.method === 'POST') {
+        const targetUn = userById(mAUn[1]);
+        if (!targetUn) return fail(res, 404, 'user_not_found');
+        targetUn.suspendedUntil = null;
+        targetUn.suspendedReason = null;
+        targetUn.suspendedAt = null;
+        targetUn.suspendedBy = null;
+        saveUsers();
+        return send(res, 200, { ok: true, user: { id: targetUn.id, username: targetUn.username, suspended: false, suspendedUntil: null, suspendedReason: null } });
+      }
       const mAUser = /^\/api\/admin\/users\/([^/]+)$/.exec(p);
+      if (mAUser && req.method === 'GET') {
+        const targetGet = userById(mAUser[1]);
+        if (!targetGet) return fail(res, 404, 'user_not_found');
+        return send(res, 200, { ok: true, user: adminUserDetail(targetGet) });
+      }
       if (mAUser && req.method === 'DELETE') {
         const target = userById(mAUser[1]);
         if (!target) return fail(res, 404, 'user_not_found');
@@ -5153,6 +5395,8 @@ const server = http.createServer(async (req, res) => {
       const user = users.find((u) => u.username === username);
       if (!user) return fail(res, 401, 'bad_credentials');
       if (hashPassword(password, user.salt) !== user.hash) return fail(res, 401, 'bad_credentials');
+      // 4.173: الحساب الموقوف — بعد التأكد من كلمة السر، عشان ما نكشفش حالة الحساب لأي حد
+      if (userSuspended(user)) return send(res, 403, suspendBody(user));
       // 4.167: لو التحقق بخطوتين شغال على الحساب، الباسورد لوحده مبيرجعش توكن
       if (userTotpEnabled(user)) {
         const ch = crypto.randomBytes(18).toString('hex');
@@ -5178,6 +5422,8 @@ const server = http.createServer(async (req, res) => {
       if (!good2) good2 = await consumeUserRecovery(u2, body.code);
       if (!good2) return fail(res, 401, 'code_invalid');
       userChallenges.delete(cid);
+      // 4.173: نفس الفحص بعد الكود، عشان التوكن ما يتصدرش لحساب موقوف
+      if (userSuspended(u2)) return send(res, 403, suspendBody(u2));
       const token2 = startSession(req, (rec.loginBody && typeof rec.loginBody === 'object') ? rec.loginBody : body, u2);
       return send(res, 200, { token: token2, user: publicUser(u2, u2) });
     }
@@ -5453,6 +5699,12 @@ const server = http.createServer(async (req, res) => {
     if (mFilePub && req.method === 'GET') return serveFile(req, res, mFilePub[1]);
     const me = authUser(req, url);
     if (!me) return fail(res, 401, 'unauthorized');
+    // 4.173: الحساب الموقوف بيتقفل فورًا على أي طلب، والجلسة بتتمسح
+    if (userSuspended(me)) {
+      const tokS = tokenOf(req, url);
+      if (tokS) { delete sessions[tokS]; if (sessionMeta[tokS]) delete sessionMeta[tokS]; saveSessions(); saveSessionMeta(); }
+      return send(res, 403, suspendBody(me));
+    }
     touchLastSeen(me);
 
     // 4.125: حد لكل مستخدم فوق حد الـIP — الرسائل والرفع والتقارير
@@ -5662,6 +5914,8 @@ const server = http.createServer(async (req, res) => {
       u.hasPassword = !!(me.hash && me.salt);
       return send(res, 200, {
         user: u,
+        // 4.173: صاحب التطبيق — بيتحسب على السيرفر من ADMIN_UID، والكلاينت مبيقدرش يظبطه
+        isOwner: isAppOwner(me),
         privacy: privacyOf(me),
         followingPages: followingPagesOf(me.id),
         theme: themeOf(me),
