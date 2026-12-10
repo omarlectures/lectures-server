@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.148';
+const SERVER_VER = '4.149';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -484,6 +484,19 @@ function pushAllowed(uid, data) {
   if (!u) return true;
   if (notifPaused(u)) return false;
   return notifPrefsOf(u)[cat] !== false;
+}
+// 4.149: مين عايز إشعار لما الشخص ده ينزل حالة. الاختيار لكل شخص، والافتراضي مقفول (مفيش uid = مفيش إشعار).
+function statusNotifSubscribersOf(authorUid) {
+  const out = [];
+  const who = String(authorUid || '');
+  if (!who) return out;
+  for (let i = 0; i < users.length; i += 1) {
+    const u = users[i];
+    if (!u || String(u.id) === who) continue;
+    const l = Array.isArray(u.statusNotifUids) ? u.statusNotifUids : [];
+    if (l.indexOf(who) >= 0) out.push(u.id);
+  }
+  return out;
 }
 async function fcmSendToUser(uid, data) {
   const sa = fcmServiceAccount();
@@ -5748,6 +5761,32 @@ const server = http.createServer(async (req, res) => {
       out.pausedUntil = me.notifPausedUntil || null;
       out.paused = notifPaused(me);
       return send(res, 200, out);
+    }
+
+    // ===== 4.149: إشعارات الحالة لكل شخص — قايمة uids، الافتراضي فاضية =====
+    if (p === '/api/me/status-notifications' && (req.method === 'GET' || req.method === 'POST')) {
+      let list = Array.isArray(me.statusNotifUids) ? me.statusNotifUids.filter((x) => typeof x === 'string' && x) : [];
+      if (req.method === 'POST') {
+        const body = await readJsonBody(req);
+        if (!body) return fail(res, 400, 'bad_json');
+        const add = (body.add === undefined || body.add === null) ? '' : String(body.add).trim();
+        const rem = (body.remove === undefined || body.remove === null) ? '' : String(body.remove).trim();
+        if (add && rem) return fail(res, 400, 'bad_request');
+        if (!add && !rem) return fail(res, 400, 'nothing_to_change');
+        if (add) {
+          if (add === String(me.id)) return fail(res, 400, 'self');
+          if (!userById(add)) return fail(res, 404, 'user_not_found');
+          if (list.indexOf(add) < 0) {
+            if (list.length >= 500) return fail(res, 400, 'too_many');
+            list = list.concat([add]);
+          }
+        } else {
+          list = list.filter((x) => x !== rem);
+        }
+        me.statusNotifUids = list;
+        saveUsers();
+      }
+      return send(res, 200, { uids: list });
     }
 
     if (p === '/api/me/profile' && req.method === 'POST') {
