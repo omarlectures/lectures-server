@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.158';
+const SERVER_VER = '4.159';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -1129,6 +1129,9 @@ function emitPresence(uid) {
 }
 function publicUser(u, viewer) {
   const showPhoto = photoVisibleTo(u, viewer);
+  // 4.159: بيانات الملف الشخصي التفصيلية (النوع، المدينة، البلد، الشغل، التعليم، حالة العلاقة، اللينكات)
+  // بقت محكومة بإعداد الخصوصية profileInfo زي البايو والصور بالظبط.
+  const showInfo = privAllows(u, viewer, 'profileInfo');
   const out = {
     id: u.id, username: u.username, displayName: u.displayName, color: u.color,
     verified: u.verified === true,
@@ -1140,22 +1143,23 @@ function publicUser(u, viewer) {
     birthdayShowYear: u.birthdayShowYear !== false,
     relationshipSince: u.relationshipSince || null,
     family: Array.isArray(u.family) ? u.family : [],
-    gender: u.gender || null, genderCustom: (u.gender === 'other' && u.genderCustom) ? u.genderCustom : null, bio: privAllows(u, viewer, 'bio') ? (u.bio || null) : null,
+    gender: showInfo ? (u.gender || null) : null, genderCustom: (showInfo && u.gender === 'other' && u.genderCustom) ? u.genderCustom : null, bio: privAllows(u, viewer, 'bio') ? (u.bio || null) : null,
     canSeeBio: privAllows(u, viewer, 'bio'),
     canSeePhotos: privAllows(u, viewer, 'photos'),
+    canSeeInfo: showInfo,
     canAdd: privAllows(u, viewer, 'addMe'),
     canCall: privAllows(u, viewer, 'callMe'),
     category: u.category || null,
-    city: u.city || null,
-    hometown: u.hometown || null,
-    country: u.country || null,
-    relationshipStatus: u.relationshipStatus || null,
-    relationshipStatusCode: u.relationshipStatusCode || null,
-    work: Array.isArray(u.work) ? u.work : [],
-    education: Array.isArray(u.education) ? u.education : [],
+    city: showInfo ? (u.city || null) : null,
+    hometown: showInfo ? (u.hometown || null) : null,
+    country: showInfo ? (u.country || null) : null,
+    relationshipStatus: showInfo ? (u.relationshipStatus || null) : null,
+    relationshipStatusCode: showInfo ? (u.relationshipStatusCode || null) : null,
+    work: showInfo && Array.isArray(u.work) ? u.work : [],
+    education: showInfo && Array.isArray(u.education) ? u.education : [],
     hobbies: Array.isArray(u.hobbies) ? u.hobbies : [],
     interests: Array.isArray(u.interests) ? u.interests : [],
-    links: Array.isArray(u.links) ? u.links : [],
+    links: showInfo && Array.isArray(u.links) ? u.links : [],
     cover: showPhoto ? (u.cover || null) : null,
     coverUrl: showPhoto && u.cover ? ((fileMeta[u.cover] ? fileUrl(u.cover) : String(u.cover))) : null,
     followersCount: followersOf(u.id).length,
@@ -1222,7 +1226,7 @@ function normPrivField(v) {
 }
 function privacySettingsOf(u) {
   const p = (u && u.privacy) || {};
-  return { bio: normPrivField(p.bio), photos: normPrivField(p.photos), addMe: normPrivField(p.addMe), callMe: normPrivField(p.callMe), birthday: normPrivField(p.birthday) };
+  return { bio: normPrivField(p.bio), photos: normPrivField(p.photos), addMe: normPrivField(p.addMe), callMe: normPrivField(p.callMe), birthday: normPrivField(p.birthday), profileInfo: normPrivField(p.profileInfo) };
 }
 function hasDmWith(ownerId, viewerId) {
   if (!ownerId || !viewerId) return false;
@@ -5820,6 +5824,10 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req);
       if (!body) return fail(res, 400, 'bad_json');
       const cur = privacyOf(me);
+      // 4.159: الحقول اللي مش في الطلب ما تضيعش لما نحفظ (كانت بتتمسح لو الطلب مش شاملها)
+      for (const k of ['bio', 'photos', 'addMe', 'callMe', 'birthday', 'profileInfo']) {
+        if (me.privacy && me.privacy[k] !== undefined) cur[k] = normPrivField(me.privacy[k]);
+      }
       if (typeof body.lastSeen === 'string') cur.lastSeen = ['everyone', 'contacts', 'nobody', 'custom'].includes(body.lastSeen) ? body.lastSeen : 'everyone';
       if (body.profilePhoto !== undefined) {
         const pv = normVis(body.profilePhoto, false);
@@ -5836,7 +5844,7 @@ const server = http.createServer(async (req, res) => {
       if (typeof body.allowReshare === 'boolean') cur.statusAudience.allowReshare = body.allowReshare;
       if (typeof body.readReceipts === 'boolean') cur.readReceipts = body.readReceipts;
       const exSrc = (body.exceptions && typeof body.exceptions === 'object') ? body.exceptions : {};
-      for (const f of ['bio', 'photos', 'addMe', 'callMe', 'birthday']) {
+      for (const f of ['bio', 'photos', 'addMe', 'callMe', 'birthday', 'profileInfo']) {
         if (body[f] === undefined && exSrc[f] === undefined) continue;
         if (typeof body[f] === 'string' && !PRIV_MODES.includes(body[f])) return send(res, 400, { ok: false, error: 'bad_value', field: f, allowed: PRIV_MODES });
         const bm = (body[f] && typeof body[f] === 'object') ? String(body[f].mode || '') : '';
@@ -6584,10 +6592,23 @@ const server = http.createServer(async (req, res) => {
 
     if (p === '/api/users' && req.method === 'GET') {
       const q = (url.searchParams.get('q') || '').trim().toLowerCase();
+      // 4.159: الدليل بيرجع الحقول الأساسية بس — مفيش نوع ولا مدينة ولا بلد ولا شغل ولا تعليم ولا حالة علاقة ولا لينكات
+      const slimUser = (u) => {
+        const pu = publicUser(u, me);
+        const row = {
+          id: pu.id, username: pu.username, displayName: pu.displayName, color: pu.color,
+          verified: pu.verified, avatar: pu.avatar, avatarUrl: pu.avatarUrl, category: pu.category,
+          followersCount: pu.followersCount, followingCount: pu.followingCount,
+          following: pu.following, followsMe: pu.followsMe, mine: pu.mine,
+          canAdd: pu.canAdd, canCall: pu.canCall, createdAt: pu.createdAt
+        };
+        if (pu.lastSeenAt !== undefined) { row.lastSeenAt = pu.lastSeenAt; row.online = pu.online; }
+        return row;
+      };
       const list = users
         .filter((u) => u.id !== me.id)
         .filter((u) => !q || u.username.includes(q) || u.displayName.toLowerCase().includes(q))
-        .map((u) => publicUser(u, me));
+        .map(slimUser);
       return send(res, 200, { users: list });
     }
 
