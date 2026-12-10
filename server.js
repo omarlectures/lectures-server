@@ -19,10 +19,30 @@ const UPLOADS = path.join(DATA, 'uploads');
 const MSG_DIR = path.join(DATA, 'messages');
 const PORT = Number(process.env.PORT || 8080);
 // أقصى حجم للملف الواحد: Supabase Free بيقفل الملف على 50 ميجا، فده السقف الحقيقي
-const MAX_UPLOAD_MB = 50;
+const MAX_UPLOAD_MB = Number(process.env.MAX_UPLOAD_MB || 50);
 const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
+// ===== 4.134: سقف التخزين الكلي + رسائل خطأ واضحة بالعربي =====
+// Supabase Free = 1 جيجا. لو المخزن قرب يخلص، الرفع بيترفض برسالة واضحة بدل 500.
+const APP_STORAGE_MB = Number(process.env.APP_STORAGE_MB || 1024);
+const APP_STORAGE_BYTES = APP_STORAGE_MB * 1024 * 1024;
+const UPLOAD_AR = {
+  file_too_large: 'الملف أكبر من الحد المسموح',
+  storage_full: 'مساحة التخزين على السيرفر خلصت، مش هينفع نرفع ملفات جديدة دلوقتي',
+  storage_quota: 'مساحتك الشخصية للرفع خلصت، امسح ملفات قديمة وجرب تاني',
+  unsupported_file_type: 'نوع الملف ده مش مدعوم',
+  empty_file: 'الملف فاضي'
+};
+function mbRound(n) {
+  return Math.round(((Number(n) || 0) / (1024 * 1024)) * 10) / 10;
+}
+function mediaErrBody(code, extra) {
+  const o = { error: code };
+  if (UPLOAD_AR[code]) o.errorAr = UPLOAD_AR[code];
+  if (extra) { const ks = Object.keys(extra); for (let i = 0; i < ks.length; i++) o[ks[i]] = extra[ks[i]]; }
+  return o;
+}
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.133';
+const SERVER_VER = '4.134';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -2019,6 +2039,11 @@ function adminStatsPayload() {
     kvCryptBackfill: kvcBackfill.state,
     kvKeys: SB_ON ? cache.size : 0,
     uploadQuotaMb: USER_STORAGE_MB,
+    storageLimitMb: APP_STORAGE_MB,
+    storageLimitBytes: APP_STORAGE_BYTES,
+    storageFreeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - bytes)),
+    storageFiles: Object.keys(fileMeta).filter(function (k) { return !!fileMeta[k]; }).length,
+    maxUploadMb: MAX_UPLOAD_MB,
     turn: turnStatus()
   };
 }
@@ -3626,12 +3651,33 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { settings: publicSettings() });
     }
     // ===== أدمن التطبيق (صاحب الحساب فقط عبر ADMIN_UID) =====
-    if (p === '/api/admin/stats' || p === '/api/admin/reports' || /^\/api\/admin\/reports\/[^/]+\/resolve$/.test(p) || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
+    if (p === '/api/admin/stats' || p === '/api/admin/reports' || p === '/api/admin/storage' || /^\/api\/admin\/reports\/[^/]+\/resolve$/.test(p) || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
       const meAdmin = authUser(req, url);
       if (!meAdmin) return fail(res, 401, 'unauthorized');
       if (!isAppOwner(meAdmin)) return fail(res, 403, 'forbidden');
       if (p === '/api/admin/stats' && req.method === 'GET') {
         return send(res, 200, { ok: true, stats: adminStatsPayload() });
+      }
+      // 4.134: تقرير التخزين — قراءة فقط، مفيش أي مسح
+      if (p === '/api/admin/storage' && req.method === 'GET') {
+        const usedNow = appStorageBytes();
+        let newest = null; let oldest = null;
+        for (const k of Object.keys(fileMeta)) {
+          const fm = fileMeta[k];
+          if (!fm || !fm.createdAt) continue;
+          if (!newest || fm.createdAt > newest) newest = fm.createdAt;
+          if (!oldest || fm.createdAt < oldest) oldest = fm.createdAt;
+        }
+        return send(res, 200, { ok: true, storage: {
+          usedBytes: usedNow, usedMb: mbRound(usedNow),
+          limitMb: APP_STORAGE_MB, limitBytes: APP_STORAGE_BYTES,
+          freeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - usedNow)),
+          usedPct: APP_STORAGE_BYTES ? Math.round((usedNow / APP_STORAGE_BYTES) * 1000) / 10 : 0,
+          files: Object.keys(fileMeta).filter(function (k) { return !!fileMeta[k]; }).length,
+          maxUploadMb: MAX_UPLOAD_MB,
+          newestFileAt: newest, oldestFileAt: oldest,
+          backend: SB_ON ? 'supabase' : 'local'
+        } });
       }
       if (p === '/api/admin/reports' && req.method === 'GET') {
         const want = String(url.searchParams.get('status') || 'open').toLowerCase();
@@ -5876,12 +5922,20 @@ const server = http.createServer(async (req, res) => {
       const durationMs = parseInt(req.headers['x-duration-ms'] || '0', 10) || 0;
       const declared = parseInt(req.headers['content-length'] || '0', 10) || 0;
       if (declared > MAX_UPLOAD) {
-        return send(res, 413, { error: 'file_too_large', maxUploadMb: MAX_UPLOAD_MB, maxUploadBytes: MAX_UPLOAD });
+        return send(res, 413, mediaErrBody('file_too_large', { maxUploadMb: MAX_UPLOAD_MB, maxUploadBytes: MAX_UPLOAD, sizeBytes: declared }));
       }
       // 4.125: سقف التخزين لكل مستخدم — بيتحسب من الملفات المسجّلة باسمه
       const usedBytes = userStorageBytes(me.id);
       if (usedBytes + Math.max(declared, 0) > USER_STORAGE_BYTES) {
-        return send(res, 403, { error: 'storage_quota', usedMb: Math.round((usedBytes / (1024 * 1024)) * 10) / 10, limitMb: USER_STORAGE_MB });
+        return send(res, 403, mediaErrBody('storage_quota', { usedMb: mbRound(usedBytes), limitMb: USER_STORAGE_MB }));
+      }
+      // 4.134: سقف التخزين الكلي للمشروع — بنرفض قبل ما نرفع أي بايت
+      const appUsedPre = appStorageBytes();
+      if (appUsedPre + Math.max(declared, 0) > APP_STORAGE_BYTES) {
+        return send(res, 507, mediaErrBody('storage_full', {
+          usedMb: mbRound(appUsedPre), limitMb: APP_STORAGE_MB, usedBytes: appUsedPre,
+          limitBytes: APP_STORAGE_BYTES, freeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - appUsedPre))
+        }));
       }
       const buf = await readBody(req, MAX_UPLOAD);
       if (!buf.length) return fail(res, 400, 'empty_file');
@@ -5896,10 +5950,16 @@ const server = http.createServer(async (req, res) => {
         else safeMimeCheck = sniffed;
       }
       if (buf.length > MAX_UPLOAD) {
-        return send(res, 413, { error: 'file_too_large', maxUploadMb: MAX_UPLOAD_MB, maxUploadBytes: MAX_UPLOAD });
+        return send(res, 413, mediaErrBody('file_too_large', { maxUploadMb: MAX_UPLOAD_MB, maxUploadBytes: MAX_UPLOAD, sizeBytes: buf.length }));
       }
       if (usedBytes + buf.length > USER_STORAGE_BYTES) {
-        return send(res, 403, { error: 'storage_quota', usedMb: Math.round((usedBytes / (1024 * 1024)) * 10) / 10, limitMb: USER_STORAGE_MB });
+        return send(res, 403, mediaErrBody('storage_quota', { usedMb: mbRound(usedBytes), limitMb: USER_STORAGE_MB }));
+      }
+      if (appUsedPre + buf.length > APP_STORAGE_BYTES) {
+        return send(res, 507, mediaErrBody('storage_full', {
+          usedMb: mbRound(appUsedPre), limitMb: APP_STORAGE_MB, usedBytes: appUsedPre,
+          limitBytes: APP_STORAGE_BYTES, freeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - appUsedPre))
+        }));
       }
       const id = newId();
       const safeMime = safeMimeCheck;
@@ -5916,7 +5976,14 @@ const server = http.createServer(async (req, res) => {
           const upText = await up.text();
           console.error('فشل رفع الملف:', up.status, upText);
           if (up.status === 413 || /too large|exceeded the maximum allowed size/i.test(upText)) {
-            return send(res, 413, { error: 'file_too_large', maxUploadMb: MAX_UPLOAD_MB, maxUploadBytes: MAX_UPLOAD });
+            return send(res, 413, mediaErrBody('file_too_large', { maxUploadMb: MAX_UPLOAD_MB, maxUploadBytes: MAX_UPLOAD, sizeBytes: buf.length }));
+          }
+          // 4.134: لو Supabase نفسها رفضت بسبب المساحة، ده مش خطأ سيرفر — قوله بصراحة
+          if (up.status === 402 || up.status === 507 || /quota|storage.*(full|exceed)|exceeded.*(storage|quota)|insufficient/i.test(upText)) {
+            return send(res, 507, mediaErrBody('storage_full', {
+              usedMb: mbRound(appUsedPre), limitMb: APP_STORAGE_MB, usedBytes: appUsedPre,
+              limitBytes: APP_STORAGE_BYTES, freeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - appUsedPre))
+            }));
           }
           return fail(res, 500, 'upload_failed');
         }
