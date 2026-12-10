@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.135';
+const SERVER_VER = '4.136';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -2018,7 +2018,7 @@ const B2_ENDPOINT = String(process.env.B2_ENDPOINT || 'https://s3.us-west-004.ba
 const B2_REGION = String(process.env.B2_REGION || (/([a-z]{2}-[a-z]+-\d{3})/.exec(B2_ENDPOINT) || [])[1] || 'us-west-004');
 const B2_ON = !!(B2_KEY_ID && B2_APP_KEY && B2_BUCKET);
 const B2_FREE_MB = Number(process.env.B2_FREE_MB || 10240);
-const b2State = { pending: 0, backed: 0, failed: 0, lastError: '', lastAt: '', usage: null, usageAt: 0 };
+const b2State = { pending: 0, backed: 0, failed: 0, lastError: '', lastAt: '', usage: null, usageAt: 0, selfTest: 'pending' };
 const b2Queue = [];
 let b2Busy = false;
 
@@ -2104,6 +2104,34 @@ async function b2Pump() {
       else { b2State.failed++; b2State.lastError = lastErr; }
     }
   } finally { b2Busy = false; }
+}
+// 4.136: فحص ذاتي لـ B2 عند كل تشغيل — بيكتب ملف صغير ويقراه ويمسحه، عشان نتأكد
+// إن المفتاح والـ bucket والمنطقة صح، من غير ما نلمس أي ملف حقيقي.
+async function b2SelfTest() {
+  if (!B2_ON) return;
+  const key = '_selftest/' + Date.now() + '.txt';
+  const body = Buffer.from('topy-one b2 selftest ' + new Date().toISOString());
+  try {
+    const put = await b2SignedFetch('PUT', key, body, 'text/plain');
+    if (!put.ok) {
+      b2State.selfTest = 'put_' + put.status;
+      b2State.lastError = 'selftest put ' + put.status;
+      console.log('B2 selftest: PUT failed ' + put.status + ' region=' + B2_REGION + ' bucket=' + B2_BUCKET);
+      try { console.log('B2 selftest body: ' + (await put.text()).slice(0, 300)); } catch (e2) {}
+      return;
+    }
+    const get = await b2SignedFetch('GET', key, null, null);
+    let gotLen = 0;
+    if (get.ok) { try { gotLen = Buffer.from(await get.arrayBuffer()).length; } catch (e3) { gotLen = 0; } }
+    const del = await b2SignedFetch('DELETE', key, null, null);
+    b2State.selfTest = (get.ok && gotLen === body.length && del.ok) ? 'ok' : ('bad_' + (del.ok ? 'read' : 'delete'));
+    if (b2State.selfTest === 'ok') b2State.lastError = '';
+    console.log('B2 selftest: ' + b2State.selfTest + ' bucket=' + B2_BUCKET + ' region=' + B2_REGION + ' bytes=' + gotLen);
+  } catch (e) {
+    b2State.selfTest = 'error';
+    b2State.lastError = String((e && e.message) || e);
+    console.log('B2 selftest error: ' + b2State.lastError + ' region=' + B2_REGION + ' bucket=' + B2_BUCKET);
+  }
 }
 async function b2Usage(force) {
   if (!B2_ON) return null;
@@ -3800,7 +3828,11 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/api/health') {
       // 4.124: /api/health بقى للتشغيل بس — العدادات والإعدادات اتشالت ورا /api/admin/stats
-      return send(res, 200, { ok: true, ver: SERVER_VER, maxUploadMb: MAX_UPLOAD_MB, time: new Date().toISOString() });
+      return send(res, 200, {
+        ok: true, ver: SERVER_VER, maxUploadMb: MAX_UPLOAD_MB,
+        b2: B2_ON ? 'on' : 'off', b2selftest: B2_ON ? b2State.selfTest : 'off',
+        time: new Date().toISOString()
+      });
     }
     // نبضة يومية: قراءة صف واحد من Supabase بس، عشان المشروع المجاني ميتوقفش بعد أسبوع من السكون
     if (p === '/api/keepalive' && req.method === 'GET') {
@@ -3838,7 +3870,7 @@ const server = http.createServer(async (req, res) => {
           limitMb: B2_FREE_MB, limitBytes: limitBytes,
           freeMb: mbRound(Math.max(0, limitBytes - usedBytes)),
           usedPct: limitBytes ? Math.round((usedBytes / limitBytes) * 1000) / 10 : 0,
-          truncated: !!(u && u.truncated), usageError: (u && u.error) || null,
+          truncated: !!(u && u.truncated), usageError: (u && u.error) || null, selfTest: b2State.selfTest,
           backed: b2State.backed, pending: b2State.pending, failed: b2State.failed,
           lastError: b2State.lastError || null, lastAt: b2State.lastAt || null
         } });
@@ -6450,7 +6482,10 @@ async function boot() {
     console.log('  العنوان على الجهاز ده:  http://localhost:' + PORT);
     for (const a of lanAddresses()) console.log('  العنوان من التليفون:     http://' + a + ':' + PORT);
     console.log('  التخزين: ' + (SB_ON ? 'Supabase (دائم)' : 'ملفات محلية (مؤقت)'));
+    if (B2_ON) console.log('  النسخة الاحتياطية: B2 bucket=' + B2_BUCKET + ' region=' + B2_REGION);
+    else console.log('  النسخة الاحتياطية: B2 مقفول');
     console.log('  للإيقاف: Ctrl + C');
+    if (B2_ON) setTimeout(function () { b2SelfTest().catch(function () {}); }, 1500);
     console.log('');
   });
 }
