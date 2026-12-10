@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.144';
+const SERVER_VER = '4.145';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -880,6 +880,12 @@ function statusOut(st) {
     size: Number(a.size) || 0
   } : null;
   out.audioUrl = a ? (fileUrl(a.id)) : (out.audioUrl || null);
+  // 4.145: مكان كارت الصوت على الحالة. null = المكان والحجم الافتراضي القديم. بيطلع بس مع الحالات اللي فيها صوت.
+  if (a || out.audioUrl) {
+    const ap = st.audioPlacement;
+    out.audioPlacement = (ap && typeof ap === 'object' && Number.isFinite(ap.x) && Number.isFinite(ap.y) && Number.isFinite(ap.scale))
+      ? { x: ap.x, y: ap.y, scale: ap.scale } : null;
+  }
   // 4.143: الحقول النصية جوه الحالة مالهاش null برضه
   out.text = (out.text === null || out.text === undefined) ? '' : String(out.text);
   if (out.file && typeof out.file === 'object') {
@@ -1033,6 +1039,7 @@ function publicUser(u, viewer) {
     category: u.category || null,
     city: u.city || null,
     hometown: u.hometown || null,
+    country: u.country || null,
     relationshipStatus: u.relationshipStatus || null,
     relationshipStatusCode: u.relationshipStatusCode || null,
     work: Array.isArray(u.work) ? u.work : [],
@@ -1046,6 +1053,7 @@ function publicUser(u, viewer) {
     followingCount: Array.isArray(u.following) ? u.following.length : 0,
     following: !!(viewer && viewer.id !== u.id && Array.isArray(u.following) && u.following.indexOf(viewer.id) >= 0),
     mine: !!(viewer && viewer.id === u.id),
+    followsMe: !!(viewer && viewer.id !== u.id && Array.isArray(u.following) && u.following.indexOf(viewer.id) >= 0),
     lastSeenAt: lastSeenVisibleTo(u, viewer),
     online: (lastSeenVisibleTo(u, viewer) !== null) ? isOnline(u.id) : false,
     createdAt: u.createdAt,
@@ -4862,6 +4870,7 @@ const server = http.createServer(async (req, res) => {
           followersCount: followersOf(other.id).length,
           followingCount: Array.isArray(other.following) ? other.following.length : 0,
           following: !!(Array.isArray(other.following) && other.following.indexOf(me.id) >= 0),
+          followsMe: !!(other.id !== me.id && Array.isArray(other.following) && other.following.indexOf(me.id) >= 0),
           isBlocked: hasBlocked(me, other.id),
           blockedMe: hasBlocked(other, me.id)
         });
@@ -5700,6 +5709,8 @@ const server = http.createServer(async (req, res) => {
       else if (typeof body.category === 'string') me.category = body.category.trim().slice(0, 30) || null;
       if (body.city === null) me.city = null;
       else if (typeof body.city === 'string') me.city = body.city.trim().slice(0, 80) || null;
+      if (body.country === null) me.country = null;
+      else if (typeof body.country === 'string') me.country = body.country.trim().slice(0, 80) || null;
       if (body.hometown === null) me.hometown = null;
       else if (typeof body.hometown === 'string') me.hometown = body.hometown.trim().slice(0, 80) || null;
       const rsInput = (body.relationshipStatusCode !== undefined) ? body.relationshipStatusCode
@@ -5827,6 +5838,16 @@ const server = http.createServer(async (req, res) => {
           audioUrl = givenUrl.slice(0, 500);
         }
       }
+      // 4.145: audioPlacement اختياري. null/ناقص = الافتراضي. x,y بيتقصوا لـ 0..1 و scale لـ 0.65..1.5. غير الأرقام = رفض.
+      let audioPlacement = null;
+      if (body.audioPlacement !== undefined && body.audioPlacement !== null) {
+        const ap = body.audioPlacement;
+        if (typeof ap !== 'object' || Array.isArray(ap) || typeof ap.x !== 'number' || typeof ap.y !== 'number' || typeof ap.scale !== 'number' || !Number.isFinite(ap.x) || !Number.isFinite(ap.y) || !Number.isFinite(ap.scale)) {
+          return fail(res, 400, 'bad_audio_placement');
+        }
+        const cl = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+        audioPlacement = { x: cl(ap.x, 0, 1), y: cl(ap.y, 0, 1), scale: cl(ap.scale, 0.65, 1.5) };
+      }
       if (type === 'text' && !text && !audio && !audioUrl) return fail(res, 400, 'empty_status');
       if (type === 'audio' && !audio && !audioUrl) return fail(res, 400, 'audio_required');
       if (type !== 'text' && type !== 'audio' && !file) return fail(res, 400, 'file_required');
@@ -5841,6 +5862,7 @@ const server = http.createServer(async (req, res) => {
       };
       if (audio) st.audio = audio;
       if (audioUrl) st.audioUrl = audioUrl;
+      if (audioPlacement && (audio || audioUrl)) st.audioPlacement = audioPlacement;
       statuses.push(st);
       saveStatuses();
       return send(res, 200, { status: statusOut(st) });
