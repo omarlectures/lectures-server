@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.139';
+const SERVER_VER = '4.140';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -226,8 +226,8 @@ let sessions = {};
 let reads = {};
 let receipts = {};
 let fileMeta = {};
-// 4.125: سقف تخزين لكل مستخدم (ميجا) — يمنع توكن مسروق إنه يملأ المخزن
-const USER_STORAGE_MB = Number(process.env.USER_STORAGE_MB || 150);
+// 4.140: سقف التخزين لكل مستخدم اتشال (0 = مفيش سقف خالص). لو حد رجّع المتغير في البيئة، السقف بيرجع يشتغل.
+const USER_STORAGE_MB = Number(process.env.USER_STORAGE_MB || 0);
 const USER_STORAGE_BYTES = USER_STORAGE_MB * 1024 * 1024;
 function userStorageBytes(uid) {
   let n = 0;
@@ -2265,7 +2265,7 @@ function adminStatsPayload() {
     kvCryptRows: { enc: kvcEncRows, plain: kvcPlainRows, failed: kvcFailRows },
     kvCryptBackfill: kvcBackfill.state,
     kvKeys: SB_ON ? cache.size : 0,
-    uploadQuotaMb: USER_STORAGE_MB,
+    uploadQuotaMb: USER_STORAGE_MB > 0 ? USER_STORAGE_MB : null,
     storageLimitMb: APP_STORAGE_MB,
     storageLimitBytes: APP_STORAGE_BYTES,
     storageFreeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - bytes)),
@@ -6203,7 +6203,7 @@ const server = http.createServer(async (req, res) => {
       }
       // 4.125: سقف التخزين لكل مستخدم — بيتحسب من الملفات المسجّلة باسمه
       const usedBytes = userStorageBytes(me.id);
-      if (usedBytes + Math.max(declared, 0) > USER_STORAGE_BYTES) {
+      if (USER_STORAGE_BYTES > 0 && usedBytes + Math.max(declared, 0) > USER_STORAGE_BYTES) {
         return send(res, 403, mediaErrBody('storage_quota', { usedMb: mbRound(usedBytes), limitMb: USER_STORAGE_MB }));
       }
       // 4.134: سقف التخزين الكلي للمشروع — بنرفض قبل ما نرفع أي بايت
@@ -6231,7 +6231,7 @@ const server = http.createServer(async (req, res) => {
       if (buf.length > MAX_UPLOAD) {
         return send(res, 413, mediaErrBody('file_too_large', { maxUploadMb: MAX_UPLOAD_MB, maxUploadBytes: MAX_UPLOAD, sizeBytes: buf.length }));
       }
-      if (usedBytes + buf.length > USER_STORAGE_BYTES) {
+      if (USER_STORAGE_BYTES > 0 && usedBytes + buf.length > USER_STORAGE_BYTES) {
         return send(res, 403, mediaErrBody('storage_quota', { usedMb: mbRound(usedBytes), limitMb: USER_STORAGE_MB }));
       }
       if ((appUsedPre + buf.length > APP_STORAGE_BYTES) && !B2_ON) {
