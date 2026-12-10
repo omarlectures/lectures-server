@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.155';
+const SERVER_VER = '4.156';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -6572,6 +6572,8 @@ const server = http.createServer(async (req, res) => {
     if (mMsg) {
       const room = roomById(mMsg[1]);
       if (!room) return fail(res, 404, 'room_not_found');
+      // 4.156: رسائل الغرفة الخاصة (dm) للمشاركين بس — نفس حماية باقي مسارات الغرفة
+      if (!canAccessRoom(room, me)) return fail(res, 403, 'not_member');
       if (req.method === 'GET') {
         const after = parseInt(url.searchParams.get('after') || '0', 10) || 0;
         const limit = Math.min(parseInt(url.searchParams.get('limit') || '60', 10) || 60, 200);
