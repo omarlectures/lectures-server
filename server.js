@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.181';
+const SERVER_VER = '4.182';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -137,15 +137,30 @@ const DEFAULT_SETTINGS = {
   // فمفيش أي تغيير للمستخدمين لحد ما يتغيّر الإعداد من اللوحة.
   app_description: '',
   app_language: 'ar',
-  launch_message: '',
+  launch_message_title: '',
+  launch_message_body: '',
+  launch_message_allow_dont_show: true,
+  launch_message_dont_show_default: false,
   confirm_exit: false,
   exit_message: '',
+  exit_notice_mode: 'off',
+  exit_notice_body: '',
   keep_screen_on: false,
   allow_screenshots: true,
   block_rooted: false,
   inactivity_reminder_days: 0,
   open_links_in_app: false,
-  show_notification_icon: true
+  show_notification_icon: true,
+  // 4.182: ألوان الثيم. الفاضي = التطبيق يستخدم لونه المدمج، مفيش أي لون مخمّن هنا.
+  theme_bg: '',
+  theme_icon: '',
+  theme_topbar_icon: '',
+  theme_tab_active: '',
+  theme_tab_inactive: '',
+  theme_divider: '',
+  theme_indicator: '',
+  theme_indicator_style: 'line',
+  theme_menu_line: ''
 };
 
 function sbHeaders(extra) {
@@ -2458,15 +2473,29 @@ function publicSettings() {
     // 4.181: إعدادات التطبيق — بتتقرأ من GET /api/settings بلا توكن
     app_description: String(settings.app_description || ''),
     app_language: settings.app_language === 'en' ? 'en' : 'ar',
-    launch_message: String(settings.launch_message || ''),
+    launch_message_title: String(settings.launch_message_title || ''),
+    launch_message_body: String(settings.launch_message_body || ''),
+    launch_message_allow_dont_show: settings.launch_message_allow_dont_show !== false,
+    launch_message_dont_show_default: settings.launch_message_dont_show_default === true,
     confirm_exit: settings.confirm_exit === true,
     exit_message: String(settings.exit_message || ''),
+    exit_notice_mode: ['off', 'default', 'custom'].indexOf(settings.exit_notice_mode) >= 0 ? settings.exit_notice_mode : 'off',
+    exit_notice_body: String(settings.exit_notice_body || ''),
     keep_screen_on: settings.keep_screen_on === true,
     allow_screenshots: settings.allow_screenshots !== false,
     block_rooted: settings.block_rooted === true,
     inactivity_reminder_days: Math.max(0, Math.min(90, Math.floor(Number(settings.inactivity_reminder_days) || 0))),
     open_links_in_app: settings.open_links_in_app === true,
-    show_notification_icon: settings.show_notification_icon !== false
+    show_notification_icon: settings.show_notification_icon !== false,
+    theme_bg: String(settings.theme_bg || '').toUpperCase(),
+    theme_icon: String(settings.theme_icon || '').toUpperCase(),
+    theme_topbar_icon: String(settings.theme_topbar_icon || '').toUpperCase(),
+    theme_tab_active: String(settings.theme_tab_active || '').toUpperCase(),
+    theme_tab_inactive: String(settings.theme_tab_inactive || '').toUpperCase(),
+    theme_divider: String(settings.theme_divider || '').toUpperCase(),
+    theme_indicator: String(settings.theme_indicator || '').toUpperCase(),
+    theme_indicator_style: settings.theme_indicator_style === 'none' ? 'none' : 'line',
+    theme_menu_line: String(settings.theme_menu_line || '').toUpperCase()
   };
 }
 
@@ -3744,13 +3773,27 @@ const ADMIN_HTML = `<!doctype html>
   var APP_SETTINGS = [
     { key:'app_description', label:'وصف التطبيق', hint:'النص اللي بيظهر في «عن التطبيق».', type:'text', max:300 },
     { key:'app_language', label:'لغة التطبيق', hint:'اللغة الأساسية للواجهة.', type:'select', options:[['ar','عربي'],['en','إنجليزي']] },
-    { key:'launch_message', label:'رسالة عند فتح التطبيق', hint:'رسالة بتظهر مرة واحدة أول ما التطبيق يفتح. سيبها فاضية لو مش عايزها.', type:'text', max:300 },
+    { key:'launch_message_title', label:'عنوان رسالة الفتح', hint:'عنوان اختياري فوق الرسالة.', type:'text', max:120 },
+    { key:'launch_message_body', label:'نص رسالة الفتح', hint:'لو سيبته فاضي مفيش رسالة خالص هتظهر، حتى لو فيه عنوان.', type:'text', max:500 },
+    { key:'launch_message_allow_dont_show', label:'خيار «عدم العرض مرة أخرى»', hint:'يظهر مربع اختيار يخلي المستخدم يقفل الرسالة نهائي.', type:'bool' },
+    { key:'launch_message_dont_show_default', label:'«عدم العرض» متعلّم من الأول', hint:'المربع يبدأ متعلّم لما الرسالة تظهر.', type:'bool' },
     { key:'confirm_exit', label:'تأكيد الخروج', hint:'لما يدوس رجوع، التطبيق يسأله إن كان متأكد إنه عايز يخرج.', type:'bool' },
     { key:'exit_message', label:'رسالة الخروج', hint:'نص سؤال الخروج. سيبها فاضية والنص الافتراضي هو اللي هيظهر.', type:'text', max:200 },
+    { key:'exit_notice_mode', label:'رسالة الوداع عند إغلاق التطبيق', hint:'بتظهر مرة واحدة أول ما المستخدم يقفل التطبيق. «النص الافتراضي» جاي من التطبيق نفسه.', type:'select', options:[['off','مقفول'],['default','النص الافتراضي'],['custom','نص مخصص']] },
+    { key:'exit_notice_body', label:'نص رسالة الوداع', hint:'بيتقرا بس لما تختار «نص مخصص». لو سيبته فاضي، الرسالة بتتعامل كمقفولة.', type:'text', max:500 },
     { key:'keep_screen_on', label:'إبقاء الشاشة مفتوحة', hint:'الشاشة ما تنطفئش والتطبيق مفتوح.', type:'bool' },
     { key:'allow_screenshots', label:'السماح بتصوير الشاشة', hint:'لو قفلتها، التطبيق يمنع أخذ سكرين شوت.', type:'bool' },
     { key:'block_rooted', label:'منع الأجهزة المعمولة روت', hint:'التطبيق يرفض يشتغل على جهاز فيه روت.', type:'bool' },
     { key:'inactivity_reminder_days', label:'تنبيه بعد كام يوم من غير استخدام', hint:'صفر يعني مقفول. من ٠ لـ ٩٠ يوم.', type:'int', min:0, max:90 },
+    { key:'theme_bg', label:'لون الخلفية', hint:'الفاضي = لون التطبيق المدمج.', type:'color' },
+    { key:'theme_icon', label:'لون الأيقونات', hint:'الفاضي = لون التطبيق المدمج.', type:'color' },
+    { key:'theme_topbar_icon', label:'لون أيقونات الشريط العلوي', hint:'الفاضي = لون التطبيق المدمج.', type:'color' },
+    { key:'theme_tab_active', label:'لون القسم المفتوح', hint:'الفاضي = لون التطبيق المدمج.', type:'color' },
+    { key:'theme_tab_inactive', label:'لون الأقسام المقفولة', hint:'الفاضي = لون التطبيق المدمج.', type:'color' },
+    { key:'theme_divider', label:'لون خط الفصل', hint:'الفاضي = مفيش خط فصل خالص.', type:'color', clearLabel:'لا تُظهر' },
+    { key:'theme_indicator', label:'لون مؤشر القسم', hint:'الفاضي = لون التطبيق المدمج.', type:'color' },
+    { key:'theme_indicator_style', label:'شكل مؤشر القسم', hint:'خط تحت القسم، أو من غير مؤشر.', type:'select', options:[['line','خط'],['none','من غير مؤشر']] },
+    { key:'theme_menu_line', label:'لون خط القائمة', hint:'الفاضي = لون التطبيق المدمج.', type:'color' },
     { key:'open_links_in_app', label:'فتح الروابط داخل التطبيق', hint:'الروابط تفتح جوه التطبيق مش في المتصفح.', type:'bool' },
     { key:'show_notification_icon', label:'إظهار أيقونة الإشعارات', hint:'أيقونة صغيرة في شريط الحالة مع الإشعار.', type:'bool' }
   ];
@@ -3771,6 +3814,13 @@ const ADMIN_HTML = `<!doctype html>
           html += '<option value="' + esc(op[0]) + '"' + (String(s[it.key] || '') === op[0] ? ' selected' : '') + '>' + esc(op[1]) + '</option>';
         });
         html += '</select>';
+      } else if (it.type === 'color') {
+        var cv = String(s[it.key] || '');
+        var pick = /^#([0-9A-F]{6}|[0-9A-F]{8})$/.test(cv) ? (cv.length === 9 ? '#' + cv.slice(3) : cv) : '#000000';
+        html += '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'
+          + '<input id="cp-' + it.key + '" type="color" value="' + esc(pick) + '" style="width:58px;height:38px;padding:0;border-radius:8px">'
+          + '<input id="in-' + it.key + '" type="text" maxlength="9" placeholder="افتراضي" value="' + esc(cv) + '" style="max-width:150px">'
+          + '</div>';
       } else if (it.type === 'int') {
         html += '<input id="in-' + it.key + '" type="text" inputmode="numeric" value="' + esc(String(s[it.key] === undefined ? 0 : s[it.key])) + '">';
       } else {
@@ -3778,11 +3828,20 @@ const ADMIN_HTML = `<!doctype html>
       }
       html += '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">'
         + '<button class="small primary" data-aset="' + esc(it.key) + '">حفظ</button>'
+        + (it.type === 'color' ? '<button class="small" data-aclr="' + esc(it.key) + '">' + esc(it.clearLabel || 'امسح') + '</button>' : '')
         + '<span class="m" id="st-' + it.key + '"></span></div></div>';
     });
     $('appSetList').innerHTML = html;
     var bs = $('appSetList').querySelectorAll('button[data-aset]');
     for (var i=0;i<bs.length;i++) bs[i].addEventListener('click', onAppSettingSave);
+    var cs = $('appSetList').querySelectorAll('button[data-aclr]');
+    for (var j=0;j<cs.length;j++) cs[j].addEventListener('click', onAppSettingClear);
+    var ps = $('appSetList').querySelectorAll('input[type=color]');
+    for (var k=0;k<ps.length;k++) ps[k].addEventListener('input', function(ev){
+      var kk = ev.currentTarget.id.slice(3);
+      var tx = $('in-' + kk);
+      if (tx) tx.value = String(ev.currentTarget.value).toUpperCase();
+    });
   }
   function onAppSettingSave(ev){
     var key = ev.currentTarget.getAttribute('data-aset');
@@ -3792,6 +3851,11 @@ const ADMIN_HTML = `<!doctype html>
     var el = $('in-' + key);
     var value;
     if (def.type === 'bool') value = el.checked === true;
+    else if (def.type === 'color') {
+      var rawC = String(el.value || '').trim();
+      if (rawC !== '' && !/^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(rawC)) { appSetStatus(key, 'اللون لازم يكون زي ‎#7B3DFF', true); return; }
+      value = rawC === '' ? '' : rawC.toUpperCase();
+    }
     else if (def.type === 'int') {
       var raw = String(el.value || '').trim();
       if (!/^[0-9]+$/.test(raw)) { appSetStatus(key, 'اكتب رقم من ٠ لـ ٩٠', true); return; }
@@ -3803,6 +3867,7 @@ const ADMIN_HTML = `<!doctype html>
     appSetStatus(key, 'بيتحفظ…', false);
     api('/api/admin/settings', { method:'POST', body:body }).then(function(d){
       state.data.settings = d.settings;
+      if (key.indexOf('launch_message_') === 0 || key.indexOf('exit_notice_') === 0 || key.indexOf('theme_') === 0) { renderAppSettings(); appSetStatus(key, 'اتحفظ', false); return; }
       if (def.type === 'bool') {
         var lbl = el.parentNode.querySelector('span.m');
         if (lbl) lbl.textContent = value ? 'مفتوح' : 'مقفول';
@@ -3812,6 +3877,19 @@ const ADMIN_HTML = `<!doctype html>
       if (e.message === 'bad_setting' || e.message === 'bad_boolean' || e.message === 'bad_integer' || e.message === 'bad_value') appSetStatus(key, 'القيمة دي مش مقبولة', true);
       else if (e.status === 429) appSetStatus(key, 'محاولات كتير، استنى دقيقة', true);
       else appSetStatus(key, e.message, true);
+    });
+  }
+  function onAppSettingClear(ev){
+    var key = ev.currentTarget.getAttribute('data-aclr');
+    var body = {};
+    body[key] = '';
+    appSetStatus(key, 'بيتمسح…', false);
+    api('/api/admin/settings', { method:'POST', body:body }).then(function(d){
+      state.data.settings = d.settings;
+      renderAppSettings();
+      appSetStatus(key, 'اتمسح', false);
+    }).catch(function(e){
+      appSetStatus(key, e.message, true);
     });
   }
   function appSetStatus(key, text, isErr){
@@ -5693,15 +5771,29 @@ const server = http.createServer(async (req, res) => {
         const appSetRules = {
           app_description: { type: 'string', max: 300 },
           app_language: { type: 'enum', values: ['ar', 'en'] },
-          launch_message: { type: 'string', max: 300 },
+          launch_message_title: { type: 'string', max: 120 },
+          launch_message_body: { type: 'string', max: 500 },
+          launch_message_allow_dont_show: { type: 'bool' },
+          launch_message_dont_show_default: { type: 'bool' },
           confirm_exit: { type: 'bool' },
           exit_message: { type: 'string', max: 200 },
+          exit_notice_mode: { type: 'enum', values: ['off', 'default', 'custom'] },
+          exit_notice_body: { type: 'string', max: 500 },
           keep_screen_on: { type: 'bool' },
           allow_screenshots: { type: 'bool' },
           block_rooted: { type: 'bool' },
           inactivity_reminder_days: { type: 'int', min: 0, max: 90 },
           open_links_in_app: { type: 'bool' },
-          show_notification_icon: { type: 'bool' }
+          show_notification_icon: { type: 'bool' },
+          theme_bg: { type: 'color' },
+          theme_icon: { type: 'color' },
+          theme_topbar_icon: { type: 'color' },
+          theme_tab_active: { type: 'color' },
+          theme_tab_inactive: { type: 'color' },
+          theme_divider: { type: 'color' },
+          theme_indicator: { type: 'color' },
+          theme_indicator_style: { type: 'enum', values: ['line', 'none'] },
+          theme_menu_line: { type: 'color' }
         };
         const appSetErrs = [];
         for (const keyApp of Object.keys(appSetRules)) {
@@ -5717,12 +5809,23 @@ const server = http.createServer(async (req, res) => {
           } else if (ruleApp.type === 'enum') {
             if (typeof valApp !== 'string' || ruleApp.values.indexOf(valApp) < 0) { appSetErrs.push({ field: keyApp, error: 'bad_value' }); continue; }
             next[keyApp] = valApp;
+          } else if (ruleApp.type === 'color') {
+            if (typeof valApp !== 'string') { appSetErrs.push({ field: keyApp, error: 'bad_color' }); continue; }
+            const cApp = valApp.trim();
+            if (cApp === '') { next[keyApp] = ''; continue; }
+            if (!/^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(cApp)) { appSetErrs.push({ field: keyApp, error: 'bad_color' }); continue; }
+            next[keyApp] = cApp.toUpperCase();
           } else if (ruleApp.type === 'int') {
             if (typeof valApp !== 'number' || !Number.isInteger(valApp) || valApp < ruleApp.min || valApp > ruleApp.max) { appSetErrs.push({ field: keyApp, error: 'bad_integer' }); continue; }
             next[keyApp] = valApp;
           }
         }
         if (appSetErrs.length) return send(res, 400, { error: 'bad_setting', fields: appSetErrs });
+        // 4.182: قاعدة الإخفاء. لو نص رسالة الفتح فاضي، العنوان بيتمسح معاه —
+        // عشان مايتخزنش عنوان من غير نص، والتطبيق مايعرضش دايلوج فاضي.
+        if (String(next.launch_message_body || '') === '') next.launch_message_title = '';
+        // 4.182: رسالة الوداع — «مخصص» بنص فاضي بتتعامل كمقفول، مش رسالة فاضية.
+        if (next.exit_notice_mode === 'custom' && String(next.exit_notice_body || '') === '') next.exit_notice_mode = 'off';
         // 4.165: النسخة بتزيد لوحدها لما نص السياسة يتغير فعلاً — حفظ من غير تغيير مبيغيّرهاش
         if (next.privacyAr !== (settings.privacyAr || '') || next.privacyEn !== (settings.privacyEn || '')) {
           const prevLegal = settings.legal || {};
