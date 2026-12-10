@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.165';
+const SERVER_VER = '4.166';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -696,13 +696,29 @@ function saveSessions() { writeJson(path.join(DATA, 'sessions.json'), sessions);
 // مفيش IP ومفيش بصمة جهاز: اللي بيتخزن هو اللي العميل بيبعته (اسم الجهاز والمنصة ومعرّف بيولده العميل).
 function saveSessionMeta() { writeJson(path.join(DATA, 'sessionmeta.json'), sessionMeta); }
 function saveDevices() { writeJson(path.join(DATA, 'devices.json'), devices); }
+// 4.166: اسم/نظام/موديل/إصدار التطبيق — من body.device أو من الهيدرز، ولو مش موجودين بيتوقع من User-Agent
+const PLATFORM_LABEL = { android: 'أندرويد', ios: 'آيفون', ipados: 'آيباد', windows: 'ويندوز', mac: 'ماك', linux: 'لينكس', web: 'ويب' };
+function platformFromUa(ua) {
+  const s = String(ua || '');
+  if (/android/i.test(s)) return 'android';
+  if (/ipad/i.test(s)) return 'ipados';
+  if (/iphone|ipod|ios/i.test(s)) return 'ios';
+  if (/windows/i.test(s)) return 'windows';
+  if (/macintosh|mac os/i.test(s)) return 'mac';
+  if (/linux/i.test(s)) return 'linux';
+  return 'unknown';
+}
 function reqDevice(req, body) {
   const b = (body && typeof body === 'object') ? body : {};
   const d = (b.device && typeof b.device === 'object') ? b.device : {};
   const id = String(d.id || req.headers['x-device-id'] || b.deviceId || '').trim().slice(0, 80);
-  const name = String(d.name || req.headers['x-device-name'] || b.deviceName || '').trim().slice(0, 60);
-  const platform = String(d.platform || req.headers['x-device-platform'] || b.devicePlatform || '').trim().toLowerCase().slice(0, 20);
-  return { id: id, name: name || 'جهاز', platform: platform || 'unknown' };
+  const model = String(d.model || req.headers['x-device-model'] || b.deviceModel || '').trim().slice(0, 60);
+  const app = String(d.app || req.headers['x-app-version'] || b.appVersion || '').trim().slice(0, 40);
+  let name = String(d.name || req.headers['x-device-name'] || b.deviceName || '').trim().slice(0, 60);
+  let platform = String(d.platform || req.headers['x-device-platform'] || b.devicePlatform || '').trim().toLowerCase().slice(0, 20);
+  if (!platform || platform === 'unknown') platform = platformFromUa(req.headers['user-agent']);
+  if (!name) name = model || PLATFORM_LABEL[platform] || 'جهاز';
+  return { id: id, name: name, platform: platform || 'unknown', model: model, app: app };
 }
 function newDeviceNotice(user, dev) {
   if (!user || !dev) return;
@@ -718,6 +734,7 @@ function startSession(req, body, user) {
   const now = new Date().toISOString();
   sessionMeta[token] = {
     id: 'sess_' + newId(), device: dv.name, platform: dv.platform, deviceId: dv.id || null,
+    model: dv.model || null, app: dv.app || null,
     createdAt: now, lastSeenAt: now
   };
   // الجهاز بيتسجل بس لو العميل باعت معرّف جهاز — من غير معرّف مفيش سجل جهاز (ومفيش إشعار)
@@ -726,6 +743,7 @@ function startSession(req, body, user) {
     const isNew = !dev;
     if (!dev) {
       dev = { id: 'dev_' + newId(), uid: user.id, deviceId: dv.id, name: dv.name, platform: dv.platform,
+        model: dv.model || null, app: dv.app || null,
         createdAt: now, lastSeenAt: now, trusted: false };
       devices.push(dev);
     } else {
@@ -744,7 +762,7 @@ function sessionMetaOf(token) {
   if (!token) return null;
   if (!sessionMeta[token]) {
     const now = new Date().toISOString();
-    sessionMeta[token] = { id: 'sess_' + newId(), device: 'جهاز', platform: 'unknown', deviceId: null, createdAt: null, lastSeenAt: null };
+    sessionMeta[token] = { id: 'sess_' + newId(), device: 'جهاز', platform: 'unknown', deviceId: null, model: null, app: null, createdAt: null, lastSeenAt: null };
     void now;
   }
   return sessionMeta[token];
@@ -5087,6 +5105,7 @@ const server = http.createServer(async (req, res) => {
       const list = toks.map((t) => {
         const m = sessionMetaOf(t);
         return { id: m.id, device: m.device || 'جهاز', platform: m.platform || 'unknown',
+          model: m.model || null, app: m.app || null,
           createdAt: m.createdAt || null, lastSeenAt: m.lastSeenAt || null, current: t === curTok };
       }).sort((a, b) => String(b.lastSeenAt || '').localeCompare(String(a.lastSeenAt || '')));
       saveSessionMeta();
@@ -5107,6 +5126,48 @@ const server = http.createServer(async (req, res) => {
       saveSessions();
       saveSessionMeta();
       return send(res, 200, { ok: true, revoked: revoked });
+    }
+    // ===== 4.166: خروج حقيقي من الجهاز ده، وخروج من كل الأجهزة =====
+    if (p === '/api/logout' && req.method === 'POST') {
+      const meLo = authUser(req, url);
+      if (!meLo) return fail(res, 401, 'unauthorized');
+      const tLo = tokenOf(req, url);
+      let nLo = 0;
+      if (tLo && sessions[tLo]) { delete sessions[tLo]; delete sessionMeta[tLo]; nLo = 1; saveSessions(); saveSessionMeta(); }
+      return send(res, 200, { ok: true, sessionsRevoked: nLo });
+    }
+    if (p === '/api/sessions/revoke-all' && req.method === 'POST') {
+      const meRa = authUser(req, url);
+      if (!meRa) return fail(res, 401, 'unauthorized');
+      let nRa = 0;
+      for (const t of Object.keys(sessions)) {
+        if (String(sessions[t]) !== String(meRa.id)) continue;
+        delete sessions[t];
+        delete sessionMeta[t];
+        nRa += 1;
+      }
+      saveSessions();
+      saveSessionMeta();
+      return send(res, 200, { ok: true, revoked: nRa });
+    }
+    if (p === '/api/sessions/current' && req.method === 'POST') {
+      const meSc = authUser(req, url);
+      if (!meSc) return fail(res, 401, 'unauthorized');
+      const bodySc = await readJsonBody(req);
+      if (!bodySc) return fail(res, 400, 'bad_json');
+      const tSc = tokenOf(req, url);
+      const mSc = sessionMetaOf(tSc);
+      const dvSc = reqDevice(req, bodySc);
+      if (bodySc.device && typeof bodySc.device === 'object') {
+        if (dvSc.name) mSc.device = dvSc.name;
+        if (dvSc.platform && dvSc.platform !== 'unknown') mSc.platform = dvSc.platform;
+        if (dvSc.model) mSc.model = dvSc.model;
+        if (dvSc.app) mSc.app = dvSc.app;
+        if (dvSc.id && !mSc.deviceId) mSc.deviceId = dvSc.id;
+      }
+      mSc.lastSeenAt = new Date().toISOString();
+      saveSessionMeta();
+      return send(res, 200, { ok: true, session: { id: mSc.id, device: mSc.device || 'جهاز', platform: mSc.platform || 'unknown', model: mSc.model || null, app: mSc.app || null, createdAt: mSc.createdAt || null, lastSeenAt: mSc.lastSeenAt || null, current: true } });
     }
     const mSessOne = /^\/api\/sessions\/([^/]+)$/.exec(p);
     if (mSessOne && req.method === 'DELETE') {
@@ -5132,6 +5193,7 @@ const server = http.createServer(async (req, res) => {
       if (!meDv) return fail(res, 401, 'unauthorized');
       const listDv = devices.filter((d) => d && d.uid === meDv.id).map((d) => ({
         id: d.id, device: d.name || 'جهاز', platform: d.platform || 'unknown',
+        model: d.model || null, app: d.app || null,
         createdAt: d.createdAt || null, lastSeenAt: d.lastSeenAt || null, trusted: d.trusted === true
       })).sort((a, b) => String(b.lastSeenAt || '').localeCompare(String(a.lastSeenAt || '')));
       return send(res, 200, { ok: true, devices: listDv });
