@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.168';
+const SERVER_VER = '4.169';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -3173,6 +3173,11 @@ const ADMIN_HTML = `<!doctype html>
 <div class="wrap">
   <div id="err" class="err"></div>
   <div id="ok" class="ok"></div>
+  <!-- 4.169: جسم الصفحة ما يبقاش فاضي أبداً — بنحمّل بنشوفه من أول لحظة -->
+  <div id="bootState" class="card">
+    <h2>بيحمّل…</h2>
+    <p class="hint">بنجيب حالة السيرفر. أول فتحة بعد فترة سكون ممكن تاخد من ٣٠ لـ ٦٠ ثانية على الخطة المجانية.</p>
+  </div>
 
   <!-- تسجيل الدخول -->
   <div id="authScreen" class="card hidden">
@@ -3239,11 +3244,16 @@ const ADMIN_HTML = `<!doctype html>
     <div class="card hidden" id="tab-privacy">
       <h2>سياسة الخصوصية</h2>
       <p class="hint">النص ده بيظهر جوه التطبيق وفي صفحة المتجر. اكتبه عربي وإنجليزي.</p>
+      <p class="hint" id="policyMeta">جارٍ قراءة حالة النشر…</p>
       <label>العربي</label>
       <textarea id="privacyAr" style="min-height:180px"></textarea>
       <label>English</label>
       <textarea id="privacyEn" dir="ltr" style="min-height:180px"></textarea>
-      <div style="margin-top:16px"><button class="primary" id="savePrivacy">حفظ الخصوصية</button></div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="primary" id="savePrivacy">حفظ الخصوصية</button>
+        <a class="hint" id="policyPreview" href="/api/legal/privacy" target="_blank" rel="noopener" style="align-self:center">معاينة اللي التطبيق بيقراه</a>
+      </div>
+      <p class="hint">الإصدار بيزيد لوحده بس لما النص يتغير فعلاً. الحفظ من غير تغيير مبيحركش الإصدار.</p>
     </div>
 
     <div class="card hidden" id="tab-rooms">
@@ -3322,15 +3332,37 @@ const ADMIN_HTML = `<!doctype html>
     $('modeLine').textContent = d ? ('متصل · ' + (d.storage === 'supabase' ? 'البيانات في Supabase' : 'البيانات على السيرفر')) : 'جارٍ الاتصال…';
   }
 
+  function bootMsg(title, hint, retry){
+    var el = $('bootState');
+    if (!el) return;
+    el.innerHTML = '<h2>' + title + '</h2>' + (hint ? '<p class="hint">' + hint + '</p>' : '') +
+      (retry ? '<div style="margin-top:12px"><button class="primary" id="bootRetry">حاول تاني</button></div>' : '');
+    show('bootState', true);
+    if (retry && $('bootRetry')) $('bootRetry').addEventListener('click', function(){ start(); });
+  }
   function start(){
+    bootMsg('بيحمّل…', 'بنجيب حالة السيرفر. أول فتحة بعد فترة سكون ممكن تاخد من ٣٠ لـ ٦٠ ثانية على الخطة المجانية.', false);
+    var settled = false;
+    var slow = setTimeout(function(){
+      if (settled) return;
+      bootMsg('السيرفر لسه بيصحى', 'مفيش رد في ١٥ ثانية. ده غالباً بداية باردة على الخطة المجانية، مش عطل. اضغط حاول تاني.', true);
+      $('modeLine').textContent = 'مش متصل لسه';
+    }, 15000);
     api('/api/admin/state').then(function(s){
+      settled = true; clearTimeout(slow);
+      show('bootState', false);
       state.needsSetup = s.needsSetup;
       state.authed = s.authed;
       $('modeLine').textContent = s.storage ? ('متصل · ' + (s.storage === 'supabase' ? 'البيانات في Supabase' : 'البيانات على السيرفر')) : 'متصل';
       if (!s.needsSetup && !s.authed) { show('authScreen', true); $('authTitle').textContent='دخول لوحة التحكم'; $('authHint').textContent='اكتب كلمة السر الخاصة بلوحة التحكم.'; show('setupExtra', false); }
       else if (s.needsSetup) { show('authScreen', true); $('authTitle').textContent='أول مرة: اعمل كلمة سر للوحة'; $('authHint').textContent='دي كلمة السر اللي هتدخل بيها لوحة التحكم من أي متصفح.'; show('setupExtra', true); $('authBtn').textContent='تعيين كلمة السر'; }
       else { enterPanel(); }
-    }).catch(function(e){ err('مش قادر أوصل للسيرفر: ' + e.message); });
+    }).catch(function(e){
+      settled = true; clearTimeout(slow);
+      $('modeLine').textContent = 'مش متصل';
+      bootMsg('مش قادر أوصل للسيرفر', 'مفيش رد من السيرفر. اضغط حاول تاني بعد لحظة.', true);
+      err('مش قادر أوصل للسيرفر: ' + e.message);
+    });
   }
 
   function enterPanel(){
@@ -3518,6 +3550,7 @@ const ADMIN_HTML = `<!doctype html>
       ['brand','banner','privacy','rooms','msgs','security'].forEach(function(x){ show('tab-' + x, x === t); });
       if (t === 'msgs' && $('msgRoom').value) loadMessages($('msgRoom').value);
       if (t === 'security') refreshTwoFa();
+      if (t === 'privacy') refreshPolicy();
     });
   }
 
@@ -3534,9 +3567,25 @@ const ADMIN_HTML = `<!doctype html>
       .then(function(d){ state.data.settings = d.settings; ok('اتحفظ البانر'); })
       .catch(function(e){ err(e.message); });
   });
+  function refreshPolicy(){
+    var el = $('policyMeta');
+    if (!el) return;
+    fetch('/api/legal/privacy?cb=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(p){
+      var when = p.updatedAt ? new Date(p.updatedAt).toLocaleString('ar-EG') : 'لسه ماتحفظتش';
+      el.textContent = p.filled
+        ? ('الإصدار ' + p.version + ' · آخر تحديث ' + when + ' · منشورة')
+        : ('لسه مفيش نص محفوظ · الإصدار ' + p.version + ' · التطبيق بيقرا نص فاضي');
+    }).catch(function(){ el.textContent = 'مش قادر أقرا حالة النشر'; });
+  }
   $('savePrivacy').addEventListener('click', function(){
     api('/api/admin/settings', { method:'POST', body:{ privacyAr:$('privacyAr').value, privacyEn:$('privacyEn').value } })
-      .then(function(d){ state.data.settings = d.settings; ok('اتحفظت الخصوصية'); })
+      .then(function(d){
+        state.data.settings = d.settings;
+        fetch('/api/legal/privacy?cb=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(p){
+          ok('اتحفظت الخصوصية — الإصدار بقى ' + p.version);
+          refreshPolicy();
+        }).catch(function(){ ok('اتحفظت الخصوصية'); refreshPolicy(); });
+      })
       .catch(function(e){ err(e.message); });
   });
   $('savePass').addEventListener('click', function(){
