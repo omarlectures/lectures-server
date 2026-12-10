@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.147';
+const SERVER_VER = '4.148';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -458,7 +458,8 @@ function pushPreview(msg) {
 // ===== 4.147: تفضيلات الإشعارات =====
 // تصنيف ثابت لكل دفعة عشان مفتاح التطبيق يطابقه. أي نوع مش هنا = مش مصنّف = بيتبعت زي الأول.
 const NOTIF_CATEGORIES = ['likes', 'comments', 'follows', 'messages', 'calls', 'mentions'];
-const PUSH_TYPE_CATEGORY = { like: 'likes', comment: 'comments', follow: 'follows', message: 'messages', msg: 'messages', call: 'calls', mention: 'mentions' };
+// 4.148: المشاركة تفاعل مع المحتوى، فبتدخل تحت مفتاح likes (مفيش مفتاح سابع)
+const PUSH_TYPE_CATEGORY = { like: 'likes', share: 'likes', comment: 'comments', follow: 'follows', message: 'messages', msg: 'messages', call: 'calls', mention: 'mentions' };
 function pushCategory(data) {
   if (!data) return null;
   const explicit = String(data.category || '');
