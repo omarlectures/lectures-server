@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.159';
+const SERVER_VER = '4.160';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -4962,8 +4962,38 @@ const server = http.createServer(async (req, res) => {
       }
       if (fids.length) saveFiles();
 
-      for (const t of Object.keys(sessions)) { if (sessions[t] === me.id) delete sessions[t]; }
+      // 4.160: تنضيف كل اللي بيفضل مربوط بالحساب بعد الحذف — جلسات، أجهزة، سجل مكالمات، إشعارات، بلاغات
+      let sessionsN = 0;
+      for (const t of Object.keys(sessions)) {
+        if (sessions[t] === me.id) {
+          delete sessions[t];
+          if (sessionMeta[t]) { delete sessionMeta[t]; sessionsN++; }
+        }
+      }
       saveSessions();
+      saveSessionMeta();
+      const devicesBefore = devices.length;
+      devices = devices.filter((d) => !d || String(d.uid || '') !== String(me.id));
+      const devicesN = devicesBefore - devices.length;
+      if (devicesN) saveDevices();
+      const callsBefore = callLog.length;
+      callLog = callLog.filter((c) => !c || (String(c.from || '') !== String(me.id) && String(c.to || '') !== String(me.id)));
+      const callsN = callsBefore - callLog.length;
+      if (callsN) saveCallLog();
+      let notifsN = 0;
+      if (notifs[me.id]) { notifsN += (notifs[me.id] || []).length; delete notifs[me.id]; }
+      for (const k of Object.keys(notifs)) {
+        const arr = notifs[k];
+        if (!Array.isArray(arr)) continue;
+        const before = arr.length;
+        notifs[k] = arr.filter((x) => !(x && String(x.from || x.fromId || x.uid || x.actorUid || '') === String(me.id)));
+        notifsN += before - notifs[k].length;
+      }
+      if (notifsN) saveNotifs();
+      const reportsBefore = reports.length;
+      reports = reports.filter((r) => !r || (String(r.by || '') !== String(me.id) && !(String(r.type || '') === 'user' && String(r.targetId || '') === String(me.id))));
+      const reportsN = reportsBefore - reports.length;
+      if (reportsN) saveReports();
       // 4.121: توكن الدفع بتاع الحساب المحذوف ميفضلش متسجل — كان بيفضل في العدّاد للأبد
       if (pushTokens[me.id]) { delete pushTokens[me.id]; savePushTokens(); }
 
@@ -4972,7 +5002,10 @@ const server = http.createServer(async (req, res) => {
 
       return send(res, 200, {
         ok: true,
-        deleted: { messages: msgCount, statuses: myStatuses.length, posts: myPosts.length, files: fids.length }
+        deleted: {
+          messages: msgCount, statuses: myStatuses.length, posts: myPosts.length, files: fids.length,
+          sessions: sessionsN, devices: devicesN, calls: callsN, notifications: notifsN, reports: reportsN
+        }
       });
     }
 
