@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.136';
+const SERVER_VER = '4.137';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -2014,11 +2014,13 @@ async function gifSearch(q, limN) {
 const B2_KEY_ID = String(process.env.B2_KEY_ID || '').trim();
 const B2_APP_KEY = String(process.env.B2_APP_KEY || '').trim();
 const B2_BUCKET = String(process.env.B2_BUCKET || 'topy-one-media').trim();
-const B2_ENDPOINT = String(process.env.B2_ENDPOINT || 'https://s3.us-west-004.backblazeb2.com').replace(/\/+$/, '');
-const B2_REGION = String(process.env.B2_REGION || (/([a-z]{2}-[a-z]+-\d{3})/.exec(B2_ENDPOINT) || [])[1] || 'us-west-004');
+let B2_ENDPOINT = String(process.env.B2_ENDPOINT || 'https://s3.us-west-004.backblazeb2.com').replace(/\/+$/, '');
+let B2_REGION = String(process.env.B2_REGION || (/([a-z]{2}-[a-z]+-\d{3})/.exec(B2_ENDPOINT) || [])[1] || 'us-west-004');
+// 4.137: B2Endpoint الصح بييجي من authorize_account مش من تخمين المنطقة
+const B2_API_BASE = String(process.env.B2_API_BASE || 'https://api.backblazeb2.com').replace(/\/+$/, '');
 const B2_ON = !!(B2_KEY_ID && B2_APP_KEY && B2_BUCKET);
 const B2_FREE_MB = Number(process.env.B2_FREE_MB || 10240);
-const b2State = { pending: 0, backed: 0, failed: 0, lastError: '', lastAt: '', usage: null, usageAt: 0, selfTest: 'pending' };
+const b2State = { pending: 0, backed: 0, failed: 0, lastError: '', lastAt: '', usage: null, usageAt: 0, selfTest: 'pending', authOk: false, authError: '', endpoint: '' };
 const b2Queue = [];
 let b2Busy = false;
 
@@ -2107,6 +2109,39 @@ async function b2Pump() {
 }
 // 4.136: فحص ذاتي لـ B2 عند كل تشغيل — بيكتب ملف صغير ويقراه ويمسحه، عشان نتأكد
 // إن المفتاح والـ bucket والمنطقة صح، من غير ما نلمس أي ملف حقيقي.
+// 4.137: بنسأل B2 نفسه عن الـ S3 endpoint الصح للمفتاح ده. الشغل ده مش بيعتمد على
+// المنطقة، فلو المفتاح غلط بيبان على طول، ولو المنطقة مختلفة بناخد الصح منها.
+async function b2ResolveEndpoint() {
+  if (!B2_ON) return;
+  try {
+    const auth = Buffer.from(B2_KEY_ID + ':' + B2_APP_KEY).toString('base64');
+    const ctrl = new AbortController();
+    const timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    const r = await fetch(B2_API_BASE + '/b2api/v3/b2_authorize_account', { headers: { Authorization: 'Basic ' + auth }, signal: ctrl.signal }).finally(function () { clearTimeout(timer); });
+    let j = null;
+    try { j = await r.json(); } catch (e) { j = null; }
+    if (!r.ok) {
+      b2State.authError = ((j && j.code) ? j.code + ': ' : '') + ((j && j.message) ? j.message : ('http ' + r.status));
+      console.log('B2 authorize failed: ' + b2State.authError);
+      return;
+    }
+    b2State.authOk = true;
+    b2State.authError = '';
+    const s3 = j && j.apiInfo && j.apiInfo.storageApi && j.apiInfo.storageApi.s3ApiUrl;
+    if (s3) {
+      B2_ENDPOINT = String(s3).replace(/\/+$/, '');
+      const m = /s3\.([a-z]{2}-[a-z]+-\d{3})\./.exec(B2_ENDPOINT);
+      if (m) B2_REGION = m[1];
+      b2State.endpoint = B2_ENDPOINT;
+      console.log('B2 authorize ok: s3=' + B2_ENDPOINT + ' region=' + B2_REGION);
+    } else {
+      console.log('B2 authorize ok: no s3ApiUrl in response, keeping ' + B2_ENDPOINT);
+    }
+  } catch (e) {
+    b2State.authError = String((e && e.message) || e);
+    console.log('B2 authorize error: ' + b2State.authError);
+  }
+}
 async function b2SelfTest() {
   if (!B2_ON) return;
   const key = '_selftest/' + Date.now() + '.txt';
@@ -3831,6 +3866,8 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, {
         ok: true, ver: SERVER_VER, maxUploadMb: MAX_UPLOAD_MB,
         b2: B2_ON ? 'on' : 'off', b2selftest: B2_ON ? b2State.selfTest : 'off',
+        b2auth: B2_ON ? (b2State.authOk ? 'ok' : (b2State.authError ? 'failed' : 'pending')) : 'off',
+        b2region: B2_ON ? B2_REGION : 'off',
         time: new Date().toISOString()
       });
     }
@@ -3871,6 +3908,7 @@ const server = http.createServer(async (req, res) => {
           freeMb: mbRound(Math.max(0, limitBytes - usedBytes)),
           usedPct: limitBytes ? Math.round((usedBytes / limitBytes) * 1000) / 10 : 0,
           truncated: !!(u && u.truncated), usageError: (u && u.error) || null, selfTest: b2State.selfTest,
+          auth: b2State.authOk ? 'ok' : (b2State.authError || 'pending'), endpoint: b2State.endpoint || B2_ENDPOINT,
           backed: b2State.backed, pending: b2State.pending, failed: b2State.failed,
           lastError: b2State.lastError || null, lastAt: b2State.lastAt || null
         } });
@@ -6485,7 +6523,7 @@ async function boot() {
     if (B2_ON) console.log('  النسخة الاحتياطية: B2 bucket=' + B2_BUCKET + ' region=' + B2_REGION);
     else console.log('  النسخة الاحتياطية: B2 مقفول');
     console.log('  للإيقاف: Ctrl + C');
-    if (B2_ON) setTimeout(function () { b2SelfTest().catch(function () {}); }, 1500);
+    if (B2_ON) setTimeout(function () { b2ResolveEndpoint().then(function () { return b2SelfTest(); }).catch(function () {}); }, 1500);
     console.log('');
   });
 }
