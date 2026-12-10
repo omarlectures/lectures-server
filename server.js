@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.145';
+const SERVER_VER = '4.146';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -880,6 +880,7 @@ function statusOut(st) {
     size: Number(a.size) || 0
   } : null;
   out.audioUrl = a ? (fileUrl(a.id)) : (out.audioUrl || null);
+  out.highlightedAt = st.highlightedAt || null;
   // 4.145: مكان كارت الصوت على الحالة. null = المكان والحجم الافتراضي القديم. بيطلع بس مع الحالات اللي فيها صوت.
   if (a || out.audioUrl) {
     const ap = st.audioPlacement;
@@ -894,9 +895,12 @@ function statusOut(st) {
   return noNullUrls(out);
 }
 
+// 4.146: أسماء محجوزة (مطابقة تامة بعد lowercase)
+const RESERVED_USERNAMES = ['admin', 'administrator', 'support', 'help', 'topy', 'topyone', 'official', 'instinct', 'root', 'system', 'api', 'security'];
 function activeStatuses() {
   const now = Date.now();
-  const alive = statuses.filter((st) => new Date(st.expiresAt).getTime() > now);
+  // 4.146: الحالة اللي عليها highlightedAt بتفضل (مش بتنتهي ولا بتتمسح)
+  const alive = statuses.filter((st) => st.highlightedAt || new Date(st.expiresAt).getTime() > now);
   if (alive.length !== statuses.length) { statuses = alive; saveStatuses(); }
   return alive;
 }
@@ -1031,7 +1035,7 @@ function publicUser(u, viewer) {
     birthdayShowYear: u.birthdayShowYear !== false,
     relationshipSince: u.relationshipSince || null,
     family: Array.isArray(u.family) ? u.family : [],
-    gender: u.gender || null, bio: privAllows(u, viewer, 'bio') ? (u.bio || null) : null,
+    gender: u.gender || null, genderCustom: (u.gender === 'other' && u.genderCustom) ? u.genderCustom : null, bio: privAllows(u, viewer, 'bio') ? (u.bio || null) : null,
     canSeeBio: privAllows(u, viewer, 'bio'),
     canSeePhotos: privAllows(u, viewer, 'photos'),
     canAdd: privAllows(u, viewer, 'addMe'),
@@ -4372,6 +4376,7 @@ const server = http.createServer(async (req, res) => {
       const displayName = String(body.displayName || '').trim() || username;
       const password = String(body.password || '');
       if (!/^[a-z0-9_.]{3,24}$/.test(username)) return fail(res, 400, 'username_invalid');
+      if (RESERVED_USERNAMES.indexOf(username) >= 0) return send(res, 400, { error: 'username_reserved', message: 'الاسم ده محجوز، اختار اسم تاني' });
       if (password.length < 6) return fail(res, 400, 'password_short');
       if (users.some((u) => u.username === username)) return fail(res, 409, 'username_taken');
       const salt = crypto.randomBytes(16).toString('hex');
@@ -4855,7 +4860,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { counts: counts });
     }
 
-    const mUserOne = /^\/api\/users\/([^/]+)(\/(follow|unfollow|followers|following|block|unblock))?$/.exec(p);
+    const mUserOne = /^\/api\/users\/([^/]+)(\/(follow|unfollow|followers|following|block|unblock|highlights))?$/.exec(p);
     if (mUserOne) {
       const other = userById(mUserOne[1]);
       if (!other) return fail(res, 404, 'user_not_found');
@@ -4921,6 +4926,19 @@ const server = http.createServer(async (req, res) => {
           count: all.length, total: all.length, offset: offset, limit: limit,
           users: ids.map((id) => userBriefAt(userById(id), other, id)).filter(Boolean)
         });
+      }
+      if (act === 'highlights' && req.method === 'GET') {
+        // 4.146: الهايلايتس بتتبع statusAudience بتاع صاحبها زي القصص. من غير صلاحية = قايمة فاضية (مفيش تسريب).
+        const hidden = !statusVisibleTo(other, me) || blockBetweenIds(other.id, me.id);
+        const rows = hidden ? [] : statuses.filter((st) => st && st.uid === other.id && st.highlightedAt)
+          .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+          .map((st) => {
+            const o = statusOut(st);
+            o.views = viewCount('status', st.id);
+            if (other.id === me.id) { o.reactions = Array.isArray(st.reactions) ? st.reactions : []; o.viewers = statusViewersList(st); }
+            return o;
+          });
+        return send(res, 200, { count: rows.length, highlights: rows });
       }
       if (act === 'block' && req.method === 'POST') {
         if (other.id === me.id) return fail(res, 400, 'self_block');
@@ -5513,7 +5531,8 @@ const server = http.createServer(async (req, res) => {
       if (!body) return fail(res, 400, 'bad_json');
       if (typeof body.username === 'string') {
         const un = body.username.trim().toLowerCase();
-        if (!/^[a-z0-9_]{3,20}$/.test(un)) return fail(res, 400, 'username_invalid');
+        if (!/^[a-z0-9_.]{3,24}$/.test(un)) return fail(res, 400, 'username_invalid');
+        if (un !== String(me.username || '').toLowerCase() && RESERVED_USERNAMES.indexOf(un) >= 0) return send(res, 400, { error: 'username_reserved', message: 'الاسم ده محجوز، اختار اسم تاني' });
         const taken = users.find((x) => x.id !== me.id && String(x.username || '').toLowerCase() === un);
         if (taken) return fail(res, 409, 'username_taken');
         me.username = un;
@@ -5681,6 +5700,10 @@ const server = http.createServer(async (req, res) => {
       }
       if (body.gender === null) me.gender = null;
       else if (typeof body.gender === 'string') me.gender = ['male', 'female', 'other'].includes(body.gender) ? body.gender : null;
+      // 4.146: genderCustom نص حر (40 حرف) بيتخزن بس لما gender = other، وبيتمسح لما gender يتغير لأي حاجة تانية
+      if (me.gender !== 'other') me.genderCustom = null;
+      else if (body.genderCustom === null) me.genderCustom = null;
+      else if (typeof body.genderCustom === 'string') me.genderCustom = body.genderCustom.replace(/[\u0000-\u001f]/g, '').trim().slice(0, 40) || null;
       if (body.bio === null) me.bio = null;
       else if (typeof body.bio === 'string') me.bio = body.bio.trim().slice(0, 200) || null;
       if (body.avatar === null) me.avatar = null;
@@ -5908,6 +5931,8 @@ const server = http.createServer(async (req, res) => {
       const scope = String(url.searchParams.get('scope') || 'following').toLowerCase();
       const myFollowing = Array.isArray(me.following) ? me.following : [];
       const alive = activeStatuses().filter((st) => {
+        // 4.146: الهايلايت المنتهي مش بيظهر في شريط القصص الحية
+        if (new Date(st.expiresAt).getTime() <= Date.now()) return false;
         if (st.uid === me.id) return true;
         if (scope === 'mine') return false;
         if (scope === 'all') return true;
@@ -5938,7 +5963,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { groups });
     }
 
-    const mStatusOne = /^\/api\/statuses\/([^/]+)(\/(delete|seen|viewers|react|unreact))?$/.exec(p);
+    const mStatusOne = /^\/api\/statuses\/([^/]+)(\/(delete|seen|viewers|react|unreact|highlight|unhighlight))?$/.exec(p);
     if (mStatusOne) {
       const st = statuses.find((x) => x.id === mStatusOne[1]);
       if (!st) return fail(res, 404, 'status_not_found');
@@ -5982,6 +6007,14 @@ const server = http.createServer(async (req, res) => {
         }
         saveStatuses();
         return send(res, 200, { ok: true, reactions: st.reactions });
+      }
+      if ((act === 'highlight' || act === 'unhighlight') && req.method === 'POST') {
+        // 4.146: تثبيت الحالة بعد 24 ساعة — علامة على نفس الصف، صاحب الحالة بس
+        if (st.uid !== me.id) return fail(res, 403, 'not_yours');
+        if (act === 'highlight') { if (!st.highlightedAt) st.highlightedAt = new Date().toISOString(); }
+        else delete st.highlightedAt;
+        saveStatuses();
+        return send(res, 200, { ok: true, highlighted: act === 'highlight', status: statusOut(st) });
       }
       if (act === 'seen' && req.method === 'POST') {
         if (!reads['status_' + st.uid]) reads['status_' + st.uid] = {};
