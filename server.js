@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.140';
+const SERVER_VER = '4.141';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -226,6 +226,8 @@ let sessions = {};
 let reads = {};
 let receipts = {};
 let fileMeta = {};
+// 4.141: سجل المكالمات — بيتحفظ زي باقي البيانات، مش في الذاكرة بس
+let callLog = [];
 // 4.140: سقف التخزين لكل مستخدم اتشال (0 = مفيش سقف خالص). لو حد رجّع المتغير في البيئة، السقف بيرجع يشتغل.
 const USER_STORAGE_MB = Number(process.env.USER_STORAGE_MB || 0);
 const USER_STORAGE_BYTES = USER_STORAGE_MB * 1024 * 1024;
@@ -515,6 +517,8 @@ function loadState() {
   if (!receipts || typeof receipts !== 'object' || Array.isArray(receipts)) receipts = {};
   fileMeta = readJson(path.join(DATA, 'files.json'), {});
   statuses = readJson(path.join(DATA, 'statuses.json'), []);
+  callLog = readJson(path.join(DATA, 'calls.json'), []);
+  if (!Array.isArray(callLog)) callLog = [];
   adminSessions = readJson(path.join(DATA, 'adminsess.json'), {});
   views = readJson(path.join(DATA, 'views.json'), {});
   posts = readJson(path.join(DATA, 'posts.json'), []);
@@ -3490,6 +3494,59 @@ function cleanupTestData() {
 // signaling only: SDP/ICE live in memory for the life of the call and are dropped when it ends.
 // nothing about the call content, ip or user agent is stored.
 const calls = new Map();
+// ===== 4.141: سجل المكالمات =====
+// بيتكتب أول ما المكالمة ترن (عشان اللي ماردش يبان missed)، وبيتحدث لما تترد أو تترفض أو تخلص.
+// مفيش محتوى المكالمة ولا IP ولا جهاز — بيانات المكالمة بس.
+const CALL_LOG_MAX = 1000;
+const CALL_LOG_DAYS = 90;
+const CALL_RING_TIMEOUT_MS = 60000;
+function saveCallLog() { writeJson(path.join(DATA, 'calls.json'), callLog); }
+function callLogPrune() {
+  const cutoff = Date.now() - CALL_LOG_DAYS * 24 * 60 * 60 * 1000;
+  callLog = callLog.filter((r) => r && r.id && Date.parse(r.createdAt || '') >= cutoff);
+  if (callLog.length > CALL_LOG_MAX) callLog = callLog.slice(callLog.length - CALL_LOG_MAX);
+}
+function callLogUpsert(c) {
+  if (!c || !c.id) return;
+  const rec = {
+    id: String(c.id), from: String(c.from), to: String(c.to),
+    kind: c.kind === 'video' ? 'video' : 'audio', state: c.state,
+    createdAt: c.createdAt || new Date().toISOString(),
+    startedAt: c.startedAt || null, endedAt: c.endedAt || null
+  };
+  const i = callLog.findIndex((x) => x && String(x.id) === rec.id);
+  if (i >= 0) callLog[i] = rec; else callLog.push(rec);
+  callLogPrune();
+  saveCallLog();
+}
+function callLogFinalize(id) {
+  const rec = callLog.find((x) => x && String(x.id) === String(id));
+  if (!rec) return;
+  if (rec.state === 'active') { rec.state = 'ended'; saveCallLog(); return; }
+  if (rec.state === 'ringing') { rec.state = 'missed'; saveCallLog(); }
+}
+function callLogView(rec, meId) {
+  const incoming = String(rec.to) === String(meId);
+  const peerId = incoming ? rec.from : rec.to;
+  const peer = userBrief(userById(peerId));
+  const st = rec.startedAt ? Date.parse(rec.startedAt) : 0;
+  const en = rec.endedAt ? Date.parse(rec.endedAt) : 0;
+  let state = rec.state || 'ended';
+  if (state === 'ringing' && !rec.startedAt) {
+    const created = Date.parse(rec.createdAt || 0);
+    if (!created || (Date.now() - created) > CALL_RING_TIMEOUT_MS) state = 'missed';
+  }
+  return {
+    id: String(rec.id),
+    peer: peer,
+    direction: incoming ? 'in' : 'out',
+    kind: rec.kind === 'video' ? 'video' : 'audio',
+    state: state,
+    startedAt: rec.startedAt || null,
+    endedAt: rec.endedAt || null,
+    durationSec: (st && en && en > st) ? Math.round((en - st) / 1000) : 0
+  };
+}
 function callById(id) { return calls.get(String(id || '')) || null; }
 function callPayload(c) {
   return { id: c.id, state: c.state, from: c.from, to: c.to, kind: c.kind, startedAt: c.startedAt || null, endedAt: c.endedAt || null };
@@ -3507,7 +3564,8 @@ function callsPurge() {
     const ended = c.endedAt ? Date.parse(c.endedAt) : 0;
     const created = c.createdAt ? Date.parse(c.createdAt) : now;
     if (ended && now - ended > 120000) calls.delete(id);
-    else if (!c.startedAt && !ended && now - created > 300000) calls.delete(id);
+    else if (!c.startedAt && !ended && now - created > 300000) { callLogFinalize(id); calls.delete(id); }
+    else if (c.startedAt && !ended && now - created > 6 * 60 * 60 * 1000) { callLogFinalize(id); calls.delete(id); }
   }
 }
 
@@ -3715,6 +3773,20 @@ const server = http.createServer(async (req, res) => {
       return fail(res, 400, 'unknown_what');
     }
     // ===== calls signaling (3.30) =====
+    // 4.141: سجل مكالمات المستخدم — الأحدث الأول، ومحدش بيشوف مكالمات حد تاني
+    if (p === '/api/calls' && req.method === 'GET') {
+      const meLog = authUser(req, url);
+      if (!meLog) return fail(res, 401, 'unauthorized');
+      callsPurge();
+      const limRaw = Number(url.searchParams.get('limit') || 50);
+      const lim = Math.max(1, Math.min(Number.isFinite(limRaw) && limRaw > 0 ? Math.trunc(limRaw) : 50, 200));
+      const mine = callLog
+        .filter((r) => r && (String(r.from) === String(meLog.id) || String(r.to) === String(meLog.id)))
+        .sort((a, b) => (Date.parse(b.createdAt || 0) - Date.parse(a.createdAt || 0)))
+        .slice(0, lim)
+        .map((r) => callLogView(r, meLog.id));
+      return send(res, 200, { ok: true, count: mine.length, calls: mine });
+    }
     if (p === '/api/calls' && req.method === 'POST') {
       const meCall = authUser(req, url);
       if (!meCall) return fail(res, 401, 'unauthorized');
@@ -3728,6 +3800,7 @@ const server = http.createServer(async (req, res) => {
       callsPurge();
       const c = { id: 'call_' + newId(), from: String(meCall.id), to: String(peer.id), kind: kind, state: 'ringing', createdAt: new Date().toISOString(), startedAt: null, endedAt: null, seq: 0, signals: [], waiters: [] };
       calls.set(c.id, c);
+      callLogUpsert(c);
       try { fcmSendToUser(peer.id, { type: 'call', callId: c.id, from: String(meCall.id), kind: kind, state: 'ringing' }); } catch (e) { }
       return send(res, 200, { ok: true, callId: c.id, state: c.state });
     }
@@ -3745,6 +3818,7 @@ const server = http.createServer(async (req, res) => {
         c.state = 'active';
         c.startedAt = new Date().toISOString();
         callWake(c);
+        callLogUpsert(c);
         try { fcmSendToUser(c.from, { type: 'call', callId: c.id, state: 'active' }); } catch (e) { }
         return send(res, 200, { ok: true, state: c.state });
       }
@@ -3753,6 +3827,7 @@ const server = http.createServer(async (req, res) => {
         c.state = 'rejected';
         c.endedAt = new Date().toISOString();
         callWake(c);
+        callLogUpsert(c);
         try { fcmSendToUser(c.from, { type: 'call', callId: c.id, state: 'rejected' }); } catch (e) { }
         return send(res, 200, { ok: true, state: c.state });
       }
@@ -3761,6 +3836,7 @@ const server = http.createServer(async (req, res) => {
         c.state = 'ended';
         c.endedAt = new Date().toISOString();
         callWake(c);
+        callLogUpsert(c);
         try { fcmSendToUser(String(c.from) === String(meCall.id) ? c.to : c.from, { type: 'call', callId: c.id, state: 'ended' }); } catch (e) { }
         return send(res, 200, { ok: true, state: c.state });
       }
