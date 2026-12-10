@@ -9,6 +9,8 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const crypto = require('crypto');
+const tls = require('tls');
+const net = require('net');
 // 4.88: WebSocket للمكالمات — لو الحزمة مش موجودة السيرفر بيفضل شغال عادي
 let WebSocketServer = null;
 try { WebSocketServer = require('ws').WebSocketServer; } catch (e) { console.error('ws مش متاح — signaling المكالمات متوقف'); }
@@ -42,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.160';
+const SERVER_VER = '4.161';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -1982,6 +1984,82 @@ function tokenOf(req, url) {
   return token || null;
 }
 
+// ===== 4.161: بريد SMTP من غير أي مكتبة (implicit TLS على 465، أو عادي لو MAIL_SMTP_SECURE=0) =====
+const MAIL_FROM = String(process.env.MAIL_FROM || '').trim();
+const MAIL_HOST = String(process.env.MAIL_SMTP_HOST || '').trim();
+const MAIL_PORT = Number(process.env.MAIL_SMTP_PORT || 465) || 465;
+const MAIL_USER = String(process.env.MAIL_SMTP_USER || '').trim();
+const MAIL_PASS = String(process.env.MAIL_SMTP_PASS || '');
+const MAIL_SECURE = String(process.env.MAIL_SMTP_SECURE || '1') !== '0';
+const MAIL_READY = !!(MAIL_HOST && MAIL_USER && MAIL_PASS && MAIL_FROM);
+function smtpSend(to, subject, text) {
+  return new Promise((resolve) => {
+    if (!MAIL_READY) return resolve({ ok: false, reason: 'mail_not_configured' });
+    let sock = null;
+    try {
+      sock = MAIL_SECURE
+        ? tls.connect({ host: MAIL_HOST, port: MAIL_PORT, servername: MAIL_HOST })
+        : net.connect({ host: MAIL_HOST, port: MAIL_PORT });
+    } catch (e) { return resolve({ ok: false, reason: 'connect_failed' }); }
+    let buf = '', step = 0, finished = false;
+    const finish = (ok, reason) => {
+      if (finished) return;
+      finished = true;
+      try { sock.write('QUIT\r\n'); } catch (e) { }
+      try { sock.end(); sock.destroy(); } catch (e) { }
+      resolve({ ok: !!ok, reason: reason || null });
+    };
+    const timer = setTimeout(() => finish(false, 'timeout'), 20000);
+    const send = (s) => { try { sock.write(s + '\r\n'); } catch (e) { } };
+    const subj = '=?UTF-8?B?' + Buffer.from(String(subject), 'utf8').toString('base64') + '?=';
+    const bodyB64 = Buffer.from(String(text), 'utf8').toString('base64').replace(/(.{76})/g, '$1\r\n');
+    const payload = 'From: ' + MAIL_FROM + '\r\nTo: ' + to + '\r\nSubject: ' + subj +
+      '\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n' +
+      bodyB64 + '\r\n.';
+    const stepFn = (code) => {
+      if (step === 0 && code === 220) { send('EHLO topyone'); step = 1; return; }
+      if (step === 1 && code === 250) { send('AUTH LOGIN'); step = 2; return; }
+      if (step === 2 && code === 334) { send(Buffer.from(MAIL_USER, 'utf8').toString('base64')); step = 3; return; }
+      if (step === 3 && code === 334) { send(Buffer.from(MAIL_PASS, 'utf8').toString('base64')); step = 4; return; }
+      if (step === 4 && code === 235) { send('MAIL FROM:<' + MAIL_FROM + '>'); step = 5; return; }
+      if (step === 5 && code === 250) { send('RCPT TO:<' + to + '>'); step = 6; return; }
+      if (step === 6 && (code === 250 || code === 251)) { send('DATA'); step = 7; return; }
+      if (step === 7 && code === 354) { send(payload); step = 8; return; }
+      if (step === 8 && code === 250) { clearTimeout(timer); return finish(true); }
+      if (code >= 400) { clearTimeout(timer); return finish(false, 'smtp_' + code); }
+    };
+    sock.on('data', (chunk) => {
+      buf += chunk.toString('utf8');
+      let i;
+      while ((i = buf.indexOf('\r\n')) >= 0) {
+        const line = buf.slice(0, i);
+        buf = buf.slice(i + 2);
+        if (line.length > 3 && line.charAt(3) === '-') continue;
+        stepFn(parseInt(line.slice(0, 3), 10) || 0);
+        if (finished) return;
+      }
+    });
+    sock.on('error', () => { clearTimeout(timer); finish(false, 'socket_error'); });
+    sock.on('close', () => { clearTimeout(timer); finish(false, 'closed'); });
+  });
+}
+const MAIL_CODE_TTL_MS = 15 * 60 * 1000;
+function mailCodeNew() { return String(Math.floor(100000 + Math.random() * 900000)); }
+function mailCodeHash(uid, code) {
+  return crypto.createHash('sha256').update('mailcode:' + String(uid) + ':' + String(code)).digest('hex');
+}
+function mailCodeState(rec, uid, code) {
+  if (!rec || !rec.hash || !rec.at) return 'none';
+  if (Date.now() - (Date.parse(rec.at) || 0) > MAIL_CODE_TTL_MS) return 'expired';
+  if (Number(rec.tries || 0) >= 8) return 'too_many';
+  const want = Buffer.from(rec.hash, 'utf8');
+  const got = Buffer.from(mailCodeHash(uid, String(code || '')), 'utf8');
+  if (want.length !== got.length) return 'bad';
+  try { return crypto.timingSafeEqual(want, got) ? 'ok' : 'bad'; } catch (e) { return 'bad'; }
+}
+function validEmail(em) {
+  return /^[^@\s]{1,64}@[^@\s]{1,190}\.[A-Za-z]{2,10}$/.test(em) && em.length <= 254;
+}
 // 4.158: ملكية الملف — تربط ملف أنت رافعه بس، مش ملف حد تاني بالـid
 function fileOwnedBy(fid, me) {
   const fm = fileMeta[String(fid || '')];
@@ -4627,10 +4705,90 @@ const server = http.createServer(async (req, res) => {
         salt, hash: hashPassword(password, salt),
         color: pickColor(username), createdAt: new Date().toISOString()
       };
+      // 4.161: إيميل اختياري وقت التسجيل — بيتخزن غير مؤكد لحد ما الكود يتأكد
+      const regEmail = String(body.email || '').trim().toLowerCase();
+      if (regEmail && validEmail(regEmail)) { user.email = regEmail; user.emailVerified = false; }
       users.push(user);
       saveUsers();
       const token = startSession(req, body, user);
-      return send(res, 200, { token, user: publicUser(user, user) });
+      return send(res, 200, { token, user: publicUser(user, user), emailVerificationRequired: !!user.email });
+    }
+    // ===== 4.161: تأكيد الإيميل =====
+    if (p === '/api/auth/email/start' && req.method === 'POST') {
+      const meEm3 = authUser(req, url);
+      if (!meEm3) return fail(res, 401, 'unauthorized');
+      const bodyEm3 = await readJsonBody(req);
+      if (!bodyEm3) return fail(res, 400, 'bad_json');
+      const em3 = String(bodyEm3.email || meEm3.email || '').trim().toLowerCase();
+      if (!validEmail(em3)) return fail(res, 400, 'email_invalid');
+      const taken3 = users.find((u) => u && u.id !== meEm3.id && String(u.email || '').toLowerCase() === em3);
+      if (taken3) return fail(res, 409, 'email_taken');
+      if (!rateLimit('mailcode:' + meEm3.id, 5, 3600000)) return send(res, 429, { error: 'rate_limited', retryAfterSec: 600 });
+      const code3 = mailCodeNew();
+      meEm3.email = em3;
+      meEm3.emailVerified = false;
+      meEm3.emailCode = { hash: mailCodeHash(meEm3.id, code3), at: new Date().toISOString(), tries: 0 };
+      saveUsers();
+      const sent3 = await smtpSend(em3, 'TOPY One - كود تأكيد الإيميل', 'كود تأكيد الإيميل بتاعك في TOPY One:\n\n' + code3 + '\n\nالكود صالح 15 دقيقة. لو مش إنت اللي طلبته، اتجاهل الرسالة دي.');
+      return send(res, 200, { ok: true, sent: !!sent3.ok, reason: sent3.reason || null, email: em3 });
+    }
+    if (p === '/api/auth/email/confirm' && req.method === 'POST') {
+      const meEm4 = authUser(req, url);
+      if (!meEm4) return fail(res, 401, 'unauthorized');
+      const bodyEm4 = await readJsonBody(req);
+      if (!bodyEm4) return fail(res, 400, 'bad_json');
+      const rec4 = meEm4.emailCode;
+      if (rec4) rec4.tries = Number(rec4.tries || 0) + 1;
+      const st4 = mailCodeState(rec4, meEm4.id, String(bodyEm4.code || '').trim());
+      saveUsers();
+      if (st4 !== 'ok') return fail(res, 400, st4 === 'expired' ? 'code_expired' : (st4 === 'too_many' ? 'too_many_tries' : 'code_invalid'));
+      meEm4.emailVerified = true;
+      delete meEm4.emailCode;
+      saveUsers();
+      return send(res, 200, { ok: true, email: meEm4.email || null, emailVerified: true });
+    }
+    // ===== 4.161: استعادة كلمة السر — نفس الرد دايماً عشان مفيش تسريب لحسابات موجودة =====
+    if (p === '/api/auth/password/reset/request' && req.method === 'POST') {
+      const bodyR1 = await readJsonBody(req);
+      if (!bodyR1) return fail(res, 400, 'bad_json');
+      const emR = String(bodyR1.email || '').trim().toLowerCase();
+      if (!validEmail(emR)) return fail(res, 400, 'email_invalid');
+      if (!rateLimit('resetmail:' + emR, 3, 3600000)) return send(res, 429, { error: 'rate_limited', retryAfterSec: 600 });
+      const ownerR = users.find((u) => String(u.email || '').toLowerCase() === emR);
+      if (ownerR) {
+        const codeR = mailCodeNew();
+        ownerR.resetCode = { hash: mailCodeHash(ownerR.id, codeR), at: new Date().toISOString(), tries: 0 };
+        saveUsers();
+        await smtpSend(emR, 'TOPY One - كود استعادة كلمة السر', 'كود استعادة كلمة السر بتاعك في TOPY One:\n\n' + codeR + '\n\nالكود صالح 15 دقيقة. لو مش إنت اللي طلبته، اتجاهل الرسالة دي ومفيش حاجة هتتغير.');
+      }
+      return send(res, 200, { ok: true });
+    }
+    if (p === '/api/auth/password/reset/confirm' && req.method === 'POST') {
+      const bodyR2 = await readJsonBody(req);
+      if (!bodyR2) return fail(res, 400, 'bad_json');
+      const emR2 = String(bodyR2.email || '').trim().toLowerCase();
+      const codeR2 = String(bodyR2.code || '').trim();
+      const newR2 = String(bodyR2.new || bodyR2.newPassword || '');
+      if (!validEmail(emR2)) return fail(res, 400, 'email_invalid');
+      if (newR2.length < 6) return fail(res, 400, 'password_short');
+      if (!rateLimit('resetconfirm:' + emR2, 10, 3600000)) return send(res, 429, { error: 'rate_limited', retryAfterSec: 600 });
+      const ownerR2 = users.find((u) => String(u.email || '').toLowerCase() === emR2);
+      const recR2 = ownerR2 ? ownerR2.resetCode : null;
+      if (recR2) recR2.tries = Number(recR2.tries || 0) + 1;
+      const stR2 = ownerR2 ? mailCodeState(recR2, ownerR2.id, codeR2) : 'bad';
+      if (ownerR2) saveUsers();
+      if (!ownerR2 || stR2 !== 'ok') return fail(res, 400, stR2 === 'expired' ? 'code_expired' : (stR2 === 'too_many' ? 'too_many_tries' : 'code_invalid'));
+      const saltR2 = crypto.randomBytes(16).toString('hex');
+      ownerR2.salt = saltR2;
+      ownerR2.hash = hashPassword(newR2, saltR2);
+      ownerR2.emailVerified = true;
+      delete ownerR2.resetCode;
+      saveUsers();
+      // كل الجلسات القديمة تتلغي — صاحب الإيميل بس اللي يعرف كلمة السر الجديدة
+      let revokedR2 = 0;
+      for (const t of Object.keys(sessions)) { if (sessions[t] === ownerR2.id) { delete sessions[t]; if (sessionMeta[t]) delete sessionMeta[t]; revokedR2++; } }
+      if (revokedR2) { saveSessions(); saveSessionMeta(); }
+      return send(res, 200, { ok: true, sessionsRevoked: revokedR2 });
     }
     if (p === '/api/login' && req.method === 'POST') {
       const body = await readJsonBody(req);
