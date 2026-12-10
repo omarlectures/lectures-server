@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.173';
+const SERVER_VER = '4.174';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -2209,6 +2209,39 @@ function adminUserRow(u, c) {
     reportsTotal: g(c.reportsTotal)
   };
 }
+function adminPostDetail(post) {
+  const u = userById(post.uid);
+  const imgs = (Array.isArray(post.images) ? post.images : []).filter((fid) => !!fileMeta[fid])
+    .map((fid) => ({ id: String(fid), name: fileMeta[fid].name || '', mime: fileMeta[fid].mime || '', url: fileUrl(fid) }));
+  const cmts = (Array.isArray(post.comments) ? post.comments : []).map((c) => {
+    const cu = userById(c.uid);
+    return {
+      id: String(c.id),
+      uid: String(c.uid || ''),
+      name: cu ? (cu.displayName || cu.username || '') : '',
+      username: cu ? (cu.username || '') : '',
+      text: String(c.text || '').slice(0, 1000),
+      createdAt: c.createdAt || null,
+      likes: Array.isArray(c.likes) ? c.likes.length : 0,
+      media: (Array.isArray(c.media) ? c.media : []).filter((fid) => !!fileMeta[fid])
+        .map((fid) => ({ id: String(fid), name: fileMeta[fid].name || '', mime: fileMeta[fid].mime || '', url: fileUrl(fid) })),
+      audioUrl: c.audioUrl || null
+    };
+  });
+  return {
+    id: post.id,
+    uid: String(post.uid || ''),
+    authorName: u ? (u.displayName || u.username || '') : '',
+    authorUsername: u ? (u.username || '') : '',
+    text: String(post.text || ''),
+    images: imgs,
+    createdAt: post.createdAt || null,
+    likes: Object.keys(reactionMap(post)).length,
+    commentsCount: cmts.length,
+    pageId: post.pageId || null,
+    comments: cmts
+  };
+}
 function adminUserDetail(u) {
   const c = adminUserCounts();
   const row = adminUserRow(u, c);
@@ -2856,6 +2889,11 @@ function adminReportPayload(r) {
   const post = r && r.postId ? posts.find((x) => x && x.id === r.postId) : null;
   const targetUser = (r && r.type === 'user') ? userById(String(r.targetId)) : null;
   const postAuthor = post ? userById(post.uid) : null;
+  // 4.174: معاينة هدف البلاغ لما ما يكونش منشور — الحالة/الصفحة/الصورة
+  const statusT = (r && r.type === 'status') ? statuses.find((x) => x && String(x.id) === String(r.targetId)) : null;
+  const pageT = (r && r.type === 'page') ? pageById(String(r.targetId)) : null;
+  const fileT = (r && r.type === 'image') ? fileMeta[String(r.targetId)] : null;
+  const statusAuthor = statusT ? userById(statusT.uid) : null;
   return {
     id: r.id,
     type: r.type,
@@ -2881,7 +2919,17 @@ function adminReportPayload(r) {
       authorName: postAuthor ? (postAuthor.displayName || postAuthor.username || '') : '',
       url: postUrl(post),
       at: post.createdAt || null
-    } : null
+    } : null,
+    statusTarget: statusT ? {
+      id: String(statusT.id),
+      text: String(statusT.text || '').slice(0, 300),
+      mediaUrl: (statusT.file && fileMeta[statusT.file]) ? fileUrl(statusT.file) : null,
+      authorName: statusAuthor ? (statusAuthor.displayName || statusAuthor.username || '') : '',
+      authorUid: statusT.uid ? String(statusT.uid) : '',
+      at: statusT.createdAt || null
+    } : null,
+    pageTarget: pageT ? { id: String(pageT.id), name: String(pageT.name || ''), ownerUid: pageT.ownerUid ? String(pageT.ownerUid) : null, at: pageT.createdAt || null } : null,
+    fileTarget: fileT ? { id: String(r.targetId), name: fileT.name || '', mime: fileT.mime || '', size: Number(fileT.size) || 0, url: fileUrl(String(r.targetId)) } : null
   };
 }
 async function adminPurgeUser(target) {
@@ -3304,6 +3352,7 @@ const ADMIN_HTML = `<!doctype html>
       <button data-tab="banner">البانر</button>
       <button data-tab="privacy">الخصوصية</button>
       <button data-tab="users">المستخدمون</button>
+      <button data-tab="reports">البلاغات</button>
       <button data-tab="rooms">الغرف</button>
       <button data-tab="msgs">الرسائل</button>
       <button data-tab="security">الأمان</button>
@@ -3366,6 +3415,18 @@ const ADMIN_HTML = `<!doctype html>
       </div>
       <div id="userList" style="margin-top:14px"></div>
       <div id="userDetail" class="hidden" style="margin-top:16px"></div>
+    </div>
+
+    <div class="card hidden" id="tab-reports">
+      <h2>البلاغات</h2>
+      <p class="hint">كل بلاغ على منشور أو حساب أو حالة. من هنا تحله، أو تحذف المنشور أو التعليق أو الحالة اللي فيه.</p>
+      <div id="repFilter" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="small" data-st="open">المفتوحة</button>
+        <button class="small" data-st="resolved">المحلولة</button>
+        <button class="small" data-st="all">الكل</button>
+      </div>
+      <div id="repList"></div>
+      <div id="postDetail" class="hidden" style="margin-top:16px"></div>
     </div>
 
     <div class="card hidden" id="tab-rooms">
@@ -3611,6 +3672,132 @@ const ADMIN_HTML = `<!doctype html>
     }).catch(function(e){ err(e.message); });
   }
 
+  // ===== 4.174: تبويب البلاغات =====
+  var reportStatus = 'open';
+  function loadReports(st){
+    if (st) reportStatus = st;
+    var bs = document.querySelectorAll('#repFilter button');
+    for (var i=0;i<bs.length;i++) bs[i].classList.toggle('primary', bs[i].getAttribute('data-st') === reportStatus);
+    $('repList').innerHTML = '<p class="hint">بيحمّل…</p>';
+    api('/api/admin/reports?status=' + encodeURIComponent(reportStatus)).then(function(d){
+      renderReports(d);
+    }).catch(function(e){ $('repList').innerHTML = ''; err(e.message); });
+  }
+  function repTypeName(t){
+    var m = { post:'منشور', image:'صورة', status:'حالة', message:'رسالة', user:'حساب', page:'صفحة' };
+    return m[t] || String(t || '');
+  }
+  function renderReports(d){
+    var html = '';
+    if (!d.reports || !d.reports.length) html = '<p class="hint">مفيش بلاغات في القسم ده.</p>';
+    else {
+      html = '<p class="hint">' + d.count + ' من ' + d.total + ' بلاغ</p>';
+      d.reports.forEach(function(r){
+        html += '<div class="item">'
+          + '<div class="flex"><div class="t">بلاغ على ' + esc(repTypeName(r.type)) + '</div>'
+          + '<span class="pill">' + (r.status === 'open' ? 'مفتوح' : 'محلول') + ' · ' + shortDate(r.at) + '</span></div>'
+          + '<div class="m">من: ' + esc((r.reporter && (r.reporter.name + ' @' + r.reporter.username)) || '؟') + '</div>';
+        if (r.reason) html += '<div class="m">السبب: ' + esc(r.reason) + '</div>';
+        if (r.note) html += '<div class="m">ملاحظة: ' + esc(r.note) + '</div>';
+        if (r.post) html += '<div class="m">المنشور لـ ' + esc(r.post.authorName || '؟') + ': ' + esc(String(r.post.text || '').slice(0, 140)) + '</div>';
+        if (r.statusTarget) html += '<div class="m">الحالة لـ ' + esc(r.statusTarget.authorName || '؟') + ': ' + esc(String(r.statusTarget.text || '').slice(0, 140)) + '</div>';
+        if (r.pageTarget) html += '<div class="m">الصفحة: ' + esc(r.pageTarget.name || '') + '</div>';
+        if (r.fileTarget) html += '<div class="m">الملف: <a href="' + esc(r.fileTarget.url) + '" target="_blank" rel="noopener">' + esc(r.fileTarget.name || 'ملف') + '</a></div>';
+        if (r.type === 'message') html += '<div class="m">رسالة — دور عليها في تبويب الرسائل بالغرفة.</div>';
+        html += '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">';
+        if (r.status === 'open') html += '<button class="small primary" data-ract="resolve" data-rid="' + esc(r.id) + '">حل البلاغ</button>';
+        if (r.post) html += '<button class="small" data-ract="post" data-pid="' + esc(r.post.id) + '">فتح المنشور</button>';
+        if (r.post) html += '<button class="small danger" data-ract="delpost" data-pid="' + esc(r.post.id) + '">حذف المنشور</button>';
+        if (r.type === 'user' && r.target && r.target.user) html += '<button class="small" data-ract="user" data-uid="' + esc(r.target.user.uid) + '">فتح الحساب</button>';
+        if (r.statusTarget) html += '<button class="small danger" data-ract="delstatus" data-sid="' + esc(r.statusTarget.id) + '">حذف الحالة</button>';
+        html += '</div></div>';
+      });
+    }
+    $('repList').innerHTML = html;
+    var bs = $('repList').querySelectorAll('button[data-ract]');
+    for (var i=0;i<bs.length;i++) bs[i].addEventListener('click', onReportAction);
+  }
+  function onReportAction(ev){
+    var b = ev.currentTarget, act = b.getAttribute('data-ract');
+    if (act === 'resolve') {
+      api('/api/admin/reports/' + encodeURIComponent(b.getAttribute('data-rid')) + '/resolve', { method:'POST', body:{} })
+        .then(function(){ ok('اتحل البلاغ'); loadReports(); })
+        .catch(function(e){ err(e.message); });
+      return;
+    }
+    if (act === 'post') { openAdminPost(b.getAttribute('data-pid')); return; }
+    if (act === 'delpost') {
+      if (!confirm('حذف المنشور نهائياً؟')) return;
+      api('/api/admin/posts/' + encodeURIComponent(b.getAttribute('data-pid')), { method:'DELETE' })
+        .then(function(){ ok('اتحذف المنشور'); $('postDetail').classList.add('hidden'); loadReports(); })
+        .catch(function(e){ err(e.message); });
+      return;
+    }
+    if (act === 'user') {
+      var tabBtn = document.querySelector('.tabs button[data-tab="users"]');
+      if (tabBtn) tabBtn.click();
+      openUser(b.getAttribute('data-uid'));
+      return;
+    }
+    if (act === 'delstatus') {
+      if (!confirm('حذف الحالة نهائياً؟')) return;
+      api('/api/admin/statuses/' + encodeURIComponent(b.getAttribute('data-sid')), { method:'DELETE' })
+        .then(function(){ ok('اتحذفت الحالة'); loadReports(); })
+        .catch(function(e){ err(e.message); });
+      return;
+    }
+  }
+  function openAdminPost(pid){
+    api('/api/admin/posts/' + encodeURIComponent(pid)).then(function(d){
+      var p = d.post;
+      var html = '<div class="item">'
+        + '<div class="flex"><div class="t">' + esc(p.authorName || '؟') + ' @' + esc(p.authorUsername || '') + '</div><span class="pill">' + shortDate(p.createdAt) + '</span></div>'
+        + '<div class="m">' + p.likes + ' تفاعل · ' + p.commentsCount + ' تعليق</div>'
+        + '<div class="msg"><div class="body">' + esc(p.text || '') + '</div></div>';
+      p.images.forEach(function(im){
+        html += '<div class="m"><a href="' + esc(im.url) + '" target="_blank" rel="noopener">' + esc(im.name || 'صورة') + '</a></div>';
+      });
+      html += '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'
+        + '<button class="small danger" data-pact="delpost" data-pid="' + esc(p.id) + '">حذف المنشور</button>'
+        + '<button class="small" data-pact="close">إغلاق</button></div>';
+      html += '<div style="margin-top:14px"><div class="m">التعليقات</div>';
+      if (!p.comments.length) html += '<p class="hint">مفيش تعليقات.</p>';
+      p.comments.forEach(function(c){
+        html += '<div class="msg"><div class="who">' + esc(c.name || '؟') + ' @' + esc(c.username || '') + ' · ' + shortDate(c.createdAt) + '</div>'
+          + '<div class="body">' + esc(c.text || '') + '</div>'
+          + '<button class="small danger" data-pact="delcmt" data-pid="' + esc(p.id) + '" data-cid="' + esc(c.id) + '">حذف التعليق</button></div>';
+      });
+      html += '</div></div>';
+      var box = $('postDetail');
+      box.innerHTML = html;
+      box.classList.remove('hidden');
+      var bs = box.querySelectorAll('button[data-pact]');
+      for (var i=0;i<bs.length;i++) bs[i].addEventListener('click', onPostAction);
+    }).catch(function(e){ err(e.message); });
+  }
+  function onPostAction(ev){
+    var b = ev.currentTarget, act = b.getAttribute('data-pact'), pid = b.getAttribute('data-pid');
+    if (act === 'close') { $('postDetail').classList.add('hidden'); return; }
+    if (act === 'delpost') {
+      if (!confirm('حذف المنشور نهائياً؟')) return;
+      api('/api/admin/posts/' + encodeURIComponent(pid), { method:'DELETE' })
+        .then(function(){ ok('اتحذف المنشور'); $('postDetail').classList.add('hidden'); loadReports(); })
+        .catch(function(e){ err(e.message); });
+      return;
+    }
+    if (act === 'delcmt') {
+      if (!confirm('حذف التعليق؟')) return;
+      api('/api/admin/posts/' + encodeURIComponent(pid) + '/comments/' + encodeURIComponent(b.getAttribute('data-cid')), { method:'DELETE' })
+        .then(function(){ ok('اتحذف التعليق'); openAdminPost(pid); })
+        .catch(function(e){ err(e.message); });
+      return;
+    }
+  }
+  var repBtns = document.querySelectorAll('#repFilter button');
+  for (var rb=0; rb<repBtns.length; rb++){
+    repBtns[rb].addEventListener('click', function(ev){ loadReports(ev.currentTarget.getAttribute('data-st')); });
+  }
+
   // ===== 4.173: تبويب المستخدمين =====
   function loadUsers(q){
     $('userList').innerHTML = '<p class="hint">بيحمّل…</p>';
@@ -3759,8 +3946,9 @@ const ADMIN_HTML = `<!doctype html>
       var b = ev.currentTarget, t = b.getAttribute('data-tab');
       for (var j=0;j<tabBtns.length;j++) tabBtns[j].classList.remove('on');
       b.classList.add('on');
-      ['brand','banner','privacy','users','rooms','msgs','security'].forEach(function(x){ show('tab-' + x, x === t); });
+      ['brand','banner','privacy','users','reports','rooms','msgs','security'].forEach(function(x){ show('tab-' + x, x === t); });
       if (t === 'users') loadUsers($('userQ').value.trim());
+      if (t === 'reports') loadReports();
       if (t === 'msgs' && $('msgRoom').value) loadMessages($('msgRoom').value);
       if (t === 'security') refreshTwoFa();
       if (t === 'privacy') refreshPolicy();
@@ -4944,7 +5132,7 @@ const server = http.createServer(async (req, res) => {
       });
     }
     // ===== أدمن التطبيق (صاحب الحساب فقط عبر ADMIN_UID) =====
-    if (p === '/api/admin/stats' || p === '/api/admin/reports' || p === '/api/admin/storage' || p === '/api/admin/storage/b2' || p === '/api/admin/users' || /^\/api\/admin\/users\/[^/]+\/(verify|suspend|unsuspend)$/.test(p) || /^\/api\/admin\/reports\/[^/]+\/resolve$/.test(p) || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
+    if (p === '/api/admin/stats' || p === '/api/admin/reports' || p === '/api/admin/storage' || p === '/api/admin/storage/b2' || p === '/api/admin/users' || /^\/api\/admin\/users\/[^/]+\/(verify|suspend|unsuspend)$/.test(p) || /^\/api\/admin\/reports\/[^/]+\/resolve$/.test(p) || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/posts\/[^/]+\/comments\/[^/]+$/.test(p) || /^\/api\/admin\/statuses\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
       // 4.172: جسر اللوحة — جلسة اللوحة (كلمة سر + تحقق بخطوتين) بقت كافية للمسارات دي،
       // بدل ما اللوحة تحتاج توكن حساب المالك. نفس الحارس القديم باقي لأي حد تاني.
       let meAdmin = null;
@@ -5028,9 +5216,36 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, { ok: true, report: adminReportPayload(rec) });
       }
       const mAPost = /^\/api\/admin\/posts\/([^/]+)$/.exec(p);
+      if (mAPost && req.method === 'GET') {
+        const postG = posts.find((x) => x && x.id === mAPost[1]);
+        if (!postG) return fail(res, 404, 'post_not_found');
+        return send(res, 200, { ok: true, post: adminPostDetail(postG) });
+      }
       if (mAPost && req.method === 'DELETE') {
         if (!deletePostById(mAPost[1])) return fail(res, 404, 'post_not_found');
         return send(res, 200, { ok: true, deleted: { post: mAPost[1] } });
+      }
+      const mACmt = /^\/api\/admin\/posts\/([^/]+)\/comments\/([^/]+)$/.exec(p);
+      if (mACmt && req.method === 'DELETE') {
+        const postC = posts.find((x) => x && x.id === mACmt[1]);
+        if (!postC) return fail(res, 404, 'post_not_found');
+        const listC = Array.isArray(postC.comments) ? postC.comments : [];
+        const idxC = listC.findIndex((c) => String(c && c.id) === String(mACmt[2]));
+        if (idxC < 0) return fail(res, 404, 'comment_not_found');
+        listC.splice(idxC, 1);
+        postC.comments = listC;
+        savePosts();
+        return send(res, 200, { ok: true, deleted: { post: postC.id, comment: String(mACmt[2]) } });
+      }
+      const mAStat = /^\/api\/admin\/statuses\/([^/]+)$/.exec(p);
+      if (mAStat && req.method === 'DELETE') {
+        const idxS = statuses.findIndex((x) => x && String(x.id) === String(mAStat[1]));
+        if (idxS < 0) return fail(res, 404, 'status_not_found');
+        const kS = viewKey('status', mAStat[1]);
+        if (views[kS]) { delete views[kS]; saveViews(); }
+        statuses.splice(idxS, 1);
+        saveStatuses();
+        return send(res, 200, { ok: true, deleted: { status: String(mAStat[1]) } });
       }
       // 4.173: قائمة المستخدمين + البحث — نفس شكل الصف اللي بيرجع للبحث وللقائمة
       if (p === '/api/admin/users' && req.method === 'GET') {
