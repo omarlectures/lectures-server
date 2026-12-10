@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.151';
+const SERVER_VER = '4.152';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -3677,6 +3677,67 @@ function isTestAccount(u) {
   const hay = [u.username, u.displayName, u.name, u.id].filter(Boolean).join(' ').toLowerCase();
   return /(^|[^a-z])(test|demo|agent|bot|seed|dummy|fake|trial)([^a-z]|$)/.test(hay);
 }
+// ===== 4.152: تنظيف لمرة واحدة لحسابات الفحص اللي سابتها سكربتات الاختبار =====
+// بيدور مرة واحدة بس (علامة على الديسك)، والشرط ضيّق: اسم TEST ... (temporary) + مفيش أي محتوى + متعمل في آخر 48 ساعة.
+let tempCleanupInfo = null;
+function cleanupTempAccountsOnce() {
+  const marker = path.join(DATA, 'temp-cleanup-4152.json');
+  try { if (fs.existsSync(marker)) { tempCleanupInfo = readJson(marker, null) || { at: null, removed: 0 }; return; } } catch (e) { }
+  const info = { at: new Date().toISOString(), removed: 0, ids: [], usernames: [] };
+  try {
+    const cutoff = Date.now() - 48 * 3600 * 1000;
+    const gone = [];
+    for (const u of users.slice()) {
+      if (!u || !u.id) continue;
+      const name = String(u.displayName || '');
+      if (!/^TEST\s/i.test(name) || !/\(temporary\)\s*$/i.test(name)) continue;
+      const created = Date.parse(u.createdAt || '') || 0;
+      if (!created || created < cutoff) continue;
+      const uid = String(u.id);
+      if (posts.some((p) => p && String(p.uid) === uid)) continue;
+      if (statuses.some((s) => s && String(s.uid) === uid)) continue;
+      if (posts.some((p) => p && p.reactions && typeof p.reactions === 'object' && Object.prototype.hasOwnProperty.call(p.reactions, uid))) continue;
+      if (statuses.some((s) => s && Array.isArray(s.reactions) && s.reactions.some((r) => r && String(r.uid) === uid))) continue;
+      let hasMsg = false;
+      for (const rid of Object.keys(roomIndex)) {
+        const list = roomIndex[rid] || [];
+        for (let i = 0; i < list.length; i += 1) { if (list[i] && String(list[i].uid) === uid) { hasMsg = true; break; } }
+        if (hasMsg) break;
+      }
+      if (hasMsg) continue;
+      gone.push(u);
+    }
+    for (const u of gone) {
+      const uid = String(u.id);
+      const deadTokens = [];
+      for (const t of Object.keys(sessions)) { if (String(sessions[t]) === uid) { delete sessions[t]; deadTokens.push(t); } }
+      for (const t of deadTokens) { if (sessionMeta[t]) delete sessionMeta[t]; }
+      if (pushTokens[uid]) delete pushTokens[uid];
+      if (notifs[uid]) delete notifs[uid];
+      if (reads[uid]) delete reads[uid];
+      if (savedPosts[uid]) delete savedPosts[uid];
+      if (postNotifs[uid]) delete postNotifs[uid];
+      users = users.filter((x) => !x || String(x.id) !== uid);
+      info.ids.push(uid);
+      info.usernames.push(String(u.username || ''));
+      info.removed += 1;
+    }
+    if (gone.length) {
+      saveUsers();
+      try { saveSessions(); } catch (e) { }
+      try { saveSessionMeta(); } catch (e) { }
+      try { savePushTokens(); } catch (e) { }
+      try { saveNotifs(); } catch (e) { }
+      try { saveReads(); } catch (e) { }
+      try { saveSaved(); } catch (e) { }
+      try { savePostNotifs(); } catch (e) { }
+    }
+  } catch (e) { info.error = String((e && e.message) || e); }
+  try { writeJson(marker, info); } catch (e) { }
+  tempCleanupInfo = info;
+  try { console.log('[4.152] temp cleanup removed ' + info.removed + ' account(s)'); } catch (e) { }
+}
+
 function cleanupTestData() {
   const ownerIds = ADMIN_UIDS.slice();
   const rep = { at: new Date().toISOString(), rooms: 0, messages: 0, users: 0, posts: 0, statuses: 0, comments: 0, keptOwnerRooms: 0, roomIds: [], userIds: [] };
@@ -4252,6 +4313,8 @@ const server = http.createServer(async (req, res) => {
         b2auth: B2_ON ? (b2State.authOk ? 'ok' : (b2State.authError ? 'failed' : 'pending')) : 'off',
         b2region: B2_ON ? B2_REGION : 'off',
         b2backed: B2_ON ? b2State.backed : 0, b2failed: B2_ON ? b2State.failed : 0,
+        // 4.152: عدد حسابات الفحص اللي اتشالت في التنظيف اللي بيحصل مرة واحدة (من غير أي أسماء)
+        tempCleanup: tempCleanupInfo ? { removed: Number(tempCleanupInfo.removed) || 0, at: tempCleanupInfo.at || null } : null,
         time: new Date().toISOString()
       });
     }
@@ -7157,6 +7220,7 @@ async function boot() {
     }
   }
   loadState();
+  try { cleanupTempAccountsOnce(); } catch (e) { console.error('temp cleanup error:', e && e.message); }
   try { cleanupTestData(); } catch (e) { console.error('cleanup error:', e && e.message); }
   attachCallSignaling(server);
   try { attachEventSignaling(server); } catch (e) { console.error('events socket error:', e && e.message); }
