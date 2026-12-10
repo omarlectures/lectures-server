@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.182';
+const SERVER_VER = '4.183';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -153,6 +153,7 @@ const DEFAULT_SETTINGS = {
   show_notification_icon: true,
   // 4.182: ألوان الثيم. الفاضي = التطبيق يستخدم لونه المدمج، مفيش أي لون مخمّن هنا.
   theme_bg: '',
+  theme_bg_2: '',
   theme_icon: '',
   theme_topbar_icon: '',
   theme_tab_active: '',
@@ -2488,6 +2489,7 @@ function publicSettings() {
     open_links_in_app: settings.open_links_in_app === true,
     show_notification_icon: settings.show_notification_icon !== false,
     theme_bg: String(settings.theme_bg || '').toUpperCase(),
+    theme_bg_2: String(settings.theme_bg_2 || '').toUpperCase(),
     theme_icon: String(settings.theme_icon || '').toUpperCase(),
     theme_topbar_icon: String(settings.theme_topbar_icon || '').toUpperCase(),
     theme_tab_active: String(settings.theme_tab_active || '').toUpperCase(),
@@ -3772,7 +3774,6 @@ const ADMIN_HTML = `<!doctype html>
   // ===== 4.181: إعدادات التطبيق =====
   var APP_SETTINGS = [
     { key:'app_description', label:'وصف التطبيق', hint:'النص اللي بيظهر في «عن التطبيق».', type:'text', max:300 },
-    { key:'app_language', label:'لغة التطبيق', hint:'اللغة الأساسية للواجهة.', type:'select', options:[['ar','عربي'],['en','إنجليزي']] },
     { key:'launch_message_title', label:'عنوان رسالة الفتح', hint:'عنوان اختياري فوق الرسالة.', type:'text', max:120 },
     { key:'launch_message_body', label:'نص رسالة الفتح', hint:'لو سيبته فاضي مفيش رسالة خالص هتظهر، حتى لو فيه عنوان.', type:'text', max:500 },
     { key:'launch_message_allow_dont_show', label:'خيار «عدم العرض مرة أخرى»', hint:'يظهر مربع اختيار يخلي المستخدم يقفل الرسالة نهائي.', type:'bool' },
@@ -5786,6 +5787,7 @@ const server = http.createServer(async (req, res) => {
           open_links_in_app: { type: 'bool' },
           show_notification_icon: { type: 'bool' },
           theme_bg: { type: 'color' },
+          theme_bg_2: { type: 'color' },
           theme_icon: { type: 'color' },
           theme_topbar_icon: { type: 'color' },
           theme_tab_active: { type: 'color' },
@@ -5826,6 +5828,8 @@ const server = http.createServer(async (req, res) => {
         if (String(next.launch_message_body || '') === '') next.launch_message_title = '';
         // 4.182: رسالة الوداع — «مخصص» بنص فاضي بتتعامل كمقفول، مش رسالة فاضية.
         if (next.exit_notice_mode === 'custom' && String(next.exit_notice_body || '') === '') next.exit_notice_mode = 'off';
+        // 4.183: تدرّج الخلفية محتاج لون بداية. من غير theme_bg مفيش تدرّج خالص.
+        if (String(next.theme_bg || '') === '') next.theme_bg_2 = '';
         // 4.165: النسخة بتزيد لوحدها لما نص السياسة يتغير فعلاً — حفظ من غير تغيير مبيغيّرهاش
         if (next.privacyAr !== (settings.privacyAr || '') || next.privacyEn !== (settings.privacyEn || '')) {
           const prevLegal = settings.legal || {};
