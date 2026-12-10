@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.154';
+const SERVER_VER = '4.155';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -880,10 +880,13 @@ function followedAtOf(owner, targetId) {
   const at = (owner && owner.followingAt && typeof owner.followingAt === 'object') ? owner.followingAt : {};
   return (typeof at[targetId] === 'string' && at[targetId]) ? at[targetId] : null;
 }
-function userBriefAt(u, atOwner, targetId) {
+function userBriefAt(u, atOwner, targetId, viewer) {
   const b = userBrief(u);
   if (!b) return null;
   b.followedAt = followedAtOf(atOwner, targetId);
+  // 4.155: اتجاهين المتابعة لكل صف في قوايم المتابعين/المتابَعين، عشان زر «رد المتابعة» يتحدد من الرد نفسه
+  b.followsMe = !!(viewer && u && String(viewer.id) !== String(u.id) && Array.isArray(u.following) && u.following.indexOf(viewer.id) >= 0);
+  b.following = !!(viewer && u && String(viewer.id) !== String(u.id) && Array.isArray(viewer.following) && viewer.following.indexOf(u.id) >= 0);
   return b;
 }
 
@@ -1144,7 +1147,8 @@ function publicUser(u, viewer) {
     coverUrl: showPhoto && u.cover ? ((fileMeta[u.cover] ? fileUrl(u.cover) : String(u.cover))) : null,
     followersCount: followersOf(u.id).length,
     followingCount: Array.isArray(u.following) ? u.following.length : 0,
-    following: !!(viewer && viewer.id !== u.id && Array.isArray(u.following) && u.following.indexOf(viewer.id) >= 0),
+    // 4.155: following = أنا متابعه؟ (قبل كده كانت نسخة مكررة من followsMe، فالزر ما كانش يعرف حالته)
+    following: !!(viewer && viewer.id !== u.id && Array.isArray(viewer.following) && viewer.following.indexOf(u.id) >= 0),
     mine: !!(viewer && viewer.id === u.id),
     followsMe: !!(viewer && viewer.id !== u.id && Array.isArray(u.following) && u.following.indexOf(viewer.id) >= 0),
     createdAt: u.createdAt,
@@ -4997,8 +5001,8 @@ const server = http.createServer(async (req, res) => {
         privacy: privacyOf(me),
         followingPages: followingPagesOf(me.id),
         theme: themeOf(me),
-        following: (Array.isArray(me.following) ? me.following : []).map((id) => userBriefAt(userById(id), me, id)).filter(Boolean),
-        followers: followersOf(me.id).map((id) => { const f = userById(id); return userBriefAt(f, f, me.id); }).filter(Boolean),
+        following: (Array.isArray(me.following) ? me.following : []).map((id) => userBriefAt(userById(id), me, id, me)).filter(Boolean),
+        followers: followersOf(me.id).map((id) => { const f = userById(id); return userBriefAt(f, f, me.id, me); }).filter(Boolean),
         unreadNotifications: unreadNotifs(me.id)
       });
     }
@@ -5065,7 +5069,7 @@ const server = http.createServer(async (req, res) => {
           mutualFriendsCount: mutualFollowingCount(me, other),
           followersCount: followersOf(other.id).length,
           followingCount: Array.isArray(other.following) ? other.following.length : 0,
-          following: !!(Array.isArray(other.following) && other.following.indexOf(me.id) >= 0),
+          following: !!(Array.isArray(me.following) && me.following.indexOf(other.id) >= 0),
           followsMe: !!(other.id !== me.id && Array.isArray(other.following) && other.following.indexOf(me.id) >= 0),
           isBlocked: hasBlocked(me, other.id),
           blockedMe: hasBlocked(other, me.id)
@@ -5105,7 +5109,7 @@ const server = http.createServer(async (req, res) => {
         const ids = all.slice(offset, offset + limit);
         return send(res, 200, {
           count: all.length, total: all.length, offset: offset, limit: limit,
-          users: ids.map((id) => { const f = userById(id); return userBriefAt(f, f, other.id); }).filter(Boolean)
+          users: ids.map((id) => { const f = userById(id); return userBriefAt(f, f, other.id, me); }).filter(Boolean)
         });
       }
       if (act === 'following' && req.method === 'GET') {
@@ -5115,7 +5119,7 @@ const server = http.createServer(async (req, res) => {
         const ids = all.slice(offset, offset + limit);
         return send(res, 200, {
           count: all.length, total: all.length, offset: offset, limit: limit,
-          users: ids.map((id) => userBriefAt(userById(id), other, id)).filter(Boolean)
+          users: ids.map((id) => userBriefAt(userById(id), other, id, me)).filter(Boolean)
         });
       }
       if (act === 'highlights' && req.method === 'GET') {
