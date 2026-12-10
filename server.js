@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.143';
+const SERVER_VER = '4.144';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -2101,7 +2101,7 @@ function turnStatus() {
     cached: !!turnCache.ice,
     exp: turnCache.exp ? new Date(turnCache.exp).toISOString() : null,
     lastError: turnLastError,
-    openrelay: String(process.env.OPENRELAY || '1') !== '0'
+    openrelay: false
   };
 }
 // ===== 4.132: Gemini — المفتاح على السيرفر بس، ومفيش نص رسايل في أي لوج =====
@@ -4098,18 +4098,10 @@ const server = http.createServer(async (req, res) => {
         turn = null;
       }
       if (turn && turn.ice) ice.push(turn.ice);
-      // 4.131: Open Relay (Metered) كخيار TURN إضافي مجاني — 20 جيجا/شهر بمفتاح عام مشترك.
-      // بيتحط بعد كريدنشال حسابنا، ولو حسابنا فشل بيفضل شغال لوحده عشان الصوت يعدّي.
-      let openrelay = false;
-      if (String(process.env.OPENRELAY || '1') !== '0') {
-        ice.push({
-          urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:80?transport=tcp', 'turn:openrelay.metered.ca:443', 'turns:openrelay.metered.ca:443?transport=tcp'],
-          username: 'openrelayproject',
-          credential: 'openrelayproject'
-        });
-        openrelay = true;
-      }
-      const payload = { ok: true, iceServers: ice, ttl: turn ? turn.ttl : 3600, turn: !!((turn && turn.ice) || openrelay) };
+      // 4.144: مدخل Open Relay (Metered) اتشال. الـ host بقى بيحل على 192.0.2.1 / 100::1 (عناوين محجوبة)
+      // ومش بيرد على TURN Allocate، فكان بيخلي العميل يحاول على سيرفر ميت. لحد ما يبقى فيه مزوّد حقيقي:
+      // STUN بس، و turn:false بصراحة عشان العميل يعرف إنه مفيش relay.
+      const payload = { ok: true, iceServers: ice, ttl: turn ? turn.ttl : 3600, turn: !!(turn && turn.ice) };
       if (turn && turn.ice) {
         payload.urls = turn.ice.urls;
         payload.username = turn.ice.username;
