@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.176';
+const SERVER_VER = '4.177';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -3612,7 +3612,7 @@ const ADMIN_HTML = `<!doctype html>
     if (!d.rooms.length) html = '<p class="hint">مفيش غرف لحد الآن.</p>';
     d.rooms.forEach(function(r){
       html += '<div class="item">'
-        + '<div class="flex"><div class="t">' + esc(r.emoji || '📚') + ' ' + esc(r.name) + '</div>'
+        + '<div class="flex"><div class="t">' + esc(r.name) + '</div>'
         + '<span class="pill">' + r.members + ' عضو · ' + r.messages + ' رسالة</span></div>'
         + '<div class="m">اتعملت ' + shortDate(r.createdAt) + ' · كود الدعوة: ' + esc(r.code || '—') + '</div>'
         + '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'
