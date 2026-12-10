@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.178';
+const SERVER_VER = '4.179';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -4053,7 +4053,10 @@ const ADMIN_HTML = `<!doctype html>
           err('اكتب كود التحقق بخطوتين من تطبيق المصادقة.'); return;
         }
         token = r.token; localStorage.setItem(TOKEN_KEY, token); enterPanel(); ok('أهلاً بيك');
-      }).catch(function(e){ err(e.status === 401 ? 'كلمة السر غلط' : e.message); });
+      }).catch(function(e){
+        if (e.status === 429) { err('محاولات كتير على كلمة السر. استنى دقيقة وجرب تاني.'); return; }
+        err(e.status === 401 ? 'كلمة السر غلط' : e.message);
+      });
     }
   });
 
@@ -5471,6 +5474,8 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { token: newAdminToken() });
     }
     if (p === '/api/admin/login' && req.method === 'POST') {
+      // 4.179: اللوحة كانت من غير أي حد للمحاولات — كلمة سر واحدة هي كل الأمان، فتخمينها كان مفتوح
+      if (!rateLimit('adminlogin:ip:' + clientIp(req), 8, 60000)) return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
       const body = await readJsonBody(req);
       if (!body) return fail(res, 400, 'bad_json');
       if (!adminIsSet()) return fail(res, 409, 'not_setup');
@@ -5485,6 +5490,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { token: newAdminToken() });
     }
     if (p === '/api/admin/login/2fa' && req.method === 'POST') {
+      if (!rateLimit('admin2fa:ip:' + clientIp(req), 12, 60000)) return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
       const body = await readJsonBody(req);
       if (!body) return fail(res, 400, 'bad_json');
       const cid = String(body.challenge || '');
