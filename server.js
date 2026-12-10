@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.152';
+const SERVER_VER = '4.153';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -3672,10 +3672,25 @@ function isGibberishText(v) {
   if (dense.length >= 40 && uniq <= Math.max(4, Math.floor(dense.length * 0.05))) return true;
   return false;
 }
+// 4.153: شرط "حساب تجريبي" بقى ضيّق ومطابق للتنظيف اللي بيحصل مرة واحدة:
+// الاسم TEST ... (temporary) + متعمل في آخر 48 ساعة + مفيش أي محتوى (منشور/حالة/تفاعل/رسالة).
+// قبل كده كان أي اسم فيه كلمة test أو agent أو demo بيتحذف — يعني حساب حقيقي اسمه "Test Account" كان بيتمسح.
 function isTestAccount(u) {
-  if (!u) return false;
-  const hay = [u.username, u.displayName, u.name, u.id].filter(Boolean).join(' ').toLowerCase();
-  return /(^|[^a-z])(test|demo|agent|bot|seed|dummy|fake|trial)([^a-z]|$)/.test(hay);
+  if (!u || !u.id) return false;
+  const name = String(u.displayName || '');
+  if (!/^TEST\s/i.test(name) || !/\(temporary\)\s*$/i.test(name)) return false;
+  const created = Date.parse(u.createdAt || '') || 0;
+  if (!created || created < Date.now() - 48 * 3600 * 1000) return false;
+  const uid = String(u.id);
+  if (posts.some((p) => p && String(p.uid) === uid)) return false;
+  if (statuses.some((s) => s && String(s.uid) === uid)) return false;
+  if (posts.some((p) => p && p.reactions && typeof p.reactions === 'object' && Object.prototype.hasOwnProperty.call(p.reactions, uid))) return false;
+  if (statuses.some((s) => s && Array.isArray(s.reactions) && s.reactions.some((r) => r && String(r.uid) === uid))) return false;
+  for (const rid of Object.keys(roomIndex)) {
+    const list = roomIndex[rid] || [];
+    for (let i = 0; i < list.length; i += 1) { if (list[i] && String(list[i].uid) === uid) return false; }
+  }
+  return true;
 }
 // ===== 4.152: تنظيف لمرة واحدة لحسابات الفحص اللي سابتها سكربتات الاختبار =====
 // بيدور مرة واحدة بس (علامة على الديسك)، والشرط ضيّق: اسم TEST ... (temporary) + مفيش أي محتوى + متعمل في آخر 48 ساعة.
@@ -3688,23 +3703,8 @@ function cleanupTempAccountsOnce() {
     const cutoff = Date.now() - 48 * 3600 * 1000;
     const gone = [];
     for (const u of users.slice()) {
-      if (!u || !u.id) continue;
-      const name = String(u.displayName || '');
-      if (!/^TEST\s/i.test(name) || !/\(temporary\)\s*$/i.test(name)) continue;
-      const created = Date.parse(u.createdAt || '') || 0;
-      if (!created || created < cutoff) continue;
-      const uid = String(u.id);
-      if (posts.some((p) => p && String(p.uid) === uid)) continue;
-      if (statuses.some((s) => s && String(s.uid) === uid)) continue;
-      if (posts.some((p) => p && p.reactions && typeof p.reactions === 'object' && Object.prototype.hasOwnProperty.call(p.reactions, uid))) continue;
-      if (statuses.some((s) => s && Array.isArray(s.reactions) && s.reactions.some((r) => r && String(r.uid) === uid))) continue;
-      let hasMsg = false;
-      for (const rid of Object.keys(roomIndex)) {
-        const list = roomIndex[rid] || [];
-        for (let i = 0; i < list.length; i += 1) { if (list[i] && String(list[i].uid) === uid) { hasMsg = true; break; } }
-        if (hasMsg) break;
-      }
-      if (hasMsg) continue;
+      // 4.153: نفس الشرط الضيّق بالظبط، مصدر واحد للحقيقة
+      if (!isTestAccount(u)) continue;
       gone.push(u);
     }
     for (const u of gone) {
