@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.146';
+const SERVER_VER = '4.147';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -455,24 +455,57 @@ function pushPreview(msg) {
   if (msg.type === 'location') return 'موقع';
   return String(msg.text || '').slice(0, 180);
 }
+// ===== 4.147: تفضيلات الإشعارات =====
+// تصنيف ثابت لكل دفعة عشان مفتاح التطبيق يطابقه. أي نوع مش هنا = مش مصنّف = بيتبعت زي الأول.
+const NOTIF_CATEGORIES = ['likes', 'comments', 'follows', 'messages', 'calls', 'mentions'];
+const PUSH_TYPE_CATEGORY = { like: 'likes', comment: 'comments', follow: 'follows', message: 'messages', msg: 'messages', call: 'calls', mention: 'mentions' };
+function pushCategory(data) {
+  if (!data) return null;
+  const explicit = String(data.category || '');
+  if (NOTIF_CATEGORIES.indexOf(explicit) >= 0) return explicit;
+  return PUSH_TYPE_CATEGORY[String(data.type || '')] || null;
+}
+function notifPrefsOf(u) {
+  const p = (u && u.notifPrefs && typeof u.notifPrefs === 'object') ? u.notifPrefs : {};
+  const out = {};
+  for (let i = 0; i < NOTIF_CATEGORIES.length; i += 1) { const c = NOTIF_CATEGORIES[i]; out[c] = p[c] !== false; }
+  return out;
+}
+function notifPaused(u) {
+  const t = u && u.notifPausedUntil ? new Date(u.notifPausedUntil).getTime() : 0;
+  return !!t && t > Date.now();
+}
+// القرار كله هنا: مفيش دفعة بتوصل للتليفون من غير ما تعدّي على الدالة دي.
+function pushAllowed(uid, data) {
+  const cat = pushCategory(data);
+  if (!cat) return true;
+  const u = userById(uid);
+  if (!u) return true;
+  if (notifPaused(u)) return false;
+  return notifPrefsOf(u)[cat] !== false;
+}
 async function fcmSendToUser(uid, data) {
   const sa = fcmServiceAccount();
   if (!sa) return;
+  // 4.147: مفتاح مقفول أو إيقاف مؤقت = الدفعة مش بتتبعت. الإشعار في التطبيق بيفضل زي ما هو.
+  if (!pushAllowed(uid, data)) return;
   const list = pushTokens[uid] || [];
   if (!list.length) return;
   const access = await fcmAccessToken();
   if (!access) return;
   const endpoint = 'https://fcm.googleapis.com/v1/projects/' + sa.project_id + '/messages:send';
   const dead = [];
+  const pushCat = pushCategory(data);
   for (const item of list) {
     try {
       // 4.120: كلاينت v2 بيستلم ids بس وبينزّل النص بنفسه — مفيش نص بيتبعت لجوجل
-      let payload = data;
+      let payload = pushCat ? Object.assign({}, data, { category: pushCat }) : data;
       if ((Number(item.pushVersion) || 1) >= 2) {
-        payload = {};
-        for (const k of Object.keys(data)) { if (k !== 'title' && k !== 'body') payload[k] = data[k]; }
-        payload.preview = 'fetch';
-        if (!payload.type) payload.type = 'msg';
+        const v2 = {};
+        for (const k of Object.keys(payload)) { if (k !== 'title' && k !== 'body') v2[k] = payload[k]; }
+        v2.preview = 'fetch';
+        if (!v2.type) v2.type = 'msg';
+        payload = v2;
       }
       const r = await fetch(endpoint, {
         method: 'POST',
@@ -504,6 +537,8 @@ function notifyPush(room, msg) {
     const title = room.kind === 'dm' ? senderName : ((room.name || '') + (senderName ? ' • ' + senderName : ''));
     const data = {
       roomId: String(room.id),
+      // 4.147: الرسائل كانوا من غير type، فالتصنيف بيتحدد هنا صريح
+      category: 'messages',
       title: String(title || senderName).slice(0, 120),
       body: pushPreview(msg)
     };
@@ -5680,6 +5715,38 @@ const server = http.createServer(async (req, res) => {
       hideForMe();
       console.error('room_leave', room.id, 'by', me.id);
       return send(res, 200, { ok: true, left: true });
+    }
+
+    // ===== 4.147: تفضيلات الإشعارات — قراءة كاملة، كتابة جزئية =====
+    if (p === '/api/me/notifications' && (req.method === 'GET' || req.method === 'POST')) {
+      if (req.method === 'POST') {
+        const body = await readJsonBody(req);
+        if (!body) return fail(res, 400, 'bad_json');
+        const prefs = (me.notifPrefs && typeof me.notifPrefs === 'object') ? me.notifPrefs : {};
+        for (let i = 0; i < NOTIF_CATEGORIES.length; i += 1) {
+          const c = NOTIF_CATEGORIES[i];
+          if (!Object.prototype.hasOwnProperty.call(body, c)) continue;
+          if (typeof body[c] !== 'boolean') return fail(res, 400, 'bad_notification_pref');
+          prefs[c] = body[c];
+        }
+        me.notifPrefs = prefs;
+        if (Object.prototype.hasOwnProperty.call(body, 'pausedUntil')) {
+          const v = body.pausedUntil;
+          if (v === null || v === '') me.notifPausedUntil = null;
+          else {
+            const t = new Date(String(v)).getTime();
+            if (!t || !isFinite(t)) return fail(res, 400, 'bad_paused_until');
+            me.notifPausedUntil = new Date(t).toISOString();
+          }
+        }
+        saveUsers();
+      }
+      const map = notifPrefsOf(me);
+      const out = {};
+      for (let i = 0; i < NOTIF_CATEGORIES.length; i += 1) { const c = NOTIF_CATEGORIES[i]; out[c] = map[c]; }
+      out.pausedUntil = me.notifPausedUntil || null;
+      out.paused = notifPaused(me);
+      return send(res, 200, out);
     }
 
     if (p === '/api/me/profile' && req.method === 'POST') {
