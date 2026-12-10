@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.180';
+const SERVER_VER = '4.181';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -132,7 +132,20 @@ const DEFAULT_SETTINGS = {
   bannerOn: false,
   privacyAr: '',
   privacyEn: '',
-  adminHash: ''
+  adminHash: '',
+  // 4.181: إعدادات التطبيق — القيم الافتراضية دي هي نفس سلوك التطبيق النهارده،
+  // فمفيش أي تغيير للمستخدمين لحد ما يتغيّر الإعداد من اللوحة.
+  app_description: '',
+  app_language: 'ar',
+  launch_message: '',
+  confirm_exit: false,
+  exit_message: '',
+  keep_screen_on: false,
+  allow_screenshots: true,
+  block_rooted: false,
+  inactivity_reminder_days: 0,
+  open_links_in_app: false,
+  show_notification_icon: true
 };
 
 function sbHeaders(extra) {
@@ -2441,7 +2454,19 @@ function publicSettings() {
     privacyAr: settings.privacyAr || '',
     privacyEn: settings.privacyEn || '',
     maxUploadMb: MAX_UPLOAD_MB,
-    maxUploadBytes: MAX_UPLOAD
+    maxUploadBytes: MAX_UPLOAD,
+    // 4.181: إعدادات التطبيق — بتتقرأ من GET /api/settings بلا توكن
+    app_description: String(settings.app_description || ''),
+    app_language: settings.app_language === 'en' ? 'en' : 'ar',
+    launch_message: String(settings.launch_message || ''),
+    confirm_exit: settings.confirm_exit === true,
+    exit_message: String(settings.exit_message || ''),
+    keep_screen_on: settings.keep_screen_on === true,
+    allow_screenshots: settings.allow_screenshots !== false,
+    block_rooted: settings.block_rooted === true,
+    inactivity_reminder_days: Math.max(0, Math.min(90, Math.floor(Number(settings.inactivity_reminder_days) || 0))),
+    open_links_in_app: settings.open_links_in_app === true,
+    show_notification_icon: settings.show_notification_icon !== false
   };
 }
 
@@ -3371,6 +3396,7 @@ const ADMIN_HTML = `<!doctype html>
       <button data-tab="users">المستخدمون</button>
       <button data-tab="reports">البلاغات</button>
       <button data-tab="posts">المنشورات</button>
+      <button data-tab="app">إعدادات التطبيق</button>
       <button data-tab="rooms">الغرف</button>
       <button data-tab="msgs">الرسائل</button>
       <button data-tab="security">الأمان</button>
@@ -3463,6 +3489,12 @@ const ADMIN_HTML = `<!doctype html>
       <div style="margin-top:10px"><button class="primary small" id="postSearch">بحث</button></div>
       <div id="postList" style="margin-top:14px"></div>
       <div id="postDetail2" class="hidden" style="margin-top:16px"></div>
+    </div>
+
+    <div class="card hidden" id="tab-app">
+      <h2>إعدادات التطبيق</h2>
+      <p class="hint">كل إعداد بيتحفظ لوحده من غير ما تعيد تحميل اللوحة. التطبيق بيقراها أول ما يفتح.</p>
+      <div id="appSetList"></div>
     </div>
 
     <div class="card hidden" id="tab-rooms">
@@ -3706,6 +3738,87 @@ const ADMIN_HTML = `<!doctype html>
         });
       }
     }).catch(function(e){ err(e.message); });
+  }
+
+  // ===== 4.181: إعدادات التطبيق =====
+  var APP_SETTINGS = [
+    { key:'app_description', label:'وصف التطبيق', hint:'النص اللي بيظهر في «عن التطبيق».', type:'text', max:300 },
+    { key:'app_language', label:'لغة التطبيق', hint:'اللغة الأساسية للواجهة.', type:'select', options:[['ar','عربي'],['en','إنجليزي']] },
+    { key:'launch_message', label:'رسالة عند فتح التطبيق', hint:'رسالة بتظهر مرة واحدة أول ما التطبيق يفتح. سيبها فاضية لو مش عايزها.', type:'text', max:300 },
+    { key:'confirm_exit', label:'تأكيد الخروج', hint:'لما يدوس رجوع، التطبيق يسأله إن كان متأكد إنه عايز يخرج.', type:'bool' },
+    { key:'exit_message', label:'رسالة الخروج', hint:'نص سؤال الخروج. سيبها فاضية والنص الافتراضي هو اللي هيظهر.', type:'text', max:200 },
+    { key:'keep_screen_on', label:'إبقاء الشاشة مفتوحة', hint:'الشاشة ما تنطفئش والتطبيق مفتوح.', type:'bool' },
+    { key:'allow_screenshots', label:'السماح بتصوير الشاشة', hint:'لو قفلتها، التطبيق يمنع أخذ سكرين شوت.', type:'bool' },
+    { key:'block_rooted', label:'منع الأجهزة المعمولة روت', hint:'التطبيق يرفض يشتغل على جهاز فيه روت.', type:'bool' },
+    { key:'inactivity_reminder_days', label:'تنبيه بعد كام يوم من غير استخدام', hint:'صفر يعني مقفول. من ٠ لـ ٩٠ يوم.', type:'int', min:0, max:90 },
+    { key:'open_links_in_app', label:'فتح الروابط داخل التطبيق', hint:'الروابط تفتح جوه التطبيق مش في المتصفح.', type:'bool' },
+    { key:'show_notification_icon', label:'إظهار أيقونة الإشعارات', hint:'أيقونة صغيرة في شريط الحالة مع الإشعار.', type:'bool' }
+  ];
+  function renderAppSettings(){
+    var s = state.data.settings || {};
+    var html = '';
+    APP_SETTINGS.forEach(function(it){
+      html += '<div class="item" id="row-' + it.key + '">'
+        + '<div class="t">' + esc(it.label) + '</div>'
+        + '<div class="m" style="margin-bottom:8px">' + esc(it.hint) + '</div>';
+      if (it.type === 'bool') {
+        html += '<label style="display:flex;gap:10px;align-items:center;color:var(--text);margin:0">'
+          + '<input id="in-' + it.key + '" type="checkbox" style="width:auto"' + (s[it.key] === true ? ' checked' : '') + '> '
+          + '<span class="m">' + (s[it.key] === true ? 'مفتوح' : 'مقفول') + '</span></label>';
+      } else if (it.type === 'select') {
+        html += '<select id="in-' + it.key + '">';
+        it.options.forEach(function(op){
+          html += '<option value="' + esc(op[0]) + '"' + (String(s[it.key] || '') === op[0] ? ' selected' : '') + '>' + esc(op[1]) + '</option>';
+        });
+        html += '</select>';
+      } else if (it.type === 'int') {
+        html += '<input id="in-' + it.key + '" type="text" inputmode="numeric" value="' + esc(String(s[it.key] === undefined ? 0 : s[it.key])) + '">';
+      } else {
+        html += '<input id="in-' + it.key + '" type="text" maxlength="' + it.max + '" value="' + esc(String(s[it.key] || '')) + '">';
+      }
+      html += '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">'
+        + '<button class="small primary" data-aset="' + esc(it.key) + '">حفظ</button>'
+        + '<span class="m" id="st-' + it.key + '"></span></div></div>';
+    });
+    $('appSetList').innerHTML = html;
+    var bs = $('appSetList').querySelectorAll('button[data-aset]');
+    for (var i=0;i<bs.length;i++) bs[i].addEventListener('click', onAppSettingSave);
+  }
+  function onAppSettingSave(ev){
+    var key = ev.currentTarget.getAttribute('data-aset');
+    var def = null;
+    for (var i=0;i<APP_SETTINGS.length;i++) if (APP_SETTINGS[i].key === key) def = APP_SETTINGS[i];
+    if (!def) return;
+    var el = $('in-' + key);
+    var value;
+    if (def.type === 'bool') value = el.checked === true;
+    else if (def.type === 'int') {
+      var raw = String(el.value || '').trim();
+      if (!/^[0-9]+$/.test(raw)) { appSetStatus(key, 'اكتب رقم من ٠ لـ ٩٠', true); return; }
+      value = parseInt(raw, 10);
+      if (value < def.min || value > def.max) { appSetStatus(key, 'من ٠ لـ ٩٠ بس', true); return; }
+    } else value = String(el.value || '');
+    var body = {};
+    body[key] = value;
+    appSetStatus(key, 'بيتحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body:body }).then(function(d){
+      state.data.settings = d.settings;
+      if (def.type === 'bool') {
+        var lbl = el.parentNode.querySelector('span.m');
+        if (lbl) lbl.textContent = value ? 'مفتوح' : 'مقفول';
+      }
+      appSetStatus(key, 'اتحفظ', false);
+    }).catch(function(e){
+      if (e.message === 'bad_setting' || e.message === 'bad_boolean' || e.message === 'bad_integer' || e.message === 'bad_value') appSetStatus(key, 'القيمة دي مش مقبولة', true);
+      else if (e.status === 429) appSetStatus(key, 'محاولات كتير، استنى دقيقة', true);
+      else appSetStatus(key, e.message, true);
+    });
+  }
+  function appSetStatus(key, text, isErr){
+    var el = $('st-' + key);
+    if (!el) return;
+    el.textContent = text;
+    el.style.color = isErr ? 'var(--danger)' : 'var(--accent)';
   }
 
   // ===== 4.175: النظرة العامة =====
@@ -4066,7 +4179,8 @@ const ADMIN_HTML = `<!doctype html>
       var b = ev.currentTarget, t = b.getAttribute('data-tab');
       for (var j=0;j<tabBtns.length;j++) tabBtns[j].classList.remove('on');
       b.classList.add('on');
-      ['overview','brand','banner','privacy','users','reports','posts','rooms','msgs','security'].forEach(function(x){ show('tab-' + x, x === t); });
+      ['overview','brand','banner','privacy','users','reports','posts','app','rooms','msgs','security'].forEach(function(x){ show('tab-' + x, x === t); });
+      if (t === 'app') renderAppSettings();
       if (t === 'overview') loadDashboard();
       if (t === 'posts') loadPosts($('postQ').value.trim());
       if (t === 'users') loadUsers($('userQ').value.trim());
@@ -5574,6 +5688,41 @@ const server = http.createServer(async (req, res) => {
         if (typeof body.bannerOn === 'boolean') next.bannerOn = body.bannerOn;
         if (typeof body.privacyAr === 'string') next.privacyAr = body.privacyAr.slice(0, 20000);
         if (typeof body.privacyEn === 'string') next.privacyEn = body.privacyEn.slice(0, 20000);
+        // 4.181: إعدادات التطبيق — تحقق صارم على السيرفر. الحقل الغايب = من غير تغيير،
+        // والقيمة الغلط = 400 بأسماء الحقول، مش تجاهل صامت ولا تحويل نوع.
+        const appSetRules = {
+          app_description: { type: 'string', max: 300 },
+          app_language: { type: 'enum', values: ['ar', 'en'] },
+          launch_message: { type: 'string', max: 300 },
+          confirm_exit: { type: 'bool' },
+          exit_message: { type: 'string', max: 200 },
+          keep_screen_on: { type: 'bool' },
+          allow_screenshots: { type: 'bool' },
+          block_rooted: { type: 'bool' },
+          inactivity_reminder_days: { type: 'int', min: 0, max: 90 },
+          open_links_in_app: { type: 'bool' },
+          show_notification_icon: { type: 'bool' }
+        };
+        const appSetErrs = [];
+        for (const keyApp of Object.keys(appSetRules)) {
+          if (!Object.prototype.hasOwnProperty.call(body, keyApp)) continue;
+          const ruleApp = appSetRules[keyApp];
+          const valApp = body[keyApp];
+          if (ruleApp.type === 'bool') {
+            if (typeof valApp !== 'boolean') { appSetErrs.push({ field: keyApp, error: 'bad_boolean' }); continue; }
+            next[keyApp] = valApp;
+          } else if (ruleApp.type === 'string') {
+            if (typeof valApp !== 'string') { appSetErrs.push({ field: keyApp, error: 'bad_string' }); continue; }
+            next[keyApp] = valApp.slice(0, ruleApp.max);
+          } else if (ruleApp.type === 'enum') {
+            if (typeof valApp !== 'string' || ruleApp.values.indexOf(valApp) < 0) { appSetErrs.push({ field: keyApp, error: 'bad_value' }); continue; }
+            next[keyApp] = valApp;
+          } else if (ruleApp.type === 'int') {
+            if (typeof valApp !== 'number' || !Number.isInteger(valApp) || valApp < ruleApp.min || valApp > ruleApp.max) { appSetErrs.push({ field: keyApp, error: 'bad_integer' }); continue; }
+            next[keyApp] = valApp;
+          }
+        }
+        if (appSetErrs.length) return send(res, 400, { error: 'bad_setting', fields: appSetErrs });
         // 4.165: النسخة بتزيد لوحدها لما نص السياسة يتغير فعلاً — حفظ من غير تغيير مبيغيّرهاش
         if (next.privacyAr !== (settings.privacyAr || '') || next.privacyEn !== (settings.privacyEn || '')) {
           const prevLegal = settings.legal || {};
