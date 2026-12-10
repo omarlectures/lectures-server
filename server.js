@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.170';
+const SERVER_VER = '4.171';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -270,13 +270,30 @@ function normIp(x) {
   if (m4) return m4[1];
   return s;
 }
+function isPrivateIp(ip) {
+  const s = String(ip || '');
+  if (!s) return true;
+  if (s === '::1' || s === '127.0.0.1' || /^127\./.test(s)) return true;
+  if (/^10\./.test(s)) return true;
+  if (/^192\.168\./.test(s)) return true;
+  if (/^172\.(1[6-9]|2\d|3[01])\./.test(s)) return true;
+  if (/^169\.254\./.test(s)) return true;
+  if (/^f[cd][0-9a-f]{2}:/i.test(s)) return true;
+  if (/^fe80:/i.test(s)) return true;
+  return false;
+}
 function clientIp(req) {
-  // 4.157: العنوان الحقيقي هو آخر عنصر في X-Forwarded-For (البروكسي بتاع Render بيضيفه)،
-  // أول عنصر بيجي من العميل نفسه فأي حد كان يلفّ عليه ويعدّي حد الطلبات.
+  // 4.171: العنوان الحقيقي بيجي من Cloudflare في CF-Connecting-IP (هي بتحطه وبتستبدل أي قيمة من العميل)،
+  // وبعده أول عنوان عام في X-Forwarded-For. آخر عنصر في القايمة مش صح: Render بيضيف عنوان داخلي
+  // بيتغير من طلب لطلب، وده كان بيخلي حد الطلبات لكل عنوان مش شغال خالص على الإنتاج.
+  const cf = normIp(req.headers['cf-connecting-ip']);
+  if (cf && !isPrivateIp(cf)) return cf;
   const raw = String(req.headers['x-forwarded-for'] || '');
   const parts = raw.split(',').map(normIp).filter(Boolean);
-  const ip = parts.length ? parts[parts.length - 1] : normIp(req.socket && req.socket.remoteAddress);
-  return ip || 'unknown';
+  const firstPublic = parts.filter((ip) => !isPrivateIp(ip))[0];
+  if (firstPublic) return firstPublic;
+  if (parts.length) return parts[parts.length - 1];
+  return normIp(req.socket && req.socket.remoteAddress) || 'unknown';
 }
 function rateLimit(key, max, windowMs) {
   const now = Date.now();
