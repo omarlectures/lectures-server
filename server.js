@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.157';
+const SERVER_VER = '4.158';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -1978,6 +1978,12 @@ function tokenOf(req, url) {
   return token || null;
 }
 
+// 4.158: ملكية الملف — تربط ملف أنت رافعه بس، مش ملف حد تاني بالـid
+function fileOwnedBy(fid, me) {
+  const fm = fileMeta[String(fid || '')];
+  if (!fm || !me) return false;
+  return String(fm.uploadedBy || '') === String(me.id);
+}
 // 4.157: عمر الجلسة — ٣٠ يوم من آخر استخدام
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 // 4.157: إلغاء كل جلسات المستخدم ما عدا الجلسة الحالية (بيتنادى لما كلمة السر تتغير)
@@ -5412,6 +5418,7 @@ const server = http.createServer(async (req, res) => {
         const fid = String(rawFid || '').trim();
         const fm = fid ? fileMeta[fid] : null;
         if (!fm) return fail(res, 400, 'media_file_not_found');
+        if (!fileOwnedBy(fid, me)) return fail(res, 403, 'file_not_owned');
         const fmime = String(fm.mime || '');
         const isImg = fmime.indexOf('image/') === 0;
         const isVid = fmime.indexOf('video/') === 0;
@@ -5699,6 +5706,7 @@ const server = http.createServer(async (req, res) => {
           const fid = String(rawFid || '').trim();
           const fm = fid ? fileMeta[fid] : null;
           if (!fm) return fail(res, 400, 'media_file_not_found');
+          if (!fileOwnedBy(fid, me)) return fail(res, 403, 'file_not_owned');
           const fmime = String(fm.mime || '');
           const isImg = fmime.indexOf('image/') === 0;
           const isVid = fmime.indexOf('video/') === 0;
@@ -6008,6 +6016,7 @@ const server = http.createServer(async (req, res) => {
         else {
           const aid = fileIdFromAny(body.avatar);
           if (!aid) return fail(res, 400, 'file_not_found');
+          if (!fileOwnedBy(aid, me)) return fail(res, 403, 'file_not_owned');
           me.avatar = aid;
         }
       }
@@ -6018,6 +6027,7 @@ const server = http.createServer(async (req, res) => {
         // 4.106: سلسلة فاضية = مفيش تغيير (مش مسح) — المسح بـnull
         if (coverRaw) {
           const cid = fileIdFromAny(coverRaw);
+          if (cid && !fileOwnedBy(cid, me)) return fail(res, 403, 'file_not_owned');
           if (cid) me.cover = cid;
           else if (/^https?:\/\//.test(coverRaw)) me.cover = coverRaw.slice(0, 300);
           else return fail(res, 400, 'file_not_found');
@@ -6128,6 +6138,7 @@ const server = http.createServer(async (req, res) => {
       if (body.fileId) {
         const fm = fileMeta[body.fileId];
         if (!fm) return fail(res, 400, 'file_not_found');
+        if (!fileOwnedBy(body.fileId, me)) return fail(res, 403, 'file_not_owned');
         file = { id: body.fileId, name: fm.name, mime: fm.mime, size: fm.size };
       }
       // صوت اختياري (مزيكا من جهاز المستخدم) — بيترفع من نفس مسار /api/upload
@@ -6136,6 +6147,7 @@ const server = http.createServer(async (req, res) => {
       if (audioId) {
         const am = fileMeta[audioId];
         if (!am) return fail(res, 400, 'audio_file_not_found');
+        if (!fileOwnedBy(audioId, me)) return fail(res, 403, 'file_not_owned');
         if (!String(am.mime || '').startsWith('audio/')) return fail(res, 400, 'not_audio');
         // 4.129: حدود المزيكا — 10 ميجا و5 دقايق
         const amSize = Number(am.size) || 0;
@@ -6364,6 +6376,7 @@ const server = http.createServer(async (req, res) => {
         if (!body.cover) room.cover = null;
         else {
           if (!fileMeta[body.cover]) return fail(res, 400, 'file_not_found');
+          if (!fileOwnedBy(body.cover, me)) return fail(res, 403, 'file_not_owned');
           room.cover = body.cover;
         }
       }
@@ -6603,6 +6616,7 @@ const server = http.createServer(async (req, res) => {
       if (body.cover) {
         const coverMeta = fileMeta[body.cover];
         if (!coverMeta) return fail(res, 400, 'file_not_found');
+        if (!fileOwnedBy(body.cover, me)) return fail(res, 403, 'file_not_owned');
         room.cover = body.cover;
       }
       rooms.push(room);
@@ -6646,6 +6660,7 @@ const server = http.createServer(async (req, res) => {
         if (body.fileId) {
           const meta = fileMeta[body.fileId];
           if (!meta) return fail(res, 400, 'file_not_found');
+          if (!fileOwnedBy(body.fileId, me)) return fail(res, 403, 'file_not_owned');
           file = {
             id: body.fileId, name: meta.name, mime: meta.mime, size: meta.size,
             durationMs: meta.durationMs || 0, wave: waveToText(meta.wave), width: meta.width || 0, height: meta.height || 0
@@ -6667,6 +6682,7 @@ const server = http.createServer(async (req, res) => {
         if (Array.isArray(body.fileIds)) {
           for (const fid of body.fileIds.slice(0, 10)) {
             const fm = fileMeta[fid];
+            if (fm && !fileOwnedBy(fid, me)) return fail(res, 403, 'file_not_owned');
             if (fm) files.push({ id: fid, name: fm.name, mime: fm.mime, size: fm.size, durationMs: fm.durationMs || 0, wave: waveToText(fm.wave), url: fileUrl(fid) });
           }
         }
