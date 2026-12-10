@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.169';
+const SERVER_VER = '4.170';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -3620,7 +3620,7 @@ const ADMIN_HTML = `<!doctype html>
     var c = $('twoFaCode').value.trim();
     if (!c) { err('اكتب الكود'); return; }
     api('/api/admin/2fa/enable', { method:'POST', body:{ code:c } }).then(function(r){
-      $('twoFaCodeList').textContent = (r.recoveryCodes || []).join('\n');
+      $('twoFaCodeList').textContent = (r.recoveryCodes || []).join('\\n');
       show('twoFaCodes', true); show('twoFaSetup', false); $('twoFaCode').value = '';
       ok('اتشغل التحقق بخطوتين — احفظ أكواد الاسترجاع');
       refreshTwoFa();
