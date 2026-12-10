@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.161';
+const SERVER_VER = '4.162';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -2851,6 +2851,79 @@ function pushInteraction(uid, kind, opts) {
   } catch (e) { }
 }
 
+// ===== 4.162: التحقق بخطوتين للوحة التحكم (TOTP - RFC 6238، ٦ أرقام كل ٣٠ ثانية) =====
+const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+const adminChallenges = new Map();
+function b32Encode(buf) {
+  let bits = 0, val = 0, out = '';
+  for (const b of buf) {
+    val = (val << 8) | b; bits += 8;
+    while (bits >= 5) { out += B32[(val >>> (bits - 5)) & 31]; bits -= 5; }
+  }
+  if (bits > 0) out += B32[(val << (5 - bits)) & 31];
+  return out;
+}
+function b32Decode(str) {
+  const clean = String(str || '').toUpperCase().replace(/[^A-Z2-7]/g, '');
+  let bits = 0, val = 0;
+  const out = [];
+  for (const ch of clean) {
+    const i = B32.indexOf(ch);
+    if (i < 0) continue;
+    val = (val << 5) | i; bits += 5;
+    if (bits >= 8) { out.push((val >>> (bits - 8)) & 255); bits -= 8; }
+  }
+  return Buffer.from(out);
+}
+function totpAt(secret, ms) {
+  const key = b32Decode(secret);
+  if (!key.length) return '';
+  const counter = Math.floor((ms === undefined ? Date.now() : ms) / 30000);
+  const buf = Buffer.alloc(8);
+  buf.writeUInt32BE(Math.floor(counter / 4294967296), 0);
+  buf.writeUInt32BE(counter % 4294967296, 4);
+  const h = crypto.createHmac('sha1', key).update(buf).digest();
+  const o = h[h.length - 1] & 15;
+  const n = ((h[o] & 127) << 24) | ((h[o + 1] & 255) << 16) | ((h[o + 2] & 255) << 8) | (h[o + 3] & 255);
+  return String(n % 1000000).padStart(6, '0');
+}
+function totpOk(secret, code) {
+  const c = String(code || '').replace(/\D/g, '');
+  if (!secret || c.length !== 6) return false;
+  const now = Date.now();
+  for (let d = -1; d <= 1; d++) {
+    const want = totpAt(secret, now + d * 30000);
+    if (want && want === c) return true;
+  }
+  return false;
+}
+function adminTotpEnabled() { return !!(settings.adminTotp && settings.adminTotp.secret); }
+function recoveryHash(code) {
+  return crypto.createHash('sha256').update('recovery:' + String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '')).digest('hex');
+}
+function recoveryCodesNew(n) {
+  const out = [];
+  for (let i = 0; i < n; i++) { const raw = b32Encode(crypto.randomBytes(5)); out.push(raw.slice(0, 5) + '-' + raw.slice(5)); }
+  return out;
+}
+function recoveryLeftCount() {
+  const list = Array.isArray(settings.adminRecovery) ? settings.adminRecovery : [];
+  return list.filter((x) => x && !x.usedAt).length;
+}
+async function consumeRecoveryCode(code) {
+  const c = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!c) return false;
+  const h = recoveryHash(c);
+  const list = Array.isArray(settings.adminRecovery) ? settings.adminRecovery : [];
+  let hit = -1;
+  for (let i = 0; i < list.length; i++) { if (list[i] && list[i].h === h && !list[i].usedAt) { hit = i; break; } }
+  if (hit < 0) return false;
+  const next = list.slice();
+  next[hit] = { h: h, usedAt: new Date().toISOString() };
+  await saveSettings(Object.assign({}, settings, { adminRecovery: next }));
+  return true;
+}
+
 const ADMIN_TTL = 12 * 60 * 60 * 1000;
 
 function saveAdminSessions() { writeJson(path.join(DATA, 'adminsess.json'), adminSessions); }
@@ -3058,6 +3131,10 @@ const ADMIN_HTML = `<!doctype html>
     <p class="hint" id="authHint">اكتب كلمة السر الخاصة بلوحة التحكم.</p>
     <label>كلمة السر</label>
     <input id="pass1" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div id="otpExtra" class="hidden">
+      <label>كود التحقق بخطوتين</label>
+      <input id="otpCode" inputmode="numeric" autocomplete="one-time-code" placeholder="٦ أرقام من التطبيق، أو كود استرجاع">
+    </div>
     <div id="setupExtra" class="hidden">
       <label>تأكيد كلمة السر</label>
       <input id="pass2" type="password" autocomplete="new-password" placeholder="••••••••">
@@ -3143,6 +3220,23 @@ const ADMIN_HTML = `<!doctype html>
         <button class="primary" id="savePass">تغيير كلمة السر</button>
         <button id="logoutBtn">تسجيل الخروج</button>
       </div>
+      <div style="margin-top:22px;border-top:1px solid #1b2a3a;padding-top:16px">
+        <h2 style="margin-top:0">التحقق بخطوتين</h2>
+        <p class="hint" id="twoFaState">جارٍ القراءة…</p>
+        <div id="twoFaSetup" class="hidden">
+          <p class="hint">١) افتح تطبيق مصادقة (Google Authenticator أو Authy) وضيف الحساب بالسر ده، أو بالرابط:</p>
+          <input id="twoFaSecret" readonly style="direction:ltr;font-family:monospace">
+          <p class="hint" style="word-break:break-all"><a id="twoFaUri" href="#" style="direction:ltr">الرابط</a></p>
+          <label>٢) اكتب الكود اللي ظهر في التطبيق</label>
+          <input id="twoFaCode" inputmode="numeric" autocomplete="one-time-code" placeholder="٦ أرقام">
+          <div style="margin-top:10px"><button class="primary" id="twoFaEnable">تشغيل التحقق بخطوتين</button></div>
+        </div>
+        <div style="margin-top:12px"><button id="twoFaStart">إعداد التحقق بخطوتين</button></div>
+        <div id="twoFaCodes" class="hidden" style="margin-top:12px">
+          <p class="hint">أكواد الاسترجاع — كل كود بيشتغل مرة واحدة. احفظهم بره الموبايل:</p>
+          <pre id="twoFaCodeList" style="white-space:pre-wrap;font-family:monospace;direction:ltr"></pre>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -3151,7 +3245,7 @@ const ADMIN_HTML = `<!doctype html>
 (function(){
   var TOKEN_KEY = 'topyAdminToken';
   var token = localStorage.getItem(TOKEN_KEY) || '';
-  var state = { needsSetup:false, authed:false, data:null };
+  var state = { needsSetup:false, authed:false, data:null, challenge:null };
 
   function $(id){ return document.getElementById(id); }
   function show(id, on){ $(id).classList.toggle('hidden', !on); }
@@ -3331,6 +3425,18 @@ const ADMIN_HTML = `<!doctype html>
 
   // الأحداث
   $('authBtn').addEventListener('click', function(){
+    // 4.162: الخطوة التانية — الكود بعد كلمة السر
+    if (state.challenge) {
+      var oc = $('otpCode').value.trim();
+      if (!oc) { err('اكتب كود التحقق بخطوتين'); return; }
+      api('/api/admin/login/2fa', { method:'POST', body:{ challenge: state.challenge, code: oc } }).then(function(r){
+        state.challenge = null; show('otpExtra', false); $('otpCode').value = '';
+        token = r.token; localStorage.setItem(TOKEN_KEY, token); enterPanel(); ok('أهلاً بيك');
+      }).catch(function(e){
+        err(e.status === 401 ? 'الكود غلط أو انتهت مدة الدخول، اضغط دخول تاني' : e.message);
+      });
+      return;
+    }
     var p1 = $('pass1').value, p2 = $('pass2').value;
     if (!p1) { err('اكتب كلمة السر'); return; }
     if (state.needsSetup) {
@@ -3345,6 +3451,10 @@ const ADMIN_HTML = `<!doctype html>
       });
     } else {
       api('/api/admin/login', { method:'POST', body:{ password:p1 } }).then(function(r){
+        if (r && r.twoFactorRequired) {
+          state.challenge = r.challenge; show('otpExtra', true); $('otpCode').focus();
+          err('اكتب كود التحقق بخطوتين من تطبيق المصادقة.'); return;
+        }
         token = r.token; localStorage.setItem(TOKEN_KEY, token); enterPanel(); ok('أهلاً بيك');
       }).catch(function(e){ err(e.status === 401 ? 'كلمة السر غلط' : e.message); });
     }
@@ -3358,6 +3468,7 @@ const ADMIN_HTML = `<!doctype html>
       b.classList.add('on');
       ['brand','banner','privacy','rooms','msgs','security'].forEach(function(x){ show('tab-' + x, x === t); });
       if (t === 'msgs' && $('msgRoom').value) loadMessages($('msgRoom').value);
+      if (t === 'security') refreshTwoFa();
     });
   }
 
@@ -3385,6 +3496,37 @@ const ADMIN_HTML = `<!doctype html>
     api('/api/admin/password', { method:'POST', body:{ password:p } })
       .then(function(){ $('newPass').value=''; ok('اتغيرت كلمة السر'); })
       .catch(function(e){ err(e.message); });
+  });
+  function refreshTwoFa(){
+    api('/api/admin/2fa/status').then(function(s){
+      var el = $('twoFaState');
+      if (!el) return;
+      if (s.enabled) {
+        el.textContent = 'التحقق بخطوتين شغال. أكواد الاسترجاع الفاضلة: ' + s.recoveryLeft + ' من 8.';
+        show('twoFaSetup', false); show('twoFaStart', false);
+      } else {
+        el.textContent = 'التحقق بخطوتين مش شغال — كلمة السر لوحدها بتفتح اللوحة.';
+        show('twoFaStart', true);
+      }
+    }).catch(function(){ });
+  }
+  if ($('twoFaStart')) $('twoFaStart').addEventListener('click', function(){
+    api('/api/admin/2fa/setup', { method:'POST', body:{} }).then(function(r){
+      $('twoFaSecret').value = r.secret;
+      var a = $('twoFaUri'); a.textContent = r.otpauth; a.href = r.otpauth;
+      show('twoFaSetup', true); show('twoFaStart', false);
+      ok('السر جاهز — ضيفه في تطبيق المصادقة');
+    }).catch(function(e){ err(e.message); });
+  });
+  if ($('twoFaEnable')) $('twoFaEnable').addEventListener('click', function(){
+    var c = $('twoFaCode').value.trim();
+    if (!c) { err('اكتب الكود'); return; }
+    api('/api/admin/2fa/enable', { method:'POST', body:{ code:c } }).then(function(r){
+      $('twoFaCodeList').textContent = (r.recoveryCodes || []).join('\n');
+      show('twoFaCodes', true); show('twoFaSetup', false); $('twoFaCode').value = '';
+      ok('اتشغل التحقق بخطوتين — احفظ أكواد الاسترجاع');
+      refreshTwoFa();
+    }).catch(function(e){ err(e.status === 400 ? 'الكود غلط، جرب الكود الجديد' : e.message); });
   });
   $('logoutBtn').addEventListener('click', function(){
     api('/api/admin/logout', { method:'POST' }).catch(function(){}).then(function(){
@@ -4597,6 +4739,29 @@ const server = http.createServer(async (req, res) => {
       if (!body) return fail(res, 400, 'bad_json');
       if (!adminIsSet()) return fail(res, 409, 'not_setup');
       if (!adminPasswordOk(body.password)) return fail(res, 401, 'bad_password');
+      // 4.162: لو التحقق بخطوتين شغال، كلمة السر لوحدها مبقتش كفاية — تذكرة قصيرة وبعدها الكود
+      if (adminTotpEnabled()) {
+        const ch = crypto.randomBytes(18).toString('hex');
+        adminChallenges.set(ch, { at: Date.now(), tries: 0 });
+        for (const kv of adminChallenges.entries()) if (Date.now() - kv[1].at > 5 * 60 * 1000) adminChallenges.delete(kv[0]);
+        return send(res, 200, { twoFactorRequired: true, challenge: ch, expiresInSec: 300 });
+      }
+      return send(res, 200, { token: newAdminToken() });
+    }
+    if (p === '/api/admin/login/2fa' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const cid = String(body.challenge || '');
+      const rec = adminChallenges.get(cid);
+      if (!rec) return fail(res, 401, 'challenge_invalid');
+      if (Date.now() - rec.at > 5 * 60 * 1000) { adminChallenges.delete(cid); return fail(res, 401, 'challenge_expired'); }
+      if (rec.tries >= 6) { adminChallenges.delete(cid); return fail(res, 429, 'too_many_tries'); }
+      rec.tries++;
+      const secret = (settings.adminTotp || {}).secret || '';
+      let good = totpOk(secret, body.code);
+      if (!good) good = await consumeRecoveryCode(body.code);
+      if (!good) return fail(res, 401, 'code_invalid');
+      adminChallenges.delete(cid);
       return send(res, 200, { token: newAdminToken() });
     }
     if (p.indexOf('/api/admin/') === 0) {
@@ -4606,13 +4771,50 @@ const server = http.createServer(async (req, res) => {
         if (t) { delete adminSessions[t]; saveAdminSessions(); }
         return send(res, 200, { ok: true });
       }
+      // ===== 4.162: إدارة التحقق بخطوتين =====
+      if (p === '/api/admin/2fa/status' && req.method === 'GET') {
+        return send(res, 200, { enabled: adminTotpEnabled(), pending: !!(settings.adminTotpPending && settings.adminTotpPending.secret), recoveryLeft: recoveryLeftCount() });
+      }
+      if (p === '/api/admin/2fa/setup' && req.method === 'POST') {
+        if (adminTotpEnabled()) return fail(res, 409, 'already_enabled');
+        const secret = b32Encode(crypto.randomBytes(20));
+        await saveSettings(Object.assign({}, settings, { adminTotpPending: { secret: secret, at: new Date().toISOString() } }));
+        const otpauth = 'otpauth://totp/' + encodeURIComponent('TOPY One admin') + '?secret=' + secret + '&issuer=' + encodeURIComponent('TOPY One') + '&algorithm=SHA1&digits=6&period=30';
+        return send(res, 200, { ok: true, secret: secret, otpauth: otpauth, digits: 6, period: 30 });
+      }
+      if (p === '/api/admin/2fa/enable' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        if (!body) return fail(res, 400, 'bad_json');
+        const pend = settings.adminTotpPending;
+        if (!pend || !pend.secret) return fail(res, 400, 'setup_required');
+        if (!totpOk(pend.secret, body.code)) return fail(res, 400, 'code_invalid');
+        const codes = recoveryCodesNew(8);
+        await saveSettings(Object.assign({}, settings, {
+          adminTotp: { secret: pend.secret, enabledAt: new Date().toISOString() },
+          adminRecovery: codes.map((c) => ({ h: recoveryHash(c), usedAt: null })),
+          adminTotpPending: null
+        }));
+        return send(res, 200, { ok: true, enabled: true, recoveryCodes: codes });
+      }
+      if (p === '/api/admin/2fa/disable' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        if (!body) return fail(res, 400, 'bad_json');
+        if (!adminPasswordOk(body.password)) return fail(res, 401, 'bad_password');
+        if (!adminTotpEnabled()) return send(res, 200, { ok: true, enabled: false });
+        let good = totpOk((settings.adminTotp || {}).secret, body.code);
+        if (!good) good = await consumeRecoveryCode(body.code);
+        if (!good) return fail(res, 400, 'code_invalid');
+        await saveSettings(Object.assign({}, settings, { adminTotp: null, adminRecovery: [], adminTotpPending: null }));
+        return send(res, 200, { ok: true, enabled: false });
+      }
       if (p === '/api/admin/data' && req.method === 'GET') {
         return send(res, 200, {
           settings: publicSettings(),
           users: users.map(publicUser),
           rooms: adminRoomsData(),
           reports: reports.slice(-200),
-          storage: SB_ON ? 'supabase' : 'local'
+          storage: SB_ON ? 'supabase' : 'local',
+          twoFactorEnabled: adminTotpEnabled()
         });
       }
       if (p === '/api/admin/settings' && req.method === 'POST') {
