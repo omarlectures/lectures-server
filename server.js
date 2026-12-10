@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.200';
+const SERVER_VER = '4.201';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -4028,6 +4028,22 @@ const ADMIN_HTML = `<!doctype html>
     profile_menu: [['profile_menu_edit','تعديل الملف','يفتح شاشة تعديل بيانات الملف'],['profile_menu_archive','الأرشيف','يفتح المنشورات المؤرشفة'],['profile_menu_stats','لوحة المعلومات','يفتح إحصائيات الملف'],['profile_menu_qr','رمز QR للملف','يعرض كود الملف للمشاركة'],['profile_menu_viewas','عرض كما يظهر للآخرين','يفتح الملف في وضع المعاينة'],['profile_menu_copy','نسخ رابط الصفحة','ينسخ رابط الملف'],['profile_menu_privacy','الخصوصية','يفتح صفحة الخصوصية في الإعدادات'],['profile_menu_notify','إيقاف الإشعارات','يفتح ويقفل إشعارات التطبيق']]
   };
   var NAV_TARGETS = [['','الافتراضي'],['feed','المنشورات'],['search','بحث'],['statuses','يومك'],['chats','المحادثات'],['profile','حسابي'],['radio','الراديو'],['tasbih','السبحة'],['settings','الإعدادات'],['theme','الوضع الليلي'],['external','رابط خارجي']];
+  // 4.201: 12 بريسيت للمظهر — تسعة مفاتيح لكل واحد، ونافيجيشن بار مش منهم
+  var PRESETS = [
+    { n:'أسود', bg:'#000000', bg2:'#000000', ic:'#FFFFFF', tb:'#FFFFFF', ta:'#FFFFFF', ti:'#8A8A8A', ind:'#FFFFFF', dv:'#1F1F1F', ml:'#2A2A2A' },
+    { n:'ليلي أزرق', bg:'#0B1220', bg2:'#101B2E', ic:'#E6EDF7', tb:'#E6EDF7', ta:'#4C8DFF', ti:'#7A8AA3', ind:'#4C8DFF', dv:'#1B2A40', ml:'#24354D' },
+    { n:'رمادي داكن', bg:'#14161A', bg2:'#1C1F25', ic:'#EDEDED', tb:'#EDEDED', ta:'#FFFFFF', ti:'#9AA0A6', ind:'#FFFFFF', dv:'#262A31', ml:'#30353D' },
+    { n:'أبيض', bg:'#FFFFFF', bg2:'#F5F7FA', ic:'#111827', tb:'#111827', ta:'#2563EB', ti:'#6B7280', ind:'#2563EB', dv:'#E5E7EB', ml:'#D1D5DB' },
+    { n:'أزرق فاتح', bg:'#F2F6FF', bg2:'#E6EEFF', ic:'#12233F', tb:'#12233F', ta:'#2F6BFF', ti:'#6B7A90', ind:'#2F6BFF', dv:'#D6E1F5', ml:'#C9D8F0' },
+    { n:'أخضر', bg:'#0B1F17', bg2:'#10291E', ic:'#E7F6EE', tb:'#E7F6EE', ta:'#34D399', ti:'#7FA694', ind:'#34D399', dv:'#1B3A2C', ml:'#23503C' },
+    { n:'بنفسجي', bg:'#140F26', bg2:'#1C1433', ic:'#EFE9FF', tb:'#EFE9FF', ta:'#A78BFA', ti:'#8B7FA8', ind:'#A78BFA', dv:'#2A2145', ml:'#362A57' },
+    { n:'نبيتي', bg:'#1F0A12', bg2:'#2B0F1A', ic:'#FDE8EF', tb:'#FDE8EF', ta:'#FB7185', ti:'#A87F8C', ind:'#FB7185', dv:'#3B1521', ml:'#4C1B2A' },
+    { n:'برتقالي', bg:'#1F1206', bg2:'#2B1A0A', ic:'#FFF1E0', tb:'#FFF1E0', ta:'#FB923C', ti:'#B08A6A', ind:'#FB923C', dv:'#3D2412', ml:'#4E2E17' },
+    { n:'تركواز', bg:'#06191C', bg2:'#0A2428', ic:'#E0FBFF', tb:'#E0FBFF', ta:'#22D3EE', ti:'#6E9BA3', ind:'#22D3EE', dv:'#123037', ml:'#173F48' },
+    { n:'ورق قديم', bg:'#F5EFE3', bg2:'#EDE4D3', ic:'#3B3226', tb:'#3B3226', ta:'#A8763E', ti:'#7A6A55', ind:'#A8763E', dv:'#DCCFB8', ml:'#D2C2A6' },
+    { n:'أسود وأخضر', bg:'#000000', bg2:'#050805', ic:'#C8FFD4', tb:'#C8FFD4', ta:'#22C55E', ti:'#5C7A63', ind:'#22C55E', dv:'#0F1A12', ml:'#16281B' }
+  ];
+  var PRESET_KEYS = { bg:'theme_bg', bg2:'theme_bg_2', ic:'theme_icon', tb:'theme_topbar_icon', ta:'theme_tab_active', ti:'theme_tab_inactive', ind:'theme_indicator', dv:'theme_divider', ml:'theme_menu_line' };
   var COLOUR_ROWS = [
     ['theme_bg','لون الخلفية','الفاضي = لون التطبيق المدمج.','grad'],
     ['theme_icon','لون الأيقونات','الفاضي = لون التطبيق المدمج.',''],
@@ -4196,6 +4212,16 @@ const ADMIN_HTML = `<!doctype html>
   function renderAppSettings(){
     var s = state.data.settings || {};
     var h = '';
+    h += '<div class="item">' + appRowHead('ألوان جاهزة', 'دوس على واحد والتطبيق يبقى بيه أول ما يفتح. أي لون بعد كده تقدر تغيّره بإيدك تحت.');
+    h += '<div style="display:flex;flex-wrap:wrap;gap:8px">';
+    for (var pi = 0; pi < PRESETS.length; pi++) {
+      h += '<button type="button" class="small" data-preset="' + pi + '" style="display:flex;align-items:center;gap:8px">'
+        + '<span style="width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:' + esc(PRESETS[pi].bg) + '"></span>'
+        + '<span style="width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:' + esc(PRESETS[pi].ta) + '"></span>'
+        + esc(PRESETS[pi].n) + '</button>';
+    }
+    h += '<button type="button" class="small" data-presetcustom="1">مخصص</button>';
+    h += '</div><div style="margin-top:10px">' + appStatusHtml('preset') + '</div></div>';
     h += '<div class="item">' + appRowHead('نمط الألوان', '«افتراضي» يعني التطبيق يستخدم ألوانه، وألوانك المحفوظة بتفضل زي ما هي.');
     h += '<div style="display:flex;gap:16px;flex-wrap:wrap">';
     h += '<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="radio" name="rd-theme_mode" value="default"' + (String(s.theme_mode || 'default') !== 'custom' ? ' checked' : '') + ' style="width:auto"> افتراضي</label>';
@@ -4260,6 +4286,22 @@ const ADMIN_HTML = `<!doctype html>
     for (var n = 1; n <= 5; n++) h += navRow(s, n);
     var nBox = $('navList'); if (nBox) nBox.innerHTML = h;
     bindAppSettings();
+  }
+  function appApplyPreset(i){
+    var p = PRESETS[i];
+    if (!p) return;
+    var body = { theme_mode: 'custom' };
+    for (var k in PRESET_KEYS) body[PRESET_KEYS[k]] = p[k];
+    appSetStatus('preset', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; renderAppSettings(); appSetStatus('preset', 'اتطبّق — هيبان في التطبيق أول ما يفتح', false); })
+      .catch(function(e){ appSetStatus('preset', appErrText(e), true); });
+  }
+  function appPresetCustom(){
+    appSetStatus('preset', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: { theme_mode: 'custom' } })
+      .then(function(d){ state.data.settings = d.settings; renderAppSettings(); appSetStatus('preset', 'اكتب الألوان بإيدك تحت', false); })
+      .catch(function(e){ appSetStatus('preset', appErrText(e), true); });
   }
   function appSetStatus(key, text, isErr){
     var el = $('st-' + key);
@@ -4439,6 +4481,10 @@ const ADMIN_HTML = `<!doctype html>
       var f = $('in-feature_name');
       if (f) f.value = ev.currentTarget.getAttribute('data-chip');
     });
+    els = list.querySelectorAll('button[data-preset]');
+    for (var pr = 0; pr < els.length; pr++) els[pr].addEventListener('click', function(ev){ appApplyPreset(parseInt(ev.currentTarget.getAttribute('data-preset'), 10)); });
+    els = list.querySelectorAll('button[data-presetcustom]');
+    for (var pc = 0; pc < els.length; pc++) els[pc].addEventListener('click', function(ev){ appPresetCustom(); });
     els = list.querySelectorAll('button[data-aset]');
     for (var i = 0; i < els.length; i++) els[i].addEventListener('click', function(ev){ appSaveSimple(ev.currentTarget.getAttribute('data-aset')); });
     els = list.querySelectorAll('button[data-atop]');
