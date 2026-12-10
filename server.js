@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.137';
+const SERVER_VER = '4.138';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -2102,8 +2102,8 @@ async function b2Pump() {
         }
       }
       b2State.lastAt = new Date().toISOString();
-      if (ok) { b2State.backed++; saveFiles(); }
-      else { b2State.failed++; b2State.lastError = lastErr; }
+      if (ok) { b2State.backed++; saveFiles(); console.log('B2 backup ok fileId=' + id + ' bytes=' + (Number(fm.size) || 0)); }
+      else { b2State.failed++; b2State.lastError = lastErr; console.log('B2 backup failed fileId=' + id + ' ' + lastErr); }
     }
   } finally { b2Busy = false; }
 }
@@ -3868,6 +3868,7 @@ const server = http.createServer(async (req, res) => {
         b2: B2_ON ? 'on' : 'off', b2selftest: B2_ON ? b2State.selfTest : 'off',
         b2auth: B2_ON ? (b2State.authOk ? 'ok' : (b2State.authError ? 'failed' : 'pending')) : 'off',
         b2region: B2_ON ? B2_REGION : 'off',
+        b2backed: B2_ON ? b2State.backed : 0, b2failed: B2_ON ? b2State.failed : 0,
         time: new Date().toISOString()
       });
     }
