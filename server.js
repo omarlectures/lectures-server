@@ -42,7 +42,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.141';
+const SERVER_VER = '4.142';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -223,6 +223,10 @@ function writeJson(file, value) {
 let users = [];
 let rooms = [];
 let sessions = {};
+// 4.142: بيانات كل جلسة (من غير IP ومن غير بصمة جهاز — اللي العميل بيبعته بس)
+let sessionMeta = {};
+// 4.142: الأجهزة المسجلة لكل مستخدم — برضه من غير أي بصمة، اللي العميل بيبعته
+let devices = [];
 let reads = {};
 let receipts = {};
 let fileMeta = {};
@@ -512,6 +516,10 @@ function loadState() {
   users = readJson(path.join(DATA, 'users.json'), []);
   rooms = readJson(path.join(DATA, 'rooms.json'), []);
   sessions = readJson(path.join(DATA, 'sessions.json'), {});
+  sessionMeta = readJson(path.join(DATA, 'sessionmeta.json'), {});
+  if (!sessionMeta || typeof sessionMeta !== 'object') sessionMeta = {};
+  devices = readJson(path.join(DATA, 'devices.json'), []);
+  if (!Array.isArray(devices)) devices = [];
   reads = readJson(path.join(DATA, 'reads.json'), {});
   receipts = readJson(path.join(DATA, 'receipts.json'), {});
   if (!receipts || typeof receipts !== 'object' || Array.isArray(receipts)) receipts = {};
@@ -589,6 +597,63 @@ function migrateRooms() {
 function saveUsers() { writeJson(path.join(DATA, 'users.json'), users); }
 function saveRooms() { writeJson(path.join(DATA, 'rooms.json'), rooms); }
 function saveSessions() { writeJson(path.join(DATA, 'sessions.json'), sessions); }
+// ===== 4.142: الجلسات والأجهزة =====
+// مفيش IP ومفيش بصمة جهاز: اللي بيتخزن هو اللي العميل بيبعته (اسم الجهاز والمنصة ومعرّف بيولده العميل).
+function saveSessionMeta() { writeJson(path.join(DATA, 'sessionmeta.json'), sessionMeta); }
+function saveDevices() { writeJson(path.join(DATA, 'devices.json'), devices); }
+function reqDevice(req, body) {
+  const b = (body && typeof body === 'object') ? body : {};
+  const d = (b.device && typeof b.device === 'object') ? b.device : {};
+  const id = String(d.id || req.headers['x-device-id'] || b.deviceId || '').trim().slice(0, 80);
+  const name = String(d.name || req.headers['x-device-name'] || b.deviceName || '').trim().slice(0, 60);
+  const platform = String(d.platform || req.headers['x-device-platform'] || b.devicePlatform || '').trim().toLowerCase().slice(0, 20);
+  return { id: id, name: name || 'جهاز', platform: platform || 'unknown' };
+}
+function newDeviceNotice(user, dev) {
+  if (!user || !dev) return;
+  const label = [dev.name, (dev.platform && dev.platform !== 'unknown') ? dev.platform : ''].filter(Boolean).join(' · ');
+  try {
+    fcmSendToUser(user.id, { type: 'login', title: 'تسجيل دخول جديد', body: 'جهاز جديد دخل على حسابك: ' + label, deviceId: String(dev.id) }).catch(function () { });
+  } catch (e) { }
+}
+function startSession(req, body, user) {
+  const token = newToken();
+  sessions[token] = user.id;
+  const dv = reqDevice(req, body);
+  const now = new Date().toISOString();
+  sessionMeta[token] = {
+    id: 'sess_' + newId(), device: dv.name, platform: dv.platform, deviceId: dv.id || null,
+    createdAt: now, lastSeenAt: now
+  };
+  // الجهاز بيتسجل بس لو العميل باعت معرّف جهاز — من غير معرّف مفيش سجل جهاز (ومفيش إشعار)
+  if (dv.id) {
+    let dev = devices.find(function (x) { return x && x.uid === user.id && x.deviceId === dv.id; }) || null;
+    const isNew = !dev;
+    if (!dev) {
+      dev = { id: 'dev_' + newId(), uid: user.id, deviceId: dv.id, name: dv.name, platform: dv.platform,
+        createdAt: now, lastSeenAt: now, trusted: false };
+      devices.push(dev);
+    } else {
+      if (dv.name) dev.name = dv.name;
+      if (dv.platform && dv.platform !== 'unknown') dev.platform = dv.platform;
+      dev.lastSeenAt = now;
+    }
+    saveDevices();
+    if (isNew) newDeviceNotice(user, dev);
+  }
+  saveSessions();
+  saveSessionMeta();
+  return token;
+}
+function sessionMetaOf(token) {
+  if (!token) return null;
+  if (!sessionMeta[token]) {
+    const now = new Date().toISOString();
+    sessionMeta[token] = { id: 'sess_' + newId(), device: 'جهاز', platform: 'unknown', deviceId: null, createdAt: null, lastSeenAt: null };
+    void now;
+  }
+  return sessionMeta[token];
+}
 function saveReads() { writeJson(path.join(DATA, 'reads.json'), reads); }
 function saveReceipts() { writeJson(path.join(DATA, 'receipts.json'), receipts); }
 // 4.106: بيقبل id ملف أو /files/<id> أو لينك كامل ويرجّع الـid لو الملف معروف
@@ -1661,14 +1726,27 @@ async function readJsonBody(req) {
   try { return JSON.parse(buf.toString('utf8')); } catch (e) { return null; }
 }
 
-function authUser(req, url) {
+function tokenOf(req, url) {
   let token = null;
   const h = req.headers['authorization'];
   if (h && h.startsWith('Bearer ')) token = h.slice(7).trim();
   if (!token && url && url.searchParams.get('t')) token = url.searchParams.get('t');
+  return token || null;
+}
+
+function authUser(req, url) {
+  const token = tokenOf(req, url);
   if (!token) return null;
   const uid = sessions[token];
   if (!uid) return null;
+  const meta = sessionMeta[token];
+  if (meta) {
+    const last = Date.parse(meta.lastSeenAt || '') || 0;
+    if (!last || Date.now() - last > 60000) {
+      meta.lastSeenAt = new Date().toISOString();
+      saveSessionMeta();
+    }
+  }
   return users.find((u) => u.id === uid) || null;
 }
 
@@ -4210,9 +4288,7 @@ const server = http.createServer(async (req, res) => {
       };
       users.push(user);
       saveUsers();
-      const token = newToken();
-      sessions[token] = user.id;
-      saveSessions();
+      const token = startSession(req, body, user);
       return send(res, 200, { token, user: publicUser(user, user) });
     }
     if (p === '/api/login' && req.method === 'POST') {
@@ -4223,10 +4299,140 @@ const server = http.createServer(async (req, res) => {
       const user = users.find((u) => u.username === username);
       if (!user) return fail(res, 401, 'bad_credentials');
       if (hashPassword(password, user.salt) !== user.hash) return fail(res, 401, 'bad_credentials');
-      const token = newToken();
-      sessions[token] = user.id;
-      saveSessions();
+      const token = startSession(req, body, user);
       return send(res, 200, { token, user: publicUser(user, user) });
+    }
+
+    // ===== 4.142: كلمة السر =====
+    if (p === '/api/auth/password' && req.method === 'POST') {
+      const mePw = authUser(req, url);
+      if (!mePw) return fail(res, 401, 'unauthorized');
+      const bodyPw = await readJsonBody(req);
+      if (!bodyPw) return fail(res, 400, 'bad_json');
+      if (!mePw.hash || !mePw.salt) return fail(res, 400, 'password_not_set');
+      const curPw = String(bodyPw.current || '');
+      const newPw = String(bodyPw.new || bodyPw.newPassword || '');
+      if (hashPassword(curPw, mePw.salt) !== mePw.hash) return fail(res, 401, 'bad_current_password');
+      if (newPw.length < 6) return fail(res, 400, 'password_short');
+      const saltPw = crypto.randomBytes(16).toString('hex');
+      mePw.salt = saltPw;
+      mePw.hash = hashPassword(newPw, saltPw);
+      saveUsers();
+      return send(res, 200, { ok: true });
+    }
+
+    // ===== 4.142: إيميل الحساب (تخزين بس — مفيش إرسال لسه) =====
+    if (p === '/api/me/email' && req.method === 'POST') {
+      const meEm = authUser(req, url);
+      if (!meEm) return fail(res, 401, 'unauthorized');
+      const bodyEm = await readJsonBody(req);
+      if (!bodyEm) return fail(res, 400, 'bad_json');
+      const em = String(bodyEm.email || '').trim().toLowerCase();
+      if (!/^[^@\s]{1,64}@[^@\s]{1,190}\.[A-Za-z]{2,10}$/.test(em) || em.length > 254) return fail(res, 400, 'email_invalid');
+      const taken = users.find((u) => u && u.id !== meEm.id && String(u.email || '').toLowerCase() === em);
+      if (taken) return fail(res, 409, 'email_taken');
+      const same = String(meEm.email || '').toLowerCase() === em;
+      meEm.email = em;
+      if (!same) {
+        meEm.emailVerified = false;
+        meEm.emailVerifiedAt = null;
+      }
+      meEm.emailAddedAt = meEm.emailAddedAt || new Date().toISOString();
+      saveUsers();
+      return send(res, 200, { ok: true, user: { id: meEm.id, username: meEm.username, email: meEm.email, emailVerified: !!(meEm.emailVerified === true || (meEm.googleSub && meEm.email)) } });
+    }
+
+    // ===== 4.142: الجلسات =====
+    if (p === '/api/sessions' && req.method === 'GET') {
+      const meSs = authUser(req, url);
+      if (!meSs) return fail(res, 401, 'unauthorized');
+      const curTok = tokenOf(req, url);
+      const toks = Object.keys(sessions).filter((t) => String(sessions[t]) === String(meSs.id));
+      const list = toks.map((t) => {
+        const m = sessionMetaOf(t);
+        return { id: m.id, device: m.device || 'جهاز', platform: m.platform || 'unknown',
+          createdAt: m.createdAt || null, lastSeenAt: m.lastSeenAt || null, current: t === curTok };
+      }).sort((a, b) => String(b.lastSeenAt || '').localeCompare(String(a.lastSeenAt || '')));
+      saveSessionMeta();
+      return send(res, 200, { ok: true, sessions: list });
+    }
+    if (p === '/api/sessions/revoke-others' && req.method === 'POST') {
+      const meRv = authUser(req, url);
+      if (!meRv) return fail(res, 401, 'unauthorized');
+      const keepTok = tokenOf(req, url);
+      let revoked = 0;
+      for (const t of Object.keys(sessions)) {
+        if (String(sessions[t]) !== String(meRv.id)) continue;
+        if (t === keepTok) continue;
+        delete sessions[t];
+        delete sessionMeta[t];
+        revoked += 1;
+      }
+      saveSessions();
+      saveSessionMeta();
+      return send(res, 200, { ok: true, revoked: revoked });
+    }
+    const mSessOne = /^\/api\/sessions\/([^/]+)$/.exec(p);
+    if (mSessOne && req.method === 'DELETE') {
+      const meSd = authUser(req, url);
+      if (!meSd) return fail(res, 401, 'unauthorized');
+      let found = null;
+      for (const t of Object.keys(sessions)) {
+        if (String(sessions[t]) !== String(meSd.id)) continue;
+        const m = sessionMeta[t];
+        if (m && String(m.id) === String(mSessOne[1])) { found = t; break; }
+      }
+      if (!found) return fail(res, 404, 'session_not_found');
+      delete sessions[found];
+      delete sessionMeta[found];
+      saveSessions();
+      saveSessionMeta();
+      return send(res, 200, { ok: true });
+    }
+
+    // ===== 4.142: الأجهزة =====
+    if (p === '/api/devices' && req.method === 'GET') {
+      const meDv = authUser(req, url);
+      if (!meDv) return fail(res, 401, 'unauthorized');
+      const listDv = devices.filter((d) => d && d.uid === meDv.id).map((d) => ({
+        id: d.id, device: d.name || 'جهاز', platform: d.platform || 'unknown',
+        createdAt: d.createdAt || null, lastSeenAt: d.lastSeenAt || null, trusted: d.trusted === true
+      })).sort((a, b) => String(b.lastSeenAt || '').localeCompare(String(a.lastSeenAt || '')));
+      return send(res, 200, { ok: true, devices: listDv });
+    }
+    const mDevTrust = /^\/api\/devices\/([^/]+)\/trust$/.exec(p);
+    if (mDevTrust && req.method === 'POST') {
+      const meDt = authUser(req, url);
+      if (!meDt) return fail(res, 401, 'unauthorized');
+      const bodyDt = await readJsonBody(req);
+      if (!bodyDt) return fail(res, 400, 'bad_json');
+      const devT = devices.find((d) => d && d.uid === meDt.id && String(d.id) === String(mDevTrust[1]));
+      if (!devT) return fail(res, 404, 'device_not_found');
+      devT.trusted = bodyDt.trusted === undefined ? true : !!bodyDt.trusted;
+      saveDevices();
+      return send(res, 200, { ok: true, device: { id: devT.id, device: devT.name || 'جهاز', platform: devT.platform || 'unknown', createdAt: devT.createdAt || null, lastSeenAt: devT.lastSeenAt || null, trusted: devT.trusted === true } });
+    }
+    const mDevOne = /^\/api\/devices\/([^/]+)$/.exec(p);
+    if (mDevOne && req.method === 'DELETE') {
+      const meDd = authUser(req, url);
+      if (!meDd) return fail(res, 401, 'unauthorized');
+      const idxD = devices.findIndex((d) => d && d.uid === meDd.id && String(d.id) === String(mDevOne[1]));
+      if (idxD < 0) return fail(res, 404, 'device_not_found');
+      const devId = devices[idxD].deviceId;
+      devices.splice(idxD, 1);
+      saveDevices();
+      // الجلسات اللي جاية من الجهاز ده بتتقفل معاه
+      let killed = 0;
+      if (devId) {
+        for (const t of Object.keys(sessions)) {
+          if (String(sessions[t]) !== String(meDd.id)) continue;
+          const m = sessionMeta[t];
+          if (m && m.deviceId === devId) { delete sessions[t]; delete sessionMeta[t]; killed += 1; }
+        }
+        saveSessions();
+        saveSessionMeta();
+      }
+      return send(res, 200, { ok: true, sessionsRevoked: killed });
     }
 
     if (p === '/api/auth/config' && req.method === 'GET') {
@@ -4262,9 +4468,7 @@ const server = http.createServer(async (req, res) => {
         if (!user.email && email) { user.email = email; dirty = true; }
         if (dirty) saveUsers();
       }
-      const token = newToken();
-      sessions[token] = user.id;
-      saveSessions();
+      const token = startSession(req, body, user);
       return send(res, 200, { token, user: publicUser(user, user) });
     }
     const mJoinPage = /^\/j\/([A-Za-z0-9]{4,16})$/.exec(p);
@@ -4496,6 +4700,7 @@ const server = http.createServer(async (req, res) => {
       u.coverUrl = me.cover ? (fileMeta[me.cover] ? fileUrl(me.cover) : String(me.cover)) : null;
       u.avatarUrl = me.avatar ? (fileMeta[me.avatar] ? fileUrl(me.avatar) : String(me.avatar)) : null;
       u.email = me.email || null;
+      u.emailVerified = !!(me.emailVerified === true || (me.googleSub && me.email));
       u.hasPassword = !!(me.hash && me.salt);
       return send(res, 200, {
         user: u,
@@ -5219,6 +5424,7 @@ const server = http.createServer(async (req, res) => {
       u.coverUrl = me.cover ? (fileMeta[me.cover] ? fileUrl(me.cover) : String(me.cover)) : null;
       u.avatarUrl = me.avatar ? (fileMeta[me.avatar] ? fileUrl(me.avatar) : String(me.avatar)) : null;
       u.email = me.email || null;
+      u.emailVerified = !!(me.emailVerified === true || (me.googleSub && me.email));
       u.hasPassword = !!(me.hash && me.salt);
       return send(res, 200, { user: u });
     }
