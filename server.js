@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.171';
+const SERVER_VER = '4.172';
 
 // ---------- التخزين الدائم على Supabase ----------
 // لو المتغيرات مش موجودة، السيرفر بيرجع للملفات المحلية (للتجربة على اللابتوب).
@@ -4749,9 +4749,16 @@ const server = http.createServer(async (req, res) => {
     }
     // ===== أدمن التطبيق (صاحب الحساب فقط عبر ADMIN_UID) =====
     if (p === '/api/admin/stats' || p === '/api/admin/reports' || p === '/api/admin/storage' || p === '/api/admin/storage/b2' || /^\/api\/admin\/users\/[^/]+\/verify$/.test(p) || /^\/api\/admin\/reports\/[^/]+\/resolve$/.test(p) || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
-      const meAdmin = authUser(req, url);
-      if (!meAdmin) return fail(res, 401, 'unauthorized');
-      if (!isAppOwner(meAdmin)) return fail(res, 403, 'forbidden');
+      // 4.172: جسر اللوحة — جلسة اللوحة (كلمة سر + تحقق بخطوتين) بقت كافية للمسارات دي،
+      // بدل ما اللوحة تحتاج توكن حساب المالك. نفس الحارس القديم باقي لأي حد تاني.
+      let meAdmin = null;
+      if (adminAuthed(req, url)) {
+        meAdmin = { id: 'panel-admin', panel: true };
+      } else {
+        meAdmin = authUser(req, url);
+        if (!meAdmin) return fail(res, 401, 'unauthorized');
+        if (!isAppOwner(meAdmin)) return fail(res, 403, 'forbidden');
+      }
       if (p === '/api/admin/stats' && req.method === 'GET') {
         return send(res, 200, { ok: true, stats: adminStatsPayload() });
       }
