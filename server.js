@@ -46,7 +46,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.272';
+const SERVER_VER = '4.273';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -6310,6 +6310,7 @@ const ADMIN_HTML = `<!doctype html>
       <button data-tab="devices">الأجهزة</button>
       <button data-tab="crashes">الأعطال</button>
       <button data-tab="appupdate">تحديث التطبيق</button>
+      <button data-tab="listsgrid">شبكة الإعدادات</button>
       <button data-tab="content">المحتوى</button>
       <button data-tab="rooms">الغرف</button>
       <button data-tab="chat">الدردشة</button>
@@ -6755,6 +6756,12 @@ const ADMIN_HTML = `<!doctype html>
       </div>
       <p class="hint" id="crashCount" style="font-weight:700;color:var(--text);margin-top:12px"></p>
       <div id="crashList" class="aset"></div>
+    </div>
+
+    <div class="card hidden" id="tab-listsgrid">
+      <h2>شبكة الإعدادات</h2>
+      <p class="hint">المربعات اللي بتظهر جوه شاشة الإعدادات في التطبيق بدل الشاشة العادية. اختار قائمة من تحت وحددها «اللي تظهر»، وبعدها التطبيق بيعرض المربعات بس. لو مسحت الاختيار، التطبيق بيرجع لشاشته العادية.</p>
+      <div id="lsBox" class="aset"></div>
     </div>
 
     <div class="card hidden" id="tab-appupdate">
@@ -7289,6 +7296,89 @@ const ADMIN_HTML = `<!doctype html>
     for (var i = 0; i < NAME_CHIPS.length; i++) h += '<button type="button" class="small" data-chip="' + esc(NAME_CHIPS[i]) + '">' + esc(NAME_CHIPS[i]) + '</button>';
     h += '</div>' + asetSave('feature_name');
     return h;
+  }
+  var LS_TARGETS = ['feed','search','statuses','chats','profile','radio','tasbih','settings','external','theme','page'];
+  var LS_DRAFT = null;
+  function lsParse(raw){ var s=String(raw||'').trim(); if(!s) return []; try{ var a=JSON.parse(s); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+  function lsDraft(){ if(!LS_DRAFT){ LS_DRAFT = lsParse((state.data.settings||{}).lists); } return LS_DRAFT; }
+  function lsSel(list, cur){ var h=''; for(var i=0;i<list.length;i++) h+='<option value="'+esc(list[i])+'"'+(list[i]===cur?' selected':'')+'>'+esc(list[i])+'</option>'; return h; }
+  function renderListsGrid(){
+    var box=$('lsBox'); if(!box) return;
+    var d=lsDraft(); var s=state.data.settings||{}; var active=String(s.lists_settings||'');
+    var h='';
+    h+='<div class="item"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">';
+    h+='<div style="flex:1 1 200px"><div class="m">القائمة اللي تظهر في التطبيق</div><select id="lsActive"><option value="">بدون — الشاشة العادية</option>';
+    for(var i=0;i<d.length;i++) h+='<option value="'+esc(String(d[i].id||''))+'"'+(String(d[i].id||'')===active?' selected':'')+'>'+esc(String(d[i].id||''))+'</option>';
+    h+='</select></div>';
+    h+='<button class="small primary" data-lssave="1" type="button">حفظ</button><span class="m" id="st-ls"></span></div>';
+    h+='<p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">لما تختار قائمة، التطبيق بيعرض المربعات دي بدل شاشته العادية — مش فوقها.</p>';
+    h+='<div style="margin-top:10px"><button class="small" data-lsaddlist="1" type="button">أضف قائمة</button></div>';
+    if(!d.length) h+='<p class="hint">مفيش قوائم لسه.</p>';
+    for(var li=0; li<d.length; li++){
+      var L=d[li]||{}; var items=Array.isArray(L.items)?L.items:[];
+      h+='<div class="item" style="margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px">';
+      h+='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">';
+      h+='<div style="flex:1 1 140px"><div class="m">المعرّف</div><input data-ls="'+li+'" data-f="id" maxlength="40" value="'+esc(String(L.id||''))+'"></div>';
+      h+='<div style="flex:1 1 160px"><div class="m">العنوان (اختياري)</div><input data-ls="'+li+'" data-f="title" maxlength="60" value="'+esc(String(L.title||''))+'"></div>';
+      h+='<div style="flex:0 0 90px"><div class="m">أعمدة</div><input data-ls="'+li+'" data-f="cols" type="number" min="2" max="5" value="'+String(Number(L.cols)||3)+'"></div>';
+      h+='<button class="small danger" data-lsdellist="'+li+'" type="button">احذف القائمة</button></div>';
+      for(var ii=0; ii<items.length; ii++){
+        var t=items[ii]||{};
+        h+='<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;margin-top:8px">';
+        h+='<div style="flex:1 1 110px"><div class="m">المربع</div><input data-ls="'+li+'" data-li="'+ii+'" data-f="title" maxlength="60" value="'+esc(String(t.title||''))+'"></div>';
+        h+='<div style="flex:0 0 120px"><div class="m">الهدف</div><select data-ls="'+li+'" data-li="'+ii+'" data-f="target">'+lsSel(LS_TARGETS,String(t.target||'feed'))+'</select></div>';
+        h+='<div style="flex:1 1 120px"><div class="m">url أو صفحة</div><input data-ls="'+li+'" data-li="'+ii+'" data-f="url" maxlength="300" value="'+esc(String(t.url||''))+'"></div>';
+        h+='<div style="flex:0 0 110px"><div class="m">صورة</div><input data-ls="'+li+'" data-li="'+ii+'" data-f="image" maxlength="300" value="'+esc(String(t.image||''))+'"></div>';
+        h+='<div style="flex:0 0 110px"><div class="m">سطر تاني</div><input data-ls="'+li+'" data-li="'+ii+'" data-f="subtitle" maxlength="60" value="'+esc(String(t.subtitle||''))+'"></div>';
+        h+='<button class="small danger" data-lsdeltile="'+li+'" data-li="'+ii+'" type="button">×</button></div>';
+      }
+      h+='<div style="margin-top:8px"><button class="small" data-lsaddtile="'+li+'" type="button">أضف مربع</button></div></div>';
+    }
+    box.innerHTML=h;
+    var els=box.querySelectorAll('input[data-ls],select[data-ls]');
+    for(var q=0;q<els.length;q++){ els[q].addEventListener('input',lsField); els[q].addEventListener('change',lsField); }
+    var btns=box.querySelectorAll('button[data-lssave],button[data-lsaddlist],button[data-lsaddtile],button[data-lsdellist],button[data-lsdeltile]');
+    for(var w=0;w<btns.length;w++) btns[w].addEventListener('click',lsButton);
+  }
+  function lsField(ev){
+    var el=ev.currentTarget; var d=lsDraft();
+    var li=Number(el.getAttribute('data-ls')); var f=el.getAttribute('data-f');
+    var L=d[li]; if(!L) return;
+    var liAttr=el.getAttribute('data-li');
+    if(liAttr===null){ L[f]= el.value; return; }
+    var t=(L.items||[])[Number(liAttr)]; if(!t) return;
+    t[f]= el.value;
+  }
+  function lsButton(ev){
+    var b=ev.currentTarget; var d=lsDraft();
+    if(b.hasAttribute('data-lssave')){ lsSave(); return; }
+    if(b.hasAttribute('data-lsaddlist')){ d.push({ id:'list_'+(d.length+1), title:'', cols:3, items:[] }); renderListsGrid(); return; }
+    if(b.hasAttribute('data-lsaddtile')){
+      var li=Number(b.getAttribute('data-lsaddtile')); if(!d[li]) return;
+      if(!Array.isArray(d[li].items)) d[li].items=[];
+      d[li].items.push({ title:'', target:'feed', url:'', image:'', subtitle:'' });
+      renderListsGrid(); return;
+    }
+    if(b.hasAttribute('data-lsdellist')){ var ld=Number(b.getAttribute('data-lsdellist')); d.splice(ld,1); renderListsGrid(); return; }
+    if(b.hasAttribute('data-lsdeltile')){
+      var lt=Number(b.getAttribute('data-lsdeltile')); var it=Number(b.getAttribute('data-li'));
+      if(d[lt]&&Array.isArray(d[lt].items)) d[lt].items.splice(it,1);
+      renderListsGrid(); return;
+    }
+  }
+  function lsSave(){
+    var d=lsDraft(); var sel=$('lsActive'); var active=sel?String(sel.value||''):'';
+    appSetStatus('ls','بيتحفظ…',false);
+    api('/api/admin/settings',{method:'POST',body:{lists:JSON.stringify(d),lists_settings:active}}).then(function(res){
+      state.data.settings=res.settings; LS_DRAFT=null;
+      appSetStatus('ls','اتحفظ — التطبيق بيقراه أول ما يفتح',false);
+      renderListsGrid();
+    }).catch(function(e){
+      var m=e&&e.message;
+      if(m==='bad_lists') m='الشكل مش مظبوط — كل قائمة محتاجة معرّف ومربع واحد على الأقل';
+      if(m==='unknown_list') m='القائمة اللي اخترتها مش موجودة';
+      appSetStatus('ls', m||'فشل', true);
+    });
   }
   function renderAppUpdate(){
     var cur = $('auCur'); if (!cur) return;
@@ -9724,6 +9814,7 @@ const ADMIN_HTML = `<!doctype html>
     { k:'devices', label:'الأجهزة', cards:['devices'] },
     { k:'crashes', label:'الأعطال', cards:['crashes'] },
     { k:'appupdate', label:'تحديث التطبيق', cards:['appupdate'] },
+    { k:'listsgrid', label:'شبكة الإعدادات', cards:['listsgrid'] },
     { k:'content', label:'المحتوى', cards:['reports','posts'] },
     { k:'rooms', label:'الغرف', cards:['rooms','msgs'] },
     { k:'chat', label:'الدردشة', cards:['chat'] },
@@ -9757,13 +9848,14 @@ const ADMIN_HTML = `<!doctype html>
     { k:'notifs', label:'الإشعارات', cards:['notifs'] },
     { k:'security', label:'الأمان', cards:['security'] }
   ];
-  var ALL_CARDS = ['overview','layout','identity','crashes','appupdate','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security'];
+  var ALL_CARDS = ['overview','layout','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security'];
   function cardEnter(id){
     if (!state.data) state.data = { settings: {}, users: [], rooms: [] };
     if (id === 'appearance' || id === 'fontsounds' || id === 'bars' || id === 'texts' || id === 'behaviour' || id === 'identity' || id === 'screens') renderAppSettings();
     if (id === 'layout') renderLayout();
     if (id === 'crashes') loadCrashes();
     if (id === 'appupdate') renderAppUpdate();
+    if (id === 'listsgrid') renderListsGrid();
     if (id === 'texts') { refreshPolicy(); renderPrivacy(); renderTerms(); }
     if (id === 'screens') renderBanner();
     if (id === 'lists') renderArrange();
