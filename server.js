@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.221';
+const SERVER_VER = '4.222';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -932,6 +932,8 @@ let pages = [];
 let products = [];
 let notifs = {};
 let reports = [];
+// 4.222: القوائم المخصصة — مخزن مستقل بنفس نمط المنتجات
+let lists = [];
 // ===== crash reports (3.28) =====
 // diagnosis only: kind, message, stack, thread, screen, versionName, versionCode, ts.
 // no trail, no ids, no ip, no user agent, no device.
@@ -1341,7 +1343,7 @@ function notifyPush(room, msg) {
       if (pr.mutedUntil && new Date(pr.mutedUntil).getTime() > Date.now()) return true;
       return pr.muted === true && !pr.mutedUntil && pr.mutedForever !== true;
     };
-    const targets = members.filter((id) => id !== msg.uid && !mutedNow(id));
+    const targets = members.filter((id) => id !== msg.uid && !mutedNow(id) && !requestHiddenFrom(room, userById(id)));
     if (!targets.length) return;
     const sender = userById(msg.uid);
     const senderName = (sender && (sender.displayName || sender.username)) || 'TOPY One';
@@ -1378,6 +1380,8 @@ function loadState() {
   posts = readJson(path.join(DATA, 'posts.json'), []);
   products = readJson(path.join(DATA, 'products.json'), []);
   if (!Array.isArray(products)) products = [];
+  lists = readJson(path.join(DATA, 'lists.json'), []);
+  if (!Array.isArray(lists)) lists = [];
   pages = readJson(path.join(DATA, 'pages.json'), []);
   if (!Array.isArray(pages)) pages = [];
   notifs = readJson(path.join(DATA, 'notifs.json'), {});
@@ -1547,6 +1551,7 @@ function saveStatuses() { writeJson(path.join(DATA, 'statuses.json'), statuses);
 function saveViews() { writeJson(path.join(DATA, 'views.json'), views); }
 function savePosts() { writeJson(path.join(DATA, 'posts.json'), posts); }
 function saveProducts() { writeJson(path.join(DATA, 'products.json'), products); }
+function saveLists() { writeJson(path.join(DATA, 'lists.json'), lists); }
 function savePages() { writeJson(path.join(DATA, 'pages.json'), pages); }
 function saveNotifs() { writeJson(path.join(DATA, 'notifs.json'), notifs); }
 
@@ -1557,6 +1562,8 @@ function notifListOf(uid) {
 
 function addNotif(uid, rec) {
   if (!uid) return;
+  // 4.222: مفتاح إشعارات الأصدقاء — لو مقفول، مفيش إشعار متابعة جديد بيتسجل
+  if (String(rec.type || '') === 'follow' && !friendNotifsOn(uid)) return;
   const list = notifListOf(uid);
   list.unshift({
     id: newId(),
@@ -1871,6 +1878,8 @@ function isOnline(uid) {
 function lastSeenVisibleTo(owner, viewer) {
   if (!owner) return null;
   if (viewer && String(viewer.id) === String(owner.id)) return owner.lastSeenAt || null;
+  // 4.222: الحساب المقيد مايشوفش آخر ظهور
+  if (viewer && isRestrictedBy(owner, viewer.id)) return null;
   const mode = privacyOf(owner).lastSeen || 'everyone';
   if (mode === 'nobody') return null;
   if (mode === 'custom') return null;
@@ -1881,6 +1890,8 @@ function lastSeenVisibleTo(owner, viewer) {
 function lastSeenAllowedTo(owner, viewer) {
   if (!owner) return false;
   if (viewer && String(viewer.id) === String(owner.id)) return true;
+  // 4.222: الحساب المقيد مايشوفش online ولا آخر ظهور
+  if (viewer && isRestrictedBy(owner, viewer.id)) return false;
   const mode = privacyOf(owner).lastSeen || 'everyone';
   if (mode === 'nobody' || mode === 'custom') return false;
   if (mode === 'contacts') return !!(viewer && hasDmWith(owner.id, viewer.id));
@@ -1996,7 +2007,9 @@ function privacyOf(u) {
     lastSeen: (ls === 'nobody' || ls === 'custom' || ls === 'contacts') ? ls : 'everyone',
     profilePhoto: normVis(cur.profilePhoto, false),
     statusAudience: normVis(cur.statusAudience, true),
-    readReceipts: cur.readReceipts !== false
+    readReceipts: cur.readReceipts !== false,
+    // 4.222: مين يقدر يبعتلي رسالة — everyone | contacts | nobody
+    dm: { mode: dmModeOf(u) }
   };
 }
 
@@ -2156,6 +2169,7 @@ function seenCountFor(room, msgId, ownerId) {
   let n = 0;
   for (const uid of (room.members || [])) {
     if (uid === ownerId) continue;
+    if (isRestrictedBy(userById(uid), ownerId)) continue;
     const last = reads[uid] && reads[uid][room.id];
     if (last && last >= msgId) n++;
   }
@@ -3090,6 +3104,8 @@ function receiptStamp(room, m, me) {
   const others = (room.members || []).filter((x) => x !== m.uid);
   let dAt = null, rAt = null, dN = 0, rN = 0;
   for (const uid of others) {
+    // 4.222: الحساب المقيد مايبلغش صاحب الرسالة إنه قرأ
+    if (isRestrictedBy(userById(uid), m.uid)) continue;
     const st = receipts[room.id] && receipts[room.id][uid];
     if (!st) continue;
     if (st.delivered && Number(st.delivered.id) >= Number(m.id)) { dN++; if (st.delivered.at && (!dAt || st.delivered.at < dAt)) dAt = st.delivered.at; }
@@ -3098,6 +3114,124 @@ function receiptStamp(room, m, me) {
   out.deliveredAt = dAt; out.readAt = rAt; out.deliveredCount = dN; out.readCount = rN;
   return out;
 }
+
+// ===== 4.222: طلبات المراسلة / الحسابات المقيدة / طلبات الصداقة / القوائم / الاقتراحات =====
+function restrictedIds(u) {
+  return (u && Array.isArray(u.restricted)) ? u.restricted.filter((x) => typeof x === 'string') : [];
+}
+function isRestrictedBy(owner, uid) {
+  if (!owner || !uid) return false;
+  return restrictedIds(owner).indexOf(String(uid)) >= 0;
+}
+function friendNotifsOn(uid) {
+  const u = userById(uid);
+  if (!u) return true;
+  return u.friendNotifs !== false;
+}
+function listsOf(ownerId) {
+  return lists.filter((l) => l && String(l.owner) === String(ownerId));
+}
+function listById(id) {
+  if (!id) return null;
+  for (const l of lists) { if (l && String(l.id) === String(id)) return l; }
+  return null;
+}
+function dmModeOf(u) {
+  const p = (u && u.privacy) || {};
+  const d = p.dm;
+  const m = (d && typeof d === 'object') ? String(d.mode || '') : (typeof d === 'string' ? d : '');
+  return (m === 'contacts' || m === 'nobody') ? m : 'everyone';
+}
+function dmRoomBetween(aId, bId) {
+  return rooms.find((r) => r.kind === 'dm' && (r.members || []).includes(aId) && (r.members || []).includes(bId)) || null;
+}
+// المحادثة «قايمة» لما يكون فيها رسالة مقبولة بالفعل — مفيش رجوع للورا على رسايل وصلت
+function dmIsEstablished(room) {
+  if (!room) return false;
+  const idx = roomIndex[room.id] || [];
+  if (!idx.length) return false;
+  return !room.req || room.req.state === 'accepted';
+}
+function isContactOf(owner, other) {
+  if (!owner || !other) return false;
+  if (dmIsEstablished(dmRoomBetween(owner.id, other.id))) return true;
+  const a = Array.isArray(owner.following) && owner.following.indexOf(other.id) >= 0;
+  const b = Array.isArray(other.following) && other.following.indexOf(owner.id) >= 0;
+  return a && b;
+}
+// open | request | blocked — القاعدة بتتطبق على أول رسالة بس في محادثة جديدة
+function dmGate(owner, sender) {
+  if (!owner || !sender) return 'blocked';
+  if (String(owner.id) === String(sender.id)) return 'open';
+  if (isRestrictedBy(owner, sender.id)) return 'request';
+  const mode = dmModeOf(owner);
+  if (mode === 'everyone') return 'open';
+  if (isContactOf(owner, sender)) return 'open';
+  return mode === 'nobody' ? 'blocked' : 'request';
+}
+function addGate(owner, sender) {
+  if (!owner || !sender) return 'blocked';
+  if (String(owner.id) === String(sender.id)) return 'open';
+  if (isRestrictedBy(owner, sender.id)) return 'request';
+  const st = privacySettingsOf(owner).addMe;
+  if (st.mode === 'everyone') return 'open';
+  if (privAllows(owner, sender, 'addMe')) return 'open';
+  return st.mode === 'nobody' ? 'blocked' : 'request';
+}
+function markRequestIfNeeded(room, sender, peer) {
+  if (!room || room.kind !== 'dm' || !peer) return false;
+  if (room.req) return false;
+  if (dmIsEstablished(room)) return false;
+  if (dmGate(peer, sender) !== 'request') return false;
+  room.req = { state: 'pending', from: String(sender.id), to: String(peer.id), at: new Date().toISOString() };
+  saveRooms();
+  return true;
+}
+function requestHiddenFrom(room, me) {
+  if (!room || !me || !room.req) return false;
+  if (String(room.req.to) !== String(me.id)) return false;
+  return room.req.state !== 'accepted';
+}
+function requestPreview(room) {
+  const idx = roomIndex[room.id] || [];
+  const last = idx.length ? idx[idx.length - 1] : null;
+  if (!last) return '';
+  const t = String(last.text || '').trim();
+  if (t) return t.slice(0, 140);
+  if (last.type === 'image') return '📷 صورة';
+  if (last.type === 'audio') return '🎤 رسالة صوتية';
+  if (last.type === 'video') return '🎬 فيديو';
+  if (last.type === 'file') return '📎 ملف';
+  if (last.type === 'location') return '📍 موقع';
+  if (last.type === 'contact') return '👤 جهة اتصال';
+  return '';
+}
+function requestView(room, me) {
+  if (!room || !room.req) return null;
+  const r = room.req;
+  const idx = roomIndex[room.id] || [];
+  const last = idx.length ? idx[idx.length - 1] : null;
+  return {
+    state: r.state,
+    mine: String(r.to) === String(me.id),
+    from: r.from || null,
+    to: r.to || null,
+    at: r.at || null,
+    handledAt: r.handledAt || null,
+    count: idx.length,
+    lastText: requestPreview(room),
+    lastAt: last ? last.createdAt : (r.at || null)
+  };
+}
+function followStateOf(owner, viewer) {
+  if (!owner || !viewer) return 'none';
+  if (String(owner.id) === String(viewer.id)) return 'none';
+  if (Array.isArray(viewer.following) && viewer.following.indexOf(owner.id) >= 0) return 'following';
+  const rq = Array.isArray(owner.followRequests) ? owner.followRequests : [];
+  if (rq.some((r) => r && String(r.uid) === String(viewer.id))) return 'pending';
+  return 'none';
+}
+
 function roomPayload(room, me) {
   const idx = roomIndex[room.id] || [];
   const lastRead = (reads[me.id] && reads[me.id][room.id]) || 0;
@@ -3162,6 +3296,8 @@ function roomPayload(room, me) {
     pinned: roomPinnedOf(room),
     createdBy: room.createdBy,
     createdAt: room.createdAt,
+    // 4.222: حالة طلب المراسلة — عشان اللي بعت يعرف إن رسالته مستنية موافقة
+    request: requestView(room, me),
     lastId: idx.length ? idx[idx.length - 1].id : 0,
     unread,
     lastMessage: last ? {
@@ -11322,7 +11458,16 @@ const server = http.createServer(async (req, res) => {
         theme: themeOf(me),
         following: (Array.isArray(me.following) ? me.following : []).map((id) => userBriefAt(userById(id), me, id, me)).filter(Boolean),
         followers: followersOf(me.id).map((id) => { const f = userById(id); return userBriefAt(f, f, me.id, me); }).filter(Boolean),
-        unreadNotifications: unreadNotifs(me.id)
+        unreadNotifications: unreadNotifs(me.id),
+        // 4.222: حالة المفاتيح الجديدة في نداء واحد عشان الكلاينت ما يعملش 5 نداءات
+        friendPrefs: {
+          friendNotifs: friendNotifsOn(me.id),
+          restrictedCount: restrictedIds(me).length,
+          listsCount: listsOf(me.id).length,
+          pendingRequests: rooms.filter((r) => r.kind === 'dm' && r.req && r.req.state === 'pending' && String(r.req.to) === String(me.id)).length,
+          followRequests: (Array.isArray(me.followRequests) ? me.followRequests : []).length,
+          dmMode: dmModeOf(me)
+        }
       });
     }
 
@@ -11374,7 +11519,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { counts: counts });
     }
 
-    const mUserOne = /^\/api\/users\/([^/]+)(\/(follow|unfollow|followers|following|block|unblock|highlights))?$/.exec(p);
+    const mUserOne = /^\/api\/users\/([^/]+)(\/(follow|unfollow|followers|following|block|unblock|highlights|restrict|unrestrict))?$/.exec(p);
     if (mUserOne) {
       const other = userById(mUserOne[1]);
       if (!other) return fail(res, 404, 'user_not_found');
@@ -11383,8 +11528,12 @@ const server = http.createServer(async (req, res) => {
         const pu = publicUser(other, me);
         pu.isBlocked = hasBlocked(me, other.id);
         pu.blockedMe = hasBlocked(other, me.id);
+        pu.isRestricted = isRestrictedBy(me, other.id);
+        pu.restrictsMe = isRestrictedBy(other, me.id);
+        pu.followState = followStateOf(other, me);
         return send(res, 200, {
           user: pu,
+          followState: followStateOf(other, me),
           mutualFriendsCount: mutualFollowingCount(me, other),
           followersCount: followersOf(other.id).length,
           followingCount: Array.isArray(other.following) ? other.following.length : 0,
@@ -11396,6 +11545,22 @@ const server = http.createServer(async (req, res) => {
       }
       if (act === 'follow' && req.method === 'POST') {
         if (other.id === me.id) return fail(res, 400, 'self_follow');
+        // 4.222: طلبات الصداقة — لو صاحب الحساب قافل الإضافة، المتابعة بتبقى طلب
+        const fg = addGate(other, me);
+        if (fg === 'blocked') return fail(res, 403, 'add_blocked');
+        if (fg === 'request') {
+          if (!Array.isArray(other.followRequests)) other.followRequests = [];
+          if (!other.followRequests.some((r) => r && String(r.uid) === String(me.id))) {
+            other.followRequests.push({ uid: String(me.id), at: new Date().toISOString() });
+            saveUsers();
+            if (friendNotifsOn(other.id)) pushInteraction(other.id, 'follow', { title: ((me.displayName || me.username || 'TOPY One') + ' • طلب متابعة'), body: 'عايز يتابعك', userId: me.id });
+          }
+          return send(res, 200, {
+            ok: true, state: 'pending', following: false, pending: true,
+            followersCount: followersOf(other.id).length,
+            followingCount: Array.isArray(me.following) ? me.following.length : 0
+          });
+        }
         if (!Array.isArray(me.following)) me.following = [];
         if (me.following.indexOf(other.id) < 0) {
           me.following.push(other.id);
@@ -11406,7 +11571,7 @@ const server = http.createServer(async (req, res) => {
           pushInteraction(other.id, 'follow', { title: ((me.displayName || me.username || 'TOPY One') + ' • متابعة'), body: 'بدأ يتابعك', userId: me.id });
         }
         return send(res, 200, {
-          ok: true, following: true,
+          ok: true, state: 'accepted', following: true,
           followersCount: followersOf(other.id).length,
           followingCount: me.following.length
         });
@@ -11477,6 +11642,17 @@ const server = http.createServer(async (req, res) => {
         if (i >= 0) me.blocked.splice(i, 1);
         saveUsers();
         return send(res, 200, { ok: true, blocked: false, isBlocked: false, userId: other.id, count: blockedIds(me).length });
+      }
+      // 4.222: الحساب المقيد — رسايله تروح طلبات، ومايشوفش ظهوري ولا إني قريت
+      if ((act === 'restrict' || act === 'unrestrict') && req.method === 'POST') {
+        if (other.id === me.id) return fail(res, 400, 'self');
+        if (!Array.isArray(me.restricted)) me.restricted = [];
+        const on = act === 'restrict';
+        const has = me.restricted.indexOf(other.id) >= 0;
+        if (on && !has) me.restricted.push(other.id);
+        if (!on && has) me.restricted = me.restricted.filter((x) => x !== other.id);
+        if (on !== has) saveUsers();
+        return send(res, 200, { ok: true, restricted: on, userId: other.id, count: restrictedIds(me).length });
       }
       return fail(res, 400, 'bad_action');
     }
@@ -12158,6 +12334,12 @@ const server = http.createServer(async (req, res) => {
       // 4.205: الردود على القصة — نفس الأوبجكت ونفس المسار، مفيش مفتاح تاني ولا مسار جديد
       if (typeof body.allowReplies === 'boolean') cur.statusAudience.allowReplies = body.allowReplies;
       if (typeof body.readReceipts === 'boolean') cur.readReceipts = body.readReceipts;
+      // 4.222: قاعدة مين يقدر يبعتلي رسالة — dm: { mode }
+      if (body.dm !== undefined) {
+        const d = (body.dm && typeof body.dm === 'object') ? String(body.dm.mode || '') : String(body.dm || '');
+        if (['everyone', 'contacts', 'nobody'].indexOf(d) < 0) return send(res, 400, { ok: false, error: 'bad_value', field: 'dm', allowed: ['everyone', 'contacts', 'nobody'] });
+        cur.dm = { mode: d };
+      }
       const exSrc = (body.exceptions && typeof body.exceptions === 'object') ? body.exceptions : {};
       for (const f of ['bio', 'photos', 'addMe', 'callMe', 'birthday', 'profileInfo']) {
         if (body[f] === undefined && exSrc[f] === undefined) continue;
@@ -12940,6 +13122,8 @@ const server = http.createServer(async (req, res) => {
       const list = rooms
         .filter((r) => (r.kind === 'dm' ? isMember(r, me) : true))
         .filter((r) => !hiddenByMe(r))
+        // 4.222: طلب مراسلة لسه ما اتحلش مايظهرش لصاحبه في المحادثات
+        .filter((r) => !requestHiddenFrom(r, me))
         .map((r) => roomPayload(r, me));
       list.sort((a, b) => (b.lastMessage ? b.lastMessage.id : 0) - (a.lastMessage ? a.lastMessage.id : 0));
       return send(res, 200, { rooms: list });
@@ -12975,6 +13159,8 @@ const server = http.createServer(async (req, res) => {
       if (!room) return fail(res, 404, 'room_not_found');
       // 4.156: رسائل الغرفة الخاصة (dm) للمشاركين بس — نفس حماية باقي مسارات الغرفة
       if (!canAccessRoom(room, me)) return fail(res, 403, 'not_member');
+      // 4.222: صاحب الطلب مايشوفش رسايل طلب لسه ما وافقش عليه
+      if (requestHiddenFrom(room, me)) return fail(res, 403, 'message_request');
       if (req.method === 'GET') {
         const after = parseInt(url.searchParams.get('after') || '0', 10) || 0;
         const limit = Math.min(parseInt(url.searchParams.get('limit') || '60', 10) || 60, 200);
@@ -13010,9 +13196,17 @@ const server = http.createServer(async (req, res) => {
             durationMs: meta.durationMs || 0, wave: waveToText(meta.wave), width: meta.width || 0, height: meta.height || 0
           };
         }
+        let heldAsRequest = false;
         if (room.kind === 'dm') {
           const peer = (room.members || []).find((x) => x !== me.id);
           if (peer && blockBetweenIds(me.id, peer)) return fail(res, 403, 'blocked');
+          // 4.222: أول رسالة في محادثة جديدة من حد مش مسموح له = طلب مراسلة
+          if (peer) {
+            const gate = dmGate(peer, me);
+            if (gate === 'blocked' && !room.req && !dmIsEstablished(room)) return fail(res, 403, 'dm_blocked');
+            if (markRequestIfNeeded(room, me, peer)) heldAsRequest = true;
+            if (room.req && room.req.state !== 'accepted') heldAsRequest = true;
+          }
         }
         if ((room.bans || []).includes(me.id)) return fail(res, 403, 'banned');
         if (room.onlyAdmins && !isRoomAdmin(room, me)) return fail(res, 403, 'admins_only');
@@ -13095,6 +13289,8 @@ const server = http.createServer(async (req, res) => {
         const _mp = messagePayload(msg, me);
         const _rc = receiptStamp(room, msg, me);
         _mp.deliveredAt = _rc.deliveredAt; _mp.readAt = _rc.readAt;
+        // 4.222: الرسالة اتخزنت بس المستلم مش شايفها لحد ما يقبل الطلب
+        if (heldAsRequest) return send(res, 200, { ok: true, pending: true, message: _mp, request: requestView(room, me) });
         return send(res, 200, { message: _mp });
       }
     }
@@ -13279,16 +13475,245 @@ const server = http.createServer(async (req, res) => {
       if (!other) return fail(res, 404, 'user_not_found');
       if (other.id === me.id) return fail(res, 400, 'self_dm');
       if (blockBetweenIds(me.id, other.id)) return fail(res, 403, 'blocked');
-      const hadDm = rooms.some((r) => r.kind === 'dm' && (r.members || []).includes(me.id) && (r.members || []).includes(other.id));
-      if (!hadDm && !privAllows(other, me, 'addMe')) return fail(res, 403, 'not_allowed');
-      let room = rooms.find((r) => r.kind === 'dm' && (r.members || []).includes(me.id) && (r.members || []).includes(other.id));
+      let room = dmRoomBetween(me.id, other.id);
       if (!room) {
+        // 4.222: قاعدة مين يقدر يبعت — المحادثة بتتفتح، والطلب بيتحدد على أول رسالة
+        const gate0 = dmGate(other, me);
+        if (gate0 === 'blocked') return fail(res, 403, 'dm_blocked');
         room = { id: newId(), kind: 'dm', name: 'dm', description: '', emoji: '💬', members: [me.id, other.id], createdBy: me.id, createdAt: new Date().toISOString() };
+        if (gate0 === 'request') room.req = { state: 'pending', from: String(me.id), to: String(other.id), at: new Date().toISOString() };
         rooms.push(room);
         saveRooms();
         roomIndex[room.id] = [];
       }
-      return send(res, 200, { room: roomPayload(room, me) });
+      const rp = roomPayload(room, me);
+      const reqNow = requestView(room, me);
+      if (reqNow && reqNow.state === 'pending') return send(res, 200, { room: rp, pending: true, request: reqNow });
+      return send(res, 200, { room: rp });
+    }
+
+
+    // ===== 4.222: طلبات المراسلة =====
+    if (p === '/api/me/requests' && req.method === 'GET') {
+      const out = [];
+      for (const r of rooms) {
+        if (r.kind !== 'dm' || !r.req) continue;
+        if (String(r.req.to) !== String(me.id)) continue;
+        if (r.req.state !== 'pending') continue;
+        const from = userById(r.req.from);
+        const idx = roomIndex[r.id] || [];
+        const last = idx.length ? idx[idx.length - 1] : null;
+        out.push({
+          roomId: r.id,
+          from: from ? publicUser(from, me) : { id: r.req.from },
+          lastText: requestPreview(r),
+          lastAt: last ? last.createdAt : (r.req.at || null),
+          count: idx.length,
+          at: r.req.at || null,
+          lastType: last ? last.type : null
+        });
+      }
+      out.sort((a, b) => String(b.lastAt || '').localeCompare(String(a.lastAt || '')));
+      return send(res, 200, { ok: true, count: out.length, requests: out });
+    }
+
+    const mReqAct = /^\/api\/rooms\/([^/]+)\/request\/(accept|decline)$/.exec(p);
+    if (mReqAct && req.method === 'POST') {
+      const room = roomById(mReqAct[1]);
+      if (!room || room.kind !== 'dm' || !room.req) return fail(res, 404, 'request_not_found');
+      if (String(room.req.to) !== String(me.id)) return fail(res, 403, 'not_yours');
+      if (room.req.state !== 'pending') return fail(res, 409, 'already_handled');
+      const act = mReqAct[2];
+      room.req.state = act === 'accept' ? 'accepted' : 'declined';
+      room.req.handledAt = new Date().toISOString();
+      saveRooms();
+      if (act === 'accept') {
+        const from = userById(room.req.from);
+        if (from) addNotif(from.id, { type: 'message', actorUid: me.id, refType: 'room', text: 'قبل طلب رسالتك' });
+        return send(res, 200, { ok: true, roomId: room.id, state: 'accepted', room: roomPayload(room, me) });
+      }
+      return send(res, 200, { ok: true, roomId: room.id, state: 'declined' });
+    }
+
+    // ===== 4.222: الحسابات المقيدة =====
+    if (p === '/api/me/restricted' && req.method === 'GET') {
+      const ids = restrictedIds(me);
+      const usersOut = ids.map((id) => { const u = userById(id); return u ? publicUser(u, me) : { id: id }; });
+      return send(res, 200, { ok: true, count: usersOut.length, users: usersOut });
+    }
+
+    // ===== 4.222: طلبات الصداقة =====
+    if (p === '/api/me/follow-requests' && req.method === 'GET') {
+      const raw = Array.isArray(me.followRequests) ? me.followRequests : [];
+      const out = [];
+      for (const r of raw) {
+        if (!r || !r.uid) continue;
+        const u = userById(r.uid);
+        if (!u) continue;
+        const pu = publicUser(u, me);
+        pu.requestedAt = r.at || null;
+        out.push(pu);
+      }
+      return send(res, 200, { ok: true, count: out.length, requests: out });
+    }
+
+    const mFrAct = /^\/api\/follow-requests\/([^/]+)\/(accept|decline)$/.exec(p);
+    if (mFrAct && req.method === 'POST') {
+      const uid = String(mFrAct[1]);
+      const act = mFrAct[2];
+      if (!Array.isArray(me.followRequests)) me.followRequests = [];
+      const at = me.followRequests.findIndex((r) => r && String(r.uid) === uid);
+      if (at < 0) return fail(res, 404, 'request_not_found');
+      me.followRequests.splice(at, 1);
+      saveUsers();
+      if (act === 'accept') {
+        const from = userById(uid);
+        if (!from) return fail(res, 404, 'user_not_found');
+        if (!Array.isArray(from.following)) from.following = [];
+        if (from.following.indexOf(me.id) < 0) {
+          from.following.push(me.id);
+          if (!from.followingAt || typeof from.followingAt !== 'object') from.followingAt = {};
+          from.followingAt[me.id] = new Date().toISOString();
+          saveUsers();
+          addNotif(from.id, { type: 'follow', actorUid: me.id });
+        }
+        return send(res, 200, { ok: true, state: 'accepted', uid: from.id, followersCount: followersOf(me.id).length });
+      }
+      return send(res, 200, { ok: true, state: 'declined', uid: uid, followersCount: followersOf(me.id).length });
+    }
+
+    // ===== 4.222: الاقتراحات — أصحاب الأصحاب، محسوبة على السيرفر =====
+    if (p === '/api/me/suggestions' && req.method === 'GET') {
+      const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '20', 10) || 20, 1), 50);
+      const mine = Array.isArray(me.following) ? me.following.map(String) : [];
+      const scores = {};
+      const via = {};
+      for (const fid of mine) {
+        const f = userById(fid);
+        if (!f || !Array.isArray(f.following)) continue;
+        for (const cand of f.following) {
+          const cid = String(cand);
+          if (cid === String(me.id) || mine.indexOf(cid) >= 0) continue;
+          scores[cid] = (scores[cid] || 0) + 1;
+          if (!via[cid]) via[cid] = [];
+          if (via[cid].length < 3) via[cid].push(f.displayName || f.username || '');
+        }
+      }
+      const rows = Object.keys(scores)
+        .map((id) => ({ id: id, score: scores[id] }))
+        .filter((r) => {
+          const u = userById(r.id);
+          if (!u) return false;
+          if (blockBetweenIds(me.id, u.id)) return false;
+          if (isRestrictedBy(me, u.id)) return false;
+          return true;
+        })
+        .sort((a, b) => b.score - a.score)
+        .slice(0, limit)
+        .map((r) => {
+          const u = userById(r.id);
+          const pu = publicUser(u, me);
+          pu.mutual = r.score;
+          pu.mutualNames = (via[r.id] || []).filter(Boolean);
+          pu.reason = 'friends_of_friends';
+          return pu;
+        });
+      return send(res, 200, { ok: true, count: rows.length, users: rows });
+    }
+
+    // ===== 4.222: القوائم المخصصة =====
+    function listOut(l) {
+      return { id: l.id, name: l.name, userIds: (l.members || []).slice(0, 500), count: (l.members || []).length, createdAt: l.createdAt || null };
+    }
+    if (p === '/api/me/lists' && req.method === 'GET') {
+      const out = listsOf(me.id).map(listOut);
+      return send(res, 200, { ok: true, count: out.length, lists: out });
+    }
+    if (p === '/api/me/lists' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      const name = String(body.name || '').trim().slice(0, 60);
+      if (!name) return fail(res, 400, 'name_required');
+      if (listsOf(me.id).length >= 30) return fail(res, 400, 'too_many_lists');
+      const l = { id: newId(), owner: String(me.id), name: name, members: [], createdAt: new Date().toISOString() };
+      lists.push(l);
+      saveLists();
+      return send(res, 200, { ok: true, list: listOut(l) });
+    }
+    const mListsOne = /^\/api\/me\/lists\/([^/]+)(\/members(?:\/([^/]+))?)?$/.exec(p);
+    if (mListsOne) {
+      const l = listById(mListsOne[1]);
+      if (!l || String(l.owner) !== String(me.id)) return fail(res, 404, 'list_not_found');
+      const isMembers = !!mListsOne[2];
+      const memberId = mListsOne[3] ? String(mListsOne[3]) : '';
+      if (!isMembers && req.method === 'GET') return send(res, 200, { ok: true, list: listOut(l) });
+      if (!isMembers && req.method === 'PATCH') {
+        const body = await readJsonBody(req);
+        if (!body) return fail(res, 400, 'bad_json');
+        const name = String(body.name || '').trim().slice(0, 60);
+        if (!name) return fail(res, 400, 'name_required');
+        l.name = name;
+        saveLists();
+        return send(res, 200, { ok: true, list: listOut(l) });
+      }
+      if (!isMembers && req.method === 'DELETE') {
+        lists = lists.filter((x) => x !== l);
+        saveLists();
+        return send(res, 200, { ok: true, deleted: true, id: l.id });
+      }
+      if (isMembers && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        if (!body) return fail(res, 400, 'bad_json');
+        const wanted = Array.isArray(body.userIds) ? body.userIds.slice(0, 500) : (body.uid ? [body.uid] : []);
+        if (!wanted.length) return fail(res, 400, 'uid_required');
+        if (!Array.isArray(l.members)) l.members = [];
+        let added = 0;
+        for (const raw of wanted) {
+          const u = userById(String(raw));
+          if (!u) continue;
+          if (l.members.indexOf(u.id) >= 0) continue;
+          if (l.members.length >= 500) break;
+          l.members.push(u.id);
+          added++;
+        }
+        if (added) saveLists();
+        return send(res, 200, { ok: true, added: added, list: listOut(l) });
+      }
+      if (isMembers && req.method === 'DELETE') {
+        if (!memberId) return fail(res, 400, 'uid_required');
+        if (!Array.isArray(l.members)) l.members = [];
+        const before = l.members.length;
+        l.members = l.members.filter((x) => String(x) !== memberId);
+        if (l.members.length !== before) saveLists();
+        return send(res, 200, { ok: true, removed: before - l.members.length, list: listOut(l) });
+      }
+      return fail(res, 405, 'method_not_allowed');
+    }
+
+    // ===== 4.222: إشعارات الأصدقاء =====
+    if (p === '/api/me/friend-notifs' && req.method === 'GET') {
+      const events = notifListOf(me.id)
+        .filter((n) => n && (n.type === 'follow' || n.type === 'follow_accept'))
+        .slice(0, 50)
+        .map((n) => {
+          const a = n.actorUid ? userById(n.actorUid) : null;
+          return { id: n.id, type: n.type, at: n.at, read: n.read === true, actorUid: n.actorUid || null, actor: a ? publicUser(a, me) : null, text: n.text || '' };
+        });
+      const pending = (Array.isArray(me.followRequests) ? me.followRequests : []).map((r) => {
+        const u = r && userById(r.uid);
+        if (!u) return null;
+        const pu = publicUser(u, me);
+        pu.requestedAt = (r && r.at) || null;
+        return pu;
+      }).filter(Boolean);
+      return send(res, 200, { ok: true, enabled: friendNotifsOn(me.id), count: events.length, events: events, requests: pending });
+    }
+    if (p === '/api/me/friend-notifs' && (req.method === 'POST' || req.method === 'PUT')) {
+      const body = await readJsonBody(req);
+      if (!body) return fail(res, 400, 'bad_json');
+      me.friendNotifs = body.enabled !== false;
+      saveUsers();
+      return send(res, 200, { ok: true, enabled: me.friendNotifs });
     }
 
     if (p === '/api/upload' && req.method === 'POST') {
