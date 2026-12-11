@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.219';
+const SERVER_VER = '4.220';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -4712,6 +4712,22 @@ const ADMIN_HTML = `<!doctype html>
   @media (max-width:700px){textarea.code{min-height:50vh;font-size:12px}}
   iframe.preview{width:100%;box-sizing:border-box;height:380px;border:1px solid rgba(0,0,0,.25);border-radius:8px;background:#fff;display:block;margin-top:10px}
   @media (max-width:700px){iframe.preview{height:50vh}}
+  .hmwrap{background:#1e1f24;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-top:10px;overflow:hidden}
+  .hmbar{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#17181c;gap:8px}
+  .hmicons,.hmtabs{display:flex;gap:6px}
+  .hmicon{background:#2a2b31;color:#c9ccd4;border:0;border-radius:10px;width:34px;height:34px;font-size:15px;line-height:1;cursor:pointer}
+  .hmtab{background:#2a2b31;color:#c9ccd4;border:0;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  .hmtab.on{background:#3a3c45;color:#fff}
+  .hmbody{position:relative;height:340px}
+  .hmbody.hidden{display:none}
+  .hmhl,.hmta{position:absolute;top:0;left:0;width:100%;height:100%;margin:0;box-sizing:border-box;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;white-space:pre;overflow:auto;direction:ltr;text-align:left;border:0;outline:0}
+  .hmhl{color:#e6e6e6;background:transparent;pointer-events:none}
+  .hmta{color:transparent;background:transparent;caret-color:#fff;resize:none}
+  .hmpv{width:100%;height:100%;border:0;background:#fff;display:block}
+  .tk-s{color:#7ee787}.tk-c{color:#8b949e;font-style:italic}.tk-n{color:#ffa657}.tk-t{color:#ff7b72}.tk-p{color:#d2a8ff}
+  .hmwrap.big{position:fixed;top:12px;right:12px;bottom:12px;left:12px;z-index:9999;margin:0;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+  .hmwrap.big .hmbody{height:calc(100vh - 120px)}
+  @media (max-width:700px){.hmbody{height:50vh}}
   .row{display:flex;gap:12px;flex-wrap:wrap}
   .row>*{flex:1 1 220px}
   button{font-family:inherit;font-size:15px;border:0;border-radius:12px;padding:11px 18px;cursor:pointer;background:var(--panel2);color:var(--text);border:1px solid var(--line)}
@@ -6277,19 +6293,15 @@ const ADMIN_HTML = `<!doctype html>
     var s = state.data.settings || {};
     var h = '';
     h += sfHD('إعدادات القسم');
-    h += sfIT(sfT('hm-title','عنوان القسم',s.html_title,40,'') + sfT('hm-position','الموضع',s.html_position,3,'') + sfTA('hm-html','كود HTML',s.html_html,4000) + sfT('hm-ref','مرجع',s.html_ref,40,'') + sfCB('hm-show-in-list', s.html_show_in_list !== false, 'إظهار في القائمة') + sfCB('hm-requires-video-access', s.html_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('hm-pay-access', s.html_pay_access === true, 'ادفع للوصول') + sfT('hm-topic','الموضوع',s.html_topic,3,'') + sfCB('hm-search-options', s.html_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('hm-search-desc','وصف البحث',s.html_search_desc,200,'') + sfT('hm-search-keywords','الكلمات المفتاحية (بفاصلة)',s.html_search_keywords,400,'') + sfT('hm-welcome-title','رسالة ترحيب — العنوان',s.html_welcome_title,60,'') + sfT('hm-welcome-body','نص رسالة الترحيب',s.html_welcome_body,500,'') + sfCB('hm-no-show-again', s.html_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('hm-no-show-again-default', s.html_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('hm-badge','رمز القائمة (رابط صورة)',s.html_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="hm-password" type="text" maxlength="60" placeholder="' + (s.html_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="hm-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += sfIT(sfT('hm-title','عنوان القسم',s.html_title,40,'') + sfT('hm-position','الموضع',s.html_position,3,'') + sfT('hm-ref','مرجع',s.html_ref,40,'') + sfCB('hm-show-in-list', s.html_show_in_list !== false, 'إظهار في القائمة') + sfCB('hm-requires-video-access', s.html_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('hm-pay-access', s.html_pay_access === true, 'ادفع للوصول') + sfT('hm-topic','الموضوع',s.html_topic,3,'') + sfCB('hm-search-options', s.html_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('hm-search-desc','وصف البحث',s.html_search_desc,200,'') + sfT('hm-search-keywords','الكلمات المفتاحية (بفاصلة)',s.html_search_keywords,400,'') + sfT('hm-welcome-title','رسالة ترحيب — العنوان',s.html_welcome_title,60,'') + sfT('hm-welcome-body','نص رسالة الترحيب',s.html_welcome_body,500,'') + sfCB('hm-no-show-again', s.html_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('hm-no-show-again-default', s.html_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('hm-badge','رمز القائمة (رابط صورة)',s.html_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="hm-password" type="text" maxlength="60" placeholder="' + (s.html_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="hm-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
     h += sfHD('إعدادات WebView');
     h += sfIT(sfSL('hm-mode','النمط',s.html_mode,[['same','نفس الشيء بشكل عام'],['light','فاتح'],['dark','غامق']]) + sfT('hm-bg-color','لون الخلفية',s.html_bg_color,9,'') + sfSL('hm-open-links','فتح الروابط خارجياً',s.html_open_links,[['no','لا'],['yes','نعم'],['auto','تلقائي']]) + sfCB('hm-downloads', s.html_downloads === true, 'تمكين التنزيلات') + sfCB('hm-print', s.html_print === true, 'تمكين الطباعة') + sfCB('hm-share', s.html_share === true, 'تمكين المشاركة') + sfCB('hm-zoom', s.html_zoom === true, 'ضبط العرض') + sfCB('hm-allow-zoom', s.html_allow_zoom !== false, 'السماح بالتكبير') + sfSL('hm-screen-dir','اتجاه الشاشة',s.html_screen_dir,[['auto','تلقائي'],['portrait','طولي'],['landscape','عرضي']]) + sfCB('hm-pull-refresh', s.html_pull_refresh !== false, 'اسحب للتحميل') + sfCB('hm-show-cache', s.html_show_cache !== false, 'إظهار المحفظ') + sfCB('hm-preload', s.html_preload === true, 'التحميل المسبق عند عدم الاتصال') + sfCB('hm-always-run', s.html_always_run !== false, 'تشغيل التطبيق دائماً') + sfCB('hm-cache', s.html_cache !== false, 'استخدام ذاكرة التخزين المؤقتة') + sfCB('hm-offline', s.html_offline === true, 'السماح بدون اتصال') + sfT('hm-offline-msg','رسالة عند انقطاع الاتصال',s.html_offline_msg,200,'') + sfT('hm-ua','وكيل المستخدم',s.html_ua,200,''));
     h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="hm-save">حفظ الإعدادات</button><span class="m" id="st-hm"></span></div>';
+    h += hmCodeBox(s);
     box.innerHTML = h;
-    h += sfHD('معاينة');
-    h += sfIT('<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="hm-prevbtn">اعرض المعاينة</button><span class="m">بيتعرض أول بأول وأنت بتكتب، والزرار للتحديث الكامل.</span></div><iframe id="hm-preview" class="preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe><div class="m" style="margin-top:8px">الكود بيتعرض في إطار معزول (sandbox) — مابيوصلش للوحة ولا لجلستك. لو الكود بيجيب صور أو ملفات من مواقع تانية، ممكن تبان ناقصة.</div>');
+    hmBind();
     var sv = $('hm-save');
     if (sv) sv.addEventListener('click', saveHtmlSettings);
-    var pbH = $('hm-prevbtn');
-    if (pbH) pbH.addEventListener('click', function(){ var f = $('hm-preview'); var box = $('hm-html'); if (f && box) f.srcdoc = box.value; });
-    var hbH = $('hm-html');
-    if (hbH) { var hmT = null; hbH.addEventListener('input', function(){ if (hmT) clearTimeout(hmT); hmT = setTimeout(function(){ var f = $('hm-preview'); if (f) f.srcdoc = hbH.value; }, 400); }); }
   }
   function saveHtmlSettings(){
     var body = {};
@@ -7045,6 +7057,124 @@ const ADMIN_HTML = `<!doctype html>
   if (devQ) { var devT = null; devQ.addEventListener('input', function(){ if (devT) clearTimeout(devT); devT = setTimeout(function(){ loadDevices(); }, 350); }); }
   var devU = $('dev-user');
   if (devU) devU.addEventListener('change', function(){ loadDevices(); });
+  function hmEscHtml(x){ return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function hmHL(src){
+    var t = String(src || '');
+    var out = '';
+    var i = 0;
+    var isWord = function(ch){ return /[a-zA-Z0-9_-]/.test(ch); };
+    while (i < t.length) {
+      var c = t.charAt(i);
+      if (c === '<' && t.substr(i, 4) === '<!--') {
+        var e1 = t.indexOf('-->', i + 4); e1 = (e1 < 0) ? t.length : e1 + 3;
+        out += '<span class="tk-c">' + hmEscHtml(t.slice(i, e1)) + '</span>'; i = e1; continue;
+      }
+      if (c === '/' && t.charAt(i + 1) === '*') {
+        var e2 = t.indexOf('*/', i + 2); e2 = (e2 < 0) ? t.length : e2 + 2;
+        out += '<span class="tk-c">' + hmEscHtml(t.slice(i, e2)) + '</span>'; i = e2; continue;
+      }
+      if (c === '"' || c === "'") {
+        var j = i + 1;
+        while (j < t.length && t.charAt(j) !== c) j++;
+        j = Math.min(j + 1, t.length);
+        out += '<span class="tk-s">' + hmEscHtml(t.slice(i, j)) + '</span>'; i = j; continue;
+      }
+      if (c === '#' && /[0-9a-fA-F]{3}/.test(t.substr(i + 1, 3))) {
+        var mm = t.substr(i + 1).match(/^[0-9a-fA-F]{3,8}/);
+        var hex = '#' + (mm ? mm[0] : '');
+        out += '<span class="tk-n">' + hmEscHtml(hex) + '</span>'; i += hex.length; continue;
+      }
+      if (c === '<' && /[a-zA-Z\/]/.test(t.charAt(i + 1))) {
+        var slash = (t.charAt(i + 1) === '/');
+        var k = i + 1 + (slash ? 1 : 0);
+        var st = k;
+        while (k < t.length && isWord(t.charAt(k))) k++;
+        out += '&lt;' + (slash ? '/' : '') + '<span class="tk-t">' + hmEscHtml(t.slice(st, k)) + '</span>';
+        i = k; continue;
+      }
+      if (isWord(c)) {
+        var w = i;
+        while (w < t.length && isWord(t.charAt(w))) w++;
+        var word = t.slice(i, w);
+        var n = w;
+        while (n < t.length && (t.charAt(n) === ' ' || t.charAt(n) === String.fromCharCode(9))) n++;
+        if (t.charAt(n) === ':') out += '<span class="tk-p">' + hmEscHtml(word) + '</span>';
+        else out += hmEscHtml(word);
+        i = w; continue;
+      }
+      out += hmEscHtml(c); i++;
+    }
+    return out;
+  }
+  function hmCodeBox(s){
+    var h = '';
+    h += '<div class="hmwrap" id="hm-wrap">';
+    h += '<div class="hmbar"><div class="hmicons">';
+    h += '<button type="button" class="hmicon" id="hm-expand" title="تكبير">⤢</button>';
+    h += '<button type="button" class="hmicon" id="hm-copy" title="نسخ الكود">⧉</button>';
+    h += '</div><div class="hmtabs">';
+    h += '<button type="button" class="hmtab on" id="hm-tab-code">الكود</button>';
+    h += '<button type="button" class="hmtab" id="hm-tab-prev">معاينة</button>';
+    h += '</div></div>';
+    h += '<div class="hmbody" id="hm-body-code">';
+    h += '<pre class="hmhl" id="hm-hl" aria-hidden="true"></pre>';
+    h += '<textarea class="hmta" id="hm-html" maxlength="4000" spellcheck="false">' + hmEscHtml(String(s && s.html_html ? s.html_html : '')) + '</textarea>';
+    h += '</div>';
+    h += '<div class="hmbody hidden" id="hm-body-prev">';
+    h += '<iframe id="hm-preview" class="hmpv" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>';
+    h += '</div>';
+    h += '<div class="m" style="padding:8px 12px;background:#17181c;color:#9aa0ab">المعاينة في إطار معزول (sandbox) — مابتوصلش للوحة ولا لجلستك. لو الكود بيجيب صور أو ملفات من مواقع تانية، ممكن تبان ناقصة.</div>';
+    h += '</div>';
+    return h;
+  }
+  function hmBind(){
+    var ta = $('hm-html'), hl = $('hm-hl'), pv = $('hm-preview');
+    if (!ta) return;
+    var paint = function(){
+      if (!hl) return;
+      hl.innerHTML = hmHL(ta.value) + String.fromCharCode(10);
+      hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft;
+    };
+    paint();
+    var tmr = null;
+    ta.addEventListener('input', function(){
+      paint();
+      if (tmr) clearTimeout(tmr);
+      tmr = setTimeout(function(){ if (pv) pv.srcdoc = ta.value; }, 400);
+    });
+    ta.addEventListener('scroll', function(){ if (hl) { hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; } });
+    var bCode = $('hm-tab-code'), bPrev = $('hm-tab-prev');
+    var bodyCode = $('hm-body-code'), bodyPrev = $('hm-body-prev');
+    if (bCode && bodyCode) bCode.addEventListener('click', function(){
+      bodyCode.classList.remove('hidden'); if (bodyPrev) bodyPrev.classList.add('hidden');
+      bCode.classList.add('on'); if (bPrev) bPrev.classList.remove('on');
+      paint();
+    });
+    if (bPrev && bodyPrev) bPrev.addEventListener('click', function(){
+      if (pv) pv.srcdoc = ta.value;
+      bodyPrev.classList.remove('hidden'); if (bodyCode) bodyCode.classList.add('hidden');
+      bPrev.classList.add('on'); if (bCode) bCode.classList.remove('on');
+    });
+    var ex = $('hm-expand');
+    if (ex) ex.addEventListener('click', function(){
+      var w = $('hm-wrap');
+      if (!w) return;
+      w.classList.toggle('big');
+      ex.textContent = w.classList.contains('big') ? '⤡' : '⤢';
+      ex.setAttribute('title', w.classList.contains('big') ? 'رجّع الحجم' : 'تكبير');
+    });
+    var cp = $('hm-copy');
+    if (cp) cp.addEventListener('click', function(){
+      var txt = ta.value;
+      var done = function(){ appSetStatus('hm', 'اتنسخ', false); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(function(){ ta.select(); try { document.execCommand('copy'); done(); } catch (e) { appSetStatus('hm', 'النسخ مش متاح في المتصفح ده', true); } });
+      } else {
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { appSetStatus('hm', 'النسخ مش متاح في المتصفح ده', true); }
+      }
+    });
+  }
   function appApplyPreset(i){
     var p = PRESETS[i];
     if (!p) return;
