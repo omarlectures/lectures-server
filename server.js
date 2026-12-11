@@ -46,7 +46,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.249';
+const SERVER_VER = '4.250';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -1636,44 +1636,126 @@ function notifListOf(uid) {
   return notifs[uid];
 }
 
+// 4.250: صف واحد لكل (نوع + هدف) — أربعين لايك على منشور بيبقوا صف واحد بيقول أربعين
+// الهدف واحد، فالفحص الأمني واحد، وده سبب الشكل ده مش صف لكل فاعل
+function notifKeyOf(rec) {
+  const t = String((rec && rec.type) || '');
+  const target = (rec && rec.postId) ? ('post:' + rec.postId)
+    : ((rec && rec.statusId) ? ('status:' + rec.statusId)
+      : ((rec && rec.pageId) ? ('page:' + rec.pageId) : ''));
+  return t + '|' + target;
+}
 function addNotif(uid, rec) {
   if (!uid) return;
   // 4.222: مفتاح إشعارات الأصدقاء — لو مقفول، مفيش إشعار متابعة جديد بيتسجل
   if (String(rec.type || '') === 'follow' && !friendNotifsOn(uid)) return;
   const list = notifListOf(uid);
-  list.unshift({
-    id: newId(),
-    type: String(rec.type || ''),
-    at: new Date().toISOString(),
-    read: false,
-    actorUid: rec.actorUid || null,
-    postId: rec.postId || null,
-    pageId: rec.pageId || null,
-    // 4.143: مراجع زيادة عشان العميل يعرف يفتح العنصر الصح — إضافة بس
-    statusId: rec.statusId || null,
-    commentId: rec.commentId || null,
-    refType: rec.refType || null,
-    text: String(rec.text || '').slice(0, 140)
-  });
-  if (list.length > 200) notifs[uid] = list.slice(0, 200);
+  const key = notifKeyOf(rec);
+  const nowIso = new Date().toISOString();
+  const actor = rec.actorUid || null;
+  const i = list.findIndex((n) => n && String(n.key || notifKeyOf(n)) === key);
+  if (i >= 0) {
+    const row = list[i];
+    list.splice(i, 1);
+    row.key = key;
+    if (!Array.isArray(row.actors)) row.actors = row.actorUid ? [row.actorUid] : [];
+    if (!row.actorsCount) row.actorsCount = row.actors.length || 1;
+    if (actor && row.actors.indexOf(actor) < 0) {
+      row.actors.unshift(actor);
+      if (row.actors.length > 20) row.actors.length = 20;
+      row.actorsCount = Number(row.actorsCount) + 1;
+    } else if (actor) {
+      row.actors = row.actors.filter((x) => x !== actor);
+      row.actors.unshift(actor);
+    }
+    row.actorUid = actor || row.actorUid;
+    row.at = nowIso;
+    row.read = false;
+    row.text = String(rec.text || row.text || '').slice(0, 140);
+    if (rec.commentId) row.commentId = rec.commentId;
+    if (rec.refType) row.refType = rec.refType;
+    if (rec.statusId) row.statusId = rec.statusId;
+    if (rec.pageId) row.pageId = rec.pageId;
+    list.unshift(row);
+  } else {
+    list.unshift({
+      id: newId(),
+      key: key,
+      type: String(rec.type || ''),
+      at: nowIso,
+      read: false,
+      actorUid: actor,
+      actors: actor ? [actor] : [],
+      actorsCount: actor ? 1 : 1,
+      postId: rec.postId || null,
+      pageId: rec.pageId || null,
+      statusId: rec.statusId || null,
+      commentId: rec.commentId || null,
+      refType: rec.refType || null,
+      text: String(rec.text || '').slice(0, 140)
+    });
+  }
+  // 4.250: السقف اتوسّع لـ500، ولو اتخطى بيتشال الأقدم — وبنسجّل ده في الرد مش بنسكت
+  if (list.length > 500) notifs[uid] = list.slice(0, 500);
   saveNotifs();
+}
+// 4.250: دمج الصفوف القديمة (اللي اتكتبت قبل التجميع) مرة واحدة عند التشغيل
+function normalizeNotifGroups() {
+  let merged = 0;
+  let touchedAny = false;
+  for (const uid of Object.keys(notifs)) {
+    const list = Array.isArray(notifs[uid]) ? notifs[uid] : [];
+    const byKey = new Map();
+    const out = [];
+    let touched = false;
+    for (const n of list) {
+      if (!n) continue;
+      const key = n.key || notifKeyOf(n);
+      if (n.key !== key) { n.key = key; touched = true; }
+      if (!Array.isArray(n.actors)) { n.actors = n.actorUid ? [n.actorUid] : []; touched = true; }
+      if (!n.actorsCount) { n.actorsCount = n.actors.length || 1; touched = true; }
+      if (!byKey.has(key)) { byKey.set(key, n); out.push(n); continue; }
+      const keep = byKey.get(key);
+      for (const a of n.actors) {
+        if (a && keep.actors.indexOf(a) < 0) { keep.actors.push(a); keep.actorsCount = Number(keep.actorsCount) + 1; }
+      }
+      if (keep.actors.length > 20) keep.actors.length = 20;
+      if (String(n.at || '') > String(keep.at || '')) { keep.at = n.at; if (n.text) keep.text = n.text; if (n.commentId) keep.commentId = n.commentId; }
+      if (n.read === false) keep.read = false;
+      merged += 1;
+      touched = true;
+    }
+    if (touched) { notifs[uid] = out; touchedAny = true; }
+  }
+  if (touchedAny) saveNotifs();
+  return { merged: merged };
 }
 
 // 4.143: لما حد يلغي تفاعل أو متابعة، الإشعار بيتشال بدل ما يفضل مقلوب
 function removeNotif(uid, match) {
   if (!uid || !match) return 0;
   const list = notifListOf(uid);
-  const before = list.length;
-  notifs[uid] = list.filter(function (n) {
-    if (!n) return false;
-    if (match.type && n.type !== match.type) return true;
-    if (match.actorUid && String(n.actorUid) !== String(match.actorUid)) return true;
-    if (match.postId && String(n.postId || '') !== String(match.postId)) return true;
-    if (match.commentId && String(n.commentId || '') !== String(match.commentId)) return true;
-    if (match.statusId && String(n.statusId || '') !== String(match.statusId)) return true;
-    return false;
-  });
-  const removed = before - notifs[uid].length;
+  const key = notifKeyOf(match);
+  let removed = 0;
+  for (let i = 0; i < list.length; i++) {
+    const n = list[i];
+    if (!n) continue;
+    if (match.type && n.type !== match.type) continue;
+    if (String(n.key || notifKeyOf(n)) !== key) continue;
+    if (match.actorUid && Array.isArray(n.actors) && n.actors.indexOf(String(match.actorUid)) < 0) continue;
+    if (Array.isArray(n.actors) && match.actorUid) {
+      // 4.250: فك الفاعل من الصف المجمّع — العدد ينقص، ولو فضل صفر الصف بيتشال
+      n.actors = n.actors.filter((x) => String(x) !== String(match.actorUid));
+      n.actorsCount = Math.max(0, Number(n.actorsCount || 1) - 1);
+      if (n.actorUid && String(n.actorUid) === String(match.actorUid)) n.actorUid = n.actors[0] || null;
+      if (n.actorsCount <= 0) { list.splice(i, 1); i -= 1; }
+      removed += 1;
+      continue;
+    }
+    list.splice(i, 1);
+    i -= 1;
+    removed += 1;
+  }
   if (removed) saveNotifs();
   return removed;
 }
@@ -1721,7 +1803,15 @@ function notifPayload(n, viewer) {
     commentId: n.commentId || null,
     refType: n.refType || null,
     text: n.text || '',
-    postUrl: n.postId ? (PUBLIC_BASE + '/p/' + n.postId) : null
+    postUrl: n.postId ? (PUBLIC_BASE + '/p/' + n.postId) : null,
+    // 4.250: التجميع — عدد الفاعلين وآخر تلاتة للرسم
+    key: n.key || null,
+    actorsCount: Number(n.actorsCount) || (Array.isArray(n.actors) ? n.actors.length : (n.actorUid ? 1 : 0)),
+    grouped: (Number(n.actorsCount) || 1) > 1,
+    actors: (Array.isArray(n.actors) ? n.actors.slice(0, 3) : []).map((aid) => {
+      const au = userById(aid);
+      return au ? { uid: au.id, name: au.displayName || au.username || '', avatar: au.avatar || null } : { uid: aid, name: '', avatar: null };
+    })
   };
   return noNullUrls(out);
 }
@@ -12723,11 +12813,25 @@ const server = http.createServer(async (req, res) => {
     // ===== الإشعارات =====
     if (p === '/api/notifications' && req.method === 'GET') {
       const limit = Math.min(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 100);
+      const before = String(url.searchParams.get('before') || '').trim();
       // 4.249: الصفوف اللي هدفها بقى مش مسموح للمشاهد بتتشال خالص — ولا id ولا نص ولا عدّ
       const list = visibleNotifsOf(me.id, me);
+      let startAt = 0;
+      if (before) {
+        const bi = list.findIndex((n) => String(n.id) === before);
+        // المؤشر مش موجود في القايمة المسموحة — العميل يعيد من الأول بدل ما يخمّن
+        if (bi < 0) return fail(res, 409, 'stale_cursor');
+        startAt = bi + 1;
+      }
+      const slice = list.slice(startAt, startAt + limit + 1);
+      const hasMore = slice.length > limit;
+      const rows = slice.slice(0, limit).map((n) => notifPayload(n, me));
       return send(res, 200, {
-        notifications: list.slice(0, limit).map((n) => notifPayload(n, me)),
-        count: Math.min(list.length, limit),
+        notifications: rows,
+        count: rows.length,
+        limit: limit,
+        hasMore: hasMore,
+        nextBefore: hasMore && rows.length ? rows[rows.length - 1].id : null,
         total: list.length,
         unread: list.filter((n) => !n.read).length
       });
@@ -15929,6 +16033,7 @@ async function boot() {
   }
   loadState();
   try { sweepOrphanReferences(); } catch (e) { console.error('orphan sweep error:', e && e.message); }
+  try { const nm = normalizeNotifGroups(); if (nm.merged) console.log('  اتدمج ' + nm.merged + ' إشعار قديم في مجموعات'); } catch (e) { console.error('notif normalize error:', e && e.message); }
   try { cleanupTempAccountsOnce(); } catch (e) { console.error('temp cleanup error:', e && e.message); }
   try { cleanupTestData(); } catch (e) { console.error('cleanup error:', e && e.message); }
   attachCallSignaling(server);
