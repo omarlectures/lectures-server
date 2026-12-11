@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.228';
+const SERVER_VER = '4.229';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -1768,7 +1768,7 @@ function migrateStatusUrls() {
   if (changed) saveStatuses();
 }
 // الحالة ممكن يكون معاها صوت (مزيكا/فويس) اختياري
-function statusOut(st) {
+function statusOut(st, viewer) {
   if (!st || typeof st !== 'object') return st;
   const out = Object.assign({}, st);
   const a = (out.audio && out.audio.id) ? out.audio : null;
@@ -1795,6 +1795,40 @@ function statusOut(st) {
   out.text = (out.text === null || out.text === undefined) ? '' : String(out.text);
   if (out.file && typeof out.file === 'object') {
     out.file = Object.assign({}, out.file, { name: out.file.name || '', mime: out.file.mime || '' });
+  }
+  // 4.229: ستيكر الحالة (استطلاع/كويز/سؤال/عد تنازلي/موقع/رابط). إجابة الكويز مستحيل تطلع لحد قبل ما يجاوب.
+  const sk = st.sticker;
+  if (sk && typeof sk === 'object' && sk.type) {
+    const stk = { type: String(sk.type) };
+    stk.placement = (sk.placement && Number.isFinite(sk.placement.x) && Number.isFinite(sk.placement.y) && Number.isFinite(sk.placement.scale))
+      ? { x: sk.placement.x, y: sk.placement.y, scale: sk.placement.scale } : null;
+    if (sk.question !== undefined) stk.question = String(sk.question || '');
+    if (Array.isArray(sk.options)) stk.options = sk.options.map((o) => String(o || ''));
+    if (sk.title !== undefined) stk.title = String(sk.title || '');
+    if (sk.endsAt !== undefined) stk.endsAt = sk.endsAt || null;
+    if (sk.place !== undefined) stk.place = String(sk.place || '');
+    if (sk.lat !== undefined) stk.lat = sk.lat;
+    if (sk.lon !== undefined) stk.lon = sk.lon;
+    if (sk.url !== undefined) stk.url = String(sk.url || '');
+    if (sk.label !== undefined) stk.label = String(sk.label || '');
+    const resp = Array.isArray(st.responses) ? st.responses : [];
+    const mine = viewer ? resp.find((r) => r && String(r.uid) === String(viewer.id)) : null;
+    const iAmOwner = !!(viewer && String(st.uid) === String(viewer.id));
+    if (stk.type === 'poll' || stk.type === 'quiz') {
+      const cnt = new Array(Array.isArray(stk.options) ? stk.options.length : 0).fill(0);
+      for (const r of resp) {
+        const oi = Number(r && r.option);
+        if (Number.isInteger(oi) && oi >= 0 && oi < cnt.length) cnt[oi] += 1;
+      }
+      stk.counts = cnt;
+      stk.total = cnt.reduce((a, b) => a + b, 0);
+      if (stk.type === 'quiz' && (iAmOwner || mine)) stk.answer = Number(sk.answer);
+    }
+    if (stk.type === 'question') stk.count = resp.length;
+    out.sticker = stk;
+    out.myResponse = mine
+      ? (mine.text !== undefined ? { text: String(mine.text || ''), at: mine.at || null } : { option: Number(mine.option), at: mine.at || null })
+      : null;
   }
   return noNullUrls(out);
 }
@@ -2022,10 +2056,13 @@ function normVis(v, withClose) {
 function privacyOf(u) {
   const cur = (u && u.privacy) || {};
   const ls = typeof cur.lastSeen === 'string' ? cur.lastSeen : 'everyone';
+  const sa = normVis(cur.statusAudience, true);
   return {
     lastSeen: (ls === 'nobody' || ls === 'custom' || ls === 'contacts') ? ls : 'everyone',
     profilePhoto: normVis(cur.profilePhoto, false),
-    statusAudience: normVis(cur.statusAudience, true),
+    statusAudience: sa,
+    // 4.229: allowReplies في الجذر كمان — الكلاينت بيقراها من هنا (Prefs.kt)، وجو statusAudience زي ما كانت
+    allowReplies: sa.allowReplies !== false,
     readReceipts: cur.readReceipts !== false,
     // 4.222: مين يقدر يبعتلي رسالة — everyone | contacts | nobody
     dm: { mode: dmModeOf(u) }
@@ -11735,7 +11772,7 @@ const server = http.createServer(async (req, res) => {
         const rows = hidden ? [] : statuses.filter((st) => st && st.uid === other.id && st.highlightedAt)
           .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
           .map((st) => {
-            const o = statusOut(st);
+            const o = statusOut(st, me);
             o.views = viewCount('status', st.id);
             if (other.id === me.id) { o.reactions = Array.isArray(st.reactions) ? st.reactions : []; o.viewers = statusViewersList(st); }
             return o;
@@ -12560,7 +12597,7 @@ const server = http.createServer(async (req, res) => {
       }
       me.privacy = cur;
       saveUsers();
-      return send(res, 200, { ok: true, privacy: Object.assign({}, cur, privacySettingsOf(me)), settings: privacySettingsOf(me) });
+      return send(res, 200, { ok: true, privacy: Object.assign({}, privacyOf(me), privacySettingsOf(me)), settings: privacySettingsOf(me) });
     }
 
     const mPrefs = /^\/api\/rooms\/([^/]+)\/prefs$/.exec(p);
@@ -12892,7 +12929,64 @@ const server = http.createServer(async (req, res) => {
         const cl = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
         audioPlacement = { x: cl(ap.x, 0, 1), y: cl(ap.y, 0, 1), scale: cl(ap.scale, 0.65, 1.5) };
       }
-      if (type === 'text' && !text && !audio && !audioUrl) return fail(res, 400, 'empty_status');
+      // 4.229: ستيكر واحد لكل حالة — نوع + بيانات + مكان (نفس audioPlacement بالحرف)
+      let sticker = null;
+      if (body.sticker !== undefined && body.sticker !== null) {
+        const raw = body.sticker;
+        if (typeof raw !== 'object' || Array.isArray(raw)) return fail(res, 400, 'bad_sticker');
+        const skType = String(raw.type || '').toLowerCase();
+        if (!['poll', 'quiz', 'question', 'countdown', 'location', 'link'].includes(skType)) return fail(res, 400, 'bad_sticker_type');
+        const cleanStr = (v, max) => String(v === undefined || v === null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
+        let placement = null;
+        if (raw.placement !== undefined && raw.placement !== null) {
+          const pl = raw.placement;
+          if (typeof pl !== 'object' || Array.isArray(pl) || typeof pl.x !== 'number' || typeof pl.y !== 'number' || typeof pl.scale !== 'number' || !Number.isFinite(pl.x) || !Number.isFinite(pl.y) || !Number.isFinite(pl.scale)) {
+            return fail(res, 400, 'bad_sticker_placement');
+          }
+          const clp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+          placement = { x: clp(pl.x, 0, 1), y: clp(pl.y, 0, 1), scale: clp(pl.scale, 0.65, 1.5) };
+        }
+        sticker = { type: skType, placement: placement };
+        if (skType === 'poll' || skType === 'quiz') {
+          const q = cleanStr(raw.question, 200);
+          if (!q) return fail(res, 400, 'sticker_question_required');
+          const opts = Array.isArray(raw.options) ? raw.options.map((o) => cleanStr(o, 80)).filter((o) => !!o) : [];
+          if (opts.length < 2 || opts.length > 4) return fail(res, 400, 'sticker_options_2_to_4');
+          if (new Set(opts.map((o) => o.toLowerCase())).size !== opts.length) return fail(res, 400, 'sticker_duplicate_option');
+          sticker.question = q;
+          sticker.options = opts;
+          if (skType === 'quiz') {
+            const ans = Number(raw.answer);
+            if (!Number.isInteger(ans) || ans < 0 || ans >= opts.length) return fail(res, 400, 'sticker_answer_required');
+            sticker.answer = ans;
+          }
+        } else if (skType === 'question') {
+          const q = cleanStr(raw.question !== undefined ? raw.question : raw.text, 300);
+          if (!q) return fail(res, 400, 'sticker_question_required');
+          sticker.question = q;
+        } else if (skType === 'countdown') {
+          const ttl = cleanStr(raw.title, 120);
+          if (!ttl) return fail(res, 400, 'sticker_title_required');
+          const ends = new Date(String(raw.endsAt || '')).getTime();
+          if (!ends || !isFinite(ends)) return fail(res, 400, 'bad_sticker_ends_at');
+          if (ends <= Date.now()) return fail(res, 400, 'sticker_ends_in_past');
+          sticker.title = ttl;
+          sticker.endsAt = new Date(ends).toISOString();
+        } else if (skType === 'location') {
+          const place = cleanStr(raw.place !== undefined ? raw.place : raw.name, 120);
+          if (!place) return fail(res, 400, 'sticker_place_required');
+          const la = Number(raw.lat), lo2 = Number(raw.lon);
+          if (!Number.isFinite(la) || la < -90 || la > 90 || !Number.isFinite(lo2) || lo2 < -180 || lo2 > 180) return fail(res, 400, 'bad_sticker_coords');
+          sticker.place = place; sticker.lat = la; sticker.lon = lo2;
+        } else if (skType === 'link') {
+          const u2 = cleanStr(raw.url, 500);
+          if (!/^https?:\/\/\S+$/i.test(u2)) return fail(res, 400, 'bad_sticker_url');
+          sticker.url = u2;
+          sticker.label = cleanStr(raw.label, 80) || u2.replace(/^https?:\/\//i, '').slice(0, 80);
+        }
+      }
+      // 4.229: حالة ستيكر لوحدها مسموحة (استطلاع من غير نص)
+      if (type === 'text' && !text && !audio && !audioUrl && !sticker) return fail(res, 400, 'empty_status');
       if (type === 'audio' && !audio && !audioUrl) return fail(res, 400, 'audio_required');
       if (type !== 'text' && type !== 'audio' && !file) return fail(res, 400, 'file_required');
       const now = Date.now();
@@ -12907,11 +13001,12 @@ const server = http.createServer(async (req, res) => {
       if (audio) st.audio = audio;
       if (audioUrl) st.audioUrl = audioUrl;
       if (audioPlacement && (audio || audioUrl)) st.audioPlacement = audioPlacement;
+      if (sticker) st.sticker = sticker;
       statuses.push(st);
       saveStatuses();
       // 4.150: الإشعار بيتبعت وقت الإنشاء بس — مفيش مسار تعديل للحالة، فمفيش دفعة تانية
       pushStatusToSubscribers(me, st);
-      return send(res, 200, { status: statusOut(st) });
+      return send(res, 200, { status: statusOut(st, me) });
     }
 
     const mStatusReact = /^\/api\/statuses\/([^/]+)\/react$/.exec(p);
@@ -12974,7 +13069,7 @@ const server = http.createServer(async (req, res) => {
         if (blockBetweenIds(u.id, me.id)) continue;
         items.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
         // 4.164: حلقة حالاتي عندي دايماً مقفولة (seen=true) من غير ما تتسجل مشاهدة لنفسي
-        groups.push({ user: publicUser(u, me), items: items.map(statusOut), seen: String(uid) === String(me.id) ? true : !!(reads['status_' + uid] && reads['status_' + uid][me.id]) });
+        groups.push({ user: publicUser(u, me), items: items.map((s) => statusOut(s, me)), seen: String(uid) === String(me.id) ? true : !!(reads['status_' + uid] && reads['status_' + uid][me.id]) });
       }
       for (const g of groups) {
         for (const st of g.items) {
@@ -12987,7 +13082,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { groups });
     }
 
-    const mStatusOne = /^\/api\/statuses\/([^/]+)(\/(delete|seen|viewers|react|unreact|highlight|unhighlight))?$/.exec(p);
+    const mStatusOne = /^\/api\/statuses\/([^/]+)(\/(delete|seen|viewers|react|unreact|highlight|unhighlight|respond|responses))?$/.exec(p);
     if (mStatusOne) {
       const st = statuses.find((x) => x.id === mStatusOne[1]);
       if (!st) return fail(res, 404, 'status_not_found');
@@ -13039,7 +13134,63 @@ const server = http.createServer(async (req, res) => {
         if (act === 'highlight') { if (!st.highlightedAt) st.highlightedAt = new Date().toISOString(); }
         else delete st.highlightedAt;
         saveStatuses();
-        return send(res, 200, { ok: true, highlighted: act === 'highlight', status: statusOut(st) });
+        return send(res, 200, { ok: true, highlighted: act === 'highlight', status: statusOut(st, me) });
+      }
+      if (act === 'respond' && req.method === 'POST') {
+        // 4.229: الرد على ستيكر الحالة — مرة واحدة بس لكل مستخدم، ومحدش بيرد على حالة مش مسموح له يشوفها
+        const ownerR = userById(st.uid);
+        if (!ownerR) return fail(res, 404, 'user_not_found');
+        if (!statusVisibleTo(ownerR, me)) return fail(res, 403, 'not_allowed');
+        if (blockBetweenIds(st.uid, me.id)) return fail(res, 403, 'blocked');
+        if (String(st.uid) === String(me.id)) return fail(res, 400, 'own_status');
+        const skR = st.sticker;
+        if (!skR || !skR.type) return fail(res, 400, 'no_sticker');
+        if (new Date(st.expiresAt).getTime() <= Date.now() && !st.highlightedAt) return fail(res, 400, 'status_expired');
+        const bodyR = await readJsonBody(req);
+        if (!bodyR) return fail(res, 400, 'bad_json');
+        if (!Array.isArray(st.responses)) st.responses = [];
+        if (st.responses.some((r) => r && String(r.uid) === String(me.id))) return fail(res, 400, 'already_responded');
+        const rec = { uid: me.id, at: new Date().toISOString() };
+        if (skR.type === 'poll' || skR.type === 'quiz') {
+          const oi = Number(bodyR.option);
+          const nOpts = Array.isArray(skR.options) ? skR.options.length : 0;
+          if (!Number.isInteger(oi) || oi < 0 || oi >= nOpts) return fail(res, 400, 'bad_option');
+          rec.option = oi;
+        } else if (skR.type === 'question') {
+          const ansTxt = String(bodyR.text === undefined || bodyR.text === null ? '' : bodyR.text).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 500);
+          if (!ansTxt) return fail(res, 400, 'empty_answer');
+          rec.text = ansTxt;
+        } else {
+          return fail(res, 400, 'not_respondable');
+        }
+        st.responses.push(rec);
+        saveStatuses();
+        const after = statusOut(st, me);
+        return send(res, 200, { ok: true, sticker: after.sticker, myResponse: after.myResponse });
+      }
+      if (act === 'responses' && req.method === 'GET') {
+        // 4.229: صاحب الحالة بس — عدد لكل اختيار، مين جاوب إيه، والإجابات النصية
+        if (st.uid !== me.id) return fail(res, 403, 'not_yours');
+        const skO = st.sticker;
+        if (!skO || !skO.type) return fail(res, 400, 'no_sticker');
+        const list = Array.isArray(st.responses) ? st.responses : [];
+        const rows = list.map((r) => {
+          const u = userById(r.uid);
+          const row = { uid: r.uid, user: u ? publicUser(u, me) : null, at: r.at || null };
+          if (r.option !== undefined) {
+            row.option = Number(r.option);
+            row.optionText = Array.isArray(skO.options) ? String(skO.options[Number(r.option)] || '') : '';
+          }
+          if (r.text !== undefined) row.text = String(r.text || '');
+          return row;
+        });
+        const outR = { ok: true, type: String(skO.type), count: rows.length, total: rows.length, responses: rows };
+        if (skO.type === 'poll' || skO.type === 'quiz') {
+          const optsO = Array.isArray(skO.options) ? skO.options : [];
+          outR.options = optsO.map((txt, i) => ({ index: i, text: String(txt || ''), count: rows.filter((r) => r.option === i).length }));
+          if (skO.type === 'quiz') outR.answer = Number(skO.answer);
+        }
+        return send(res, 200, outR);
       }
       if (act === 'seen' && req.method === 'POST') {
         // 4.163: صاحب الحالة مش بيتسجل مشاهدة لنفسه — 200 بالعدد الحالي من غير أي تغيير
