@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.210';
+const SERVER_VER = '4.211';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -198,6 +198,23 @@ const DEFAULT_SETTINGS = {
   srch_topic: 41,
   web_title: 'الويب',
   web_position: 42,
+  web_mode: 'same',
+  web_bg_color: '#ffffff',
+  web_open_links: 'auto',
+  web_downloads: false,
+  web_print: false,
+  web_share: false,
+  web_zoom: false,
+  web_allow_zoom: true,
+  web_screen_dir: 'auto',
+  web_pull_refresh: true,
+  web_show_cache: true,
+  web_preload: false,
+  web_always_run: true,
+  web_cache: true,
+  web_offline: false,
+  web_offline_msg: 'يبدو أنك غير متصل بالإنترنت حالياً، حاول مرة أخرى.',
+  web_ua: '',
   web_url: '',
   web_engine: 'webview',
   web_open_in_app: true,
@@ -217,6 +234,23 @@ const DEFAULT_SETTINGS = {
   web_badge: '',
   html_title: 'HTML',
   html_position: 43,
+  html_mode: 'same',
+  html_bg_color: '#ffffff',
+  html_open_links: 'auto',
+  html_downloads: false,
+  html_print: false,
+  html_share: false,
+  html_zoom: false,
+  html_allow_zoom: true,
+  html_screen_dir: 'auto',
+  html_pull_refresh: true,
+  html_show_cache: true,
+  html_preload: false,
+  html_always_run: true,
+  html_cache: true,
+  html_offline: false,
+  html_offline_msg: 'يبدو أنك غير متصل بالإنترنت حالياً، حاول مرة أخرى.',
+  html_ua: '',
   html_html: '',
   html_ref: '',
   html_show_in_list: true,
@@ -3214,6 +3248,23 @@ function publicSettings() {
     srch_password_set: !!(settings.srch_password && String(settings.srch_password).length),
     web_title: String(settings.web_title || 'الويب'),
     web_position: Number.isInteger(settings.web_position) ? settings.web_position : 42,
+    web_mode: String(settings.web_mode || 'same'),
+    web_bg_color: String(settings.web_bg_color || '#ffffff'),
+    web_open_links: String(settings.web_open_links || 'auto'),
+    web_downloads: settings.web_downloads === true,
+    web_print: settings.web_print === true,
+    web_share: settings.web_share === true,
+    web_zoom: settings.web_zoom === true,
+    web_allow_zoom: settings.web_allow_zoom !== false,
+    web_screen_dir: String(settings.web_screen_dir || 'auto'),
+    web_pull_refresh: settings.web_pull_refresh !== false,
+    web_show_cache: settings.web_show_cache !== false,
+    web_preload: settings.web_preload === true,
+    web_always_run: settings.web_always_run !== false,
+    web_cache: settings.web_cache !== false,
+    web_offline: settings.web_offline === true,
+    web_offline_msg: String(settings.web_offline_msg || 'يبدو أنك غير متصل بالإنترنت حالياً، حاول مرة أخرى.'),
+    web_ua: String(settings.web_ua || ''),
     web_url: String(settings.web_url || ''),
     web_engine: String(settings.web_engine || 'webview'),
     web_open_in_app: settings.web_open_in_app !== false,
@@ -3233,6 +3284,23 @@ function publicSettings() {
     web_password_set: !!(settings.web_password && String(settings.web_password).length),
     html_title: String(settings.html_title || 'HTML'),
     html_position: Number.isInteger(settings.html_position) ? settings.html_position : 43,
+    html_mode: String(settings.html_mode || 'same'),
+    html_bg_color: String(settings.html_bg_color || '#ffffff'),
+    html_open_links: String(settings.html_open_links || 'auto'),
+    html_downloads: settings.html_downloads === true,
+    html_print: settings.html_print === true,
+    html_share: settings.html_share === true,
+    html_zoom: settings.html_zoom === true,
+    html_allow_zoom: settings.html_allow_zoom !== false,
+    html_screen_dir: String(settings.html_screen_dir || 'auto'),
+    html_pull_refresh: settings.html_pull_refresh !== false,
+    html_show_cache: settings.html_show_cache !== false,
+    html_preload: settings.html_preload === true,
+    html_always_run: settings.html_always_run !== false,
+    html_cache: settings.html_cache !== false,
+    html_offline: settings.html_offline === true,
+    html_offline_msg: String(settings.html_offline_msg || 'يبدو أنك غير متصل بالإنترنت حالياً، حاول مرة أخرى.'),
+    html_ua: String(settings.html_ua || ''),
     html_html: String(settings.html_html || ''),
     html_ref: String(settings.html_ref || ''),
     html_show_in_list: settings.html_show_in_list !== false,
@@ -4964,14 +5032,14 @@ const ADMIN_HTML = `<!doctype html>
 
     <div class="card hidden" id="tab-web">
       <h2>الويب — صفحة داخل التطبيق</h2>
-      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">التطبيق لسه مابيفتحش صفحات ويب. الإعدادات محفوظة وجاهزة، والصفحة نفسها هتتفتح في WebView لما الشاشة تتبني.</p>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">نفس شغل HTML بالظبط، بس بعنوان URL بدل الكود. لما شاشة WebView تتبني في التطبيق القسم ده هيشتغل — مفيش شغل سيرفر ناقص، الناقص شاشة واحدة.</p>
       <div id="wbSettings" class="aset"></div>
     </div>
 
 
     <div class="card hidden" id="tab-html">
       <h2>HTML — كود خام</h2>
-      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">التطبيق مابيرندرش HTML خام. الحقل محفوظ للتجربة بس، ومفيش شاشة هتقراه دلوقتي.</p>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">القسم ده حقيقي لما شاشة WebView تتبني في التطبيق: التطبيق هيعرض الكود اللي فوق جوه WebView ويقرا إعدادات العرض اللي تحت. مفيش شغل سيرفر ناقص — الناقص شاشة واحدة.</p>
       <div id="hmSettings" class="aset"></div>
     </div>
 
@@ -6137,9 +6205,9 @@ const ADMIN_HTML = `<!doctype html>
   function sfIT(h){ return '<div class="item">' + h + '</div>'; }
   function sfHD(t){ return '<p class="hint" style="font-weight:700;color:var(--text);margin-top:22px">' + esc(t) + '</p>'; }
 
-  var WB_STR = ["web_title", "web_url", "web_ref", "web_search_desc", "web_search_keywords", "web_welcome_title", "web_welcome_body", "web_badge"];
-  var WB_SEL = ["web_engine"];
-  var WB_BOOL = ["web_open_in_app", "web_show_in_list", "web_requires_video_access", "web_pay_access", "web_search_options", "web_no_show_again", "web_no_show_again_default"];
+  var WB_STR = ["web_title", "web_url", "web_ref", "web_search_desc", "web_search_keywords", "web_welcome_title", "web_welcome_body", "web_badge", "web_bg_color", "web_offline_msg", "web_ua"];
+  var WB_SEL = ["web_engine", "web_mode", "web_open_links", "web_screen_dir"];
+  var WB_BOOL = ["web_open_in_app", "web_show_in_list", "web_requires_video_access", "web_pay_access", "web_search_options", "web_no_show_again", "web_no_show_again_default", "web_downloads", "web_print", "web_share", "web_zoom", "web_allow_zoom", "web_pull_refresh", "web_show_cache", "web_preload", "web_always_run", "web_cache", "web_offline"];
   var WB_INT = ["web_position", "web_topic"];
   function renderWebSettings(){
     var box = $('wbSettings');
@@ -6148,6 +6216,8 @@ const ADMIN_HTML = `<!doctype html>
     var h = '';
     h += sfHD('إعدادات القسم');
     h += sfIT(sfT('wb-title','عنوان القسم',s.web_title,40,'') + sfT('wb-position','الموضع',s.web_position,3,'') + sfT('wb-url','رابط الصفحة',s.web_url,300,'') + sfSL('wb-engine','طريقة العرض',s.web_engine,[['webview','داخل التطبيق'],['browser','متصفح خارجي']]) + sfCB('wb-open-in-app', s.web_open_in_app !== false, 'افتح داخل التطبيق') + sfT('wb-ref','مرجع',s.web_ref,40,'') + sfCB('wb-show-in-list', s.web_show_in_list !== false, 'إظهار في القائمة') + sfCB('wb-requires-video-access', s.web_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('wb-pay-access', s.web_pay_access === true, 'ادفع للوصول') + sfT('wb-topic','الموضوع',s.web_topic,3,'') + sfCB('wb-search-options', s.web_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('wb-search-desc','وصف البحث',s.web_search_desc,200,'') + sfT('wb-search-keywords','الكلمات المفتاحية (بفاصلة)',s.web_search_keywords,400,'') + sfT('wb-welcome-title','رسالة ترحيب — العنوان',s.web_welcome_title,60,'') + sfT('wb-welcome-body','نص رسالة الترحيب',s.web_welcome_body,500,'') + sfCB('wb-no-show-again', s.web_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('wb-no-show-again-default', s.web_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('wb-badge','رمز القائمة (رابط صورة)',s.web_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="wb-password" type="text" maxlength="60" placeholder="' + (s.web_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="wb-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += sfHD('إعدادات WebView');
+    h += sfIT(sfSL('wb-mode','النمط',s.web_mode,[['same','نفس الشيء بشكل عام'],['light','فاتح'],['dark','غامق']]) + sfT('wb-bg-color','لون الخلفية',s.web_bg_color,9,'') + sfSL('wb-open-links','فتح الروابط خارجياً',s.web_open_links,[['no','لا'],['yes','نعم'],['auto','تلقائي']]) + sfCB('wb-downloads', s.web_downloads === true, 'تمكين التنزيلات') + sfCB('wb-print', s.web_print === true, 'تمكين الطباعة') + sfCB('wb-share', s.web_share === true, 'تمكين المشاركة') + sfCB('wb-zoom', s.web_zoom === true, 'ضبط العرض') + sfCB('wb-allow-zoom', s.web_allow_zoom !== false, 'السماح بالتكبير') + sfSL('wb-screen-dir','اتجاه الشاشة',s.web_screen_dir,[['auto','تلقائي'],['portrait','طولي'],['landscape','عرضي']]) + sfCB('wb-pull-refresh', s.web_pull_refresh !== false, 'اسحب للتحميل') + sfCB('wb-show-cache', s.web_show_cache !== false, 'إظهار المحفظ') + sfCB('wb-preload', s.web_preload === true, 'التحميل المسبق عند عدم الاتصال') + sfCB('wb-always-run', s.web_always_run !== false, 'تشغيل التطبيق دائماً') + sfCB('wb-cache', s.web_cache !== false, 'استخدام ذاكرة التخزين المؤقتة') + sfCB('wb-offline', s.web_offline === true, 'السماح بدون اتصال') + sfT('wb-offline-msg','رسالة عند انقطاع الاتصال',s.web_offline_msg,200,'') + sfT('wb-ua','وكيل المستخدم',s.web_ua,200,''));
     h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="wb-save">حفظ الإعدادات</button><span class="m" id="st-wb"></span></div>';
     box.innerHTML = h;
     var sv = $('wb-save');
@@ -6167,9 +6237,9 @@ const ADMIN_HTML = `<!doctype html>
       .then(function(d){ state.data.settings = d.settings; appSetStatus('wb', 'اتحفظ', false); })
       .catch(function(e){ appSetStatus('wb', appErrText(e), true); });
   }
-  var HM_STR = ["html_title", "html_html", "html_ref", "html_search_desc", "html_search_keywords", "html_welcome_title", "html_welcome_body", "html_badge"];
-  var HM_SEL = [];
-  var HM_BOOL = ["html_show_in_list", "html_requires_video_access", "html_pay_access", "html_search_options", "html_no_show_again", "html_no_show_again_default"];
+  var HM_STR = ["html_title", "html_html", "html_ref", "html_search_desc", "html_search_keywords", "html_welcome_title", "html_welcome_body", "html_badge", "html_bg_color", "html_offline_msg", "html_ua"];
+  var HM_SEL = ["html_mode", "html_open_links", "html_screen_dir"];
+  var HM_BOOL = ["html_show_in_list", "html_requires_video_access", "html_pay_access", "html_search_options", "html_no_show_again", "html_no_show_again_default", "html_downloads", "html_print", "html_share", "html_zoom", "html_allow_zoom", "html_pull_refresh", "html_show_cache", "html_preload", "html_always_run", "html_cache", "html_offline"];
   var HM_INT = ["html_position", "html_topic"];
   function renderHtmlSettings(){
     var box = $('hmSettings');
@@ -6178,6 +6248,8 @@ const ADMIN_HTML = `<!doctype html>
     var h = '';
     h += sfHD('إعدادات القسم');
     h += sfIT(sfT('hm-title','عنوان القسم',s.html_title,40,'') + sfT('hm-position','الموضع',s.html_position,3,'') + sfT('hm-html','كود HTML',s.html_html,4000,'') + sfT('hm-ref','مرجع',s.html_ref,40,'') + sfCB('hm-show-in-list', s.html_show_in_list !== false, 'إظهار في القائمة') + sfCB('hm-requires-video-access', s.html_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('hm-pay-access', s.html_pay_access === true, 'ادفع للوصول') + sfT('hm-topic','الموضوع',s.html_topic,3,'') + sfCB('hm-search-options', s.html_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('hm-search-desc','وصف البحث',s.html_search_desc,200,'') + sfT('hm-search-keywords','الكلمات المفتاحية (بفاصلة)',s.html_search_keywords,400,'') + sfT('hm-welcome-title','رسالة ترحيب — العنوان',s.html_welcome_title,60,'') + sfT('hm-welcome-body','نص رسالة الترحيب',s.html_welcome_body,500,'') + sfCB('hm-no-show-again', s.html_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('hm-no-show-again-default', s.html_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('hm-badge','رمز القائمة (رابط صورة)',s.html_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="hm-password" type="text" maxlength="60" placeholder="' + (s.html_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="hm-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += sfHD('إعدادات WebView');
+    h += sfIT(sfSL('hm-mode','النمط',s.html_mode,[['same','نفس الشيء بشكل عام'],['light','فاتح'],['dark','غامق']]) + sfT('hm-bg-color','لون الخلفية',s.html_bg_color,9,'') + sfSL('hm-open-links','فتح الروابط خارجياً',s.html_open_links,[['no','لا'],['yes','نعم'],['auto','تلقائي']]) + sfCB('hm-downloads', s.html_downloads === true, 'تمكين التنزيلات') + sfCB('hm-print', s.html_print === true, 'تمكين الطباعة') + sfCB('hm-share', s.html_share === true, 'تمكين المشاركة') + sfCB('hm-zoom', s.html_zoom === true, 'ضبط العرض') + sfCB('hm-allow-zoom', s.html_allow_zoom !== false, 'السماح بالتكبير') + sfSL('hm-screen-dir','اتجاه الشاشة',s.html_screen_dir,[['auto','تلقائي'],['portrait','طولي'],['landscape','عرضي']]) + sfCB('hm-pull-refresh', s.html_pull_refresh !== false, 'اسحب للتحميل') + sfCB('hm-show-cache', s.html_show_cache !== false, 'إظهار المحفظ') + sfCB('hm-preload', s.html_preload === true, 'التحميل المسبق عند عدم الاتصال') + sfCB('hm-always-run', s.html_always_run !== false, 'تشغيل التطبيق دائماً') + sfCB('hm-cache', s.html_cache !== false, 'استخدام ذاكرة التخزين المؤقتة') + sfCB('hm-offline', s.html_offline === true, 'السماح بدون اتصال') + sfT('hm-offline-msg','رسالة عند انقطاع الاتصال',s.html_offline_msg,200,'') + sfT('hm-ua','وكيل المستخدم',s.html_ua,200,''));
     h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="hm-save">حفظ الإعدادات</button><span class="m" id="st-hm"></span></div>';
     box.innerHTML = h;
     var sv = $('hm-save');
@@ -9548,6 +9620,23 @@ const server = http.createServer(async (req, res) => {
           srch_topic: { type: 'int', min: 1, max: 99 },
           web_title: { type: 'string', max: 40 },
           web_position: { type: 'int', min: 1, max: 99 },
+          web_mode: { type: 'enum', values: ['same', 'light', 'dark'] },
+          web_bg_color: { type: 'string', max: 9 },
+          web_open_links: { type: 'enum', values: ['no', 'yes', 'auto'] },
+          web_downloads: { type: 'bool' },
+          web_print: { type: 'bool' },
+          web_share: { type: 'bool' },
+          web_zoom: { type: 'bool' },
+          web_allow_zoom: { type: 'bool' },
+          web_screen_dir: { type: 'enum', values: ['auto', 'portrait', 'landscape'] },
+          web_pull_refresh: { type: 'bool' },
+          web_show_cache: { type: 'bool' },
+          web_preload: { type: 'bool' },
+          web_always_run: { type: 'bool' },
+          web_cache: { type: 'bool' },
+          web_offline: { type: 'bool' },
+          web_offline_msg: { type: 'string', max: 200 },
+          web_ua: { type: 'string', max: 200 },
           web_url: { type: 'string', max: 300 },
           web_engine: { type: 'enum', values: ['webview', 'browser'] },
           web_open_in_app: { type: 'bool' },
@@ -9567,6 +9656,23 @@ const server = http.createServer(async (req, res) => {
           web_badge: { type: 'string', max: 300 },
           html_title: { type: 'string', max: 40 },
           html_position: { type: 'int', min: 1, max: 99 },
+          html_mode: { type: 'enum', values: ['same', 'light', 'dark'] },
+          html_bg_color: { type: 'string', max: 9 },
+          html_open_links: { type: 'enum', values: ['no', 'yes', 'auto'] },
+          html_downloads: { type: 'bool' },
+          html_print: { type: 'bool' },
+          html_share: { type: 'bool' },
+          html_zoom: { type: 'bool' },
+          html_allow_zoom: { type: 'bool' },
+          html_screen_dir: { type: 'enum', values: ['auto', 'portrait', 'landscape'] },
+          html_pull_refresh: { type: 'bool' },
+          html_show_cache: { type: 'bool' },
+          html_preload: { type: 'bool' },
+          html_always_run: { type: 'bool' },
+          html_cache: { type: 'bool' },
+          html_offline: { type: 'bool' },
+          html_offline_msg: { type: 'string', max: 200 },
+          html_ua: { type: 'string', max: 200 },
           html_html: { type: 'string', max: 4000 },
           html_ref: { type: 'string', max: 40 },
           html_show_in_list: { type: 'bool' },
