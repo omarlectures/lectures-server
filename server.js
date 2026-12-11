@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.217';
+const SERVER_VER = '4.218';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -4799,6 +4799,7 @@ const ADMIN_HTML = `<!doctype html>
       <button data-tab="lists">القوائم</button>
       <button data-tab="behaviour">السلوك</button>
       <button data-tab="users">المستخدمون</button>
+      <button data-tab="devices">الأجهزة</button>
       <button data-tab="content">المحتوى</button>
       <button data-tab="rooms">الغرف</button>
       <button data-tab="chat">الدردشة</button>
@@ -4843,6 +4844,7 @@ const ADMIN_HTML = `<!doctype html>
       <option value="lists">القوائم</option>
       <option value="behaviour">السلوك</option>
       <option value="users">المستخدمون</option>
+      <option value="devices">الأجهزة</option>
       <option value="content">المحتوى</option>
       <option value="rooms">الغرف</option>
       <option value="chat">الدردشة</option>
@@ -5199,6 +5201,21 @@ const ADMIN_HTML = `<!doctype html>
       <h2>إنشاء بالذكاء الاصطناعي</h2>
       <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">السيرفر عنده وصلة Gemini للردود، فالحقل ده ممكن يبقى حقيقي، لكن الاستخدام بيصرف حصة ومحتاج شاشة في التطبيق.</p>
       <div id="aicSettings" class="aset"></div>
+    </div>
+
+    <div class="card hidden" id="tab-devices">
+      <h2>الأجهزة</h2>
+      <p class="hint" style="font-weight:700;color:var(--text)">دي الجلسات الحقيقية على السيرفر. «اقفل» بينهي الجلسة فعلاً، فالتطبيق على الجهاز ده بيخرج في أول طلب بعده. مفيش IP ولا بصمة جهاز مخزّنة — اللي العميل بيبعته بس: اسم الجهاز، النوع، وإصدار التطبيق.</p>
+      <div class="aset"><div class="item">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+          <div style="flex:1 1 200px"><div class="m">بحث</div><input id="dev-q" type="text" maxlength="60" placeholder="اسم الجهاز، النوع، إصدار التطبيق، أو المستخدم"></div>
+          <div style="flex:0 0 200px"><div class="m">المستخدم</div><select id="dev-user"><option value="">كل المستخدمين</option></select></div>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="small" id="dev-refresh">تحديث</button><span class="m" id="st-dev"></span>
+        </div>
+      </div></div>
+      <div id="devList" class="aset"></div>
     </div>
 
     <div class="card hidden" id="tab-notifs">
@@ -6948,6 +6965,77 @@ const ADMIN_HTML = `<!doctype html>
       .then(function(d){ state.data.settings = d.settings; appSetStatus('aic', 'اتحفظ', false); })
       .catch(function(e){ appSetStatus('aic', appErrText(e), true); });
   }
+  var DEV_CACHE = [];
+  function devWhen(iso){
+    if (!iso) return 'غير معروف';
+    try { return new Date(iso).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return String(iso); }
+  }
+  function fillDevUsers(){
+    var sel = $('dev-user');
+    if (!sel) return;
+    var us = (state.data && state.data.users) || [];
+    var cur = sel.value;
+    var h = '<option value="">كل المستخدمين</option>';
+    for (var i = 0; i < us.length; i++) {
+      var u = us[i];
+      h += '<option value="' + esc(String(u.id)) + '">' + esc(u.displayName || u.username || String(u.id)) + '</option>';
+    }
+    sel.innerHTML = h;
+    if (cur) sel.value = cur;
+  }
+  function loadDevices(){
+    var box = $('devList');
+    if (!box) return;
+    var qEl = $('dev-q'), uEl = $('dev-user');
+    var q = qEl ? qEl.value.trim() : '';
+    var uid = uEl ? uEl.value : '';
+    box.innerHTML = '<p class="hint">بيقرأ…</p>';
+    api('/api/admin/devices?q=' + encodeURIComponent(q) + '&userId=' + encodeURIComponent(uid)).then(function(d){
+      DEV_CACHE = (d && d.devices) || [];
+      if (!DEV_CACHE.length) { box.innerHTML = '<p class="hint">مفيش أجهزة' + ((q || uid) ? ' بالفلتر ده' : '') + '.</p>'; return; }
+      var h = '';
+      for (var i = 0; i < DEV_CACHE.length; i++) {
+        var it = DEV_CACHE[i];
+        h += '<div class="item"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">';
+        h += '<div style="flex:1 1 220px">';
+        h += '<div class="t">' + esc(it.device || 'جهاز') + '</div>';
+        h += '<div class="m">' + esc(it.username || '') + (it.displayName ? ' · ' + esc(it.displayName) : '') + '</div>';
+        h += '<div class="m">' + esc(it.platform || 'unknown') + (it.model ? ' · ' + esc(it.model) : '') + (it.app ? ' · إصدار ' + esc(it.app) : '') + '</div>';
+        h += '<div class="m">آخر ظهور: ' + esc(devWhen(it.lastSeenAt)) + ' · دخل: ' + esc(devWhen(it.createdAt)) + '</div>';
+        h += '</div><div style="display:flex;gap:6px;flex-wrap:wrap">';
+        h += '<button class="small" data-dev="' + i + '">اقفل</button>';
+        h += '<button class="small" data-devothers="' + i + '">اقفل كل التانية</button>';
+        h += '</div></div></div>';
+      }
+      box.innerHTML = h;
+      var a = box.querySelectorAll('button[data-dev]');
+      for (var x = 0; x < a.length; x++) a[x].addEventListener('click', function(ev){ devRevoke(parseInt(ev.currentTarget.getAttribute('data-dev'), 10)); });
+      var b = box.querySelectorAll('button[data-devothers]');
+      for (var y = 0; y < b.length; y++) b[y].addEventListener('click', function(ev){ devRevokeOthers(parseInt(ev.currentTarget.getAttribute('data-devothers'), 10)); });
+    }).catch(function(e){ box.innerHTML = '<p class="hint">' + esc(appErrText(e)) + '</p>'; });
+  }
+  function devRevoke(i){
+    var it = DEV_CACHE[i];
+    if (!it || !it.id) return;
+    appSetStatus('dev', 'بيقفل…', false);
+    api('/api/admin/devices/revoke', { method: 'POST', body: { sessionId: it.id } })
+      .then(function(d){ appSetStatus('dev', 'اتقفل — الجلسة اتلغت على السيرفر', false); loadDevices(); })
+      .catch(function(e){ appSetStatus('dev', appErrText(e), true); });
+  }
+  function devRevokeOthers(i){
+    var it = DEV_CACHE[i];
+    if (!it || !it.userId) return;
+    appSetStatus('dev', 'بيقفل…', false);
+    api('/api/admin/devices/revoke-others', { method: 'POST', body: { userId: it.userId, keepSessionId: it.id || '' } })
+      .then(function(d){ appSetStatus('dev', 'اتقفلوا: ' + ((d && d.revoked) || 0) + ' جلسة', false); loadDevices(); })
+      .catch(function(e){ appSetStatus('dev', appErrText(e), true); });
+  }
+  var devRf = $('dev-refresh');
+  if (devRf) devRf.addEventListener('click', function(){ loadDevices(); });
+  var devQ = $('dev-q');
+  if (devQ) { var devT = null; devQ.addEventListener('input', function(){ if (devT) clearTimeout(devT); devT = setTimeout(function(){ loadDevices(); }, 350); }); }
+  var devU = $('dev-user');
+  if (devU) devU.addEventListener('change', function(){ loadDevices(); });
   function appApplyPreset(i){
     var p = PRESETS[i];
     if (!p) return;
@@ -7630,6 +7718,7 @@ const ADMIN_HTML = `<!doctype html>
     { k:'lists', label:'القوائم', cards:['lists'] },
     { k:'behaviour', label:'السلوك', cards:['behaviour'] },
     { k:'users', label:'المستخدمون', cards:['users'] },
+    { k:'devices', label:'الأجهزة', cards:['devices'] },
     { k:'content', label:'المحتوى', cards:['reports','posts'] },
     { k:'rooms', label:'الغرف', cards:['rooms','msgs'] },
     { k:'chat', label:'الدردشة', cards:['chat'] },
@@ -7663,7 +7752,7 @@ const ADMIN_HTML = `<!doctype html>
     { k:'notifs', label:'الإشعارات', cards:['notifs'] },
     { k:'security', label:'الأمان', cards:['security'] }
   ];
-  var ALL_CARDS = ['overview','identity','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security'];
+  var ALL_CARDS = ['overview','identity','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security'];
   function cardEnter(id){
     if (!state.data) state.data = { settings: {}, users: [], rooms: [] };
     if (id === 'appearance' || id === 'fontsounds' || id === 'bars' || id === 'texts' || id === 'behaviour' || id === 'identity' || id === 'screens') renderAppSettings();
@@ -7674,6 +7763,7 @@ const ADMIN_HTML = `<!doctype html>
     if (id === 'video') renderVideo();
     if (id === 'products') { renderProdSettings(); loadProducts(); }
     if (id === 'search') { renderSrchSettings(); }
+    if (id === 'devices') { fillDevUsers(); loadDevices(); }
     if (id === 'web') { renderWebSettings(); }
     if (id === 'html') { renderHtmlSettings(); }
     if (id === 'quiz') { renderQuizSettings(); }
@@ -9421,6 +9511,61 @@ const server = http.createServer(async (req, res) => {
         if (!good) return fail(res, 400, 'code_invalid');
         await saveSettings(Object.assign({}, settings, { adminTotp: null, adminRecovery: [], adminTotpPending: null }));
         return send(res, 200, { ok: true, enabled: false });
+      }
+      // 4.218: الأجهزة — جلسات حقيقية، والقفل بينهي الجلسة فعلاً على السيرفر
+      if (p === '/api/admin/devices' && req.method === 'GET') {
+        const qD = String(url.searchParams.get('q') || '').trim().toLowerCase();
+        const uidD = String(url.searchParams.get('userId') || '').trim();
+        const rowsD = [];
+        for (const tk of Object.keys(sessions)) {
+          const uid = String(sessions[tk] || '');
+          if (uidD && uid !== uidD) continue;
+          const m = sessionMetaOf(tk) || {};
+          const u = userById(uid) || null;
+          const row = {
+            id: m.id || null, userId: uid,
+            username: u ? (u.username || '') : '', displayName: u ? (u.displayName || '') : '',
+            device: m.device || 'جهاز', platform: m.platform || 'unknown',
+            model: m.model || null, app: m.app || null,
+            createdAt: m.createdAt || null, lastSeenAt: m.lastSeenAt || null
+          };
+          if (qD) {
+            const hay = [row.device, row.platform, row.model || '', row.app || '', row.username, row.displayName].join(' ').toLowerCase();
+            if (hay.indexOf(qD) < 0) continue;
+          }
+          rowsD.push(row);
+        }
+        rowsD.sort((a, b) => String(b.lastSeenAt || '').localeCompare(String(a.lastSeenAt || '')));
+        saveSessionMeta();
+        return send(res, 200, { ok: true, devices: rowsD, total: rowsD.length });
+      }
+      if (p === '/api/admin/devices/revoke' && req.method === 'POST') {
+        const bodyD = await readJsonBody(req);
+        if (!bodyD) return fail(res, 400, 'bad_json');
+        const sidD = String(bodyD.sessionId || '').trim();
+        if (!sidD) return fail(res, 400, 'bad_session');
+        let hitD = null;
+        for (const tk of Object.keys(sessions)) { const m = sessionMeta[tk]; if (m && String(m.id) === sidD) { hitD = tk; break; } }
+        if (!hitD) return fail(res, 404, 'not_found');
+        delete sessions[hitD]; delete sessionMeta[hitD];
+        saveSessions(); saveSessionMeta();
+        return send(res, 200, { ok: true, revoked: 1 });
+      }
+      if (p === '/api/admin/devices/revoke-others' && req.method === 'POST') {
+        const bodyD = await readJsonBody(req);
+        if (!bodyD) return fail(res, 400, 'bad_json');
+        const uidD = String(bodyD.userId || '').trim();
+        if (!uidD) return fail(res, 400, 'bad_user');
+        const keepD = String(bodyD.keepSessionId || '').trim();
+        let nD = 0;
+        for (const tk of Object.keys(sessions)) {
+          if (String(sessions[tk]) !== uidD) continue;
+          const m = sessionMeta[tk];
+          if (keepD && m && String(m.id) === keepD) continue;
+          delete sessions[tk]; delete sessionMeta[tk]; nD += 1;
+        }
+        saveSessions(); saveSessionMeta();
+        return send(res, 200, { ok: true, revoked: nD });
       }
       // 4.208: المنتجات — مخزن واحد بيديره صاحب اللوحة
       if (p === '/api/admin/products' && req.method === 'GET') {
