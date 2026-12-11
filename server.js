@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.207';
+const SERVER_VER = '4.208';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -142,6 +142,18 @@ const DEFAULT_SETTINGS = {
   bannerOn: false,
   privacyAr: "آخر تحديث: ديسمبر 2026\n\nما نجمعه\nبيانات الحساب: اسم المستخدم، الاسم الظاهر، وصورة الملف إن أضفتها. النبذة والنوع اختياريان ولا يظهران إلا إذا كتبتهما.\nالمحتوى الذي تنشره: المنشورات والحالات والرسائل والصور التي ترفعها.\nبيانات التشغيل: نوع الجهاز وإصدار التطبيق ومعرّف الإشعارات، لكي يعمل التطبيق وتصل الإشعارات.\nسجلات الأعطال: أخطاء التطبيق، دون محتوى رسائلك.\n\nكيف نستخدمها\nلتشغيل التطبيق: توصيل الرسائل، وعرض المنشورات والحالات، وتشغيل الراديو.\nلإرسال الإشعارات التي تخصك.\nلإصلاح الأعطال وتحسين الأداء.\n\nما لا نفعله\nلا نبيع بياناتك.\nلا نعرض إعلانات من طرف ثالث.\nلا نقرأ رسائلك لأغراض إعلانية.\n\nمن يرى ماذا\nمنشوراتك وحالاتك: حسب إعدادات الخصوصية التي تختارها.\nرسائلك: أنت ومن ترسل له فقط.\nصورتك: حسب إعداد «من يرى صورتي».\n\nالتخزين\nتُخزَّن بياناتك على خوادمنا، والصور والوسائط تُخزَّن عند مزوّد استضافة الوسائط.\n\nحقوقك\nتعديل أو حذف منشوراتك وحالاتك ورسائلك.\nتغيير من يرى صورتك وحالتك من الإعدادات.\nحذف حسابك بالكامل من الإعدادات، ويُحذف معه محتواك.\n\nالأطفال\nالتطبيق غير مخصص لمن هم دون 13 عامًا.\n\nالتغييرات\nإذا تغيّرت هذه السياسة نحدّث التاريخ أعلاه، ويظهر التغيير داخل التطبيق.\n\nللتواصل\nراسلنا من داخل التطبيق.",
   privacyEn: "Last updated: December 2026\n\nWhat we collect\nAccount data: username, display name, and your profile photo if you add one. Your bio and gender are optional and appear only if you write them.\nContent you post: posts, statuses, messages, and the images you upload.\nOperational data: device type, app version, and notification identifier, so the app works and notifications reach you.\nCrash logs: app errors, without the content of your messages.\n\nHow we use it\nTo run the app: delivering messages, showing posts and statuses, and playing the radio.\nTo send you notifications that concern you.\nTo fix crashes and improve performance.\n\nWhat we do not do\nWe do not sell your data.\nWe do not show third-party ads.\nWe do not read your messages for advertising.\n\nWho sees what\nYour posts and statuses: according to the privacy settings you choose.\nYour messages: only you and the person you send them to.\nYour photo: according to the \"who can see my photo\" setting.\n\nStorage\nYour data is stored on our servers, and images and media are stored with a media hosting provider.\n\nYour rights\nEdit or delete your posts, statuses, and messages.\nChange who can see your photo and status from Settings.\nDelete your account entirely from Settings, and your content is deleted with it.\n\nChildren\nThe app is not intended for anyone under 13.\n\nChanges\nIf this policy changes we update the date above, and the change appears inside the app.\n\nContact\nWrite to us from inside the app.",
+  products_title: 'تسوق',
+  products_ref: '',
+  products_show_in_list: true,
+  products_require_access: false,
+  products_pay_access: false,
+  products_position: 34,
+  products_search_desc: '',
+  products_search_keywords: '',
+  products_password: '',
+  products_welcome_title: '',
+  products_welcome_body: '',
+  products_badge: '',
   video_title: 'مقاطع الفيديو',
   video_sorts: 'newest,engaged,viewed,featured,nearby,favorites,user',
   video_default_sort: 'newest',
@@ -372,6 +384,8 @@ let adminSessions = {};
 let views = {};
 let posts = [];
 let pages = [];
+// 4.208: مخزن المنتجات — نفس نمط المنشورات (readJson/writeJson)
+let products = [];
 let notifs = {};
 let reports = [];
 // ===== crash reports (3.28) =====
@@ -818,6 +832,8 @@ function loadState() {
   adminSessions = readJson(path.join(DATA, 'adminsess.json'), {});
   views = readJson(path.join(DATA, 'views.json'), {});
   posts = readJson(path.join(DATA, 'posts.json'), []);
+  products = readJson(path.join(DATA, 'products.json'), []);
+  if (!Array.isArray(products)) products = [];
   pages = readJson(path.join(DATA, 'pages.json'), []);
   if (!Array.isArray(pages)) pages = [];
   notifs = readJson(path.join(DATA, 'notifs.json'), {});
@@ -986,6 +1002,7 @@ function saveFiles() { writeJson(path.join(DATA, 'files.json'), fileMeta); }
 function saveStatuses() { writeJson(path.join(DATA, 'statuses.json'), statuses); }
 function saveViews() { writeJson(path.join(DATA, 'views.json'), views); }
 function savePosts() { writeJson(path.join(DATA, 'posts.json'), posts); }
+function saveProducts() { writeJson(path.join(DATA, 'products.json'), products); }
 function savePages() { writeJson(path.join(DATA, 'pages.json'), pages); }
 function saveNotifs() { writeJson(path.join(DATA, 'notifs.json'), notifs); }
 
@@ -2631,6 +2648,18 @@ function publicSettings() {
     // 4.181: إعدادات التطبيق — بتتقرأ من GET /api/settings بلا توكن
     app_description: String(settings.app_description || ''),
     feature_name: String(settings.feature_name || ''),
+    products_title: String(settings.products_title || ''),
+    products_ref: String(settings.products_ref || ''),
+    products_show_in_list: settings.products_show_in_list !== false,
+    products_require_access: settings.products_require_access === true,
+    products_pay_access: settings.products_pay_access === true,
+    products_position: Number.isInteger(settings.products_position) ? settings.products_position : 34,
+    products_search_desc: String(settings.products_search_desc || ''),
+    products_search_keywords: String(settings.products_search_keywords || ''),
+    products_password: String(settings.products_password || ''),
+    products_welcome_title: String(settings.products_welcome_title || ''),
+    products_welcome_body: String(settings.products_welcome_body || ''),
+    products_badge: String(settings.products_badge || ''),
     video_title: String(settings.video_title || ''),
     video_sorts: String(settings.video_sorts || ''),
     video_default_sort: String(settings.video_default_sort || 'newest'),
@@ -3682,6 +3711,7 @@ const ADMIN_HTML = `<!doctype html>
       <button data-tab="rooms">الغرف</button>
       <button data-tab="chat">الدردشة</button>
       <button data-tab="video">الفيديو</button>
+      <button data-tab="products">المنتجات</button>
       <button data-tab="notifs">الإشعارات</button>
       <button data-tab="security">الأمان</button>
     </div>
@@ -3699,6 +3729,7 @@ const ADMIN_HTML = `<!doctype html>
       <option value="rooms">الغرف</option>
       <option value="chat">الدردشة</option>
       <option value="video">الفيديو</option>
+      <option value="products">المنتجات</option>
       <option value="notifs">الإشعارات</option>
       <option value="security">الأمان</option>
     </select>
@@ -3824,6 +3855,31 @@ const ADMIN_HTML = `<!doctype html>
       <div id="videoBox" class="aset" style="margin-top:16px"></div>
       <p class="hint" style="font-weight:700;color:var(--text);margin-top:26px">مراجعة الفيديوهات</p>
       <p class="hint">مفيش فيديو لسه. أول ما التطبيق يرفع فيديو، المراجعة هتظهر هنا بالتصنيف والحالة والمميز والبحث.</p>
+    </div>
+
+    <div class="card hidden" id="tab-products">
+      <h2>المنتجات</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">التطبيق لسه مابيعرضش منتجات. اللي بتضيفه هنا بيتحفظ، وهيبان أول ما شاشة المنتجات تتبنى في التطبيق.</p>
+      <p class="hint" style="font-weight:700;color:var(--text);margin-top:20px">إعدادات القسم</p>
+      <div id="prodSettings" class="aset"></div>
+      <p class="hint" style="font-weight:700;color:var(--text);margin-top:26px">المنتجات</p>
+      <div id="prodList" class="aset"></div>
+      <p class="hint" style="font-weight:700;color:var(--text);margin-top:22px">إضافة منتج</p>
+      <div class="aset"><div class="item">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <div style="flex:1 1 200px"><div class="m">الاسم</div><input id="p-name" type="text" maxlength="80"></div>
+          <div style="flex:0 0 120px"><div class="m">السعر</div><input id="p-price" type="text" inputmode="decimal" placeholder="0"></div>
+          <div style="flex:0 0 90px"><div class="m">العملة</div><input id="p-currency" type="text" maxlength="8" value="EGP"></div>
+        </div>
+        <div style="margin-top:10px"><div class="m">الوصف</div><textarea id="p-desc" maxlength="2000" style="min-height:80px"></textarea></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+          <div style="flex:1 1 220px"><div class="m">رابط الصورة</div><input id="p-image" type="text" maxlength="300" placeholder="https://…"></div>
+          <div style="flex:0 0 160px"><div class="m">التصنيف</div><input id="p-category" type="text" maxlength="40"></div>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="small primary" id="p-add">إضافة</button><span class="m" id="st-prod"></span>
+        </div>
+      </div></div>
     </div>
 
     <div class="card hidden" id="tab-notifs">
@@ -4623,6 +4679,116 @@ const ADMIN_HTML = `<!doctype html>
       .then(function(d){ state.data.settings = d.settings; appSetStatus('video', 'اتحفظ — التطبيق هيقراه أول ما الفيديو يتبنى', false); })
       .catch(function(e){ appSetStatus('video', appErrText(e), true); });
   }
+  var PROD_CACHE = [];
+  function renderProdSettings(){
+    var box = $('prodSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += '<div class="item"><div class="m">عنوان القسم</div><input id="ps-title" type="text" maxlength="40" value="' + esc(String(s.products_title || '')) + '"></div>';
+    h += '<div class="item"><div class="m">مرجع</div><input id="ps-ref" type="text" maxlength="40" value="' + esc(String(s.products_ref || '')) + '"></div>';
+    h += '<div class="item"><div class="m">خيارات البحث</div><input id="ps-searchdesc" type="text" maxlength="200" placeholder="الوصف" value="' + esc(String(s.products_search_desc || '')) + '"><input id="ps-searchkw" type="text" maxlength="400" placeholder="الكلمات المفتاحية، بفاصلة" style="margin-top:8px" value="' + esc(String(s.products_search_keywords || '')) + '"></div>';
+    h += '<div class="item"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="ps-pass" type="text" maxlength="60" value="' + esc(String(s.products_password || '')) + '"></div>';
+    h += '<div class="item"><div class="m">رسالة ترحيب — العنوان</div><input id="ps-wtitle" type="text" maxlength="60" value="' + esc(String(s.products_welcome_title || '')) + '"><div class="m" style="margin-top:8px">النص</div><textarea id="ps-wbody" maxlength="500" style="min-height:70px">' + esc(String(s.products_welcome_body || '')) + '</textarea></div>';
+    h += '<div class="item"><div class="m">رمز القائمة (رابط صورة)</div><input id="ps-badge" type="text" maxlength="300" value="' + esc(String(s.products_badge || '')) + '"></div>';
+    h += '<div class="item"><div class="m">الموضع</div><input id="ps-position" type="text" inputmode="numeric" maxlength="2" value="' + esc(String(s.products_position || 34)) + '"></div>';
+    h += '<div class="item"><div style="display:flex;flex-direction:column;gap:10px">';
+    h += '<label style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" style="width:auto" id="ps-show"' + (s.products_show_in_list !== false ? ' checked' : '') + '> إظهار في القائمة</label>';
+    h += '<label style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" style="width:auto" id="ps-req"' + (s.products_require_access === true ? ' checked' : '') + '> يتطلب الوصول</label>';
+    h += '<label style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" style="width:auto" id="ps-pay"' + (s.products_pay_access === true ? ' checked' : '') + '> ادفع للوصول</label>';
+    h += '</div></div>';
+    h += '<div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="ps-save">حفظ الإعدادات</button><span class="m" id="st-prodset"></span></div>';
+    box.innerHTML = h;
+    var sv = $('ps-save');
+    if (sv) sv.addEventListener('click', saveProdSettings);
+  }
+  function saveProdSettings(){
+    var pos = parseInt($('ps-position').value, 10);
+    if (!isFinite(pos) || pos < 1 || pos > 99) pos = 34;
+    var body = {
+      products_title: $('ps-title').value.trim(),
+      products_ref: $('ps-ref').value.trim(),
+      products_search_desc: $('ps-searchdesc').value.trim(),
+      products_search_keywords: $('ps-searchkw').value.trim(),
+      products_password: $('ps-pass').value.trim(),
+      products_welcome_title: $('ps-wtitle').value.trim(),
+      products_welcome_body: $('ps-wbody').value.trim(),
+      products_badge: $('ps-badge').value.trim(),
+      products_position: pos,
+      products_show_in_list: $('ps-show').checked,
+      products_require_access: $('ps-req').checked,
+      products_pay_access: $('ps-pay').checked
+    };
+    appSetStatus('prodset', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('prodset', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('prodset', appErrText(e), true); });
+  }
+  function loadProducts(){
+    var box = $('prodList');
+    if (!box) return;
+    box.innerHTML = '<p class="hint">بيقرأ…</p>';
+    api('/api/admin/products').then(function(d){
+      PROD_CACHE = (d && d.products) || [];
+      if (!PROD_CACHE.length) { box.innerHTML = '<p class="hint">مفيش منتجات لسه.</p>'; return; }
+      var h = '';
+      for (var i = 0; i < PROD_CACHE.length; i++) {
+        var it = PROD_CACHE[i];
+        h += '<div class="item"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">';
+        h += '<div style="flex:1 1 220px"><div class="t">' + esc(it.name) + (it.available === false ? ' <span class="m">(مش متاح)</span>' : '') + '</div>';
+        h += '<div class="m">' + esc(String(it.price)) + ' ' + esc(it.currency || '') + (it.category ? ' · ' + esc(it.category) : '') + '</div>';
+        if (it.description) h += '<div class="m">' + esc(String(it.description).slice(0, 120)) + '</div>';
+        h += '</div><div style="display:flex;gap:6px;flex-wrap:wrap">';
+        h += '<button class="small" data-pup="' + i + '"' + (i === 0 ? ' disabled' : '') + '>▲</button>';
+        h += '<button class="small" data-pdown="' + i + '"' + (i === PROD_CACHE.length - 1 ? ' disabled' : '') + '>▼</button>';
+        h += '<button class="small" data-pedit="' + i + '">تعديل</button>';
+        h += '<button class="small" data-pdel="' + i + '">حذف</button>';
+        h += '</div></div></div>';
+      }
+      box.innerHTML = h;
+      var up = box.querySelectorAll('button[data-pup]');
+      for (var a = 0; a < up.length; a++) up[a].addEventListener('click', function(ev){ prodMove(parseInt(ev.currentTarget.getAttribute('data-pup'), 10), -1); });
+      var dn = box.querySelectorAll('button[data-pdown]');
+      for (var b = 0; b < dn.length; b++) dn[b].addEventListener('click', function(ev){ prodMove(parseInt(ev.currentTarget.getAttribute('data-pdown'), 10), 1); });
+      var ed = box.querySelectorAll('button[data-pedit]');
+      for (var c = 0; c < ed.length; c++) ed[c].addEventListener('click', function(ev){ prodEdit(parseInt(ev.currentTarget.getAttribute('data-pedit'), 10)); });
+      var dl = box.querySelectorAll('button[data-pdel]');
+      for (var e2 = 0; e2 < dl.length; e2++) dl[e2].addEventListener('click', function(ev){ prodDelete(parseInt(ev.currentTarget.getAttribute('data-pdel'), 10)); });
+    }).catch(function(e){ box.innerHTML = '<p class="hint">' + esc(appErrText(e)) + '</p>'; });
+  }
+  function prodMove(i, dir){
+    var to = i + dir;
+    if (to < 0 || to >= PROD_CACHE.length) return;
+    var ids = PROD_CACHE.map(function(x){ return x.id; });
+    var tmp = ids[i]; ids[i] = ids[to]; ids[to] = tmp;
+    api('/api/admin/products/reorder', { method:'POST', body: { ids: ids } })
+      .then(function(){ loadProducts(); })
+      .catch(function(e){ err(appErrText(e)); });
+  }
+  function prodDelete(i){
+    var it = PROD_CACHE[i];
+    if (!it) return;
+    api('/api/admin/products/' + encodeURIComponent(it.id) + '/delete', { method:'POST', body: {} })
+      .then(function(){ ok('اتحذف'); loadProducts(); })
+      .catch(function(e){ err(appErrText(e)); });
+  }
+  function prodEdit(i){
+    var it = PROD_CACHE[i];
+    if (!it) return;
+    var name = prompt('اسم المنتج', it.name);
+    if (name === null) return;
+    var priceS = prompt('السعر', String(it.price));
+    if (priceS === null) return;
+    var desc = prompt('الوصف', it.description || '');
+    if (desc === null) return;
+    var image = prompt('رابط الصورة', it.image || '');
+    if (image === null) return;
+    var category = prompt('التصنيف', it.category || '');
+    if (category === null) return;
+    api('/api/admin/products/' + encodeURIComponent(it.id), { method:'POST', body: { name: name, price: Number(priceS), description: desc, image: image, category: category } })
+      .then(function(){ ok('اتعدّل'); loadProducts(); })
+      .catch(function(e){ err(appErrText(e)); });
+  }
   function appApplyPreset(i){
     var p = PRESETS[i];
     if (!p) return;
@@ -5231,6 +5397,24 @@ const ADMIN_HTML = `<!doctype html>
   function shortDate(iso){ if (!iso) return '—'; var d = new Date(iso); return d.toLocaleDateString('ar-EG') + ' ' + d.toLocaleTimeString('ar-EG', { hour:'2-digit', minute:'2-digit' }); }
 
   // الأحداث
+  var pAdd = $('p-add');
+  if (pAdd) pAdd.addEventListener('click', function(){
+    var body = {
+      name: $('p-name').value.trim(),
+      price: Number($('p-price').value || 0),
+      currency: ($('p-currency').value || 'EGP').trim(),
+      description: $('p-desc').value.trim(),
+      image: $('p-image').value.trim(),
+      category: $('p-category').value.trim()
+    };
+    if (!body.name) { appSetStatus('prod', 'اكتب اسم المنتج', true); return; }
+    appSetStatus('prod', 'بيحفظ…', false);
+    api('/api/admin/products', { method:'POST', body: body }).then(function(){
+      appSetStatus('prod', 'اتضاف', false);
+      $('p-name').value = ''; $('p-price').value = ''; $('p-desc').value = ''; $('p-image').value = ''; $('p-category').value = '';
+      loadProducts();
+    }).catch(function(e){ appSetStatus('prod', appErrText(e), true); });
+  });
   var chatSearchBtn = $('chatSearch');
   if (chatSearchBtn) chatSearchBtn.addEventListener('click', loadChatMsgs);
   var chatRefreshBtn = $('chatRefresh');
@@ -5291,10 +5475,11 @@ const ADMIN_HTML = `<!doctype html>
     { k:'rooms', label:'الغرف', cards:['rooms','msgs'] },
     { k:'chat', label:'الدردشة', cards:['chat'] },
     { k:'video', label:'الفيديو', cards:['video'] },
+    { k:'products', label:'المنتجات', cards:['products'] },
     { k:'notifs', label:'الإشعارات', cards:['notifs'] },
     { k:'security', label:'الأمان', cards:['security'] }
   ];
-  var ALL_CARDS = ['overview','identity','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','reports','posts','rooms','msgs','chat','video','notifs','security'];
+  var ALL_CARDS = ['overview','identity','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','reports','posts','rooms','msgs','chat','video','products','notifs','security'];
   function cardEnter(id){
     if (!state.data) state.data = { settings: {}, users: [], rooms: [] };
     if (id === 'appearance' || id === 'fontsounds' || id === 'bars' || id === 'texts' || id === 'behaviour' || id === 'identity' || id === 'screens') renderAppSettings();
@@ -5303,6 +5488,7 @@ const ADMIN_HTML = `<!doctype html>
     if (id === 'lists') renderArrange();
     if (id === 'chat') { loadChatMsgs(); loadChatUsers(); }
     if (id === 'video') renderVideo();
+    if (id === 'products') { renderProdSettings(); loadProducts(); }
     if (id === 'overview') loadDashboard();
     if (id === 'posts') loadPosts($('postQ').value.trim());
     if (id === 'users') loadUsers($('userQ').value.trim());
@@ -6571,6 +6757,13 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/settings' && req.method === 'GET') {
       return send(res, 200, { settings: publicSettings() });
     }
+    // 4.208: المنتجات للتطبيق — المتاح بس، مرتب
+    if (p === '/api/products' && req.method === 'GET') {
+      const listP = products.filter((x) => !x.deleted && x.available !== false).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+      return send(res, 200, {
+        products: listP.map((x) => ({ id: x.id, name: x.name, description: x.description, price: x.price, currency: x.currency, image: x.image, category: x.category, available: x.available !== false, order: x.order }))
+      });
+    }
     // ===== 4.165: سياسة الخصوصية من السيرفر — نسخة وتاريخ ونص، وفاضية لحد ما تتكتب =====
     // مفيش أي نص متولّد هنا: اللي بيتكتب في اللوحة هو اللي بيتقرأ، ولو مفيش نص بيرجع فاضي
     if (p === '/api/legal/privacy' && req.method === 'GET') {
@@ -7020,6 +7213,77 @@ const server = http.createServer(async (req, res) => {
         await saveSettings(Object.assign({}, settings, { adminTotp: null, adminRecovery: [], adminTotpPending: null }));
         return send(res, 200, { ok: true, enabled: false });
       }
+      // 4.208: المنتجات — مخزن واحد بيديره صاحب اللوحة
+      if (p === '/api/admin/products' && req.method === 'GET') {
+        const withDeleted = String(url.searchParams.get('all') || '') === '1';
+        const listP = products.filter((x) => withDeleted || !x.deleted).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+        return send(res, 200, { products: listP, total: listP.length });
+      }
+      if (p === '/api/admin/products' && req.method === 'POST') {
+        const bodyP = await readJsonBody(req);
+        if (!bodyP) return fail(res, 400, 'bad_json');
+        const nameP = String(bodyP.name || '').trim();
+        if (!nameP) return fail(res, 400, { error: 'bad_setting', fields: [{ field: 'name', error: 'required' }] });
+        const priceP = Number(bodyP.price);
+        if (!isFinite(priceP) || priceP < 0) return fail(res, 400, { error: 'bad_setting', fields: [{ field: 'price', error: 'bad_number' }] });
+        const maxOrder = products.reduce((m, x) => Math.max(m, Number(x.order) || 0), 0);
+        const nowIso = new Date().toISOString();
+        const item = {
+          id: 'pr' + crypto.randomBytes(8).toString('hex'),
+          name: nameP.slice(0, 80),
+          description: String(bodyP.description || '').slice(0, 2000),
+          price: Math.round(priceP * 100) / 100,
+          currency: String(bodyP.currency || 'EGP').slice(0, 8).toUpperCase(),
+          image: String(bodyP.image || '').slice(0, 300),
+          category: String(bodyP.category || '').slice(0, 40),
+          available: bodyP.available !== false,
+          sellerId: null,
+          order: maxOrder + 1,
+          createdAt: nowIso,
+          updatedAt: nowIso,
+          deleted: false
+        };
+        products.push(item);
+        saveProducts();
+        return send(res, 200, { ok: true, product: item });
+      }
+      if (/^\/api\/admin\/products\/(?!reorder$)[^/]+$/.test(p) && req.method === 'POST') {
+        const idP = decodeURIComponent(p.split('/').pop());
+        const bodyP = await readJsonBody(req);
+        if (!bodyP) return fail(res, 400, 'bad_json');
+        const item = products.find((x) => String(x.id) === idP);
+        if (!item) return fail(res, 404, 'not_found');
+        if (typeof bodyP.name === 'string') { const n = bodyP.name.trim(); if (!n) return fail(res, 400, { error: 'bad_setting', fields: [{ field: 'name', error: 'required' }] }); item.name = n.slice(0, 80); }
+        if (typeof bodyP.description === 'string') item.description = bodyP.description.slice(0, 2000);
+        if (bodyP.price !== undefined) { const v = Number(bodyP.price); if (!isFinite(v) || v < 0) return fail(res, 400, { error: 'bad_setting', fields: [{ field: 'price', error: 'bad_number' }] }); item.price = Math.round(v * 100) / 100; }
+        if (typeof bodyP.currency === 'string') item.currency = bodyP.currency.slice(0, 8).toUpperCase();
+        if (typeof bodyP.image === 'string') item.image = bodyP.image.slice(0, 300);
+        if (typeof bodyP.category === 'string') item.category = bodyP.category.slice(0, 40);
+        if (typeof bodyP.available === 'boolean') item.available = bodyP.available;
+        item.updatedAt = new Date().toISOString();
+        saveProducts();
+        return send(res, 200, { ok: true, product: item });
+      }
+      if (/^\/api\/admin\/products\/[^/]+\/delete$/.test(p) && req.method === 'POST') {
+        const idP = decodeURIComponent(p.split('/').slice(-2)[0]);
+        const item = products.find((x) => String(x.id) === idP);
+        if (!item) return fail(res, 404, 'not_found');
+        item.deleted = true;
+        item.deletedAt = new Date().toISOString();
+        item.updatedAt = item.deletedAt;
+        saveProducts();
+        return send(res, 200, { ok: true });
+      }
+      if (p === '/api/admin/products/reorder' && req.method === 'POST') {
+        const bodyP = await readJsonBody(req);
+        if (!bodyP || !Array.isArray(bodyP.ids)) return fail(res, 400, 'bad_json');
+        for (let ri = 0; ri < bodyP.ids.length; ri++) {
+          const item = products.find((x) => String(x.id) === String(bodyP.ids[ri]));
+          if (item) { item.order = ri + 1; item.updatedAt = new Date().toISOString(); }
+        }
+        saveProducts();
+        return send(res, 200, { ok: true, count: bodyP.ids.length });
+      }
       // 4.206: مراجعة الدردشة — قراءة الرسائل وحذفها أو حذف صورتها
       if (p === '/api/admin/chat/messages' && req.method === 'GET') {
         const qc = String(url.searchParams.get('q') || '').trim().toLowerCase();
@@ -7110,6 +7374,18 @@ const server = http.createServer(async (req, res) => {
         const appSetRules = {
           app_description: { type: 'string', max: 300 },
           feature_name: { type: 'string', max: 30 },
+          products_title: { type: 'string', max: 40 },
+          products_ref: { type: 'string', max: 40 },
+          products_search_desc: { type: 'string', max: 200 },
+          products_search_keywords: { type: 'string', max: 400 },
+          products_password: { type: 'string', max: 60 },
+          products_welcome_title: { type: 'string', max: 60 },
+          products_welcome_body: { type: 'string', max: 500 },
+          products_badge: { type: 'string', max: 300 },
+          products_show_in_list: { type: 'bool' },
+          products_require_access: { type: 'bool' },
+          products_pay_access: { type: 'bool' },
+          products_position: { type: 'int', min: 1, max: 99 },
           video_title: { type: 'string', max: 40 },
           video_sorts: { type: 'string', max: 200 },
           video_default_sort: { type: 'enum', values: ['newest', 'engaged', 'viewed', 'featured', 'nearby', 'favorites', 'user'] },
