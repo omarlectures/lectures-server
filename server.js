@@ -46,7 +46,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.252';
+const SERVER_VER = '4.253';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -6057,6 +6057,7 @@ const ADMIN_HTML = `<!doctype html>
     </style>
     <div class="tabs" id="navFlat">
       <button data-tab="overview" class="on">نظرة عامة</button>
+      <button data-tab="layout">التخطيط والأقسام</button>
       <button data-tab="identity">الهوية</button>
       <button data-tab="appearance">المظهر</button>
       <button data-tab="bars">الأشرطة</button>
@@ -6154,6 +6155,34 @@ const ADMIN_HTML = `<!doctype html>
       <div id="dashGrid"></div>
       <div style="margin-top:16px" id="dashStorage"></div>
       <div style="margin-top:12px" id="dashB2"></div>
+    </div>
+
+    <div class="card hidden" id="tab-layout">
+      <h2>التخطيط والأقسام</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">أي تغيير هنا بيظهر في التطبيق أول ما يفتح، مش في اللحظة. الحفظ مش بيبعت للتليفون.</p>
+      <p class="hint" id="wiredSummary"></p>
+      <p class="hint" style="font-weight:700;color:var(--text);margin-top:18px">أقسام الصفحة الرئيسية</p>
+      <p class="hint">الترتيب من فوق لتحت هو اللي هيظهر. القسم المقفول بيختفي من التطبيق.</p>
+      <div id="layoutSections"></div>
+      <p class="hint" style="font-weight:700;color:var(--text);margin-top:22px">أيقونات الشريط العلوي</p>
+      <div id="layoutTopbar"></div>
+      <p class="hint" style="font-weight:700;color:var(--text);margin-top:22px">الألوان والخط</p>
+      <div id="layoutDesign"></div>
+      <p class="hint" style="font-weight:700;color:var(--text);margin-top:22px">قائمة الإعدادات</p>
+      <p class="hint">كل صف بيبقى عنصر في قائمة الإعدادات جوه التطبيق: الاسم اللي بيتشاف، والمفتاح اللي بيفتحه.</p>
+      <div id="layoutMenu"></div>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="small primary" id="layoutSave">حفظ التخطيط</button>
+        <span class="m" id="st-layout"></span>
+      </div>
+      <p class="hint" style="font-weight:700;color:var(--text);margin-top:26px">بث إشعار لكل الأجهزة</p>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">ده بيوصل لكل جهاز مسجّل عند كل المستخدمين، ومنهم جهازك. مفيش تراجع بعد الإرسال.</p>
+      <div style="margin-top:8px"><div class="m">العنوان</div><input id="bcTitle" type="text" maxlength="120" placeholder="عنوان الإشعار"></div>
+      <div style="margin-top:8px"><div class="m">النص</div><textarea id="bcBody" maxlength="240" style="min-height:70px" placeholder="نص الإشعار"></textarea></div>
+      <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="small primary" id="bcSend">ابعت للكل</button>
+        <span class="m" id="st-bc"></span>
+      </div>
     </div>
 
     <div class="card hidden" id="tab-identity">
@@ -6641,7 +6670,7 @@ const ADMIN_HTML = `<!doctype html>
 
   function loadData(){
     return api('/api/admin/data').then(function(d){
-      state.data = d; setMode(); renderBrand(); renderBanner(); renderPrivacy(); renderRooms(); renderMsgRooms(); loadDashboard();
+      state.data = d; setMode(); renderBrand(); renderBanner(); renderPrivacy(); renderRooms(); renderMsgRooms(); loadDashboard(); markUnwired();
     }).catch(function(e){
       if (e.status === 401) { localStorage.removeItem(TOKEN_KEY); token=''; show('panel', false); show('authScreen', true); err('الجلسة انتهت، دخل تاني.'); }
       else err(e.message);
@@ -9169,6 +9198,7 @@ const ADMIN_HTML = `<!doctype html>
   // ===== 4.188: سبعة أزرار بدل حداشر، والباقي تبويبات جوه الصفحة =====
   var TABS = [
     { k:'overview', label:'نظرة عامة', cards:['overview'] },
+    { k:'layout', label:'التخطيط والأقسام', cards:['layout'] },
     { k:'identity', label:'الهوية', cards:['identity'] },
     { k:'appearance', label:'المظهر', cards:['appearance','fontsounds'] },
     { k:'bars', label:'الأشرطة', cards:['bars'] },
@@ -9211,10 +9241,11 @@ const ADMIN_HTML = `<!doctype html>
     { k:'notifs', label:'الإشعارات', cards:['notifs'] },
     { k:'security', label:'الأمان', cards:['security'] }
   ];
-  var ALL_CARDS = ['overview','identity','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security'];
+  var ALL_CARDS = ['overview','layout','identity','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security'];
   function cardEnter(id){
     if (!state.data) state.data = { settings: {}, users: [], rooms: [] };
     if (id === 'appearance' || id === 'fontsounds' || id === 'bars' || id === 'texts' || id === 'behaviour' || id === 'identity' || id === 'screens') renderAppSettings();
+    if (id === 'layout') renderLayout();
     if (id === 'texts') { refreshPolicy(); renderPrivacy(); renderTerms(); }
     if (id === 'screens') renderBanner();
     if (id === 'lists') renderArrange();
@@ -9254,6 +9285,136 @@ const ADMIN_HTML = `<!doctype html>
     if (id === 'msgs' && $('msgRoom').value) loadMessages($('msgRoom').value);
     if (id === 'security') refreshTwoFa();
   }
+  // ===== 4.253: محرر التخطيط + البث + تعليم المفاتيح غير الموصولة =====
+  var LAYOUT_LABELS = { stories: 'القصص', feed: 'المنشورات', trending: 'الأكثر تفاعلاً', topics: 'المواضيع', people: 'أشخاص مقترحون', products: 'المنتجات', search: 'البحث', notifications: 'الإشعارات', messages: 'الرسائل', menu: 'القائمة' };
+  var LAYOUT_LEGACY = { primaryColor:'primaryColor', accentColor:'accentColor', themeBg:'theme_bg', themeBg2:'theme_bg_2', themeIcon:'theme_icon', themeTopbarIcon:'theme_topbar_icon', themeTabActive:'theme_tab_active', themeTabInactive:'theme_tab_inactive', themeIndicator:'theme_indicator', themeDivider:'theme_divider', themeMenuLine:'theme_menu_line' };
+  var LAYOUT_HEX_FIELDS = [['primaryColor','لون الهوية'],['accentColor','اللون الثاني'],['themeBg','الخلفية'],['themeBg2','الخلفية ٢'],['themeIcon','الأيقونات'],['themeTopbarIcon','أيقونات الشريط'],['themeTabActive','القسم المفتوح'],['themeTabInactive','القسم المقفول'],['themeIndicator','المؤشر'],['themeDivider','الفواصل'],['themeMenuLine','خط القائمة']];
+  var TAB_PREFIX = { search:'srch_', web:'web_', html:'html_', quiz:'quiz_', stickers:'stickers_', audio:'audio_', player:'player_', social:'social_', chatroom:'chatroom_', chatsfinder:'chatsfinder_', submenu:'submenu_', rss:'rss_', cards:'cards_', textimg:'textimg_', offices:'offices_', forum:'forum_', game:'game_', latest:'latest_', qr:'qr_', lastvisited:'lastvisited_', twod:'twod_', pdf:'pdf_', anon:'anon_', plugin:'plugin_', aicreate:'aicreate_', bars:'nav_', appearance:'theme_' };
+  function wiredList(){
+    var w = (state.data && state.data.wiredKeys) || [];
+    return w;
+  }
+  function layoutOf(){
+    return (state.data && state.data.layout) || { version:1, sections:[], menu:[], topbar:[], design:{} };
+  }
+  function renderLayout(){
+    var L = layoutOf();
+    var sum = $('wiredSummary');
+    if (sum) sum.textContent = 'التطبيق الحالي بيقرا ' + wiredList().length + ' مفتاح من أصل ' + Object.keys((state.data && state.data.settings) || {}).length + '. أي حقل بره دول متخزّن ومش مستخدم، ومكتوب فوق القسم بتاعه.';
+    var sec = $('layoutSections');
+    if (sec) {
+      var h = '';
+      var secs = L.sections || [];
+      for (var i = 0; i < secs.length; i++) {
+        var s = secs[i];
+        h += '<div class="item" style="margin-top:8px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">';
+        h += '<label style="display:flex;gap:8px;align-items:center;flex:1 1 200px"><input type="checkbox" style="width:auto" data-secon="' + esc(s.id) + '"' + (s.on !== false ? ' checked' : '') + '> ' + esc(LAYOUT_LABELS[s.id] || s.id) + '</label>';
+        h += '<button class="small" data-secup="' + esc(s.id) + '"' + (i === 0 ? ' disabled' : '') + '>▲</button>';
+        h += '<button class="small" data-secdown="' + esc(s.id) + '"' + (i === secs.length - 1 ? ' disabled' : '') + '>▼</button>';
+        h += '</div></div>';
+      }
+      sec.innerHTML = h || '<p class="hint">مفيش أقسام.</p>';
+    }
+    var tb = $('layoutTopbar');
+    if (tb) {
+      var ht = '';
+      var tops = L.topbar || [];
+      for (var j = 0; j < tops.length; j++) {
+        ht += '<label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" style="width:auto" data-topon="' + esc(tops[j].id) + '"' + (tops[j].on !== false ? ' checked' : '') + '> ' + esc(LAYOUT_LABELS[tops[j].id] || tops[j].id) + '</label>';
+      }
+      tb.innerHTML = ht || '<p class="hint">مفيش أيقونات.</p>';
+    }
+    var dg = $('layoutDesign');
+    if (dg) {
+      var d = L.design || {};
+      var hd = '<div style="display:flex;gap:10px;flex-wrap:wrap">';
+      for (var k = 0; k < LAYOUT_HEX_FIELDS.length; k++) {
+        var f = LAYOUT_HEX_FIELDS[k];
+        hd += '<div style="flex:0 0 150px"><div class="m">' + esc(f[1]) + '</div><input type="text" maxlength="7" placeholder="#RRGGBB" data-design="' + f[0] + '" value="' + esc(d[f[0]] || ((state.data && state.data.settings) || {})[LAYOUT_LEGACY[f[0]]] || '') + '"></div>';
+      }
+      hd += '</div>';
+      hd += '<div style="margin-top:10px"><div class="m">الخط</div><select id="layoutFont"><option value="builtin"' + ((d.font && d.font.mode === 'custom') ? '' : ' selected') + '>الخط المدمج</option><option value="custom"' + ((d.font && d.font.mode === 'custom') ? ' selected' : '') + '>خط مرفوع من اللوحة</option></select></div>';
+      dg.innerHTML = hd;
+    }
+    var mn = $('layoutMenu');
+    if (mn) {
+      var hm = '';
+      var menu = L.menu || [];
+      for (var m = 0; m < menu.length; m++) {
+        hm += '<div class="item" style="margin-top:8px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">';
+        hm += '<input type="text" maxlength="40" style="flex:1 1 140px" data-menu="' + esc(menu[m].id) + '" data-field="label" value="' + esc(menu[m].label) + '" placeholder="الاسم">';
+        hm += '<input type="text" maxlength="40" style="flex:1 1 140px" data-menu="' + esc(menu[m].id) + '" data-field="key" value="' + esc(menu[m].key) + '" placeholder="المفتاح">';
+        hm += '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" style="width:auto" data-menu="' + esc(menu[m].id) + '" data-field="on"' + (menu[m].on !== false ? ' checked' : '') + '> ظاهر</label>';
+        hm += '<button class="small" data-menudel="' + esc(menu[m].id) + '">حذف</button>';
+        hm += '</div></div>';
+      }
+      hm += '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="menuNewLabel" type="text" maxlength="40" style="flex:1 1 140px" placeholder="اسم العنصر الجديد"><input id="menuNewKey" type="text" maxlength="40" style="flex:1 1 140px" placeholder="المفتاح اللي بيفتحه"><button class="small" id="menuAdd">إضافة عنصر</button></div>';
+      mn.innerHTML = hm;
+    }
+  }
+  function collectLayout(){
+    var L = layoutOf();
+    var bad = [];
+    var design = {};
+    var dIn = document.querySelectorAll('[data-design]');
+    for (var k = 0; k < dIn.length; k++) {
+      var fk = dIn[k].getAttribute('data-design');
+      var fv = dIn[k].value.trim();
+      var fname = fk;
+      for (var q = 0; q < LAYOUT_HEX_FIELDS.length; q++) if (LAYOUT_HEX_FIELDS[q][0] === fk) fname = LAYOUT_HEX_FIELDS[q][1];
+      if (!/^#[0-9a-fA-F]{6}$/.test(fv)) { bad.push(fname + ' (' + fk + ')'); continue; }
+      design[fk] = fv;
+    }
+    if (bad.length) return { ok: false, error: 'لون مش مظبوط: ' + bad.join('، ') + ' — اكتبه بالشكل #7B3DFF' };
+    var secs = [];
+    var sIn = document.querySelectorAll('[data-secon]');
+    for (var i = 0; i < sIn.length; i++) secs.push({ id: sIn[i].getAttribute('data-secon'), on: sIn[i].checked, order: i + 1 });
+    var tops = [];
+    var tIn = document.querySelectorAll('[data-topon]');
+    for (var j = 0; j < tIn.length; j++) tops.push({ id: tIn[j].getAttribute('data-topon'), on: tIn[j].checked, order: j + 1 });
+    var fSel = $('layoutFont');
+    design.font = { mode: fSel ? fSel.value : 'builtin' };
+    var oldD = (L.design || {});
+    design.loadingImage = oldD.loadingImage || null;
+    design.backgroundImage = oldD.backgroundImage || null;
+    var menu = (L.menu || []).map(function (m) { return { id: m.id, label: m.label, icon: m.icon || '', key: m.key, on: m.on !== false, order: m.order }; });
+    return { ok: true, layout: { version: 1, sections: secs, topbar: tops, design: design, menu: menu } };
+  }
+  function saveLayout(){
+    var c = collectLayout();
+    if (!c.ok) { appSetStatus('layout', c.error, true); return; }
+    appSetStatus('layout', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: { layout: c.layout } }).then(function(d){
+      state.data.settings = d.settings;
+      state.data.layout = d.layout || state.data.layout;
+      renderLayout();
+      markUnwired();
+      appSetStatus('layout', 'اتحفظ — هيبان في التطبيق أول ما يفتح', false);
+    }).catch(function(e){ appSetStatus('layout', appErrText(e), true); });
+  }
+  function markUnwired(){
+    var w = wiredList();
+    for (var i = 0; i < TABS.length; i++) {
+      var pre = TAB_PREFIX[TABS[i].k];
+      if (!pre) continue;
+      var card = $('tab-' + TABS[i].k);
+      if (!card) continue;
+      var mine = w.filter(function (x) { return x.indexOf(pre) === 0; });
+      var note = card.querySelector('.unwired-note');
+      if (mine.length) {
+        if (note) note.parentNode.removeChild(note);
+        continue;
+      }
+      if (!note) {
+        note = document.createElement('p');
+        note.className = 'hint unwired-note';
+        note.style.cssText = 'font-weight:700;color:var(--warn,#e0b341);margin-bottom:10px';
+        note.textContent = 'الحقول في القسم ده متخزّنة ومش مستخدمة في التطبيق الحالي — بتتحفظ وخلاص، مش بتغيّر حاجة على الشاشة.';
+        card.insertBefore(note, card.firstChild);
+      }
+    }
+  }
+
   function showCard(id){
     for (var a=0;a<ALL_CARDS.length;a++) show('tab-' + ALL_CARDS[a], ALL_CARDS[a] === id);
     var subs = document.querySelectorAll('#subTabs button');
@@ -9275,6 +9436,58 @@ const ADMIN_HTML = `<!doctype html>
   }
   var navSel = $('navSel');
   if (navSel) navSel.addEventListener('change', function(ev){ showTab(ev.currentTarget.value); });
+  var layoutSaveBtn = $('layoutSave');
+  if (layoutSaveBtn) layoutSaveBtn.addEventListener('click', function(){ saveLayout(); });
+  var bcBtn = $('bcSend');
+  if (bcBtn) bcBtn.addEventListener('click', function(){
+    var t = $('bcTitle').value.trim();
+    var b = $('bcBody').value.trim();
+    if (!t || !b) { appSetStatus('bc', 'اكتب العنوان والنص', true); return; }
+    appSetStatus('bc', 'بيبعت…', false);
+    api('/api/admin/push/broadcast', { method:'POST', body: { title: t, body: b } }).then(function(d){
+      appSetStatus('bc', 'اتبعت: أجهزة ' + (d.devices || 0) + ' · نجح ' + (d.sent || 0) + ' · فشل ' + (d.failed || 0), false);
+      $('bcTitle').value = ''; $('bcBody').value = '';
+    }).catch(function(e){ appSetStatus('bc', appErrText(e), true); });
+  });
+  var menuAddBtn = $('menuAdd');
+  if (menuAddBtn) menuAddBtn.addEventListener('click', function(){
+    var lb = $('menuNewLabel').value.trim();
+    var ky = $('menuNewKey').value.trim();
+    if (!lb || !ky) { appSetStatus('layout', 'اكتب الاسم والمفتاح', true); return; }
+    var L = layoutOf();
+    var menu = (L.menu || []).slice();
+    menu.push({ id: 'm' + Date.now(), label: lb, key: ky, icon: '', on: true, order: menu.length + 1 });
+    L.menu = menu;
+    api('/api/admin/settings', { method:'POST', body: { layout: L } }).then(function(d){
+      state.data.settings = d.settings; renderLayout(); appSetStatus('layout', 'اتضاف — احفظ لو عدلت تاني', false);
+    }).catch(function(e){ appSetStatus('layout', appErrText(e), true); });
+  });
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    if (!t || !t.getAttribute) return;
+    var up = t.getAttribute('data-secup');
+    var down = t.getAttribute('data-secdown');
+    var del = t.getAttribute('data-menudel');
+    if (!up && !down && !del) return;
+    var L = layoutOf();
+    if (del) {
+      L.menu = (L.menu || []).filter(function (m) { return m.id !== del; });
+    } else {
+      var secs = (L.sections || []).slice();
+      var idx = -1;
+      for (var i = 0; i < secs.length; i++) if (secs[i].id === (up || down)) idx = i;
+      if (idx < 0) return;
+      var to = up ? idx - 1 : idx + 1;
+      if (to < 0 || to >= secs.length) return;
+      var tmp = secs[idx]; secs[idx] = secs[to]; secs[to] = tmp;
+      for (var j = 0; j < secs.length; j++) secs[j].order = j + 1;
+      L.sections = secs;
+    }
+    api('/api/admin/settings', { method:'POST', body: { layout: L } }).then(function(d){
+      state.data.settings = d.settings; renderLayout(); markUnwired();
+    }).catch(function(e){ appSetStatus('layout', appErrText(e), true); });
+  });
+
   var tabBtns = document.querySelectorAll('.tabs button[data-tab]');
   for (var i=0;i<tabBtns.length;i++){
     tabBtns[i].addEventListener('click', function(ev){ showTab(ev.currentTarget.getAttribute('data-tab')); });
@@ -11224,6 +11437,7 @@ const server = http.createServer(async (req, res) => {
           settings: publicSettings(),
           // 4.251: المفاتيح اللي التطبيق بيقراها فعلاً — الباقي اللوحة بتعلّمه «متخزّن ومش مستخدم»
           wiredKeys: APP_WIRED_KEYS,
+          layout: layoutForApp(),
           users: users.map(publicUser),
           rooms: adminRoomsData(),
           reports: reports.slice(-200),
