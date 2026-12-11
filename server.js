@@ -46,7 +46,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.293';
+const SERVER_VER = '4.294';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -687,6 +687,12 @@ const DEFAULT_SETTINGS = {
   aicreate_welcome_body: '',
   aicreate_no_show_again: true,
   aicreate_no_show_again_default: false,
+  // 4.294: التوثيق المدفوع — كله من اللوحة، مفيش حاجة مكتوبة في الكود
+  verify_on: false,
+  verify_wallet: '',
+  verify_price: 30,
+  verify_free_until: '2027-03-12',
+  verify_note: '',
   aicreate_badge: '',
   products_title: 'تسوق',
   products_ref: '',
@@ -1034,6 +1040,34 @@ let pages = [];
 let products = [];
 let notifs = {};
 let reports = [];
+// ===== 4.294: التوثيق المدفوع — طلب من التطبيق، وقرار من اللوحة =====
+let verifyRequests = [];
+function saveVerifyRequests() { writeJson(path.join(DATA, 'verify-requests.json'), verifyRequests); }
+function setUserVerified(u, on) {
+  if (!u) return null;
+  u.verified = !!on;
+  u.verifiedAt = u.verified ? new Date().toISOString() : null;
+  saveUsers();
+  return { id: u.id, username: u.username, verified: u.verified === true, verifiedAt: u.verifiedAt || null };
+}
+function verifyFreeUntilMs() {
+  const raw = String(settings.verify_free_until || '').trim();
+  if (!raw) return 0;
+  const t = Date.parse(raw.length <= 10 ? (raw + 'T23:59:59Z') : raw);
+  return isNaN(t) ? 0 : t;
+}
+function verifyIsFree() {
+  const until = verifyFreeUntilMs();
+  return !until || Date.now() <= until;
+}
+function verifyReqRow(r) {
+  if (!r) return null;
+  return { id: r.id, status: r.status, reference: r.reference || '', amount: Number(r.amount) || 0, free: r.free === true, note: r.note || '', at: r.at || null, decidedAt: r.decidedAt || null };
+}
+function latestVerifyRequestOf(uid) {
+  for (let i = verifyRequests.length - 1; i >= 0; i--) { const r = verifyRequests[i]; if (r && String(r.uid) === String(uid)) return r; }
+  return null;
+}
 // 4.222: القوائم المخصصة — مخزن مستقل بنفس نمط المنتجات
 let lists = [];
 // 4.230: مجموعات الهايلايتس — اسم وغلاف وقائمة حالات مرتبة، مخزن مستقل بنفس النمط
@@ -1542,12 +1576,14 @@ function loadState() {
   notifs = readJson(path.join(DATA, 'notifs.json'), {});
   if (!notifs || typeof notifs !== 'object' || Array.isArray(notifs)) notifs = {};
   reports = readJson(path.join(DATA, 'reports.json'), []);
+  verifyRequests = readJson(path.join(DATA, 'verify-requests.json'), []);
   crashes = Array.isArray(cache.get('crashes')) ? cache.get('crashes') : readJson(path.join(DATA, 'crashes.json'), []);
   if (!Array.isArray(crashes)) crashes = [];
   if (crashes.length > 50) crashes = crashes.slice(-50);
   savedPosts = readJson(path.join(DATA, 'saved.json'), {});
   postNotifs = readJson(path.join(DATA, 'postnotif.json'), {});
   if (!Array.isArray(reports)) reports = [];
+  if (!Array.isArray(verifyRequests)) verifyRequests = [];
   if (!savedPosts || typeof savedPosts !== 'object' || Array.isArray(savedPosts)) savedPosts = {};
   if (!postNotifs || typeof postNotifs !== 'object' || Array.isArray(postNotifs)) postNotifs = {};
   migratePosts();
@@ -5411,6 +5447,12 @@ function publicSettings() {
     aicreate_no_show_again: settings.aicreate_no_show_again !== false,
     aicreate_no_show_again_default: settings.aicreate_no_show_again_default === true,
     aicreate_badge: String(settings.aicreate_badge || ''),
+    // 4.294: التوثيق — التطبيق بيقرا الخمسة من هنا، من غير نداء تاني
+    verify_on: settings.verify_on === true,
+    verify_wallet: String(settings.verify_wallet || ''),
+    verify_price: Number(settings.verify_price) || 0,
+    verify_free_until: String(settings.verify_free_until || ''),
+    verify_note: String(settings.verify_note || ''),
     aicreate_password_set: !!(settings.aicreate_password && String(settings.aicreate_password).length),
     products_title: String(settings.products_title || ''),
     products_ref: String(settings.products_ref || ''),
@@ -6327,7 +6369,8 @@ const ADMIN_CONFIRM_RULES = [
   ['POST', /^\/api\/admin\/devices\/revoke$/],
   ['POST', /^\/api\/admin\/devices\/revoke-others$/],
   ['POST', /^\/api\/admin\/push\/broadcast$/],
-  ['DELETE', /^\/api\/admin\/app\/publish$/]
+  ['DELETE', /^\/api\/admin\/app\/publish$/],
+  ['POST', /^\/api\/admin\/verify-requests\/[^/]+$/]
 ];
 function adminNeedsConfirm(p, method) {
   const m = String(method || '').toUpperCase();
@@ -12161,16 +12204,56 @@ const server = http.createServer(async (req, res) => {
       }
       // 4.134: تقرير التخزين — قراءة فقط، مفيش أي مسح
       // 4.139: علامة التوثيق — صاحب التطبيق بس اللي بيقدر يظبطها أو يشيلها
+      // ===== 4.294: طلبات التوثيق — عرض وقرار =====
+      if (p === '/api/admin/verify-requests' && req.method === 'GET') {
+        const stV = String(url.searchParams.get('status') || 'open');
+        const rowsV = verifyRequests.filter((r) => r && (stV === 'all' || String(r.status) === stV)).slice(-300).map((r) => {
+          const uV = userById(r.uid);
+          return Object.assign(verifyReqRow(r), {
+            uid: r.uid,
+            username: r.username || '',
+            currentUsername: uV ? (uV.username || '') : '',
+            displayName: uV ? (uV.displayName || '') : '',
+            userVerified: !!(uV && uV.verified === true),
+            submittedUsername: r.submittedUsername || '',
+            walletNumber: r.walletNumber || '',
+            priceAtSubmit: Number(r.priceAtSubmit) || 0
+          });
+        });
+        return send(res, 200, { ok: true, count: rowsV.length, requests: rowsV });
+      }
+      const mAVReq = /^\/api\/admin\/verify-requests\/([^/]+)$/.exec(p);
+      if (mAVReq && req.method === 'POST') {
+        const bodyVR = await readJsonBody(req);
+        if (!bodyVR) return fail(res, 400, 'bad_json');
+        const recVR = verifyRequests.find((r) => r && String(r.id) === String(mAVReq[1]));
+        if (!recVR) return fail(res, 404, 'request_not_found');
+        if (recVR.status !== 'open') return fail(res, 409, 'already_decided');
+        const actVR = String(bodyVR.action || '').toLowerCase();
+        if (actVR !== 'approve' && actVR !== 'reject') return fail(res, 400, 'bad_action');
+        const targetVR = userById(recVR.uid);
+        recVR.status = actVR === 'approve' ? 'approved' : 'rejected';
+        recVR.decidedAt = new Date().toISOString();
+        recVR.decidedBy = 'panel';
+        recVR.note = String(bodyVR.note || '').slice(0, 300);
+        if (actVR === 'approve' && targetVR) setUserVerified(targetVR, true);
+        saveVerifyRequests();
+        if (targetVR) {
+          const txtVR = actVR === 'approve' ? 'اتوثّق حسابك' : ('طلب التوثيق اترفض' + (recVR.note ? ': ' + recVR.note : ''));
+          try { addNotif(targetVR.id, { type: 'verify', text: txtVR }); } catch (e) { }
+          try { pushInteraction(targetVR.id, 'verify', { title: 'TOPY One', body: txtVR }); } catch (e) { }
+        }
+        return send(res, 200, { ok: true, request: verifyReqRow(recVR), user: targetVR ? { id: targetVR.id, verified: targetVR.verified === true } : null });
+      }
       const mAVer = /^\/api\/admin\/users\/([^/]+)\/verify$/.exec(p);
       if (mAVer && req.method === 'POST') {
         const bodyVer = await readJsonBody(req);
         if (!bodyVer) return fail(res, 400, 'bad_json');
         const targetVer = userById(mAVer[1]);
         if (!targetVer) return fail(res, 404, 'user_not_found');
-        targetVer.verified = (bodyVer.verified === undefined) ? true : !!bodyVer.verified;
-        targetVer.verifiedAt = targetVer.verified ? new Date().toISOString() : null;
-        saveUsers();
-        return send(res, 200, { ok: true, user: { id: targetVer.id, username: targetVer.username, verified: targetVer.verified === true, verifiedAt: targetVer.verifiedAt || null } });
+        // 4.294: نفس الدالة اللي قرار التوثيق المدفوع بيستخدمها
+        const resVer = setUserVerified(targetVer, (bodyVer.verified === undefined) ? true : !!bodyVer.verified);
+        return send(res, 200, { ok: true, user: resVer });
       }
       if (p === '/api/admin/storage' && req.method === 'GET') {
         const usedNow = appStorageBytes();
@@ -13483,6 +13566,12 @@ const server = http.createServer(async (req, res) => {
           launch_message_allow_dont_show: { type: 'bool' },
           launch_message_dont_show_default: { type: 'bool' },
           confirm_exit: { type: 'bool' },
+          // 4.294: التوثيق المدفوع
+          verify_on: { type: 'bool' },
+          verify_wallet: { type: 'string', max: 30 },
+          verify_price: { type: 'int' },
+          verify_free_until: { type: 'string', max: 10 },
+          verify_note: { type: 'string', max: 300 },
           exit_message: { type: 'string', max: 200 },
           exit_notice_mode: { type: 'enum', values: ['off', 'default', 'custom'] },
           exit_notice_body: { type: 'string', max: 500 },
@@ -14154,6 +14243,7 @@ const server = http.createServer(async (req, res) => {
       else if (/^\/api\/reports$/.test(p)) lim = ['reportU', 10, 60000];
       else if (/\/comments$/.test(p) || /\/messages$/.test(p) || /^\/api\/posts$/.test(p) || /^\/api\/statuses$/.test(p) || /\/react$/.test(p) || /\/(pin|unpin)$/.test(p)) lim = ['writeU', 60, 60000];
       else if (p === '/api/ai') lim = ['aiU', 10, 60000];
+      else if (p === '/api/verify/request') lim = ['verifyU', 3, 86400000];
       else if (p === '/api/translate') lim = ['aiU', 10, 60000];
       else if (p === '/api/gifs') lim = ['gifU', 30, 60000];
       if (lim && !rateLimit(lim[0] + ':u:' + me.id, lim[1], lim[2])) {
@@ -15098,6 +15188,54 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
+    // ===== 4.294: التوثيق المدفوع — الحالة والطلب =====
+    if (p === '/api/verify/me' && req.method === 'GET') {
+      const lrV = latestVerifyRequestOf(me.id);
+      return send(res, 200, {
+        ok: true,
+        on: settings.verify_on === true,
+        free: verifyIsFree(),
+        wallet: String(settings.verify_wallet || ''),
+        price: Number(settings.verify_price) || 0,
+        freeUntil: String(settings.verify_free_until || ''),
+        note: String(settings.verify_note || ''),
+        verified: me.verified === true,
+        request: verifyReqRow(lrV)
+      });
+    }
+    if (p === '/api/verify/request' && req.method === 'POST') {
+      if (settings.verify_on !== true) return fail(res, 403, 'verify_off');
+      if (me.verified === true) return fail(res, 400, 'already_verified');
+      const bodyV = await readJsonBody(req);
+      if (!bodyV) return fail(res, 400, 'bad_json');
+      const openV = verifyRequests.find((r) => r && String(r.uid) === String(me.id) && r.status === 'open');
+      if (openV) return send(res, 200, { ok: true, existing: true, request: verifyReqRow(openV) });
+      const freeV = verifyIsFree();
+      const refRawV = String(bodyV.reference || '').trim().slice(0, 64);
+      const refV = freeV ? (refRawV || 'عرض الإطلاق') : refRawV;
+      if (!freeV && refV.length < 4) return fail(res, 400, 'reference_required');
+      const amtRawV = Number(bodyV.amount);
+      const recV = {
+        id: newId(),
+        uid: me.id,
+        username: me.username || '',
+        submittedUsername: String(bodyV.username || me.username || '').slice(0, 40),
+        reference: refV,
+        free: freeV,
+        amount: freeV ? 0 : (isFinite(amtRawV) && amtRawV > 0 ? Math.min(amtRawV, 100000) : 0),
+        walletNumber: String(settings.verify_wallet || ''),
+        priceAtSubmit: freeV ? 0 : (Number(settings.verify_price) || 0),
+        status: 'open',
+        note: '',
+        at: new Date().toISOString(),
+        decidedAt: null,
+        decidedBy: null
+      };
+      verifyRequests.push(recV);
+      if (verifyRequests.length > 2000) verifyRequests = verifyRequests.slice(-2000);
+      saveVerifyRequests();
+      return send(res, 200, { ok: true, request: verifyReqRow(recV) });
+    }
     if (p === '/api/reports' && req.method === 'POST') {
       const body = await readJsonBody(req);
       if (!body) return fail(res, 400, 'bad_json');
