@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.230';
+const SERVER_VER = '4.231';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: 'SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMwAAAAAAAAAAAAAA//twwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAARAAAWCgAcHBwcHCoqKioqKjg4ODg4OEdHR0dHR1VVVVVVVWNjY2NjY3FxcXFxcYCAgICAgI6Ojo6OnJycnJycqqqqqqqquLi4uLi4x8fHx8fH1dXV1dXV4+Pj4+Pj8fHx8fHx//////8AAAAATGF2YzYyLjI4AAAAAAAAAAAAAAAAJAVYAAAAAAAAFgrYFjVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7cMQAAA+UgvAVzIAJ9ItiXzzwAE0zA4VMQicxKGwgDGIiQZsQhn4jGHzubgYBlYxnCcGfT+Z+XWnUWyZNGhoZPGiikepZoynfWcK5nkmOGYIJZsuOWgLwIqJiKkXYxBnDXGdtfct33/f9/3/jcORiMRiMSykpKSnp6enp6enp7djAAAAADDw8PDwAAAABGHh4AANAhFIrOR7LDQqBWo4YAoVrwmAwCmYU4S5kQpQmE6DUZrAoxjMAkGbdxEZ5YZ5gGAYGxaA0YUAFBnMjAGDkCu+YQ6GEEyOmL7ObPYv0ii3/6U113GYXgJb0BIDA53F0Bo8eIOqypBmUzN1kbSlSKV/eALbSiVx2tvs9li0AIQqLZestqglEQBUYD+BIGBJhkBglITEYT6B8GDsiSxjUItEcq6btmNz/+3LEFQISSKsC3fmAAk+z30H0DjlCnokJEGArgIhgUIF4YC6AImAcAFoHXACSgNNZLVUktVdFa6m11KetJ6kVX6KHU1bvqV61JzBEpBqZshteVa28xZXYQFOoqOnTg8djWnxJCoWYLtYfk0vYaSbkhZyXqSikKJNqRy9X5feVeYjpKABGBmCnIAAGzAAQAgwCEASMB6AXz+lFAgwToAZBQD0LAEKQTVnXp7l2tXFYyvqudvUelXMb8POyq8VUhTrpH6/rrSKeaYR4etpl+umywpyctN/l5vDlU1NF+4flh9RIiHXdDbVQ0je6QiyNTnU/Gi5pCWH9JG+w17wGj0HFD7e7GUmw0pezpxvrxgwLkuwqyu3JmAiAADMDrFLjAAQBowAIALMAgAFzAewGw/iVaNME3AHgMA8iQP/7cMQUA5MZzPoPoHHKKadfhf0JUQ8kC0KBJRM63Fz93xH0nDXWPVLbtXmLj38gKilVVyltXxVRNtNQG7Hdt93UMuUOKp602P+Ofvwpbpc2BlKdJ/fQrk0mZgkL7nOZqZ80GS9pJ0jbIqS1SOaoUMWWcLN2NWcn0U2uIuCjXAFqjlLycWdtF7tjsRTKMDmEdzAHgA8wA8ACMAZAHjARgOs9d5WOOxpM6cMMBQHM1kdDKrN8lLyMjKx2onG1JShWmyOgLZHd96O2x5ZAY+zOmr10OzDkJS7pfKcErnus1CVhLqXdiLSsyWswcncFouio4YKtAUx7z2W+KrHcw9ZLRmE5i1VE51tMm8FrXuTN0SF4VcqvaV/kJJglYnoYB+AJGASACpgFQCmYCuDKH2fs5J6M0ZEWmBhhe1n/+3LEFAPSCej6D+xqijinX0H9oVEUfn5bavZLZOl+Tjyloe7fkvHIyrYIXnw+mZb5Q8mOB206S5l8y4GpXPPXKGcbYMeIM/qbkGLdocRpN0vrQvl0+5HDXNeS622wr3LSkc9HK0v9yZfQZSLWyUgrTiFIdjelwHvewtrshfeV6eiqRRgnQmCYB8AGmARgCRgE4CgYCYDKnxoNix3E2Y6WAANL3Mhkk5Fr19OL+trvn+kuprjvle+G7rgLo8U/ddfVVMws0NMkbvPU//1tVx8Jv8pETE030ywvxQ1Nub1fivRYm9oK81twdqUDJu7bQM+tX2Qfpq96qeyOPFe7ZnGSQOc9WHbTMZOoMWGqAAAnLe87ZkS6TA9Q3owCsAAMASABzAFADcwCsEwOnhVtT58DFHQqCUpblH79m//7cMQXAhDdYv8P6KqCDyef2f0NUFxHPcux5yEqytRHuszHouucNNZWmmP2IVLq0MVvvquVyOOK90Qz9HfZUVbWeyDWVF3RGK3Sm1CarfW62pEJovFySMYxLRE4CCj2uY9poTE59dJ/EV44ytEYNkRVw1y1OsGMD8DUQMAqmAJgAhgCYBsYBECYnP4LMR3OJhTgWBqrPDEJyjvd0iciJyOR174V1JO7qU/h75eeXn1f3mnmN5ET//+RudhHZTmU81iL7fgr7hPk+bwpIVk5mDVkNFg2+JBiyxxdBJofPIUvD4pNjkERdgkShWikHYojKkRty+1ZkS1TBKw5oDAMxgCwAOYAoAgmAQgrh1orQ2arBGBEYhBlDWfROX0V/VlS+r+i3ZjW9+79KjO9eft8zuwIS1QCNuoW0V3/+3LEI4BPSKr8D+xKgeSUX5XflRAMqOGZ0BqcMYoWVpafDZ4QXZIyHc4yxToeuExJhCKMcIzQ0RThYAGA+OSgYAlBFRddqmugDXHuPZ1fxpdtYOGUwXAQwTD4wBYFbOkCahjAOgIECgEQiAB1FmwwACA4qqdlbI1bXM+9JqGnWqPqCI6URmf7IQ45AjF7BDXcdC0mNkVIS9kfeJADmkuLiJq1Oi8IoYVnb56OqipuciFEvPva4o+9Iw6qSYw05jz1agBAB3l+9I2KmmOdBgxGCgBmBwemAEgqxzXrWWYA6BABYAjGQAZVFqkBgcEH3d8mtGRqOutVexa6ZaoKu9/d+1+rGDbLciuZbQn1pFGBKs6UvVPpReBNOkyWQaPPHL/HpNT5FShiCBYTNeLcavYBCLHaeZ8vzinzTP/7cMQ8As4orPyu/KiBqKGfgd+VEDCRIYTBUADAsOgIConI6NcQUAfxkAgIAAVWZsb6AQNHaIuhPVv3/t+Z1EPRu9L6SImP2ydq9GlRaWe/3W1m6PlEPToUtZ1ig0tI9tz0gNXa9yF8MKWh5xAvIpM3Pe9oYt48tbXLmd6RrMNX9AHh2MGADMDBDFQXw5ut6TMAGAkCUApKgAQlOzx24vIL+7dey6NSxVpvITRLtoPq+h9TL6qjKKNqHjc/OL0bnAyMPvVPHhVsdLHnBIyDCn5EiBl3KtuaZtYSS1C1uEj3CW5ahrBYUqpYtY+cc820NP7hRyBWM1awkrDYBBcYDiAIQXU5E55UMArAjRAATDoASkozNwIpP3sk9Udi6rs72bX5+66Bt7qu7/nVEYaxrLrEJKvUEmzpx+//+3LEYAJOuKr6DvxIwcQVH1XflRgjQVceSWUHoCFbCGE1zFi7KHW2OMvS6eOThdDrAuAkTxl+eoILMG3vOzkXTUNic4GiDMHABMBhLMAGBpDmZYhUwFgCgAoBeKABiHNeDK4fkF//vZNEarcelzTOrqu1CiiuuxZ2k7u7ajCKrdiIfXXUXNtIExe0XY+qm1xUuZSGVKQecDDTwZqc6plLBsAC1w5YueYYZJLSpz45p9p+FzYFCiK395bljLzfX7GiAGBIKiYwAUELNf0WmDARwGEEACiCNeDpv4BAcc9KEUzP1tTtR/Sq+9fv+na75R33/1U+lu6/ah+/m2GL+TLAQoVOtoUgfWcFZkamYMmqJlqg/Va5ufT7s9/uQAA3oiq7ztiXtcNp5QWGYkAREGzACAN400dNROVOAv/7cMR/Ag78qvgO/EjBnKGf5c+VEI1Ixkb6Q3L7HTAzUOSKi4AUK3tldbtLVdcgv1YXbLocJ4u2eACntPFq/EBhA6zJJQUuuaL3nrwKE20KX7P/oA7sv7zOWM7MDKBbw4AsFgAIZAGDAEQNc0YxKyO3LMAMRvYA7cMAQXZ0po+btuur6qvOifjl0pZ02fXcgM4F0ckpUeS1tXS1C1OiFrLbiGh7ebUnoHf0KgAAKyvvM6SH0hDlv2AxbEgqMC8wDAE+NdzalzqHYxUdBAEj2wxrcPyy25ck6OcyqmimcUd3pOmpgxI/yEXch+pVtC9s7W1U45IPjEFxVaCOBWppcjWt7surGdhvZzlCAAHFQotJ49wp38R7OPcExQABoJFUUGAcgmJqejKsYF2A4mAMADQFAA0hGHs4hyX/+3LEoYJLuCsBLn9IAVmP4CX9FUj2OnZyvdndJVad7Fne4NHdTN3hvVtudaZTohhfs2nnU5DmNohnsdHVilK8/lWrgn0drN3IlSVy7WsyqRXJhQQGCUY0XLJYDawsMNDFip+mLssMFu7t7ExBTUUzLjEwMKqqqqqqqqqqqqrtiVv4l+YAQAOGFjiAxgQ4BqLAOoNAhzAzgvo7ifuZOJkwMdxnMKgsMEQVMBAGLJpjssh+olTeM+WuHpoWzIZ16aUnyWmb8YJ7p10obNLW3wMWOw3BPVbjZ5mrqSLleJM6XimnhrbirZKvjOTNmqoxLeVnPSjYeRC9a7SIvuFu+FjmLahlNcStXN2tGvEt6wNhVmYO6xv47hnYmTnADRYYmH6MynIqgJMZAAAAPrKmkk/z/Oo6ZgxBHl6Gzv/7cMTZgAvUKvsOf2gCFaufac+JGIeGAmDabqlFx1ToKAMTdyNxgAO2UiGd3ctGbK3Z5VRXc7Lrx7rEuvFUsExS73JDtRXQ5LVl1RpJj8rQ6pTrITtfYN3NxsjkZsZVzqRtrCCcwAoAsMK9DfjAiwFMIAaDAHQIEwRoMIOcr6czCzgTYwKMBpMBAALjAHQBcwAwAGMADAA0H10P3hPIZiFVUUxaqbHIVDyIYjoSogqqDC2RGq7mK6Op3S4TZVuzPrR+cxlLZskz+IrndUkuhQlN9pSqQql210Ig4kozummYhJ18NIZi84vm/J1Mjj95wIeRyw6ha2A8nW0Ha+RDAuSi1khkthJ3EL+hhhw0BBgBIBeYT0F8mA/ALBgFYAGYBUA4GCWhapwWmnwd6pCZWDAYjhWYQAkYHgP/+3LE8AAVHc7sD/UKiXEP4PXtCUyYCAAiouuHPWiMR1RllU6kO7PUuktSHMt1Goz039u6oNaNBOij2dHqZaKRzX5kprdBjq7SRrSOMdLqxEetCqUpENdqXoyoximLUqEdVsxrLersZ9XZdk1RTUIVpkOXuYyGu66p7xXbVjOFcOF1ACkIq7qSt2FKwIID1feMpkMwkAjEpDMDuB/DUWZC0wloDGMCHAOzAMgBQwBUAFAwAYW3VO1yX/lfhdIul03mZS8NyPLmf0R+WZX4bfbpDxqvP7/Jl0kL2Mp9nZ5HS1qL57JG/levlNTTpQMMPF3C8Eio595EWe43MBQyAkLEyLLj1yEtMBRL72IrMlHsqAlUha1XiDppGAEVnptyZWKxg8HmNiEYJGEKmjmRsBhZ4GeYFEAfGAhgC//7cMT/g9UyBOoPlHHCdD0dQf6VUZgDgAMYAaAAgYAATEa/GM7Mtbp2JZ0VCVZrI11S67BhGs6s5j3mRUYqOgqqdL6Pts7pexfl9ZEVZN6lyVTStHRdD3bTdDI5zkZ1qPcndyrd7MrVUj3dVxR7t5lrRC94bT11pebRQtUAABiRZbcxE24IIzAA4PG4AyybTBQcMnj0wVwIiM5Hg8TDUANQwMcBBMBSAGDAKQAkwBIAAMAFAAUJa7I3hnusi/SP5Ph2b97D77ehfP+nCh5nNswX3P/z/4d4tO0i8vhGkL7W4Xop/ekdnVnbenAa31pbzJf32O7n9I/nynSh4bQ2uHbabvfMus0nt2ugWqAlYlVrR90FVxADDBJlPlZ8z0tDBJFNIEgwiMLVMxEkdDFGQR8wTwBcMCNAJzD/+3LE7gIRuTruznxowkIz3aXPlRgSgBQwCsANMAUADAAABJDuxbKxLoqtyzTM66L3fGJa8Ee+9croldwFlCC56mK7/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -2632,6 +2632,33 @@ function notifyPostWatchers(post, actor, kind, extra) {
   } catch (e) { }
 }
 
+// 4.231: هاشتاجات — عربي ولاتيني منفصلين تمامًا، والتوحيد جوه كل سكريبت لوحده
+function normTopic(raw) {
+  let t = String(raw === undefined || raw === null ? '' : raw).normalize('NFKC');
+  t = t.replace(/[\u0640\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
+  t = t.replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647');
+  t = t.toLowerCase();
+  t = t.replace(/[^\p{L}\p{N}_]/gu, '');
+  return t.slice(0, 40);
+}
+function parseTopics(text) {
+  const out = [];
+  const src = String(text || '');
+  const re = /#([\p{L}\p{N}_]{1,50})/gu;
+  let m;
+  while ((m = re.exec(src)) !== null) {
+    const t = normTopic(m[1]);
+    if (t && t.length >= 2 && out.indexOf(t) < 0) out.push(t);
+    if (out.length >= 20) break;
+  }
+  return out;
+}
+// المنشورات القديمة اللي مالهاش tags متخزنة بتتحسب وقت القراءة — مفيش ترحيل بيكتب
+function postTopics(post) {
+  if (!post) return [];
+  if (Array.isArray(post.tags)) return post.tags;
+  return parseTopics(post.text);
+}
 function postPayload(post, me) {
   const u = userById(post.uid);
   const images = (post.images || []).map((fid) => {
@@ -2649,6 +2676,8 @@ function postPayload(post, me) {
     text: post.text || '',
     images: images,
     media: mediaPayload(post.media),
+    // 4.231: هاشتاجات المنشور — إضافة بس
+    tags: postTopics(post),
     createdAt: post.createdAt,
     // 4.228: مسودة / نشر مجدول — إضافة بس، مفيش تغيير على أي حقل قديم
     draft: post.draft === true,
@@ -12115,7 +12144,8 @@ const server = http.createServer(async (req, res) => {
         draft: isDraft,
         publishAt: publishAt,
         publishedAt: isDraft ? null : (publishAt || nowIso),
-        createdAt: nowIso
+        createdAt: nowIso,
+        tags: parseTopics(text)
       };
       posts.push(post);
       savePosts();
@@ -12245,6 +12275,7 @@ const server = http.createServer(async (req, res) => {
           const text = String(body.text || '').slice(0, 2000).trim();
           if (!text && !(post.images || []).length) return fail(res, 400, 'empty_post');
           post.text = text;
+          post.tags = parseTopics(text);
           post.editedAt = new Date().toISOString();
         }
         // 4.228: تحويل مسودة ↔ منشور، وتغيير وقت النشر
@@ -12588,6 +12619,103 @@ const server = http.createServer(async (req, res) => {
       // 4.157: تغيير كلمة السر بيلغي باقي الجلسات، الجلسة الحالية بس هي اللي تفضل
       const revokedPw = revokeOtherSessions(me.id, tokenOf(req, url));
       return send(res, 200, { ok: true, otherSessionsRevoked: revokedPw });
+    }
+
+    // 4.231: المواضيع (هاشتاجات) — البحث والترند قبل مسار الوسم نفسه عشان مايتلخبطوش
+    if (p === '/api/topics/trending' && req.method === 'GET') {
+      const daysRaw = parseInt(url.searchParams.get('days') || '7', 10);
+      const daysT = Math.min(Math.max(Number.isFinite(daysRaw) ? daysRaw : 7, 1), 90);
+      const limT = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '20', 10) || 20, 1), 50);
+      const sinceT = Date.now() - daysT * 24 * 3600 * 1000;
+      const nowT = Date.now();
+      const myTopics = Array.isArray(me.topics) ? me.topics : [];
+      const cnt = new Map();
+      const lastAt = new Map();
+      for (const x of posts) {
+        if (!x || x.trashedAt || x.archivedAt) continue;
+        if (x.draft === true || (x.publishAt && new Date(x.publishAt).getTime() > nowT)) continue;
+        const created = new Date(x.createdAt).getTime();
+        if (!(created >= sinceT)) continue;
+        if (!postVisibleTo(x, me)) continue;
+        for (const t of postTopics(x)) {
+          cnt.set(t, (cnt.get(t) || 0) + 1);
+          if (!lastAt.has(t) || created > lastAt.get(t)) lastAt.set(t, created);
+        }
+      }
+      const topT = Array.from(cnt.entries())
+        .sort((a, b) => (b[1] - a[1]) || ((lastAt.get(b[0]) || 0) - (lastAt.get(a[0]) || 0)))
+        .slice(0, limT)
+        .map(([tag, n]) => ({ tag: tag, posts: n, lastAt: new Date(lastAt.get(tag) || 0).toISOString(), following: myTopics.indexOf(tag) >= 0 }));
+      return send(res, 200, { ok: true, days: daysT, count: topT.length, topics: topT });
+    }
+    if (p === '/api/topics/search' && req.method === 'GET') {
+      const qT = normTopic(url.searchParams.get('q') || '');
+      if (!qT) return fail(res, 400, 'q_required');
+      const limT = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '20', 10) || 20, 1), 50);
+      const myTopics = Array.isArray(me.topics) ? me.topics : [];
+      const cnt = new Map();
+      for (const x of posts) {
+        if (!x || x.trashedAt || x.archivedAt) continue;
+        if (!postVisibleTo(x, me)) continue;
+        for (const t of postTopics(x)) if (t.indexOf(qT) >= 0) cnt.set(t, (cnt.get(t) || 0) + 1);
+      }
+      const found = Array.from(cnt.entries()).sort((a, b) => b[1] - a[1]).slice(0, limT)
+        .map(([tag, n]) => ({ tag: tag, posts: n, following: myTopics.indexOf(tag) >= 0 }));
+      return send(res, 200, { ok: true, q: qT, count: found.length, topics: found });
+    }
+    if (p === '/api/me/topics' && req.method === 'GET') {
+      const limT = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '30', 10) || 30, 1), 100);
+      const mineT = (Array.isArray(me.topics) ? me.topics : []).slice(0, limT).map((tag) => {
+        const n = posts.filter((x) => x && !x.trashedAt && !x.archivedAt && postTopics(x).indexOf(tag) >= 0 && postVisibleTo(x, me)).length;
+        return { tag: tag, posts: n };
+      });
+      return send(res, 200, { ok: true, count: mineT.length, topics: mineT });
+    }
+    if (p === '/api/me/topics/feed' && req.method === 'GET') {
+      // 4.231: منشورات المواضيع اللي متابعها — مسار لوحده، الفيد الرئيسي زي ما هو
+      const limT = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '30', 10) || 30, 1), 100);
+      const beforeT = url.searchParams.get('before') || '';
+      const myTopics = Array.isArray(me.topics) ? me.topics : [];
+      if (!myTopics.length) return send(res, 200, { ok: true, count: 0, topics: [], posts: [] });
+      const nowT = Date.now();
+      let listT = posts.filter((x) => x && postVisibleTo(x, me) && !x.trashedAt && !x.archivedAt
+        && !(x.draft === true || (x.publishAt && new Date(x.publishAt).getTime() > nowT))
+        && postTopics(x).some((t) => myTopics.indexOf(t) >= 0))
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      if (beforeT) listT = listT.filter((x) => new Date(x.createdAt) < new Date(beforeT));
+      listT = listT.slice(0, limT);
+      return send(res, 200, { ok: true, count: listT.length, topics: myTopics, posts: listT.map((x) => postPayload(x, me)) });
+    }
+    const mTopicFollow = /^\/api\/me\/topics\/([^/]+)\/(follow|unfollow)$/.exec(p);
+    if (mTopicFollow && req.method === 'POST') {
+      const tagF = normTopic(decodeURIComponent(mTopicFollow[1]));
+      if (!tagF) return fail(res, 400, 'bad_topic');
+      if (!Array.isArray(me.topics)) me.topics = [];
+      const onF = mTopicFollow[2] === 'follow';
+      const iF = me.topics.indexOf(tagF);
+      if (onF && iF < 0) me.topics.push(tagF);
+      if (!onF && iF >= 0) me.topics.splice(iF, 1);
+      if (me.topics.length > 200) me.topics = me.topics.slice(-200);
+      saveUsers();
+      return send(res, 200, { ok: true, tag: tagF, following: onF, count: me.topics.length });
+    }
+    const mTopicPage = /^\/api\/topics\/([^/]+)$/.exec(p);
+    if (mTopicPage && req.method === 'GET') {
+      const tagP = normTopic(decodeURIComponent(mTopicPage[1]));
+      if (!tagP) return fail(res, 400, 'bad_topic');
+      const limT = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '30', 10) || 30, 1), 100);
+      const offT = Math.max(parseInt(url.searchParams.get('offset') || '0', 10) || 0, 0);
+      const nowT = Date.now();
+      const listT = posts.filter((x) => x && postVisibleTo(x, me) && !x.trashedAt && !x.archivedAt
+        && !(x.draft === true || (x.publishAt && new Date(x.publishAt).getTime() > nowT))
+        && postTopics(x).indexOf(tagP) >= 0)
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      const pageT = listT.slice(offT, offT + limT);
+      return send(res, 200, {
+        ok: true, tag: tagP, count: pageT.length, total: listT.length, offset: offT, limit: limT,
+        following: (Array.isArray(me.topics) ? me.topics : []).indexOf(tagP) >= 0,
+        posts: pageT.map((x) => postPayload(x, me))
+      });
     }
 
     // 4.230: أرشيف قصصي — قراءة بس من اللي متخزن، حالاتي المنتهية، صاحبها بس
