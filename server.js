@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.208';
+const SERVER_VER = '4.209';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: 'SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMwAAAAAAAAAAAAAA//twwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAARAAAWCgAcHBwcHCoqKioqKjg4ODg4OEdHR0dHR1VVVVVVVWNjY2NjY3FxcXFxcYCAgICAgI6Ojo6OnJycnJycqqqqqqqquLi4uLi4x8fHx8fH1dXV1dXV4+Pj4+Pj8fHx8fHx//////8AAAAATGF2YzYyLjI4AAAAAAAAAAAAAAAAJAVYAAAAAAAAFgrYFjVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7cMQAAA+UgvAVzIAJ9ItiXzzwAE0zA4VMQicxKGwgDGIiQZsQhn4jGHzubgYBlYxnCcGfT+Z+XWnUWyZNGhoZPGiikepZoynfWcK5nkmOGYIJZsuOWgLwIqJiKkXYxBnDXGdtfct33/f9/3/jcORiMRiMSykpKSnp6enp6enp7djAAAAADDw8PDwAAAABGHh4AANAhFIrOR7LDQqBWo4YAoVrwmAwCmYU4S5kQpQmE6DUZrAoxjMAkGbdxEZ5YZ5gGAYGxaA0YUAFBnMjAGDkCu+YQ6GEEyOmL7ObPYv0ii3/6U113GYXgJb0BIDA53F0Bo8eIOqypBmUzN1kbSlSKV/eALbSiVx2tvs9li0AIQqLZestqglEQBUYD+BIGBJhkBglITEYT6B8GDsiSxjUItEcq6btmNz/+3LEFQISSKsC3fmAAk+z30H0DjlCnokJEGArgIhgUIF4YC6AImAcAFoHXACSgNNZLVUktVdFa6m11KetJ6kVX6KHU1bvqV61JzBEpBqZshteVa28xZXYQFOoqOnTg8djWnxJCoWYLtYfk0vYaSbkhZyXqSikKJNqRy9X5feVeYjpKABGBmCnIAAGzAAQAgwCEASMB6AXz+lFAgwToAZBQD0LAEKQTVnXp7l2tXFYyvqudvUelXMb8POyq8VUhTrpH6/rrSKeaYR4etpl+umywpyctN/l5vDlU1NF+4flh9RIiHXdDbVQ0je6QiyNTnU/Gi5pCWH9JG+w17wGj0HFD7e7GUmw0pezpxvrxgwLkuwqyu3JmAiAADMDrFLjAAQBowAIALMAgAFzAewGw/iVaNME3AHgMA8iQP/7cMQUA5MZzPoPoHHKKadfhf0JUQ8kC0KBJRM63Fz93xH0nDXWPVLbtXmLj38gKilVVyltXxVRNtNQG7Hdt93UMuUOKp602P+Ofvwpbpc2BlKdJ/fQrk0mZgkL7nOZqZ80GS9pJ0jbIqS1SOaoUMWWcLN2NWcn0U2uIuCjXAFqjlLycWdtF7tjsRTKMDmEdzAHgA8wA8ACMAZAHjARgOs9d5WOOxpM6cMMBQHM1kdDKrN8lLyMjKx2onG1JShWmyOgLZHd96O2x5ZAY+zOmr10OzDkJS7pfKcErnus1CVhLqXdiLSsyWswcncFouio4YKtAUx7z2W+KrHcw9ZLRmE5i1VE51tMm8FrXuTN0SF4VcqvaV/kJJglYnoYB+AJGASACpgFQCmYCuDKH2fs5J6M0ZEWmBhhe1n/+3LEFAPSCej6D+xqijinX0H9oVEUfn5bavZLZOl+Tjyloe7fkvHIyrYIXnw+mZb5Q8mOB206S5l8y4GpXPPXKGcbYMeIM/qbkGLdocRpN0vrQvl0+5HDXNeS622wr3LSkc9HK0v9yZfQZSLWyUgrTiFIdjelwHvewtrshfeV6eiqRRgnQmCYB8AGmARgCRgE4CgYCYDKnxoNix3E2Y6WAANL3Mhkk5Fr19OL+trvn+kuprjvle+G7rgLo8U/ddfVVMws0NMkbvPU//1tVx8Jv8pETE030ywvxQ1Nub1fivRYm9oK81twdqUDJu7bQM+tX2Qfpq96qeyOPFe7ZnGSQOc9WHbTMZOoMWGqAAAnLe87ZkS6TA9Q3owCsAAMASABzAFADcwCsEwOnhVtT58DFHQqCUpblH79m//7cMQXAhDdYv8P6KqCDyef2f0NUFxHPcux5yEqytRHuszHouucNNZWmmP2IVLq0MVvvquVyOOK90Qz9HfZUVbWeyDWVF3RGK3Sm1CarfW62pEJovFySMYxLRE4CCj2uY9poTE59dJ/EV44ytEYNkRVw1y1OsGMD8DUQMAqmAJgAhgCYBsYBECYnP4LMR3OJhTgWBqrPDEJyjvd0iciJyOR174V1JO7qU/h75eeXn1f3mnmN5ET//+RudhHZTmU81iL7fgr7hPk+bwpIVk5mDVkNFg2+JBiyxxdBJofPIUvD4pNjkERdgkShWikHYojKkRty+1ZkS1TBKw5oDAMxgCwAOYAoAgmAQgrh1orQ2arBGBEYhBlDWfROX0V/VlS+r+i3ZjW9+79KjO9eft8zuwIS1QCNuoW0V3/+3LEI4BPSKr8D+xKgeSUX5XflRAMqOGZ0BqcMYoWVpafDZ4QXZIyHc4yxToeuExJhCKMcIzQ0RThYAGA+OSgYAlBFRddqmugDXHuPZ1fxpdtYOGUwXAQwTD4wBYFbOkCahjAOgIECgEQiAB1FmwwACA4qqdlbI1bXM+9JqGnWqPqCI6URmf7IQ45AjF7BDXcdC0mNkVIS9kfeJADmkuLiJq1Oi8IoYVnb56OqipuciFEvPva4o+9Iw6qSYw05jz1agBAB3l+9I2KmmOdBgxGCgBmBwemAEgqxzXrWWYA6BABYAjGQAZVFqkBgcEH3d8mtGRqOutVexa6ZaoKu9/d+1+rGDbLciuZbQn1pFGBKs6UvVPpReBNOkyWQaPPHL/HpNT5FShiCBYTNeLcavYBCLHaeZ8vzinzTP/7cMQ8As4orPyu/KiBqKGfgd+VEDCRIYTBUADAsOgIConI6NcQUAfxkAgIAAVWZsb6AQNHaIuhPVv3/t+Z1EPRu9L6SImP2ydq9GlRaWe/3W1m6PlEPToUtZ1ig0tI9tz0gNXa9yF8MKWh5xAvIpM3Pe9oYt48tbXLmd6RrMNX9AHh2MGADMDBDFQXw5ut6TMAGAkCUApKgAQlOzx24vIL+7dey6NSxVpvITRLtoPq+h9TL6qjKKNqHjc/OL0bnAyMPvVPHhVsdLHnBIyDCn5EiBl3KtuaZtYSS1C1uEj3CW5ahrBYUqpYtY+cc820NP7hRyBWM1awkrDYBBcYDiAIQXU5E55UMArAjRAATDoASkozNwIpP3sk9Udi6rs72bX5+66Bt7qu7/nVEYaxrLrEJKvUEmzpx+//+3LEYAJOuKr6DvxIwcQVH1XflRgjQVceSWUHoCFbCGE1zFi7KHW2OMvS6eOThdDrAuAkTxl+eoILMG3vOzkXTUNic4GiDMHABMBhLMAGBpDmZYhUwFgCgAoBeKABiHNeDK4fkF//vZNEarcelzTOrqu1CiiuuxZ2k7u7ajCKrdiIfXXUXNtIExe0XY+qm1xUuZSGVKQecDDTwZqc6plLBsAC1w5YueYYZJLSpz45p9p+FzYFCiK395bljLzfX7GiAGBIKiYwAUELNf0WmDARwGEEACiCNeDpv4BAcc9KEUzP1tTtR/Sq+9fv+na75R33/1U+lu6/ah+/m2GL+TLAQoVOtoUgfWcFZkamYMmqJlqg/Va5ufT7s9/uQAA3oiq7ztiXtcNp5QWGYkAREGzACAN400dNROVOAv/7cMR/Ag78qvgO/EjBnKGf5c+VEI1Ixkb6Q3L7HTAzUOSKi4AUK3tldbtLVdcgv1YXbLocJ4u2eACntPFq/EBhA6zJJQUuuaL3nrwKE20KX7P/oA7sv7zOWM7MDKBbw4AsFgAIZAGDAEQNc0YxKyO3LMAMRvYA7cMAQXZ0po+btuur6qvOifjl0pZ02fXcgM4F0ckpUeS1tXS1C1OiFrLbiGh7ebUnoHf0KgAAKyvvM6SH0hDlv2AxbEgqMC8wDAE+NdzalzqHYxUdBAEj2wxrcPyy25ck6OcyqmimcUd3pOmpgxI/yEXch+pVtC9s7W1U45IPjEFxVaCOBWppcjWt7surGdhvZzlCAAHFQotJ49wp38R7OPcExQABoJFUUGAcgmJqejKsYF2A4mAMADQFAA0hGHs4hyX/+3LEoYJLuCsBLn9IAVmP4CX9FUj2OnZyvdndJVad7Fne4NHdTN3hvVtudaZTohhfs2nnU5DmNohnsdHVilK8/lWrgn0drN3IlSVy7WsyqRXJhQQGCUY0XLJYDawsMNDFip+mLssMFu7t7ExBTUUzLjEwMKqqqqqqqqqqqqrtiVv4l+YAQAOGFjiAxgQ4BqLAOoNAhzAzgvo7ifuZOJkwMdxnMKgsMEQVMBAGLJpjssh+olTeM+WuHpoWzIZ16aUnyWmb8YJ7p10obNLW3wMWOw3BPVbjZ5mrqSLleJM6XimnhrbirZKvjOTNmqoxLeVnPSjYeRC9a7SIvuFu+FjmLahlNcStXN2tGvEt6wNhVmYO6xv47hnYmTnADRYYmH6MynIqgJMZAAAAPrKmkk/z/Oo6ZgxBHl6Gzv/7cMTZgAvUKvsOf2gCFaufac+JGIeGAmDabqlFx1ToKAMTdyNxgAO2UiGd3ctGbK3Z5VRXc7Lrx7rEuvFUsExS73JDtRXQ5LVl1RpJj8rQ6pTrITtfYN3NxsjkZsZVzqRtrCCcwAoAsMK9DfjAiwFMIAaDAHQIEwRoMIOcr6czCzgTYwKMBpMBAALjAHQBcwAwAGMADAA0H10P3hPIZiFVUUxaqbHIVDyIYjoSogqqDC2RGq7mK6Op3S4TZVuzPrR+cxlLZskz+IrndUkuhQlN9pSqQql210Ig4kozummYhJ18NIZi84vm/J1Mjj95wIeRyw6ha2A8nW0Ha+RDAuSi1khkthJ3EL+hhhw0BBgBIBeYT0F8mA/ALBgFYAGYBUA4GCWhapwWmnwd6pCZWDAYjhWYQAkYHgP/+3LE8AAVHc7sD/UKiXEP4PXtCUyYCAAiouuHPWiMR1RllU6kO7PUuktSHMt1Goz039u6oNaNBOij2dHqZaKRzX5kprdBjq7SRrSOMdLqxEetCqUpENdqXoyoximLUqEdVsxrLersZ9XZdk1RTUIVpkOXuYyGu66p7xXbVjOFcOF1ACkIq7qSt2FKwIID1feMpkMwkAjEpDMDuB/DUWZC0wloDGMCHAOzAMgBQwBUAFAwAYW3VO1yX/lfhdIul03mZS8NyPLmf0R+WZX4bfbpDxqvP7/Jl0kL2Mp9nZ5HS1qL57JG/levlNTTpQMMPF3C8Eio595EWe43MBQyAkLEyLLj1yEtMBRL72IrMlHsqAlUha1XiDppGAEVnptyZWKxg8HmNiEYJGEKmjmRsBhZ4GeYFEAfGAhgC//7cMT/g9UyBOoPlHHCdD0dQf6VUZgDgAMYAaAAgYAATEa/GM7Mtbp2JZ0VCVZrI11S67BhGs6s5j3mRUYqOgqqdL6Pts7pexfl9ZEVZN6lyVTStHRdD3bTdDI5zkZ1qPcndyrd7MrVUj3dVxR7t5lrRC94bT11pebRQtUAABiRZbcxE24IIzAA4PG4AyybTBQcMnj0wVwIiM5Hg8TDUANQwMcBBMBSAGDAKQAkwBIAAMAFAAUJa7I3hnusi/SP5Ph2b97D77ehfP+nCh5nNswX3P/z/4d4tO0i8vhGkL7W4Xop/ekdnVnbenAa31pbzJf32O7n9I/nynSh4bQ2uHbabvfMus0nt2ugWqAlYlVrR90FVxADDBJlPlZ8z0tDBJFNIEgwiMLVMxEkdDFGQR8wTwBcMCNAJzD/+3LE7gIRuTruznxowkIz3aXPlRgSgBQwCsANMAUADAAABJDuxbKxLoqtyzTM66L3fGJa8Ee+9croldwFlCC56mK7/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -142,6 +142,60 @@ const DEFAULT_SETTINGS = {
   bannerOn: false,
   privacyAr: "آخر تحديث: ديسمبر 2026\n\nما نجمعه\nبيانات الحساب: اسم المستخدم، الاسم الظاهر، وصورة الملف إن أضفتها. النبذة والنوع اختياريان ولا يظهران إلا إذا كتبتهما.\nالمحتوى الذي تنشره: المنشورات والحالات والرسائل والصور التي ترفعها.\nبيانات التشغيل: نوع الجهاز وإصدار التطبيق ومعرّف الإشعارات، لكي يعمل التطبيق وتصل الإشعارات.\nسجلات الأعطال: أخطاء التطبيق، دون محتوى رسائلك.\n\nكيف نستخدمها\nلتشغيل التطبيق: توصيل الرسائل، وعرض المنشورات والحالات، وتشغيل الراديو.\nلإرسال الإشعارات التي تخصك.\nلإصلاح الأعطال وتحسين الأداء.\n\nما لا نفعله\nلا نبيع بياناتك.\nلا نعرض إعلانات من طرف ثالث.\nلا نقرأ رسائلك لأغراض إعلانية.\n\nمن يرى ماذا\nمنشوراتك وحالاتك: حسب إعدادات الخصوصية التي تختارها.\nرسائلك: أنت ومن ترسل له فقط.\nصورتك: حسب إعداد «من يرى صورتي».\n\nالتخزين\nتُخزَّن بياناتك على خوادمنا، والصور والوسائط تُخزَّن عند مزوّد استضافة الوسائط.\n\nحقوقك\nتعديل أو حذف منشوراتك وحالاتك ورسائلك.\nتغيير من يرى صورتك وحالتك من الإعدادات.\nحذف حسابك بالكامل من الإعدادات، ويُحذف معه محتواك.\n\nالأطفال\nالتطبيق غير مخصص لمن هم دون 13 عامًا.\n\nالتغييرات\nإذا تغيّرت هذه السياسة نحدّث التاريخ أعلاه، ويظهر التغيير داخل التطبيق.\n\nللتواصل\nراسلنا من داخل التطبيق.",
   privacyEn: "Last updated: December 2026\n\nWhat we collect\nAccount data: username, display name, and your profile photo if you add one. Your bio and gender are optional and appear only if you write them.\nContent you post: posts, statuses, messages, and the images you upload.\nOperational data: device type, app version, and notification identifier, so the app works and notifications reach you.\nCrash logs: app errors, without the content of your messages.\n\nHow we use it\nTo run the app: delivering messages, showing posts and statuses, and playing the radio.\nTo send you notifications that concern you.\nTo fix crashes and improve performance.\n\nWhat we do not do\nWe do not sell your data.\nWe do not show third-party ads.\nWe do not read your messages for advertising.\n\nWho sees what\nYour posts and statuses: according to the privacy settings you choose.\nYour messages: only you and the person you send them to.\nYour photo: according to the \"who can see my photo\" setting.\n\nStorage\nYour data is stored on our servers, and images and media are stored with a media hosting provider.\n\nYour rights\nEdit or delete your posts, statuses, and messages.\nChange who can see your photo and status from Settings.\nDelete your account entirely from Settings, and your content is deleted with it.\n\nChildren\nThe app is not intended for anyone under 13.\n\nChanges\nIf this policy changes we update the date above, and the change appears inside the app.\n\nContact\nWrite to us from inside the app.",
+  srch_allow_edit_fb: true,
+  srch_allow_edit_google: true,
+  srch_allow_profile_photo: true,
+  srch_allow_private_chats: true,
+  srch_allow_video_chats: true,
+  srch_allow_send_images: true,
+  srch_allow_send_video: true,
+  srch_allow_emoji: true,
+  srch_allow_profile_comments: true,
+  srch_allow_photo_gallery: true,
+  srch_allow_video_gallery: true,
+  srch_show_distance: true,
+  srch_birthdate_year_only: true,
+  srch_online_indicator: true,
+  srch_allow_other_apps: false,
+  srch_allow_text_color: true,
+  srch_bg_gradient: false,
+  srch_show_in_list: true,
+  srch_requires_video_access: false,
+  srch_pay_access: false,
+  srch_search_options: true,
+  srch_no_show_again: true,
+  srch_no_show_again_default: false,
+  srch_title: 'البحث عن المستخدمين',
+  srch_ref: '',
+  srch_language_default: '',
+  srch_gender_default: '',
+  srch_age_min_default: '',
+  srch_age_max_default: '',
+  srch_text_color: '#111111',
+  srch_bg_color: '#ffffff',
+  srch_bg_color_2: '#ffffff',
+  srch_search_desc: '',
+  srch_search_keywords: '',
+  srch_welcome_title: '',
+  srch_welcome_body: '',
+  srch_badge: '',
+  srch_password: '',
+  srch_login_type: 'optional',
+  srch_birthdate: 'optional',
+  srch_gender: 'optional',
+  srch_description: 'optional',
+  srch_field_name: 'show',
+  srch_field_language: 'show',
+  srch_field_gender: 'show',
+  srch_field_age_min: 'show',
+  srch_field_age_max: 'show',
+  srch_hide_inactive: 'none',
+  srch_profile_icon: 'user',
+  srch_mode: 'same',
+  srch_design: '1',
+  srch_position: 36,
+  srch_idle_minutes: 5,
+  srch_topic: 41,
   products_title: 'تسوق',
   products_ref: '',
   products_show_in_list: true,
@@ -2648,6 +2702,60 @@ function publicSettings() {
     // 4.181: إعدادات التطبيق — بتتقرأ من GET /api/settings بلا توكن
     app_description: String(settings.app_description || ''),
     feature_name: String(settings.feature_name || ''),
+    srch_allow_edit_fb: settings.srch_allow_edit_fb !== false,
+    srch_allow_edit_google: settings.srch_allow_edit_google !== false,
+    srch_allow_profile_photo: settings.srch_allow_profile_photo !== false,
+    srch_allow_private_chats: settings.srch_allow_private_chats !== false,
+    srch_allow_video_chats: settings.srch_allow_video_chats !== false,
+    srch_allow_send_images: settings.srch_allow_send_images !== false,
+    srch_allow_send_video: settings.srch_allow_send_video !== false,
+    srch_allow_emoji: settings.srch_allow_emoji !== false,
+    srch_allow_profile_comments: settings.srch_allow_profile_comments !== false,
+    srch_allow_photo_gallery: settings.srch_allow_photo_gallery !== false,
+    srch_allow_video_gallery: settings.srch_allow_video_gallery !== false,
+    srch_show_distance: settings.srch_show_distance !== false,
+    srch_birthdate_year_only: settings.srch_birthdate_year_only !== false,
+    srch_online_indicator: settings.srch_online_indicator !== false,
+    srch_allow_other_apps: settings.srch_allow_other_apps === true,
+    srch_allow_text_color: settings.srch_allow_text_color !== false,
+    srch_bg_gradient: settings.srch_bg_gradient === true,
+    srch_show_in_list: settings.srch_show_in_list !== false,
+    srch_requires_video_access: settings.srch_requires_video_access === true,
+    srch_pay_access: settings.srch_pay_access === true,
+    srch_search_options: settings.srch_search_options !== false,
+    srch_no_show_again: settings.srch_no_show_again !== false,
+    srch_no_show_again_default: settings.srch_no_show_again_default === true,
+    srch_title: String(settings.srch_title || 'البحث عن المستخدمين'),
+    srch_ref: String(settings.srch_ref || ''),
+    srch_language_default: String(settings.srch_language_default || ''),
+    srch_gender_default: String(settings.srch_gender_default || ''),
+    srch_age_min_default: String(settings.srch_age_min_default || ''),
+    srch_age_max_default: String(settings.srch_age_max_default || ''),
+    srch_text_color: String(settings.srch_text_color || '#111111'),
+    srch_bg_color: String(settings.srch_bg_color || '#ffffff'),
+    srch_bg_color_2: String(settings.srch_bg_color_2 || '#ffffff'),
+    srch_search_desc: String(settings.srch_search_desc || ''),
+    srch_search_keywords: String(settings.srch_search_keywords || ''),
+    srch_welcome_title: String(settings.srch_welcome_title || ''),
+    srch_welcome_body: String(settings.srch_welcome_body || ''),
+    srch_badge: String(settings.srch_badge || ''),
+    srch_login_type: String(settings.srch_login_type || 'optional'),
+    srch_birthdate: String(settings.srch_birthdate || 'optional'),
+    srch_gender: String(settings.srch_gender || 'optional'),
+    srch_description: String(settings.srch_description || 'optional'),
+    srch_field_name: String(settings.srch_field_name || 'show'),
+    srch_field_language: String(settings.srch_field_language || 'show'),
+    srch_field_gender: String(settings.srch_field_gender || 'show'),
+    srch_field_age_min: String(settings.srch_field_age_min || 'show'),
+    srch_field_age_max: String(settings.srch_field_age_max || 'show'),
+    srch_hide_inactive: String(settings.srch_hide_inactive || 'none'),
+    srch_profile_icon: String(settings.srch_profile_icon || 'user'),
+    srch_mode: String(settings.srch_mode || 'same'),
+    srch_design: String(settings.srch_design || '1'),
+    srch_position: Number.isInteger(settings.srch_position) ? settings.srch_position : 36,
+    srch_idle_minutes: Number.isInteger(settings.srch_idle_minutes) ? settings.srch_idle_minutes : 5,
+    srch_topic: Number.isInteger(settings.srch_topic) ? settings.srch_topic : 41,
+    srch_password_set: !!(settings.srch_password && String(settings.srch_password).length),
     products_title: String(settings.products_title || ''),
     products_ref: String(settings.products_ref || ''),
     products_show_in_list: settings.products_show_in_list !== false,
@@ -2656,7 +2764,7 @@ function publicSettings() {
     products_position: Number.isInteger(settings.products_position) ? settings.products_position : 34,
     products_search_desc: String(settings.products_search_desc || ''),
     products_search_keywords: String(settings.products_search_keywords || ''),
-    products_password: String(settings.products_password || ''),
+    products_password_set: !!(settings.products_password && String(settings.products_password).length),
     products_welcome_title: String(settings.products_welcome_title || ''),
     products_welcome_body: String(settings.products_welcome_body || ''),
     products_badge: String(settings.products_badge || ''),
@@ -3712,6 +3820,7 @@ const ADMIN_HTML = `<!doctype html>
       <button data-tab="chat">الدردشة</button>
       <button data-tab="video">الفيديو</button>
       <button data-tab="products">المنتجات</button>
+      <button data-tab="search">البحث عن المستخدمين</button>
       <button data-tab="notifs">الإشعارات</button>
       <button data-tab="security">الأمان</button>
     </div>
@@ -3730,6 +3839,7 @@ const ADMIN_HTML = `<!doctype html>
       <option value="chat">الدردشة</option>
       <option value="video">الفيديو</option>
       <option value="products">المنتجات</option>
+      <option value="search">البحث عن المستخدمين</option>
       <option value="notifs">الإشعارات</option>
       <option value="security">الأمان</option>
     </select>
@@ -3880,6 +3990,13 @@ const ADMIN_HTML = `<!doctype html>
           <button class="small primary" id="p-add">إضافة</button><span class="m" id="st-prod"></span>
         </div>
       </div></div>
+    </div>
+
+    <div class="card hidden" id="tab-search">
+      <h2>أداة البحث عن المستخدمين</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">البحث بالاسم شغال في التطبيق النهارده — قائمة المستخدمين بتبحث بالاسم وباسم المستخدم. البحث بالسن مستني تاريخ ميلاد مش موجود في التطبيق، وباللغة والمسافة مستني حقول مش موجودة خالص، وبالجنس محتاج الدليل نفسه يرجع الجنس ويفلتر بيه (الجنس متخزن في البروفايل بس الدليل مش بيستخدمه). الإعدادات اللي تحت كلها محفوظة وبتتخدم للتطبيق، فمش هتحتاج أي ترحيل لما الشغل ده يتم.</p>
+      <p class="hint" id="srchUsers" style="font-weight:700;color:var(--text)"></p>
+      <div id="srchSettings" class="aset"></div>
     </div>
 
     <div class="card hidden" id="tab-notifs">
@@ -4680,6 +4797,7 @@ const ADMIN_HTML = `<!doctype html>
       .catch(function(e){ appSetStatus('video', appErrText(e), true); });
   }
   var PROD_CACHE = [];
+  var PROD_EDIT = -1;
   function renderProdSettings(){
     var box = $('prodSettings');
     if (!box) return;
@@ -4688,7 +4806,7 @@ const ADMIN_HTML = `<!doctype html>
     h += '<div class="item"><div class="m">عنوان القسم</div><input id="ps-title" type="text" maxlength="40" value="' + esc(String(s.products_title || '')) + '"></div>';
     h += '<div class="item"><div class="m">مرجع</div><input id="ps-ref" type="text" maxlength="40" value="' + esc(String(s.products_ref || '')) + '"></div>';
     h += '<div class="item"><div class="m">خيارات البحث</div><input id="ps-searchdesc" type="text" maxlength="200" placeholder="الوصف" value="' + esc(String(s.products_search_desc || '')) + '"><input id="ps-searchkw" type="text" maxlength="400" placeholder="الكلمات المفتاحية، بفاصلة" style="margin-top:8px" value="' + esc(String(s.products_search_keywords || '')) + '"></div>';
-    h += '<div class="item"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="ps-pass" type="text" maxlength="60" value="' + esc(String(s.products_password || '')) + '"></div>';
+    h += '<div class="item"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="ps-pass" type="text" maxlength="60" placeholder="' + (s.products_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="ps-passclear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ — لا اللوحة ولا التطبيق. التطبيق بياخد «محددة / مش محددة» بس.</div></div>';
     h += '<div class="item"><div class="m">رسالة ترحيب — العنوان</div><input id="ps-wtitle" type="text" maxlength="60" value="' + esc(String(s.products_welcome_title || '')) + '"><div class="m" style="margin-top:8px">النص</div><textarea id="ps-wbody" maxlength="500" style="min-height:70px">' + esc(String(s.products_welcome_body || '')) + '</textarea></div>';
     h += '<div class="item"><div class="m">رمز القائمة (رابط صورة)</div><input id="ps-badge" type="text" maxlength="300" value="' + esc(String(s.products_badge || '')) + '"></div>';
     h += '<div class="item"><div class="m">الموضع</div><input id="ps-position" type="text" inputmode="numeric" maxlength="2" value="' + esc(String(s.products_position || 34)) + '"></div>';
@@ -4710,7 +4828,7 @@ const ADMIN_HTML = `<!doctype html>
       products_ref: $('ps-ref').value.trim(),
       products_search_desc: $('ps-searchdesc').value.trim(),
       products_search_keywords: $('ps-searchkw').value.trim(),
-      products_password: $('ps-pass').value.trim(),
+
       products_welcome_title: $('ps-wtitle').value.trim(),
       products_welcome_body: $('ps-wbody').value.trim(),
       products_badge: $('ps-badge').value.trim(),
@@ -4719,6 +4837,9 @@ const ADMIN_HTML = `<!doctype html>
       products_require_access: $('ps-req').checked,
       products_pay_access: $('ps-pay').checked
     };
+    var pwP = $('ps-pass').value.trim();
+    if ($('ps-passclear').checked) body.products_password = '';
+    else if (pwP) body.products_password = pwP;
     appSetStatus('prodset', 'بيحفظ…', false);
     api('/api/admin/settings', { method:'POST', body: body })
       .then(function(d){ state.data.settings = d.settings; appSetStatus('prodset', 'اتحفظ', false); })
@@ -4734,6 +4855,23 @@ const ADMIN_HTML = `<!doctype html>
       var h = '';
       for (var i = 0; i < PROD_CACHE.length; i++) {
         var it = PROD_CACHE[i];
+        if (i === PROD_EDIT) {
+          h += '<div class="item"><div class="t">تعديل: ' + esc(it.name) + '</div>';
+          h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">';
+          h += '<div style="flex:1 1 200px"><div class="m">الاسم</div><input id="pe-name" type="text" maxlength="80" value="' + esc(it.name) + '"></div>';
+          h += '<div style="flex:0 0 120px"><div class="m">السعر</div><input id="pe-price" type="text" inputmode="decimal" value="' + esc(String(it.price)) + '"></div>';
+          h += '<div style="flex:0 0 90px"><div class="m">العملة</div><input id="pe-currency" type="text" maxlength="8" value="' + esc(it.currency || 'EGP') + '"></div>';
+          h += '</div>';
+          h += '<div style="margin-top:8px"><div class="m">الوصف</div><textarea id="pe-desc" maxlength="2000" style="min-height:70px">' + esc(String(it.description || '')) + '</textarea></div>';
+          h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">';
+          h += '<div style="flex:1 1 220px"><div class="m">رابط الصورة</div><input id="pe-image" type="text" maxlength="300" value="' + esc(String(it.image || '')) + '"></div>';
+          h += '<div style="flex:0 0 160px"><div class="m">التصنيف</div><input id="pe-category" type="text" maxlength="40" value="' + esc(String(it.category || '')) + '"></div>';
+          h += '</div>';
+          h += '<label style="display:flex;gap:8px;align-items:center;margin:10px 0 0"><input type="checkbox" style="width:auto" id="pe-avail"' + (it.available !== false ? ' checked' : '') + '> متاح</label>';
+          h += '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="pe-save">حفظ</button><button class="small" id="pe-cancel">إلغاء</button><span class="m" id="st-prodedit"></span></div>';
+          h += '</div>';
+          continue;
+        }
         h += '<div class="item"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">';
         h += '<div style="flex:1 1 220px"><div class="t">' + esc(it.name) + (it.available === false ? ' <span class="m">(مش متاح)</span>' : '') + '</div>';
         h += '<div class="m">' + esc(String(it.price)) + ' ' + esc(it.currency || '') + (it.category ? ' · ' + esc(it.category) : '') + '</div>';
@@ -4754,6 +4892,8 @@ const ADMIN_HTML = `<!doctype html>
       for (var c = 0; c < ed.length; c++) ed[c].addEventListener('click', function(ev){ prodEdit(parseInt(ev.currentTarget.getAttribute('data-pedit'), 10)); });
       var dl = box.querySelectorAll('button[data-pdel]');
       for (var e2 = 0; e2 < dl.length; e2++) dl[e2].addEventListener('click', function(ev){ prodDelete(parseInt(ev.currentTarget.getAttribute('data-pdel'), 10)); });
+      var psv = $('pe-save'); if (psv) psv.addEventListener('click', function(){ prodSaveEdit(PROD_EDIT); });
+      var pcn = $('pe-cancel'); if (pcn) pcn.addEventListener('click', function(){ PROD_EDIT = -1; loadProducts(); });
     }).catch(function(e){ box.innerHTML = '<p class="hint">' + esc(appErrText(e)) + '</p>'; });
   }
   function prodMove(i, dir){
@@ -4788,6 +4928,70 @@ const ADMIN_HTML = `<!doctype html>
     api('/api/admin/products/' + encodeURIComponent(it.id), { method:'POST', body: { name: name, price: Number(priceS), description: desc, image: image, category: category } })
       .then(function(){ ok('اتعدّل'); loadProducts(); })
       .catch(function(e){ err(appErrText(e)); });
+  }
+  var SRCH_STR = ['srch_title','srch_ref','srch_language_default','srch_gender_default','srch_age_min_default','srch_age_max_default','srch_text_color','srch_bg_color','srch_bg_color_2','srch_search_desc','srch_search_keywords','srch_welcome_title','srch_welcome_body','srch_badge'];
+  var SRCH_SELK = ['srch_login_type','srch_birthdate','srch_gender','srch_description','srch_field_name','srch_field_language','srch_field_gender','srch_field_age_min','srch_field_age_max','srch_hide_inactive','srch_profile_icon','srch_mode','srch_design'];
+  var SRCH_BOOL = ['srch_allow_edit_fb','srch_allow_edit_google','srch_allow_profile_photo','srch_allow_private_chats','srch_allow_video_chats','srch_allow_send_images','srch_allow_send_video','srch_allow_emoji','srch_allow_profile_comments','srch_allow_photo_gallery','srch_allow_video_gallery','srch_show_distance','srch_birthdate_year_only','srch_online_indicator','srch_allow_other_apps','srch_allow_text_color','srch_bg_gradient','srch_show_in_list','srch_requires_video_access','srch_pay_access','srch_search_options','srch_no_show_again','srch_no_show_again_default'];
+  var SRCH_INT = ['srch_position','srch_idle_minutes','srch_topic'];
+  function renderSrchSettings(){
+    var box = $('srchSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var cnt = $('srchUsers');
+    if (cnt) cnt.textContent = 'المستخدمون الموجودون: ' + ((state.data.users || []).length) + ' — البحث بيقرأ من نفس الدليل ده، مفيش مخزن تاني.';
+    var T = function(id, label, v, mx, ph){
+      return '<div style="margin-top:8px"><div class="m">' + esc(label) + '</div><input id="' + id + '" type="text" maxlength="' + (mx || 60) + '" placeholder="' + esc(ph || '') + '" value="' + esc(String(v === undefined || v === null ? '' : v)) + '"></div>';
+    };
+    var SL = function(id, label, v, opts){
+      var h = '<div style="margin-top:8px"><div class="m">' + esc(label) + '</div><select id="' + id + '">';
+      for (var i = 0; i < opts.length; i++) h += '<option value="' + opts[i][0] + '"' + (String(v) === String(opts[i][0]) ? ' selected' : '') + '>' + esc(opts[i][1]) + '</option>';
+      return h + '</select></div>';
+    };
+    var CB = function(id, on, label){
+      return '<label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="' + id + '"' + (on ? ' checked' : '') + '> ' + esc(label) + '</label>';
+    };
+    var IT = function(h){ return '<div class="item">' + h + '</div>'; };
+    var HD = function(t){ return '<p class="hint" style="font-weight:700;color:var(--text);margin-top:22px">' + esc(t) + '</p>'; };
+    var loginOpts = [['optional','فيسبوك/جوجل (اختياري)'],['facebook','فيسبوك'],['google','جوجل'],['both','فيسبوك وجوجل'],['off','بدون']];
+    var reqOpts = [['off','بدون'],['optional','اطلب (اختياري)'],['required','اطلب (إلزامي)']];
+    var showOpts = [['show','عرض'],['require','اطلب'],['hide','إخفاء']];
+    var inactOpts = [['none','من غير إخفاء'],['1m','أكثر من شهر'],['6m','أكثر من ستة أشهر'],['1y','أكثر من سنة']];
+    var iconOpts = [['user','صورة افتراضية'],['initials','الحروف الأولى'],['photo','صورة المستخدم']];
+    var modeOpts = [['same','نفس الشيء بشكل عام'],['light','فاتح'],['dark','غامق']];
+    var designOpts = [['1','1'],['2','2'],['3','3'],['4','4'],['5','5']];
+    var h = '';
+    h += HD('القسم');
+    h += IT(T('ss-title','عنوان القسم', s.srch_title, 40) + T('ss-ref','مرجع', s.srch_ref, 40) + T('ss-position','الموضع', s.srch_position, 2) + CB('ss-showlist', s.srch_show_in_list !== false, 'إظهار في القائمة'));
+    h += HD('تسجيل الدخول');
+    h += IT(SL('ss-login','نوع تسجيل الدخول', s.srch_login_type, loginOpts) + CB('ss-editfb', s.srch_allow_edit_fb === true, 'السماح بتعديل المعلومات اللي جاية من فيسبوك') + CB('ss-editgoogle', s.srch_allow_edit_google === true, 'السماح بتعديل المعلومات اللي جاية من جوجل'));
+    h += HD('الملف الشخصي والمحادثات');
+    h += IT(CB('ss-photo', s.srch_allow_profile_photo === true, 'السماح بصور الملف الشخصي') + CB('ss-private', s.srch_allow_private_chats === true, 'السماح بالمحادثات الخاصة') + CB('ss-videochat', s.srch_allow_video_chats === true, 'السماح بمحادثات الفيديو') + CB('ss-images', s.srch_allow_send_images === true, 'السماح بإرسال الصور في المحادثات الخاصة') + CB('ss-video', s.srch_allow_send_video === true, 'السماح بإرسال مقاطع الفيديو') + CB('ss-emoji', s.srch_allow_emoji === true, 'السماح بإرسال رموز تعبيرية') + CB('ss-comments', s.srch_allow_profile_comments === true, 'تعليقات الملف الشخصي') + CB('ss-photogal', s.srch_allow_photo_gallery === true, 'معرض صور الملف الشخصي') + CB('ss-videogal', s.srch_allow_video_gallery === true, 'معرض فيديوهات الملف الشخصي') + CB('ss-distance', s.srch_show_distance === true, 'عرض المسافة'));
+    h += IT(SL('ss-birthdate','تاريخ الميلاد', s.srch_birthdate, reqOpts) + CB('ss-bdyear', s.srch_birthdate_year_only === true, 'اطلب السنة فقط') + SL('ss-gender','الجنس', s.srch_gender, reqOpts) + SL('ss-desc','الوصف', s.srch_description, reqOpts));
+    h += HD('حقول البحث');
+    h += IT(SL('ss-f-name','الاسم', s.srch_field_name, showOpts) + SL('ss-f-lang','اللغة', s.srch_field_language, showOpts) + T('ss-d-lang','افتراضياً للغة', s.srch_language_default, 20, 'فاضي = الكل') + SL('ss-f-gender','الجنس', s.srch_field_gender, showOpts) + T('ss-d-gender','افتراضياً للجنس', s.srch_gender_default, 20, 'فاضي = الكل') + SL('ss-f-agemin','الحد الأدنى للسن', s.srch_field_age_min, showOpts) + T('ss-d-agemin','افتراضياً للحد الأدنى', s.srch_age_min_default, 3, 'فاضي = الكل') + SL('ss-f-agemax','الحد الأقصى للسن', s.srch_field_age_max, showOpts) + T('ss-d-agemax','افتراضياً للحد الأقصى', s.srch_age_max_default, 3, 'فاضي = الكل'));
+    h += HD('الظهور');
+    h += IT(SL('ss-inactive','إخفاء المستخدمين غير النشطين', s.srch_hide_inactive, inactOpts) + CB('ss-online', s.srch_online_indicator === true, 'مؤشر اتصال المستخدم بالإنترنت') + T('ss-idle','دقايق الخمول قبل ما يبان غير متصل', s.srch_idle_minutes, 3) + CB('ss-otherapps', s.srch_allow_other_apps === true, 'تطبيقات أخرى إلى الوصول'));
+    h += HD('الشكل');
+    h += IT(CB('ss-textcolor', s.srch_allow_text_color === true, 'لون النصوص') + T('ss-textcolorv','اللون', s.srch_text_color, 9, '#111111') + SL('ss-design','التصميم', s.srch_design, designOpts) + SL('ss-icon','أيقونة الملف الشخصي', s.srch_profile_icon, iconOpts) + SL('ss-mode','النمط', s.srch_mode, modeOpts) + T('ss-bg','لون الخلفية', s.srch_bg_color, 9, '#ffffff') + T('ss-bg2','لون الخلفية الثاني (تدرّج)', s.srch_bg_color_2, 9, '#ffffff') + CB('ss-gradient', s.srch_bg_gradient === true, 'تدرّج'));
+    h += HD('الإعدادات المتقدمة');
+    h += IT(CB('ss-searchopts', s.srch_search_options === true, 'خيارات البحث') + T('ss-searchdesc','وصف البحث', s.srch_search_desc, 200) + T('ss-keywords','الكلمات المفتاحية (بفاصلة)', s.srch_search_keywords, 400) + T('ss-topic','الموضوع', s.srch_topic, 2) + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="ss-pass" type="text" maxlength="60" placeholder="' + (s.srch_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="ss-passclear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>' + T('ss-wtitle','رسالة ترحيب — العنوان', s.srch_welcome_title, 60) + '<div style="margin-top:8px"><div class="m">نص رسالة الترحيب</div><textarea id="ss-wbody" maxlength="500" style="min-height:70px">' + esc(String(s.srch_welcome_body || '')) + '</textarea></div>' + CB('ss-noshow', s.srch_no_show_again === true, 'عدم العرض مرة أخرى') + CB('ss-noshowdef', s.srch_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + T('ss-badge','رمز القائمة (رابط صورة)', s.srch_badge, 300) + CB('ss-reqvideo', s.srch_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + CB('ss-pay', s.srch_pay_access === true, 'ادفع للوصول'));
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="ss-save">حفظ الإعدادات</button><span class="m" id="st-srch"></span></div>';
+    box.innerHTML = h;
+    var sv = $('ss-save');
+    if (sv) sv.addEventListener('click', saveSrchSettings);
+  }
+  function saveSrchSettings(){
+    var body = {};
+    for (var i = 0; i < SRCH_STR.length; i++) { var el = $('ss-' + SRCH_STR[i].replace('srch_', '').replace(/_/g, '-')); if (el) body[SRCH_STR[i]] = el.value.trim(); }
+    for (var j = 0; j < SRCH_SELK.length; j++) { var se = $('ss-' + SRCH_SELK[j].replace('srch_', '').replace(/_/g, '-')); if (se) body[SRCH_SELK[j]] = se.value; }
+    for (var k = 0; k < SRCH_BOOL.length; k++) { var ce = $('ss-' + SRCH_BOOL[k].replace('srch_', '').replace(/_/g, '-')); if (ce) body[SRCH_BOOL[k]] = ce.checked; }
+    for (var m = 0; m < SRCH_INT.length; m++) { var ie = $('ss-' + SRCH_INT[m].replace('srch_', '').replace(/_/g, '-')); if (ie) { var nv = parseInt(ie.value, 10); if (isFinite(nv)) body[SRCH_INT[m]] = nv; } }
+    var pw = $('ss-pass');
+    if (pw) { if ($('ss-passclear').checked) body.srch_password = ''; else if (pw.value.trim()) body.srch_password = pw.value.trim(); }
+    appSetStatus('srch', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('srch', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('srch', appErrText(e), true); });
   }
   function appApplyPreset(i){
     var p = PRESETS[i];
@@ -5476,10 +5680,11 @@ const ADMIN_HTML = `<!doctype html>
     { k:'chat', label:'الدردشة', cards:['chat'] },
     { k:'video', label:'الفيديو', cards:['video'] },
     { k:'products', label:'المنتجات', cards:['products'] },
+    { k:'search', label:'البحث عن المستخدمين', cards:['search'] },
     { k:'notifs', label:'الإشعارات', cards:['notifs'] },
     { k:'security', label:'الأمان', cards:['security'] }
   ];
-  var ALL_CARDS = ['overview','identity','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','reports','posts','rooms','msgs','chat','video','products','notifs','security'];
+  var ALL_CARDS = ['overview','identity','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','reports','posts','rooms','msgs','chat','video','products','search','notifs','security'];
   function cardEnter(id){
     if (!state.data) state.data = { settings: {}, users: [], rooms: [] };
     if (id === 'appearance' || id === 'fontsounds' || id === 'bars' || id === 'texts' || id === 'behaviour' || id === 'identity' || id === 'screens') renderAppSettings();
@@ -5489,6 +5694,7 @@ const ADMIN_HTML = `<!doctype html>
     if (id === 'chat') { loadChatMsgs(); loadChatUsers(); }
     if (id === 'video') renderVideo();
     if (id === 'products') { renderProdSettings(); loadProducts(); }
+    if (id === 'search') { renderSrchSettings(); }
     if (id === 'overview') loadDashboard();
     if (id === 'posts') loadPosts($('postQ').value.trim());
     if (id === 'users') loadUsers($('userQ').value.trim());
@@ -7374,6 +7580,60 @@ const server = http.createServer(async (req, res) => {
         const appSetRules = {
           app_description: { type: 'string', max: 300 },
           feature_name: { type: 'string', max: 30 },
+          srch_allow_edit_fb: { type: 'bool' },
+          srch_allow_edit_google: { type: 'bool' },
+          srch_allow_profile_photo: { type: 'bool' },
+          srch_allow_private_chats: { type: 'bool' },
+          srch_allow_video_chats: { type: 'bool' },
+          srch_allow_send_images: { type: 'bool' },
+          srch_allow_send_video: { type: 'bool' },
+          srch_allow_emoji: { type: 'bool' },
+          srch_allow_profile_comments: { type: 'bool' },
+          srch_allow_photo_gallery: { type: 'bool' },
+          srch_allow_video_gallery: { type: 'bool' },
+          srch_show_distance: { type: 'bool' },
+          srch_birthdate_year_only: { type: 'bool' },
+          srch_online_indicator: { type: 'bool' },
+          srch_allow_other_apps: { type: 'bool' },
+          srch_allow_text_color: { type: 'bool' },
+          srch_bg_gradient: { type: 'bool' },
+          srch_show_in_list: { type: 'bool' },
+          srch_requires_video_access: { type: 'bool' },
+          srch_pay_access: { type: 'bool' },
+          srch_search_options: { type: 'bool' },
+          srch_no_show_again: { type: 'bool' },
+          srch_no_show_again_default: { type: 'bool' },
+          srch_title: { type: 'string', max: 40 },
+          srch_ref: { type: 'string', max: 40 },
+          srch_language_default: { type: 'string', max: 20 },
+          srch_gender_default: { type: 'string', max: 20 },
+          srch_age_min_default: { type: 'string', max: 3 },
+          srch_age_max_default: { type: 'string', max: 3 },
+          srch_text_color: { type: 'string', max: 9 },
+          srch_bg_color: { type: 'string', max: 9 },
+          srch_bg_color_2: { type: 'string', max: 9 },
+          srch_search_desc: { type: 'string', max: 200 },
+          srch_search_keywords: { type: 'string', max: 400 },
+          srch_welcome_title: { type: 'string', max: 60 },
+          srch_welcome_body: { type: 'string', max: 500 },
+          srch_badge: { type: 'string', max: 300 },
+          srch_password: { type: 'string', max: 60 },
+          srch_login_type: { type: 'enum', values: ['off', 'facebook', 'google', 'both', 'optional'] },
+          srch_birthdate: { type: 'enum', values: ['off', 'optional', 'required'] },
+          srch_gender: { type: 'enum', values: ['off', 'optional', 'required'] },
+          srch_description: { type: 'enum', values: ['off', 'optional', 'required'] },
+          srch_field_name: { type: 'enum', values: ['show', 'require', 'hide'] },
+          srch_field_language: { type: 'enum', values: ['show', 'require', 'hide'] },
+          srch_field_gender: { type: 'enum', values: ['show', 'require', 'hide'] },
+          srch_field_age_min: { type: 'enum', values: ['show', 'require', 'hide'] },
+          srch_field_age_max: { type: 'enum', values: ['show', 'require', 'hide'] },
+          srch_hide_inactive: { type: 'enum', values: ['none', '1m', '6m', '1y'] },
+          srch_profile_icon: { type: 'enum', values: ['user', 'initials', 'photo'] },
+          srch_mode: { type: 'enum', values: ['same', 'light', 'dark'] },
+          srch_design: { type: 'enum', values: ['1', '2', '3', '4', '5'] },
+          srch_position: { type: 'int', min: 1, max: 99 },
+          srch_idle_minutes: { type: 'int', min: 1, max: 240 },
+          srch_topic: { type: 'int', min: 1, max: 99 },
           products_title: { type: 'string', max: 40 },
           products_ref: { type: 'string', max: 40 },
           products_search_desc: { type: 'string', max: 200 },
