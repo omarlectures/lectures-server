@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.206';
+const SERVER_VER = '4.207';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -142,6 +142,23 @@ const DEFAULT_SETTINGS = {
   bannerOn: false,
   privacyAr: "آخر تحديث: ديسمبر 2026\n\nما نجمعه\nبيانات الحساب: اسم المستخدم، الاسم الظاهر، وصورة الملف إن أضفتها. النبذة والنوع اختياريان ولا يظهران إلا إذا كتبتهما.\nالمحتوى الذي تنشره: المنشورات والحالات والرسائل والصور التي ترفعها.\nبيانات التشغيل: نوع الجهاز وإصدار التطبيق ومعرّف الإشعارات، لكي يعمل التطبيق وتصل الإشعارات.\nسجلات الأعطال: أخطاء التطبيق، دون محتوى رسائلك.\n\nكيف نستخدمها\nلتشغيل التطبيق: توصيل الرسائل، وعرض المنشورات والحالات، وتشغيل الراديو.\nلإرسال الإشعارات التي تخصك.\nلإصلاح الأعطال وتحسين الأداء.\n\nما لا نفعله\nلا نبيع بياناتك.\nلا نعرض إعلانات من طرف ثالث.\nلا نقرأ رسائلك لأغراض إعلانية.\n\nمن يرى ماذا\nمنشوراتك وحالاتك: حسب إعدادات الخصوصية التي تختارها.\nرسائلك: أنت ومن ترسل له فقط.\nصورتك: حسب إعداد «من يرى صورتي».\n\nالتخزين\nتُخزَّن بياناتك على خوادمنا، والصور والوسائط تُخزَّن عند مزوّد استضافة الوسائط.\n\nحقوقك\nتعديل أو حذف منشوراتك وحالاتك ورسائلك.\nتغيير من يرى صورتك وحالتك من الإعدادات.\nحذف حسابك بالكامل من الإعدادات، ويُحذف معه محتواك.\n\nالأطفال\nالتطبيق غير مخصص لمن هم دون 13 عامًا.\n\nالتغييرات\nإذا تغيّرت هذه السياسة نحدّث التاريخ أعلاه، ويظهر التغيير داخل التطبيق.\n\nللتواصل\nراسلنا من داخل التطبيق.",
   privacyEn: "Last updated: December 2026\n\nWhat we collect\nAccount data: username, display name, and your profile photo if you add one. Your bio and gender are optional and appear only if you write them.\nContent you post: posts, statuses, messages, and the images you upload.\nOperational data: device type, app version, and notification identifier, so the app works and notifications reach you.\nCrash logs: app errors, without the content of your messages.\n\nHow we use it\nTo run the app: delivering messages, showing posts and statuses, and playing the radio.\nTo send you notifications that concern you.\nTo fix crashes and improve performance.\n\nWhat we do not do\nWe do not sell your data.\nWe do not show third-party ads.\nWe do not read your messages for advertising.\n\nWho sees what\nYour posts and statuses: according to the privacy settings you choose.\nYour messages: only you and the person you send them to.\nYour photo: according to the \"who can see my photo\" setting.\n\nStorage\nYour data is stored on our servers, and images and media are stored with a media hosting provider.\n\nYour rights\nEdit or delete your posts, statuses, and messages.\nChange who can see your photo and status from Settings.\nDelete your account entirely from Settings, and your content is deleted with it.\n\nChildren\nThe app is not intended for anyone under 13.\n\nChanges\nIf this policy changes we update the date above, and the change appears inside the app.\n\nContact\nWrite to us from inside the app.",
+  video_title: 'مقاطع الفيديو',
+  video_sorts: 'newest,engaged,viewed,featured,nearby,favorites,user',
+  video_default_sort: 'newest',
+  video_hide_watched: false,
+  video_search_text: true,
+  video_layout: 'list',
+  video_comments: true,
+  video_media: true,
+  video_show_desc: true,
+  video_show_publisher: true,
+  video_show_all_icon: true,
+  video_show_date: true,
+  video_zoom_h: false,
+  video_loop: true,
+  video_controls: true,
+  video_review_required: true,
+  video_categories: 'كوميدي,تعليمي,رياضة,طعام وشراب,سفر,حيوانات',
   arrange_profile_order: '',
   arrange_profile_hidden: '',
   arrange_chats_order: '',
@@ -2614,6 +2631,23 @@ function publicSettings() {
     // 4.181: إعدادات التطبيق — بتتقرأ من GET /api/settings بلا توكن
     app_description: String(settings.app_description || ''),
     feature_name: String(settings.feature_name || ''),
+    video_title: String(settings.video_title || ''),
+    video_sorts: String(settings.video_sorts || ''),
+    video_default_sort: String(settings.video_default_sort || 'newest'),
+    video_hide_watched: settings.video_hide_watched === true,
+    video_search_text: settings.video_search_text !== false,
+    video_layout: String(settings.video_layout || 'list'),
+    video_comments: settings.video_comments !== false,
+    video_media: settings.video_media !== false,
+    video_show_desc: settings.video_show_desc !== false,
+    video_show_publisher: settings.video_show_publisher !== false,
+    video_show_all_icon: settings.video_show_all_icon !== false,
+    video_show_date: settings.video_show_date !== false,
+    video_zoom_h: settings.video_zoom_h === true,
+    video_loop: settings.video_loop !== false,
+    video_controls: settings.video_controls !== false,
+    video_review_required: settings.video_review_required !== false,
+    video_categories: String(settings.video_categories || ''),
     arrange_profile_order: String(settings.arrange_profile_order || ''),
     arrange_profile_hidden: String(settings.arrange_profile_hidden || ''),
     arrange_chats_order: String(settings.arrange_chats_order || ''),
@@ -3647,6 +3681,7 @@ const ADMIN_HTML = `<!doctype html>
       <button data-tab="content">المحتوى</button>
       <button data-tab="rooms">الغرف</button>
       <button data-tab="chat">الدردشة</button>
+      <button data-tab="video">الفيديو</button>
       <button data-tab="notifs">الإشعارات</button>
       <button data-tab="security">الأمان</button>
     </div>
@@ -3663,6 +3698,7 @@ const ADMIN_HTML = `<!doctype html>
       <option value="content">المحتوى</option>
       <option value="rooms">الغرف</option>
       <option value="chat">الدردشة</option>
+      <option value="video">الفيديو</option>
       <option value="notifs">الإشعارات</option>
       <option value="security">الأمان</option>
     </select>
@@ -3780,6 +3816,14 @@ const ADMIN_HTML = `<!doctype html>
         <button class="primary small" id="chatUserSearch">بحث</button>
       </div>
       <div id="chatUserList"></div>
+    </div>
+
+    <div class="card hidden" id="tab-video">
+      <h2>الفيديو</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">التطبيق لسه مافيهوش فيديو. القيم هنا بتتحفظ وبتتقرأ أول ما الفيديو يتبنى في التطبيق — مفيش حاجة هنا بتشتغل النهارده.</p>
+      <div id="videoBox" class="aset" style="margin-top:16px"></div>
+      <p class="hint" style="font-weight:700;color:var(--text);margin-top:26px">مراجعة الفيديوهات</p>
+      <p class="hint">مفيش فيديو لسه. أول ما التطبيق يرفع فيديو، المراجعة هتظهر هنا بالتصنيف والحالة والمميز والبحث.</p>
     </div>
 
     <div class="card hidden" id="tab-notifs">
@@ -4518,6 +4562,67 @@ const ADMIN_HTML = `<!doctype html>
       });
     }).catch(function(e){ box.innerHTML = '<p class="hint">' + esc(appErrText(e)) + '</p>'; });
   }
+  var VIDEO_SORTS = [['newest','الأحدث'],['engaged','الأكثر تفاعلًا'],['viewed','الأكثر مشاهدة'],['featured','مميز'],['nearby','بالقرب من'],['favorites','المفضلة'],['user','فيديوهات مستخدم معيّن']];
+  var VIDEO_LAYOUTS = [['list','قائمة'],['grid','شبكة'],['full','ملء الشاشة']];
+  var VIDEO_TOGGLES = [
+    ['video_comments','التعليقات'],['video_media','الميديهات'],['video_show_desc','عرض الوصف'],
+    ['video_show_publisher','إظهار اسم الناشر'],['video_show_all_icon','أيقونة عرض جميع فيديوهات المستخدم'],
+    ['video_show_date','عرض تاريخ الإنشاء'],['video_zoom_h','تكبير الفيديو أفقيًا'],['video_loop','تشغيل في حلقة'],
+    ['video_controls','إظهار عناصر التحكم'],['video_review_required','مراجعة الفيديوهات قبل النشر']
+  ];
+  function renderVideo(){
+    var box = $('videoBox');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var on = String(s.video_sorts || '').split(',').map(function(x){ return x.trim(); }).filter(function(x){ return x; });
+    var h = '';
+    h += '<div class="item">' + appRowHead('عنوان القسم', 'الاسم اللي بيظهر فوق شاشة الفيديو.') + '<input id="v-title" type="text" maxlength="40" value="' + esc(String(s.video_title || '')) + '"></div>';
+    h += '<div class="item">' + appRowHead('ترتيب البحث', 'أي أوامر الترتيب تظهر للمستخدم.') + '<div style="display:flex;gap:12px;flex-wrap:wrap">';
+    for (var i = 0; i < VIDEO_SORTS.length; i++) {
+      h += '<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" style="width:auto" data-vsort="' + VIDEO_SORTS[i][0] + '"' + (on.indexOf(VIDEO_SORTS[i][0]) >= 0 ? ' checked' : '') + '> ' + esc(VIDEO_SORTS[i][1]) + '</label>';
+    }
+    h += '</div></div>';
+    h += '<div class="item">' + appRowHead('يعرض افتراضيًا', 'الترتيب اللي الشاشة بتفتح عليه.') + '<select id="v-defsort">';
+    for (var d = 0; d < VIDEO_SORTS.length; d++) h += '<option value="' + VIDEO_SORTS[d][0] + '"' + (String(s.video_default_sort || 'newest') === VIDEO_SORTS[d][0] ? ' selected' : '') + '>' + esc(VIDEO_SORTS[d][1]) + '</option>';
+    h += '</select></div>';
+    h += '<div class="item">' + appRowHead('تخطيط الصفحة', 'شكل عرض الفيديوهات.') + '<select id="v-layout">';
+    for (var l = 0; l < VIDEO_LAYOUTS.length; l++) h += '<option value="' + VIDEO_LAYOUTS[l][0] + '"' + (String(s.video_layout || 'list') === VIDEO_LAYOUTS[l][0] ? ' selected' : '') + '>' + esc(VIDEO_LAYOUTS[l][1]) + '</option>';
+    h += '</select></div>';
+    h += '<div class="item">' + appRowHead('خيارات', '') + '<div style="display:flex;flex-direction:column;gap:10px">';
+    h += '<label style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" style="width:auto" id="v-hidewatched"' + (s.video_hide_watched === true ? ' checked' : '') + '> إخفاء الفيديوهات اللي اتفرّجت عليها</label>';
+    h += '<label style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" style="width:auto" id="v-searchtext"' + (s.video_search_text !== false ? ' checked' : '') + '> البحث بالنص</label>';
+    for (var t = 0; t < VIDEO_TOGGLES.length; t++) {
+      h += '<label style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" style="width:auto" id="v-' + VIDEO_TOGGLES[t][0] + '"' + (s[VIDEO_TOGGLES[t][0]] !== false ? ' checked' : '') + '> ' + esc(VIDEO_TOGGLES[t][1]) + '</label>';
+    }
+    h += '</div></div>';
+    h += '<div class="item">' + appRowHead('التصنيفات', 'كل سطر تصنيف. الإضافة والتعديل والحذف من هنا.') + '<textarea id="v-cats" style="min-height:140px">' + esc(String(s.video_categories || '').split(',').join('\\n')) + '</textarea></div>';
+    h += '<div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="v-save">حفظ</button><span class="m" id="st-video"></span></div>';
+    box.innerHTML = h;
+    var sv = $('v-save');
+    if (sv) sv.addEventListener('click', saveVideo);
+  }
+  function saveVideo(){
+    var sorts = [];
+    var boxes = document.querySelectorAll('input[data-vsort]');
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) sorts.push(boxes[i].getAttribute('data-vsort'));
+    var body = {
+      video_title: $('v-title').value.trim(),
+      video_sorts: sorts.join(','),
+      video_default_sort: $('v-defsort').value,
+      video_layout: $('v-layout').value,
+      video_hide_watched: $('v-hidewatched').checked,
+      video_search_text: $('v-searchtext').checked,
+      video_categories: $('v-cats').value.split('\\n').map(function(x){ return x.trim(); }).filter(function(x){ return x; }).join(',')
+    };
+    for (var t = 0; t < VIDEO_TOGGLES.length; t++) {
+      var el = $('v-' + VIDEO_TOGGLES[t][0]);
+      if (el) body[VIDEO_TOGGLES[t][0]] = el.checked;
+    }
+    appSetStatus('video', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('video', 'اتحفظ — التطبيق هيقراه أول ما الفيديو يتبنى', false); })
+      .catch(function(e){ appSetStatus('video', appErrText(e), true); });
+  }
   function appApplyPreset(i){
     var p = PRESETS[i];
     if (!p) return;
@@ -5185,10 +5290,11 @@ const ADMIN_HTML = `<!doctype html>
     { k:'content', label:'المحتوى', cards:['reports','posts'] },
     { k:'rooms', label:'الغرف', cards:['rooms','msgs'] },
     { k:'chat', label:'الدردشة', cards:['chat'] },
+    { k:'video', label:'الفيديو', cards:['video'] },
     { k:'notifs', label:'الإشعارات', cards:['notifs'] },
     { k:'security', label:'الأمان', cards:['security'] }
   ];
-  var ALL_CARDS = ['overview','identity','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','reports','posts','rooms','msgs','chat','notifs','security'];
+  var ALL_CARDS = ['overview','identity','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','reports','posts','rooms','msgs','chat','video','notifs','security'];
   function cardEnter(id){
     if (!state.data) state.data = { settings: {}, users: [], rooms: [] };
     if (id === 'appearance' || id === 'fontsounds' || id === 'bars' || id === 'texts' || id === 'behaviour' || id === 'identity' || id === 'screens') renderAppSettings();
@@ -5196,6 +5302,7 @@ const ADMIN_HTML = `<!doctype html>
     if (id === 'screens') renderBanner();
     if (id === 'lists') renderArrange();
     if (id === 'chat') { loadChatMsgs(); loadChatUsers(); }
+    if (id === 'video') renderVideo();
     if (id === 'overview') loadDashboard();
     if (id === 'posts') loadPosts($('postQ').value.trim());
     if (id === 'users') loadUsers($('userQ').value.trim());
@@ -7003,6 +7110,23 @@ const server = http.createServer(async (req, res) => {
         const appSetRules = {
           app_description: { type: 'string', max: 300 },
           feature_name: { type: 'string', max: 30 },
+          video_title: { type: 'string', max: 40 },
+          video_sorts: { type: 'string', max: 200 },
+          video_default_sort: { type: 'enum', values: ['newest', 'engaged', 'viewed', 'featured', 'nearby', 'favorites', 'user'] },
+          video_layout: { type: 'enum', values: ['list', 'grid', 'full'] },
+          video_hide_watched: { type: 'bool' },
+          video_search_text: { type: 'bool' },
+          video_comments: { type: 'bool' },
+          video_media: { type: 'bool' },
+          video_show_desc: { type: 'bool' },
+          video_show_publisher: { type: 'bool' },
+          video_show_all_icon: { type: 'bool' },
+          video_show_date: { type: 'bool' },
+          video_zoom_h: { type: 'bool' },
+          video_loop: { type: 'bool' },
+          video_controls: { type: 'bool' },
+          video_review_required: { type: 'bool' },
+          video_categories: { type: 'string', max: 600 },
           arrange_profile_order: { type: 'string', max: 400 },
           arrange_profile_hidden: { type: 'string', max: 400 },
           arrange_chats_order: { type: 'string', max: 400 },
