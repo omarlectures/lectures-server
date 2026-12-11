@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.209';
+const SERVER_VER = '4.210';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: 'SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMwAAAAAAAAAAAAAA//twwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAARAAAWCgAcHBwcHCoqKioqKjg4ODg4OEdHR0dHR1VVVVVVVWNjY2NjY3FxcXFxcYCAgICAgI6Ojo6OnJycnJycqqqqqqqquLi4uLi4x8fHx8fH1dXV1dXV4+Pj4+Pj8fHx8fHx//////8AAAAATGF2YzYyLjI4AAAAAAAAAAAAAAAAJAVYAAAAAAAAFgrYFjVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7cMQAAA+UgvAVzIAJ9ItiXzzwAE0zA4VMQicxKGwgDGIiQZsQhn4jGHzubgYBlYxnCcGfT+Z+XWnUWyZNGhoZPGiikepZoynfWcK5nkmOGYIJZsuOWgLwIqJiKkXYxBnDXGdtfct33/f9/3/jcORiMRiMSykpKSnp6enp6enp7djAAAAADDw8PDwAAAABGHh4AANAhFIrOR7LDQqBWo4YAoVrwmAwCmYU4S5kQpQmE6DUZrAoxjMAkGbdxEZ5YZ5gGAYGxaA0YUAFBnMjAGDkCu+YQ6GEEyOmL7ObPYv0ii3/6U113GYXgJb0BIDA53F0Bo8eIOqypBmUzN1kbSlSKV/eALbSiVx2tvs9li0AIQqLZestqglEQBUYD+BIGBJhkBglITEYT6B8GDsiSxjUItEcq6btmNz/+3LEFQISSKsC3fmAAk+z30H0DjlCnokJEGArgIhgUIF4YC6AImAcAFoHXACSgNNZLVUktVdFa6m11KetJ6kVX6KHU1bvqV61JzBEpBqZshteVa28xZXYQFOoqOnTg8djWnxJCoWYLtYfk0vYaSbkhZyXqSikKJNqRy9X5feVeYjpKABGBmCnIAAGzAAQAgwCEASMB6AXz+lFAgwToAZBQD0LAEKQTVnXp7l2tXFYyvqudvUelXMb8POyq8VUhTrpH6/rrSKeaYR4etpl+umywpyctN/l5vDlU1NF+4flh9RIiHXdDbVQ0je6QiyNTnU/Gi5pCWH9JG+w17wGj0HFD7e7GUmw0pezpxvrxgwLkuwqyu3JmAiAADMDrFLjAAQBowAIALMAgAFzAewGw/iVaNME3AHgMA8iQP/7cMQUA5MZzPoPoHHKKadfhf0JUQ8kC0KBJRM63Fz93xH0nDXWPVLbtXmLj38gKilVVyltXxVRNtNQG7Hdt93UMuUOKp602P+Ofvwpbpc2BlKdJ/fQrk0mZgkL7nOZqZ80GS9pJ0jbIqS1SOaoUMWWcLN2NWcn0U2uIuCjXAFqjlLycWdtF7tjsRTKMDmEdzAHgA8wA8ACMAZAHjARgOs9d5WOOxpM6cMMBQHM1kdDKrN8lLyMjKx2onG1JShWmyOgLZHd96O2x5ZAY+zOmr10OzDkJS7pfKcErnus1CVhLqXdiLSsyWswcncFouio4YKtAUx7z2W+KrHcw9ZLRmE5i1VE51tMm8FrXuTN0SF4VcqvaV/kJJglYnoYB+AJGASACpgFQCmYCuDKH2fs5J6M0ZEWmBhhe1n/+3LEFAPSCej6D+xqijinX0H9oVEUfn5bavZLZOl+Tjyloe7fkvHIyrYIXnw+mZb5Q8mOB206S5l8y4GpXPPXKGcbYMeIM/qbkGLdocRpN0vrQvl0+5HDXNeS622wr3LSkc9HK0v9yZfQZSLWyUgrTiFIdjelwHvewtrshfeV6eiqRRgnQmCYB8AGmARgCRgE4CgYCYDKnxoNix3E2Y6WAANL3Mhkk5Fr19OL+trvn+kuprjvle+G7rgLo8U/ddfVVMws0NMkbvPU//1tVx8Jv8pETE030ywvxQ1Nub1fivRYm9oK81twdqUDJu7bQM+tX2Qfpq96qeyOPFe7ZnGSQOc9WHbTMZOoMWGqAAAnLe87ZkS6TA9Q3owCsAAMASABzAFADcwCsEwOnhVtT58DFHQqCUpblH79m//7cMQXAhDdYv8P6KqCDyef2f0NUFxHPcux5yEqytRHuszHouucNNZWmmP2IVLq0MVvvquVyOOK90Qz9HfZUVbWeyDWVF3RGK3Sm1CarfW62pEJovFySMYxLRE4CCj2uY9poTE59dJ/EV44ytEYNkRVw1y1OsGMD8DUQMAqmAJgAhgCYBsYBECYnP4LMR3OJhTgWBqrPDEJyjvd0iciJyOR174V1JO7qU/h75eeXn1f3mnmN5ET//+RudhHZTmU81iL7fgr7hPk+bwpIVk5mDVkNFg2+JBiyxxdBJofPIUvD4pNjkERdgkShWikHYojKkRty+1ZkS1TBKw5oDAMxgCwAOYAoAgmAQgrh1orQ2arBGBEYhBlDWfROX0V/VlS+r+i3ZjW9+79KjO9eft8zuwIS1QCNuoW0V3/+3LEI4BPSKr8D+xKgeSUX5XflRAMqOGZ0BqcMYoWVpafDZ4QXZIyHc4yxToeuExJhCKMcIzQ0RThYAGA+OSgYAlBFRddqmugDXHuPZ1fxpdtYOGUwXAQwTD4wBYFbOkCahjAOgIECgEQiAB1FmwwACA4qqdlbI1bXM+9JqGnWqPqCI6URmf7IQ45AjF7BDXcdC0mNkVIS9kfeJADmkuLiJq1Oi8IoYVnb56OqipuciFEvPva4o+9Iw6qSYw05jz1agBAB3l+9I2KmmOdBgxGCgBmBwemAEgqxzXrWWYA6BABYAjGQAZVFqkBgcEH3d8mtGRqOutVexa6ZaoKu9/d+1+rGDbLciuZbQn1pFGBKs6UvVPpReBNOkyWQaPPHL/HpNT5FShiCBYTNeLcavYBCLHaeZ8vzinzTP/7cMQ8As4orPyu/KiBqKGfgd+VEDCRIYTBUADAsOgIConI6NcQUAfxkAgIAAVWZsb6AQNHaIuhPVv3/t+Z1EPRu9L6SImP2ydq9GlRaWe/3W1m6PlEPToUtZ1ig0tI9tz0gNXa9yF8MKWh5xAvIpM3Pe9oYt48tbXLmd6RrMNX9AHh2MGADMDBDFQXw5ut6TMAGAkCUApKgAQlOzx24vIL+7dey6NSxVpvITRLtoPq+h9TL6qjKKNqHjc/OL0bnAyMPvVPHhVsdLHnBIyDCn5EiBl3KtuaZtYSS1C1uEj3CW5ahrBYUqpYtY+cc820NP7hRyBWM1awkrDYBBcYDiAIQXU5E55UMArAjRAATDoASkozNwIpP3sk9Udi6rs72bX5+66Bt7qu7/nVEYaxrLrEJKvUEmzpx+//+3LEYAJOuKr6DvxIwcQVH1XflRgjQVceSWUHoCFbCGE1zFi7KHW2OMvS6eOThdDrAuAkTxl+eoILMG3vOzkXTUNic4GiDMHABMBhLMAGBpDmZYhUwFgCgAoBeKABiHNeDK4fkF//vZNEarcelzTOrqu1CiiuuxZ2k7u7ajCKrdiIfXXUXNtIExe0XY+qm1xUuZSGVKQecDDTwZqc6plLBsAC1w5YueYYZJLSpz45p9p+FzYFCiK395bljLzfX7GiAGBIKiYwAUELNf0WmDARwGEEACiCNeDpv4BAcc9KEUzP1tTtR/Sq+9fv+na75R33/1U+lu6/ah+/m2GL+TLAQoVOtoUgfWcFZkamYMmqJlqg/Va5ufT7s9/uQAA3oiq7ztiXtcNp5QWGYkAREGzACAN400dNROVOAv/7cMR/Ag78qvgO/EjBnKGf5c+VEI1Ixkb6Q3L7HTAzUOSKi4AUK3tldbtLVdcgv1YXbLocJ4u2eACntPFq/EBhA6zJJQUuuaL3nrwKE20KX7P/oA7sv7zOWM7MDKBbw4AsFgAIZAGDAEQNc0YxKyO3LMAMRvYA7cMAQXZ0po+btuur6qvOifjl0pZ02fXcgM4F0ckpUeS1tXS1C1OiFrLbiGh7ebUnoHf0KgAAKyvvM6SH0hDlv2AxbEgqMC8wDAE+NdzalzqHYxUdBAEj2wxrcPyy25ck6OcyqmimcUd3pOmpgxI/yEXch+pVtC9s7W1U45IPjEFxVaCOBWppcjWt7surGdhvZzlCAAHFQotJ49wp38R7OPcExQABoJFUUGAcgmJqejKsYF2A4mAMADQFAA0hGHs4hyX/+3LEoYJLuCsBLn9IAVmP4CX9FUj2OnZyvdndJVad7Fne4NHdTN3hvVtudaZTohhfs2nnU5DmNohnsdHVilK8/lWrgn0drN3IlSVy7WsyqRXJhQQGCUY0XLJYDawsMNDFip+mLssMFu7t7ExBTUUzLjEwMKqqqqqqqqqqqqrtiVv4l+YAQAOGFjiAxgQ4BqLAOoNAhzAzgvo7ifuZOJkwMdxnMKgsMEQVMBAGLJpjssh+olTeM+WuHpoWzIZ16aUnyWmb8YJ7p10obNLW3wMWOw3BPVbjZ5mrqSLleJM6XimnhrbirZKvjOTNmqoxLeVnPSjYeRC9a7SIvuFu+FjmLahlNcStXN2tGvEt6wNhVmYO6xv47hnYmTnADRYYmH6MynIqgJMZAAAAPrKmkk/z/Oo6ZgxBHl6Gzv/7cMTZgAvUKvsOf2gCFaufac+JGIeGAmDabqlFx1ToKAMTdyNxgAO2UiGd3ctGbK3Z5VRXc7Lrx7rEuvFUsExS73JDtRXQ5LVl1RpJj8rQ6pTrITtfYN3NxsjkZsZVzqRtrCCcwAoAsMK9DfjAiwFMIAaDAHQIEwRoMIOcr6czCzgTYwKMBpMBAALjAHQBcwAwAGMADAA0H10P3hPIZiFVUUxaqbHIVDyIYjoSogqqDC2RGq7mK6Op3S4TZVuzPrR+cxlLZskz+IrndUkuhQlN9pSqQql210Ig4kozummYhJ18NIZi84vm/J1Mjj95wIeRyw6ha2A8nW0Ha+RDAuSi1khkthJ3EL+hhhw0BBgBIBeYT0F8mA/ALBgFYAGYBUA4GCWhapwWmnwd6pCZWDAYjhWYQAkYHgP/+3LE8AAVHc7sD/UKiXEP4PXtCUyYCAAiouuHPWiMR1RllU6kO7PUuktSHMt1Goz039u6oNaNBOij2dHqZaKRzX5kprdBjq7SRrSOMdLqxEetCqUpENdqXoyoximLUqEdVsxrLersZ9XZdk1RTUIVpkOXuYyGu66p7xXbVjOFcOF1ACkIq7qSt2FKwIID1feMpkMwkAjEpDMDuB/DUWZC0wloDGMCHAOzAMgBQwBUAFAwAYW3VO1yX/lfhdIul03mZS8NyPLmf0R+WZX4bfbpDxqvP7/Jl0kL2Mp9nZ5HS1qL57JG/levlNTTpQMMPF3C8Eio595EWe43MBQyAkLEyLLj1yEtMBRL72IrMlHsqAlUha1XiDppGAEVnptyZWKxg8HmNiEYJGEKmjmRsBhZ4GeYFEAfGAhgC//7cMT/g9UyBOoPlHHCdD0dQf6VUZgDgAMYAaAAgYAATEa/GM7Mtbp2JZ0VCVZrI11S67BhGs6s5j3mRUYqOgqqdL6Pts7pexfl9ZEVZN6lyVTStHRdD3bTdDI5zkZ1qPcndyrd7MrVUj3dVxR7t5lrRC94bT11pebRQtUAABiRZbcxE24IIzAA4PG4AyybTBQcMnj0wVwIiM5Hg8TDUANQwMcBBMBSAGDAKQAkwBIAAMAFAAUJa7I3hnusi/SP5Ph2b97D77ehfP+nCh5nNswX3P/z/4d4tO0i8vhGkL7W4Xop/ekdnVnbenAa31pbzJf32O7n9I/nynSh4bQ2uHbabvfMus0nt2ugWqAlYlVrR90FVxADDBJlPlZ8z0tDBJFNIEgwiMLVMxEkdDFGQR8wTwBcMCNAJzD/+3LE7gIRuTruznxowkIz3aXPlRgSgBQwCsANMAUADAAABJDuxbKxLoqtyzTM66L3fGJa8Ee+9croldwFlCC56mK7/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -196,6 +196,462 @@ const DEFAULT_SETTINGS = {
   srch_position: 36,
   srch_idle_minutes: 5,
   srch_topic: 41,
+  web_title: 'الويب',
+  web_position: 42,
+  web_url: '',
+  web_engine: 'webview',
+  web_open_in_app: true,
+  web_ref: '',
+  web_show_in_list: true,
+  web_requires_video_access: false,
+  web_pay_access: false,
+  web_topic: 30,
+  web_search_options: true,
+  web_search_desc: '',
+  web_search_keywords: '',
+  web_password: '',
+  web_welcome_title: '',
+  web_welcome_body: '',
+  web_no_show_again: true,
+  web_no_show_again_default: false,
+  web_badge: '',
+  html_title: 'HTML',
+  html_position: 43,
+  html_html: '',
+  html_ref: '',
+  html_show_in_list: true,
+  html_requires_video_access: false,
+  html_pay_access: false,
+  html_topic: 30,
+  html_search_options: true,
+  html_search_desc: '',
+  html_search_keywords: '',
+  html_password: '',
+  html_welcome_title: '',
+  html_welcome_body: '',
+  html_no_show_again: true,
+  html_no_show_again_default: false,
+  html_badge: '',
+  quiz_title: 'الاختبارات',
+  quiz_position: 44,
+  quiz_source: 'manual',
+  quiz_pass_score: 70,
+  quiz_questions: '',
+  quiz_ref: '',
+  quiz_show_in_list: true,
+  quiz_requires_video_access: false,
+  quiz_pay_access: false,
+  quiz_topic: 31,
+  quiz_search_options: true,
+  quiz_search_desc: '',
+  quiz_search_keywords: '',
+  quiz_password: '',
+  quiz_welcome_title: '',
+  quiz_welcome_body: '',
+  quiz_no_show_again: true,
+  quiz_no_show_again_default: false,
+  quiz_badge: '',
+  stickers_title: 'الملصقات',
+  stickers_position: 45,
+  stickers_categories: '',
+  stickers_allow_upload: true,
+  stickers_ref: '',
+  stickers_show_in_list: true,
+  stickers_requires_video_access: false,
+  stickers_pay_access: false,
+  stickers_topic: 31,
+  stickers_search_options: true,
+  stickers_search_desc: '',
+  stickers_search_keywords: '',
+  stickers_password: '',
+  stickers_welcome_title: '',
+  stickers_welcome_body: '',
+  stickers_no_show_again: true,
+  stickers_no_show_again_default: false,
+  stickers_badge: '',
+  audio_title: 'الصوت',
+  audio_position: 46,
+  audio_url: '',
+  audio_playlist: false,
+  audio_loop: false,
+  audio_ref: '',
+  audio_show_in_list: true,
+  audio_requires_video_access: false,
+  audio_pay_access: false,
+  audio_topic: 31,
+  audio_search_options: true,
+  audio_search_desc: '',
+  audio_search_keywords: '',
+  audio_password: '',
+  audio_welcome_title: '',
+  audio_welcome_body: '',
+  audio_no_show_again: true,
+  audio_no_show_again_default: false,
+  audio_badge: '',
+  player_title: 'قسم الفيديو',
+  player_position: 35,
+  player_live: false,
+  player_url: '',
+  player_engine: 'exoplayer',
+  player_custom: false,
+  player_code: '',
+  player_playlist: false,
+  player_ua: '',
+  player_headers: '',
+  player_drm: 'none',
+  player_drm_license: '',
+  player_chat_enabled: true,
+  player_chat_review_links: false,
+  player_chat_login_type: 'optional',
+  player_chat_photo: true,
+  player_chat_private: true,
+  player_chat_video: true,
+  player_chat_emoji: true,
+  player_chat_comments: true,
+  player_chat_show_viewers: false,
+  player_chat_textcolor: true,
+  player_ref: '',
+  player_show_in_list: true,
+  player_requires_video_access: false,
+  player_pay_access: false,
+  player_topic: 32,
+  player_search_options: true,
+  player_search_desc: '',
+  player_search_keywords: '',
+  player_password: '',
+  player_welcome_title: '',
+  player_welcome_body: '',
+  player_no_show_again: true,
+  player_no_show_again_default: false,
+  player_badge: '',
+  social_title: 'الفيديو الاجتماعي',
+  social_position: 37,
+  social_url: '',
+  social_autoplay: true,
+  social_ref: '',
+  social_show_in_list: true,
+  social_requires_video_access: false,
+  social_pay_access: false,
+  social_topic: 33,
+  social_search_options: true,
+  social_search_desc: '',
+  social_search_keywords: '',
+  social_password: '',
+  social_welcome_title: '',
+  social_welcome_body: '',
+  social_no_show_again: true,
+  social_no_show_again_default: false,
+  social_badge: '',
+  chatroom_title: 'غرفة دردشة',
+  chatroom_position: 38,
+  chatroom_room_id: '',
+  chatroom_allow_messages: true,
+  chatroom_allow_media: true,
+  chatroom_ref: '',
+  chatroom_show_in_list: true,
+  chatroom_requires_video_access: false,
+  chatroom_pay_access: false,
+  chatroom_topic: 33,
+  chatroom_search_options: true,
+  chatroom_search_desc: '',
+  chatroom_search_keywords: '',
+  chatroom_password: '',
+  chatroom_welcome_title: '',
+  chatroom_welcome_body: '',
+  chatroom_no_show_again: true,
+  chatroom_no_show_again_default: false,
+  chatroom_badge: '',
+  chatsfinder_title: 'البحث عن الدردشات',
+  chatsfinder_position: 47,
+  chatsfinder_search_rooms: true,
+  chatsfinder_sort: 'active',
+  chatsfinder_ref: '',
+  chatsfinder_show_in_list: true,
+  chatsfinder_requires_video_access: false,
+  chatsfinder_pay_access: false,
+  chatsfinder_topic: 33,
+  chatsfinder_search_options: true,
+  chatsfinder_search_desc: '',
+  chatsfinder_search_keywords: '',
+  chatsfinder_password: '',
+  chatsfinder_welcome_title: '',
+  chatsfinder_welcome_body: '',
+  chatsfinder_no_show_again: true,
+  chatsfinder_no_show_again_default: false,
+  chatsfinder_badge: '',
+  submenu_title: 'قائمة فرعية',
+  submenu_position: 48,
+  submenu_targets: '',
+  submenu_layout: 'list',
+  submenu_ref: '',
+  submenu_show_in_list: true,
+  submenu_requires_video_access: false,
+  submenu_pay_access: false,
+  submenu_topic: 34,
+  submenu_search_options: true,
+  submenu_search_desc: '',
+  submenu_search_keywords: '',
+  submenu_password: '',
+  submenu_welcome_title: '',
+  submenu_welcome_body: '',
+  submenu_no_show_again: true,
+  submenu_no_show_again_default: false,
+  submenu_badge: '',
+  rss_title: 'المدونة',
+  rss_position: 49,
+  rss_feed_url: '',
+  rss_count: 10,
+  rss_ref: '',
+  rss_show_in_list: true,
+  rss_requires_video_access: false,
+  rss_pay_access: false,
+  rss_topic: 34,
+  rss_search_options: true,
+  rss_search_desc: '',
+  rss_search_keywords: '',
+  rss_password: '',
+  rss_welcome_title: '',
+  rss_welcome_body: '',
+  rss_no_show_again: true,
+  rss_no_show_again_default: false,
+  rss_badge: '',
+  cards_title: 'بطاقات',
+  cards_position: 50,
+  cards_layout: 'list',
+  cards_show_image: true,
+  cards_ref: '',
+  cards_show_in_list: true,
+  cards_requires_video_access: false,
+  cards_pay_access: false,
+  cards_topic: 34,
+  cards_search_options: true,
+  cards_search_desc: '',
+  cards_search_keywords: '',
+  cards_password: '',
+  cards_welcome_title: '',
+  cards_welcome_body: '',
+  cards_no_show_again: true,
+  cards_no_show_again_default: false,
+  cards_badge: '',
+  textimg_title: 'نص وصور',
+  textimg_position: 51,
+  textimg_layout: 'list',
+  textimg_ref: '',
+  textimg_show_in_list: true,
+  textimg_requires_video_access: false,
+  textimg_pay_access: false,
+  textimg_topic: 34,
+  textimg_search_options: true,
+  textimg_search_desc: '',
+  textimg_search_keywords: '',
+  textimg_password: '',
+  textimg_welcome_title: '',
+  textimg_welcome_body: '',
+  textimg_no_show_again: true,
+  textimg_no_show_again_default: false,
+  textimg_badge: '',
+  offices_title: 'المكاتب',
+  offices_position: 40,
+  offices_ref: '',
+  offices_show_in_list: true,
+  offices_requires_video_access: false,
+  offices_pay_access: false,
+  offices_topic: 35,
+  offices_search_options: true,
+  offices_search_desc: '',
+  offices_search_keywords: '',
+  offices_password: '',
+  offices_welcome_title: '',
+  offices_welcome_body: '',
+  offices_no_show_again: true,
+  offices_no_show_again_default: false,
+  offices_badge: '',
+  forum_title: 'المنتدى',
+  forum_position: 39,
+  forum_publish: true,
+  forum_links: true,
+  forum_reply_topics: true,
+  forum_reply_answers: true,
+  forum_reply_comments: true,
+  forum_sort_topics: 'new',
+  forum_sort_answers: 'new',
+  forum_sort_comments: 'new',
+  forum_review: false,
+  forum_categories: '',
+  forum_ref: '',
+  forum_show_in_list: true,
+  forum_requires_video_access: false,
+  forum_pay_access: false,
+  forum_topic: 36,
+  forum_search_options: true,
+  forum_search_desc: '',
+  forum_search_keywords: '',
+  forum_password: '',
+  forum_welcome_title: '',
+  forum_welcome_body: '',
+  forum_no_show_again: true,
+  forum_no_show_again_default: false,
+  forum_badge: '',
+  game_title: 'الألعاب',
+  game_position: 52,
+  game_enabled: false,
+  game_name: '',
+  game_ref: '',
+  game_show_in_list: true,
+  game_requires_video_access: false,
+  game_pay_access: false,
+  game_topic: 36,
+  game_search_options: true,
+  game_search_desc: '',
+  game_search_keywords: '',
+  game_password: '',
+  game_welcome_title: '',
+  game_welcome_body: '',
+  game_no_show_again: true,
+  game_no_show_again_default: false,
+  game_badge: '',
+  latest_title: 'آخر الأنشطة',
+  latest_position: 53,
+  latest_count: 20,
+  latest_ref: '',
+  latest_show_in_list: true,
+  latest_requires_video_access: false,
+  latest_pay_access: false,
+  latest_topic: 37,
+  latest_search_options: true,
+  latest_search_desc: '',
+  latest_search_keywords: '',
+  latest_password: '',
+  latest_welcome_title: '',
+  latest_welcome_body: '',
+  latest_no_show_again: true,
+  latest_no_show_again_default: false,
+  latest_badge: '',
+  qr_title: 'قارئ QR',
+  qr_position: 54,
+  qr_enabled: true,
+  qr_target: 'url',
+  qr_ref: '',
+  qr_show_in_list: true,
+  qr_requires_video_access: false,
+  qr_pay_access: false,
+  qr_topic: 37,
+  qr_search_options: true,
+  qr_search_desc: '',
+  qr_search_keywords: '',
+  qr_password: '',
+  qr_welcome_title: '',
+  qr_welcome_body: '',
+  qr_no_show_again: true,
+  qr_no_show_again_default: false,
+  qr_badge: '',
+  lastvisited_title: 'آخر زيارة',
+  lastvisited_position: 55,
+  lastvisited_count: 20,
+  lastvisited_ref: '',
+  lastvisited_show_in_list: true,
+  lastvisited_requires_video_access: false,
+  lastvisited_pay_access: false,
+  lastvisited_topic: 37,
+  lastvisited_search_options: true,
+  lastvisited_search_desc: '',
+  lastvisited_search_keywords: '',
+  lastvisited_password: '',
+  lastvisited_welcome_title: '',
+  lastvisited_welcome_body: '',
+  lastvisited_no_show_again: true,
+  lastvisited_no_show_again_default: false,
+  lastvisited_badge: '',
+  twod_title: 'دردشة 2D',
+  twod_position: 56,
+  twod_enabled: false,
+  twod_ref: '',
+  twod_show_in_list: true,
+  twod_requires_video_access: false,
+  twod_pay_access: false,
+  twod_topic: 38,
+  twod_search_options: true,
+  twod_search_desc: '',
+  twod_search_keywords: '',
+  twod_password: '',
+  twod_welcome_title: '',
+  twod_welcome_body: '',
+  twod_no_show_again: true,
+  twod_no_show_again_default: false,
+  twod_badge: '',
+  pdf_title: 'PDF',
+  pdf_position: 57,
+  pdf_url: '',
+  pdf_download: true,
+  pdf_ref: '',
+  pdf_show_in_list: true,
+  pdf_requires_video_access: false,
+  pdf_pay_access: false,
+  pdf_topic: 38,
+  pdf_search_options: true,
+  pdf_search_desc: '',
+  pdf_search_keywords: '',
+  pdf_password: '',
+  pdf_welcome_title: '',
+  pdf_welcome_body: '',
+  pdf_no_show_again: true,
+  pdf_no_show_again_default: false,
+  pdf_badge: '',
+  anon_title: 'تواصل مجهول',
+  anon_position: 58,
+  anon_notify_email: '',
+  anon_notify: true,
+  anon_ref: '',
+  anon_show_in_list: true,
+  anon_requires_video_access: false,
+  anon_pay_access: false,
+  anon_topic: 38,
+  anon_search_options: true,
+  anon_search_desc: '',
+  anon_search_keywords: '',
+  anon_password: '',
+  anon_welcome_title: '',
+  anon_welcome_body: '',
+  anon_no_show_again: true,
+  anon_no_show_again_default: false,
+  anon_badge: '',
+  plugin_title: 'إضافة',
+  plugin_position: 59,
+  plugin_name: '',
+  plugin_url: '',
+  plugin_ref: '',
+  plugin_show_in_list: true,
+  plugin_requires_video_access: false,
+  plugin_pay_access: false,
+  plugin_topic: 39,
+  plugin_search_options: true,
+  plugin_search_desc: '',
+  plugin_search_keywords: '',
+  plugin_password: '',
+  plugin_welcome_title: '',
+  plugin_welcome_body: '',
+  plugin_no_show_again: true,
+  plugin_no_show_again_default: false,
+  plugin_badge: '',
+  aicreate_title: 'إنشاء بالذكاء',
+  aicreate_position: 60,
+  aicreate_model: 'gemini',
+  aicreate_language: 'ar',
+  aicreate_max_chars: 500,
+  aicreate_ref: '',
+  aicreate_show_in_list: true,
+  aicreate_requires_video_access: false,
+  aicreate_pay_access: false,
+  aicreate_topic: 39,
+  aicreate_search_options: true,
+  aicreate_search_desc: '',
+  aicreate_search_keywords: '',
+  aicreate_password: '',
+  aicreate_welcome_title: '',
+  aicreate_welcome_body: '',
+  aicreate_no_show_again: true,
+  aicreate_no_show_again_default: false,
+  aicreate_badge: '',
   products_title: 'تسوق',
   products_ref: '',
   products_show_in_list: true,
@@ -2756,6 +3212,462 @@ function publicSettings() {
     srch_idle_minutes: Number.isInteger(settings.srch_idle_minutes) ? settings.srch_idle_minutes : 5,
     srch_topic: Number.isInteger(settings.srch_topic) ? settings.srch_topic : 41,
     srch_password_set: !!(settings.srch_password && String(settings.srch_password).length),
+    web_title: String(settings.web_title || 'الويب'),
+    web_position: Number.isInteger(settings.web_position) ? settings.web_position : 42,
+    web_url: String(settings.web_url || ''),
+    web_engine: String(settings.web_engine || 'webview'),
+    web_open_in_app: settings.web_open_in_app !== false,
+    web_ref: String(settings.web_ref || ''),
+    web_show_in_list: settings.web_show_in_list !== false,
+    web_requires_video_access: settings.web_requires_video_access === true,
+    web_pay_access: settings.web_pay_access === true,
+    web_topic: Number.isInteger(settings.web_topic) ? settings.web_topic : 30,
+    web_search_options: settings.web_search_options !== false,
+    web_search_desc: String(settings.web_search_desc || ''),
+    web_search_keywords: String(settings.web_search_keywords || ''),
+    web_welcome_title: String(settings.web_welcome_title || ''),
+    web_welcome_body: String(settings.web_welcome_body || ''),
+    web_no_show_again: settings.web_no_show_again !== false,
+    web_no_show_again_default: settings.web_no_show_again_default === true,
+    web_badge: String(settings.web_badge || ''),
+    web_password_set: !!(settings.web_password && String(settings.web_password).length),
+    html_title: String(settings.html_title || 'HTML'),
+    html_position: Number.isInteger(settings.html_position) ? settings.html_position : 43,
+    html_html: String(settings.html_html || ''),
+    html_ref: String(settings.html_ref || ''),
+    html_show_in_list: settings.html_show_in_list !== false,
+    html_requires_video_access: settings.html_requires_video_access === true,
+    html_pay_access: settings.html_pay_access === true,
+    html_topic: Number.isInteger(settings.html_topic) ? settings.html_topic : 30,
+    html_search_options: settings.html_search_options !== false,
+    html_search_desc: String(settings.html_search_desc || ''),
+    html_search_keywords: String(settings.html_search_keywords || ''),
+    html_welcome_title: String(settings.html_welcome_title || ''),
+    html_welcome_body: String(settings.html_welcome_body || ''),
+    html_no_show_again: settings.html_no_show_again !== false,
+    html_no_show_again_default: settings.html_no_show_again_default === true,
+    html_badge: String(settings.html_badge || ''),
+    html_password_set: !!(settings.html_password && String(settings.html_password).length),
+    quiz_title: String(settings.quiz_title || 'الاختبارات'),
+    quiz_position: Number.isInteger(settings.quiz_position) ? settings.quiz_position : 44,
+    quiz_source: String(settings.quiz_source || 'manual'),
+    quiz_pass_score: Number.isInteger(settings.quiz_pass_score) ? settings.quiz_pass_score : 70,
+    quiz_questions: String(settings.quiz_questions || ''),
+    quiz_ref: String(settings.quiz_ref || ''),
+    quiz_show_in_list: settings.quiz_show_in_list !== false,
+    quiz_requires_video_access: settings.quiz_requires_video_access === true,
+    quiz_pay_access: settings.quiz_pay_access === true,
+    quiz_topic: Number.isInteger(settings.quiz_topic) ? settings.quiz_topic : 31,
+    quiz_search_options: settings.quiz_search_options !== false,
+    quiz_search_desc: String(settings.quiz_search_desc || ''),
+    quiz_search_keywords: String(settings.quiz_search_keywords || ''),
+    quiz_welcome_title: String(settings.quiz_welcome_title || ''),
+    quiz_welcome_body: String(settings.quiz_welcome_body || ''),
+    quiz_no_show_again: settings.quiz_no_show_again !== false,
+    quiz_no_show_again_default: settings.quiz_no_show_again_default === true,
+    quiz_badge: String(settings.quiz_badge || ''),
+    quiz_password_set: !!(settings.quiz_password && String(settings.quiz_password).length),
+    stickers_title: String(settings.stickers_title || 'الملصقات'),
+    stickers_position: Number.isInteger(settings.stickers_position) ? settings.stickers_position : 45,
+    stickers_categories: String(settings.stickers_categories || ''),
+    stickers_allow_upload: settings.stickers_allow_upload !== false,
+    stickers_ref: String(settings.stickers_ref || ''),
+    stickers_show_in_list: settings.stickers_show_in_list !== false,
+    stickers_requires_video_access: settings.stickers_requires_video_access === true,
+    stickers_pay_access: settings.stickers_pay_access === true,
+    stickers_topic: Number.isInteger(settings.stickers_topic) ? settings.stickers_topic : 31,
+    stickers_search_options: settings.stickers_search_options !== false,
+    stickers_search_desc: String(settings.stickers_search_desc || ''),
+    stickers_search_keywords: String(settings.stickers_search_keywords || ''),
+    stickers_welcome_title: String(settings.stickers_welcome_title || ''),
+    stickers_welcome_body: String(settings.stickers_welcome_body || ''),
+    stickers_no_show_again: settings.stickers_no_show_again !== false,
+    stickers_no_show_again_default: settings.stickers_no_show_again_default === true,
+    stickers_badge: String(settings.stickers_badge || ''),
+    stickers_password_set: !!(settings.stickers_password && String(settings.stickers_password).length),
+    audio_title: String(settings.audio_title || 'الصوت'),
+    audio_position: Number.isInteger(settings.audio_position) ? settings.audio_position : 46,
+    audio_url: String(settings.audio_url || ''),
+    audio_playlist: settings.audio_playlist === true,
+    audio_loop: settings.audio_loop === true,
+    audio_ref: String(settings.audio_ref || ''),
+    audio_show_in_list: settings.audio_show_in_list !== false,
+    audio_requires_video_access: settings.audio_requires_video_access === true,
+    audio_pay_access: settings.audio_pay_access === true,
+    audio_topic: Number.isInteger(settings.audio_topic) ? settings.audio_topic : 31,
+    audio_search_options: settings.audio_search_options !== false,
+    audio_search_desc: String(settings.audio_search_desc || ''),
+    audio_search_keywords: String(settings.audio_search_keywords || ''),
+    audio_welcome_title: String(settings.audio_welcome_title || ''),
+    audio_welcome_body: String(settings.audio_welcome_body || ''),
+    audio_no_show_again: settings.audio_no_show_again !== false,
+    audio_no_show_again_default: settings.audio_no_show_again_default === true,
+    audio_badge: String(settings.audio_badge || ''),
+    audio_password_set: !!(settings.audio_password && String(settings.audio_password).length),
+    player_title: String(settings.player_title || 'قسم الفيديو'),
+    player_position: Number.isInteger(settings.player_position) ? settings.player_position : 35,
+    player_live: settings.player_live === true,
+    player_url: String(settings.player_url || ''),
+    player_engine: String(settings.player_engine || 'exoplayer'),
+    player_custom: settings.player_custom === true,
+    player_code: String(settings.player_code || ''),
+    player_playlist: settings.player_playlist === true,
+    player_ua: String(settings.player_ua || ''),
+    player_headers: String(settings.player_headers || ''),
+    player_drm: String(settings.player_drm || 'none'),
+    player_drm_license: String(settings.player_drm_license || ''),
+    player_chat_enabled: settings.player_chat_enabled !== false,
+    player_chat_review_links: settings.player_chat_review_links === true,
+    player_chat_login_type: String(settings.player_chat_login_type || 'optional'),
+    player_chat_photo: settings.player_chat_photo !== false,
+    player_chat_private: settings.player_chat_private !== false,
+    player_chat_video: settings.player_chat_video !== false,
+    player_chat_emoji: settings.player_chat_emoji !== false,
+    player_chat_comments: settings.player_chat_comments !== false,
+    player_chat_show_viewers: settings.player_chat_show_viewers === true,
+    player_chat_textcolor: settings.player_chat_textcolor !== false,
+    player_ref: String(settings.player_ref || ''),
+    player_show_in_list: settings.player_show_in_list !== false,
+    player_requires_video_access: settings.player_requires_video_access === true,
+    player_pay_access: settings.player_pay_access === true,
+    player_topic: Number.isInteger(settings.player_topic) ? settings.player_topic : 32,
+    player_search_options: settings.player_search_options !== false,
+    player_search_desc: String(settings.player_search_desc || ''),
+    player_search_keywords: String(settings.player_search_keywords || ''),
+    player_welcome_title: String(settings.player_welcome_title || ''),
+    player_welcome_body: String(settings.player_welcome_body || ''),
+    player_no_show_again: settings.player_no_show_again !== false,
+    player_no_show_again_default: settings.player_no_show_again_default === true,
+    player_badge: String(settings.player_badge || ''),
+    player_password_set: !!(settings.player_password && String(settings.player_password).length),
+    social_title: String(settings.social_title || 'الفيديو الاجتماعي'),
+    social_position: Number.isInteger(settings.social_position) ? settings.social_position : 37,
+    social_url: String(settings.social_url || ''),
+    social_autoplay: settings.social_autoplay !== false,
+    social_ref: String(settings.social_ref || ''),
+    social_show_in_list: settings.social_show_in_list !== false,
+    social_requires_video_access: settings.social_requires_video_access === true,
+    social_pay_access: settings.social_pay_access === true,
+    social_topic: Number.isInteger(settings.social_topic) ? settings.social_topic : 33,
+    social_search_options: settings.social_search_options !== false,
+    social_search_desc: String(settings.social_search_desc || ''),
+    social_search_keywords: String(settings.social_search_keywords || ''),
+    social_welcome_title: String(settings.social_welcome_title || ''),
+    social_welcome_body: String(settings.social_welcome_body || ''),
+    social_no_show_again: settings.social_no_show_again !== false,
+    social_no_show_again_default: settings.social_no_show_again_default === true,
+    social_badge: String(settings.social_badge || ''),
+    social_password_set: !!(settings.social_password && String(settings.social_password).length),
+    chatroom_title: String(settings.chatroom_title || 'غرفة دردشة'),
+    chatroom_position: Number.isInteger(settings.chatroom_position) ? settings.chatroom_position : 38,
+    chatroom_room_id: String(settings.chatroom_room_id || ''),
+    chatroom_allow_messages: settings.chatroom_allow_messages !== false,
+    chatroom_allow_media: settings.chatroom_allow_media !== false,
+    chatroom_ref: String(settings.chatroom_ref || ''),
+    chatroom_show_in_list: settings.chatroom_show_in_list !== false,
+    chatroom_requires_video_access: settings.chatroom_requires_video_access === true,
+    chatroom_pay_access: settings.chatroom_pay_access === true,
+    chatroom_topic: Number.isInteger(settings.chatroom_topic) ? settings.chatroom_topic : 33,
+    chatroom_search_options: settings.chatroom_search_options !== false,
+    chatroom_search_desc: String(settings.chatroom_search_desc || ''),
+    chatroom_search_keywords: String(settings.chatroom_search_keywords || ''),
+    chatroom_welcome_title: String(settings.chatroom_welcome_title || ''),
+    chatroom_welcome_body: String(settings.chatroom_welcome_body || ''),
+    chatroom_no_show_again: settings.chatroom_no_show_again !== false,
+    chatroom_no_show_again_default: settings.chatroom_no_show_again_default === true,
+    chatroom_badge: String(settings.chatroom_badge || ''),
+    chatroom_password_set: !!(settings.chatroom_password && String(settings.chatroom_password).length),
+    chatsfinder_title: String(settings.chatsfinder_title || 'البحث عن الدردشات'),
+    chatsfinder_position: Number.isInteger(settings.chatsfinder_position) ? settings.chatsfinder_position : 47,
+    chatsfinder_search_rooms: settings.chatsfinder_search_rooms !== false,
+    chatsfinder_sort: String(settings.chatsfinder_sort || 'active'),
+    chatsfinder_ref: String(settings.chatsfinder_ref || ''),
+    chatsfinder_show_in_list: settings.chatsfinder_show_in_list !== false,
+    chatsfinder_requires_video_access: settings.chatsfinder_requires_video_access === true,
+    chatsfinder_pay_access: settings.chatsfinder_pay_access === true,
+    chatsfinder_topic: Number.isInteger(settings.chatsfinder_topic) ? settings.chatsfinder_topic : 33,
+    chatsfinder_search_options: settings.chatsfinder_search_options !== false,
+    chatsfinder_search_desc: String(settings.chatsfinder_search_desc || ''),
+    chatsfinder_search_keywords: String(settings.chatsfinder_search_keywords || ''),
+    chatsfinder_welcome_title: String(settings.chatsfinder_welcome_title || ''),
+    chatsfinder_welcome_body: String(settings.chatsfinder_welcome_body || ''),
+    chatsfinder_no_show_again: settings.chatsfinder_no_show_again !== false,
+    chatsfinder_no_show_again_default: settings.chatsfinder_no_show_again_default === true,
+    chatsfinder_badge: String(settings.chatsfinder_badge || ''),
+    chatsfinder_password_set: !!(settings.chatsfinder_password && String(settings.chatsfinder_password).length),
+    submenu_title: String(settings.submenu_title || 'قائمة فرعية'),
+    submenu_position: Number.isInteger(settings.submenu_position) ? settings.submenu_position : 48,
+    submenu_targets: String(settings.submenu_targets || ''),
+    submenu_layout: String(settings.submenu_layout || 'list'),
+    submenu_ref: String(settings.submenu_ref || ''),
+    submenu_show_in_list: settings.submenu_show_in_list !== false,
+    submenu_requires_video_access: settings.submenu_requires_video_access === true,
+    submenu_pay_access: settings.submenu_pay_access === true,
+    submenu_topic: Number.isInteger(settings.submenu_topic) ? settings.submenu_topic : 34,
+    submenu_search_options: settings.submenu_search_options !== false,
+    submenu_search_desc: String(settings.submenu_search_desc || ''),
+    submenu_search_keywords: String(settings.submenu_search_keywords || ''),
+    submenu_welcome_title: String(settings.submenu_welcome_title || ''),
+    submenu_welcome_body: String(settings.submenu_welcome_body || ''),
+    submenu_no_show_again: settings.submenu_no_show_again !== false,
+    submenu_no_show_again_default: settings.submenu_no_show_again_default === true,
+    submenu_badge: String(settings.submenu_badge || ''),
+    submenu_password_set: !!(settings.submenu_password && String(settings.submenu_password).length),
+    rss_title: String(settings.rss_title || 'المدونة'),
+    rss_position: Number.isInteger(settings.rss_position) ? settings.rss_position : 49,
+    rss_feed_url: String(settings.rss_feed_url || ''),
+    rss_count: Number.isInteger(settings.rss_count) ? settings.rss_count : 10,
+    rss_ref: String(settings.rss_ref || ''),
+    rss_show_in_list: settings.rss_show_in_list !== false,
+    rss_requires_video_access: settings.rss_requires_video_access === true,
+    rss_pay_access: settings.rss_pay_access === true,
+    rss_topic: Number.isInteger(settings.rss_topic) ? settings.rss_topic : 34,
+    rss_search_options: settings.rss_search_options !== false,
+    rss_search_desc: String(settings.rss_search_desc || ''),
+    rss_search_keywords: String(settings.rss_search_keywords || ''),
+    rss_welcome_title: String(settings.rss_welcome_title || ''),
+    rss_welcome_body: String(settings.rss_welcome_body || ''),
+    rss_no_show_again: settings.rss_no_show_again !== false,
+    rss_no_show_again_default: settings.rss_no_show_again_default === true,
+    rss_badge: String(settings.rss_badge || ''),
+    rss_password_set: !!(settings.rss_password && String(settings.rss_password).length),
+    cards_title: String(settings.cards_title || 'بطاقات'),
+    cards_position: Number.isInteger(settings.cards_position) ? settings.cards_position : 50,
+    cards_layout: String(settings.cards_layout || 'list'),
+    cards_show_image: settings.cards_show_image !== false,
+    cards_ref: String(settings.cards_ref || ''),
+    cards_show_in_list: settings.cards_show_in_list !== false,
+    cards_requires_video_access: settings.cards_requires_video_access === true,
+    cards_pay_access: settings.cards_pay_access === true,
+    cards_topic: Number.isInteger(settings.cards_topic) ? settings.cards_topic : 34,
+    cards_search_options: settings.cards_search_options !== false,
+    cards_search_desc: String(settings.cards_search_desc || ''),
+    cards_search_keywords: String(settings.cards_search_keywords || ''),
+    cards_welcome_title: String(settings.cards_welcome_title || ''),
+    cards_welcome_body: String(settings.cards_welcome_body || ''),
+    cards_no_show_again: settings.cards_no_show_again !== false,
+    cards_no_show_again_default: settings.cards_no_show_again_default === true,
+    cards_badge: String(settings.cards_badge || ''),
+    cards_password_set: !!(settings.cards_password && String(settings.cards_password).length),
+    textimg_title: String(settings.textimg_title || 'نص وصور'),
+    textimg_position: Number.isInteger(settings.textimg_position) ? settings.textimg_position : 51,
+    textimg_layout: String(settings.textimg_layout || 'list'),
+    textimg_ref: String(settings.textimg_ref || ''),
+    textimg_show_in_list: settings.textimg_show_in_list !== false,
+    textimg_requires_video_access: settings.textimg_requires_video_access === true,
+    textimg_pay_access: settings.textimg_pay_access === true,
+    textimg_topic: Number.isInteger(settings.textimg_topic) ? settings.textimg_topic : 34,
+    textimg_search_options: settings.textimg_search_options !== false,
+    textimg_search_desc: String(settings.textimg_search_desc || ''),
+    textimg_search_keywords: String(settings.textimg_search_keywords || ''),
+    textimg_welcome_title: String(settings.textimg_welcome_title || ''),
+    textimg_welcome_body: String(settings.textimg_welcome_body || ''),
+    textimg_no_show_again: settings.textimg_no_show_again !== false,
+    textimg_no_show_again_default: settings.textimg_no_show_again_default === true,
+    textimg_badge: String(settings.textimg_badge || ''),
+    textimg_password_set: !!(settings.textimg_password && String(settings.textimg_password).length),
+    offices_title: String(settings.offices_title || 'المكاتب'),
+    offices_position: Number.isInteger(settings.offices_position) ? settings.offices_position : 40,
+    offices_ref: String(settings.offices_ref || ''),
+    offices_show_in_list: settings.offices_show_in_list !== false,
+    offices_requires_video_access: settings.offices_requires_video_access === true,
+    offices_pay_access: settings.offices_pay_access === true,
+    offices_topic: Number.isInteger(settings.offices_topic) ? settings.offices_topic : 35,
+    offices_search_options: settings.offices_search_options !== false,
+    offices_search_desc: String(settings.offices_search_desc || ''),
+    offices_search_keywords: String(settings.offices_search_keywords || ''),
+    offices_welcome_title: String(settings.offices_welcome_title || ''),
+    offices_welcome_body: String(settings.offices_welcome_body || ''),
+    offices_no_show_again: settings.offices_no_show_again !== false,
+    offices_no_show_again_default: settings.offices_no_show_again_default === true,
+    offices_badge: String(settings.offices_badge || ''),
+    offices_password_set: !!(settings.offices_password && String(settings.offices_password).length),
+    forum_title: String(settings.forum_title || 'المنتدى'),
+    forum_position: Number.isInteger(settings.forum_position) ? settings.forum_position : 39,
+    forum_publish: settings.forum_publish !== false,
+    forum_links: settings.forum_links !== false,
+    forum_reply_topics: settings.forum_reply_topics !== false,
+    forum_reply_answers: settings.forum_reply_answers !== false,
+    forum_reply_comments: settings.forum_reply_comments !== false,
+    forum_sort_topics: String(settings.forum_sort_topics || 'new'),
+    forum_sort_answers: String(settings.forum_sort_answers || 'new'),
+    forum_sort_comments: String(settings.forum_sort_comments || 'new'),
+    forum_review: settings.forum_review === true,
+    forum_categories: String(settings.forum_categories || ''),
+    forum_ref: String(settings.forum_ref || ''),
+    forum_show_in_list: settings.forum_show_in_list !== false,
+    forum_requires_video_access: settings.forum_requires_video_access === true,
+    forum_pay_access: settings.forum_pay_access === true,
+    forum_topic: Number.isInteger(settings.forum_topic) ? settings.forum_topic : 36,
+    forum_search_options: settings.forum_search_options !== false,
+    forum_search_desc: String(settings.forum_search_desc || ''),
+    forum_search_keywords: String(settings.forum_search_keywords || ''),
+    forum_welcome_title: String(settings.forum_welcome_title || ''),
+    forum_welcome_body: String(settings.forum_welcome_body || ''),
+    forum_no_show_again: settings.forum_no_show_again !== false,
+    forum_no_show_again_default: settings.forum_no_show_again_default === true,
+    forum_badge: String(settings.forum_badge || ''),
+    forum_password_set: !!(settings.forum_password && String(settings.forum_password).length),
+    game_title: String(settings.game_title || 'الألعاب'),
+    game_position: Number.isInteger(settings.game_position) ? settings.game_position : 52,
+    game_enabled: settings.game_enabled === true,
+    game_name: String(settings.game_name || ''),
+    game_ref: String(settings.game_ref || ''),
+    game_show_in_list: settings.game_show_in_list !== false,
+    game_requires_video_access: settings.game_requires_video_access === true,
+    game_pay_access: settings.game_pay_access === true,
+    game_topic: Number.isInteger(settings.game_topic) ? settings.game_topic : 36,
+    game_search_options: settings.game_search_options !== false,
+    game_search_desc: String(settings.game_search_desc || ''),
+    game_search_keywords: String(settings.game_search_keywords || ''),
+    game_welcome_title: String(settings.game_welcome_title || ''),
+    game_welcome_body: String(settings.game_welcome_body || ''),
+    game_no_show_again: settings.game_no_show_again !== false,
+    game_no_show_again_default: settings.game_no_show_again_default === true,
+    game_badge: String(settings.game_badge || ''),
+    game_password_set: !!(settings.game_password && String(settings.game_password).length),
+    latest_title: String(settings.latest_title || 'آخر الأنشطة'),
+    latest_position: Number.isInteger(settings.latest_position) ? settings.latest_position : 53,
+    latest_count: Number.isInteger(settings.latest_count) ? settings.latest_count : 20,
+    latest_ref: String(settings.latest_ref || ''),
+    latest_show_in_list: settings.latest_show_in_list !== false,
+    latest_requires_video_access: settings.latest_requires_video_access === true,
+    latest_pay_access: settings.latest_pay_access === true,
+    latest_topic: Number.isInteger(settings.latest_topic) ? settings.latest_topic : 37,
+    latest_search_options: settings.latest_search_options !== false,
+    latest_search_desc: String(settings.latest_search_desc || ''),
+    latest_search_keywords: String(settings.latest_search_keywords || ''),
+    latest_welcome_title: String(settings.latest_welcome_title || ''),
+    latest_welcome_body: String(settings.latest_welcome_body || ''),
+    latest_no_show_again: settings.latest_no_show_again !== false,
+    latest_no_show_again_default: settings.latest_no_show_again_default === true,
+    latest_badge: String(settings.latest_badge || ''),
+    latest_password_set: !!(settings.latest_password && String(settings.latest_password).length),
+    qr_title: String(settings.qr_title || 'قارئ QR'),
+    qr_position: Number.isInteger(settings.qr_position) ? settings.qr_position : 54,
+    qr_enabled: settings.qr_enabled !== false,
+    qr_target: String(settings.qr_target || 'url'),
+    qr_ref: String(settings.qr_ref || ''),
+    qr_show_in_list: settings.qr_show_in_list !== false,
+    qr_requires_video_access: settings.qr_requires_video_access === true,
+    qr_pay_access: settings.qr_pay_access === true,
+    qr_topic: Number.isInteger(settings.qr_topic) ? settings.qr_topic : 37,
+    qr_search_options: settings.qr_search_options !== false,
+    qr_search_desc: String(settings.qr_search_desc || ''),
+    qr_search_keywords: String(settings.qr_search_keywords || ''),
+    qr_welcome_title: String(settings.qr_welcome_title || ''),
+    qr_welcome_body: String(settings.qr_welcome_body || ''),
+    qr_no_show_again: settings.qr_no_show_again !== false,
+    qr_no_show_again_default: settings.qr_no_show_again_default === true,
+    qr_badge: String(settings.qr_badge || ''),
+    qr_password_set: !!(settings.qr_password && String(settings.qr_password).length),
+    lastvisited_title: String(settings.lastvisited_title || 'آخر زيارة'),
+    lastvisited_position: Number.isInteger(settings.lastvisited_position) ? settings.lastvisited_position : 55,
+    lastvisited_count: Number.isInteger(settings.lastvisited_count) ? settings.lastvisited_count : 20,
+    lastvisited_ref: String(settings.lastvisited_ref || ''),
+    lastvisited_show_in_list: settings.lastvisited_show_in_list !== false,
+    lastvisited_requires_video_access: settings.lastvisited_requires_video_access === true,
+    lastvisited_pay_access: settings.lastvisited_pay_access === true,
+    lastvisited_topic: Number.isInteger(settings.lastvisited_topic) ? settings.lastvisited_topic : 37,
+    lastvisited_search_options: settings.lastvisited_search_options !== false,
+    lastvisited_search_desc: String(settings.lastvisited_search_desc || ''),
+    lastvisited_search_keywords: String(settings.lastvisited_search_keywords || ''),
+    lastvisited_welcome_title: String(settings.lastvisited_welcome_title || ''),
+    lastvisited_welcome_body: String(settings.lastvisited_welcome_body || ''),
+    lastvisited_no_show_again: settings.lastvisited_no_show_again !== false,
+    lastvisited_no_show_again_default: settings.lastvisited_no_show_again_default === true,
+    lastvisited_badge: String(settings.lastvisited_badge || ''),
+    lastvisited_password_set: !!(settings.lastvisited_password && String(settings.lastvisited_password).length),
+    twod_title: String(settings.twod_title || 'دردشة 2D'),
+    twod_position: Number.isInteger(settings.twod_position) ? settings.twod_position : 56,
+    twod_enabled: settings.twod_enabled === true,
+    twod_ref: String(settings.twod_ref || ''),
+    twod_show_in_list: settings.twod_show_in_list !== false,
+    twod_requires_video_access: settings.twod_requires_video_access === true,
+    twod_pay_access: settings.twod_pay_access === true,
+    twod_topic: Number.isInteger(settings.twod_topic) ? settings.twod_topic : 38,
+    twod_search_options: settings.twod_search_options !== false,
+    twod_search_desc: String(settings.twod_search_desc || ''),
+    twod_search_keywords: String(settings.twod_search_keywords || ''),
+    twod_welcome_title: String(settings.twod_welcome_title || ''),
+    twod_welcome_body: String(settings.twod_welcome_body || ''),
+    twod_no_show_again: settings.twod_no_show_again !== false,
+    twod_no_show_again_default: settings.twod_no_show_again_default === true,
+    twod_badge: String(settings.twod_badge || ''),
+    twod_password_set: !!(settings.twod_password && String(settings.twod_password).length),
+    pdf_title: String(settings.pdf_title || 'PDF'),
+    pdf_position: Number.isInteger(settings.pdf_position) ? settings.pdf_position : 57,
+    pdf_url: String(settings.pdf_url || ''),
+    pdf_download: settings.pdf_download !== false,
+    pdf_ref: String(settings.pdf_ref || ''),
+    pdf_show_in_list: settings.pdf_show_in_list !== false,
+    pdf_requires_video_access: settings.pdf_requires_video_access === true,
+    pdf_pay_access: settings.pdf_pay_access === true,
+    pdf_topic: Number.isInteger(settings.pdf_topic) ? settings.pdf_topic : 38,
+    pdf_search_options: settings.pdf_search_options !== false,
+    pdf_search_desc: String(settings.pdf_search_desc || ''),
+    pdf_search_keywords: String(settings.pdf_search_keywords || ''),
+    pdf_welcome_title: String(settings.pdf_welcome_title || ''),
+    pdf_welcome_body: String(settings.pdf_welcome_body || ''),
+    pdf_no_show_again: settings.pdf_no_show_again !== false,
+    pdf_no_show_again_default: settings.pdf_no_show_again_default === true,
+    pdf_badge: String(settings.pdf_badge || ''),
+    pdf_password_set: !!(settings.pdf_password && String(settings.pdf_password).length),
+    anon_title: String(settings.anon_title || 'تواصل مجهول'),
+    anon_position: Number.isInteger(settings.anon_position) ? settings.anon_position : 58,
+    anon_notify_email: String(settings.anon_notify_email || ''),
+    anon_notify: settings.anon_notify !== false,
+    anon_ref: String(settings.anon_ref || ''),
+    anon_show_in_list: settings.anon_show_in_list !== false,
+    anon_requires_video_access: settings.anon_requires_video_access === true,
+    anon_pay_access: settings.anon_pay_access === true,
+    anon_topic: Number.isInteger(settings.anon_topic) ? settings.anon_topic : 38,
+    anon_search_options: settings.anon_search_options !== false,
+    anon_search_desc: String(settings.anon_search_desc || ''),
+    anon_search_keywords: String(settings.anon_search_keywords || ''),
+    anon_welcome_title: String(settings.anon_welcome_title || ''),
+    anon_welcome_body: String(settings.anon_welcome_body || ''),
+    anon_no_show_again: settings.anon_no_show_again !== false,
+    anon_no_show_again_default: settings.anon_no_show_again_default === true,
+    anon_badge: String(settings.anon_badge || ''),
+    anon_password_set: !!(settings.anon_password && String(settings.anon_password).length),
+    plugin_title: String(settings.plugin_title || 'إضافة'),
+    plugin_position: Number.isInteger(settings.plugin_position) ? settings.plugin_position : 59,
+    plugin_name: String(settings.plugin_name || ''),
+    plugin_url: String(settings.plugin_url || ''),
+    plugin_ref: String(settings.plugin_ref || ''),
+    plugin_show_in_list: settings.plugin_show_in_list !== false,
+    plugin_requires_video_access: settings.plugin_requires_video_access === true,
+    plugin_pay_access: settings.plugin_pay_access === true,
+    plugin_topic: Number.isInteger(settings.plugin_topic) ? settings.plugin_topic : 39,
+    plugin_search_options: settings.plugin_search_options !== false,
+    plugin_search_desc: String(settings.plugin_search_desc || ''),
+    plugin_search_keywords: String(settings.plugin_search_keywords || ''),
+    plugin_welcome_title: String(settings.plugin_welcome_title || ''),
+    plugin_welcome_body: String(settings.plugin_welcome_body || ''),
+    plugin_no_show_again: settings.plugin_no_show_again !== false,
+    plugin_no_show_again_default: settings.plugin_no_show_again_default === true,
+    plugin_badge: String(settings.plugin_badge || ''),
+    plugin_password_set: !!(settings.plugin_password && String(settings.plugin_password).length),
+    aicreate_title: String(settings.aicreate_title || 'إنشاء بالذكاء'),
+    aicreate_position: Number.isInteger(settings.aicreate_position) ? settings.aicreate_position : 60,
+    aicreate_model: String(settings.aicreate_model || 'gemini'),
+    aicreate_language: String(settings.aicreate_language || 'ar'),
+    aicreate_max_chars: Number.isInteger(settings.aicreate_max_chars) ? settings.aicreate_max_chars : 500,
+    aicreate_ref: String(settings.aicreate_ref || ''),
+    aicreate_show_in_list: settings.aicreate_show_in_list !== false,
+    aicreate_requires_video_access: settings.aicreate_requires_video_access === true,
+    aicreate_pay_access: settings.aicreate_pay_access === true,
+    aicreate_topic: Number.isInteger(settings.aicreate_topic) ? settings.aicreate_topic : 39,
+    aicreate_search_options: settings.aicreate_search_options !== false,
+    aicreate_search_desc: String(settings.aicreate_search_desc || ''),
+    aicreate_search_keywords: String(settings.aicreate_search_keywords || ''),
+    aicreate_welcome_title: String(settings.aicreate_welcome_title || ''),
+    aicreate_welcome_body: String(settings.aicreate_welcome_body || ''),
+    aicreate_no_show_again: settings.aicreate_no_show_again !== false,
+    aicreate_no_show_again_default: settings.aicreate_no_show_again_default === true,
+    aicreate_badge: String(settings.aicreate_badge || ''),
+    aicreate_password_set: !!(settings.aicreate_password && String(settings.aicreate_password).length),
     products_title: String(settings.products_title || ''),
     products_ref: String(settings.products_ref || ''),
     products_show_in_list: settings.products_show_in_list !== false,
@@ -3821,6 +4733,31 @@ const ADMIN_HTML = `<!doctype html>
       <button data-tab="video">الفيديو</button>
       <button data-tab="products">المنتجات</button>
       <button data-tab="search">البحث عن المستخدمين</button>
+      <p style="margin:16px 0 6px;font-size:12px;font-weight:700;opacity:.6">أقسام المكتبة</p>
+      <button data-tab="web">الويب</button>
+      <button data-tab="html">HTML</button>
+      <button data-tab="quiz">الاختبارات</button>
+      <button data-tab="stickers">الصور والملصقات</button>
+      <button data-tab="audio">الصوت</button>
+      <button data-tab="player">قسم الفيديو</button>
+      <button data-tab="social">الفيديو الاجتماعي</button>
+      <button data-tab="chatroom">غرفة دردشة</button>
+      <button data-tab="chatsfinder">البحث عن الدردشات</button>
+      <button data-tab="submenu">قائمة فرعية</button>
+      <button data-tab="rss">RSS / مدونة</button>
+      <button data-tab="cards">بطاقات</button>
+      <button data-tab="textimg">نص وصور</button>
+      <button data-tab="offices">المكاتب</button>
+      <button data-tab="forum">المنتدى</button>
+      <button data-tab="game">الألعاب</button>
+      <button data-tab="latest">آخر الأنشطة</button>
+      <button data-tab="qr">قارئ QR</button>
+      <button data-tab="lastvisited">آخر زيارة</button>
+      <button data-tab="twod">دردشة 2D</button>
+      <button data-tab="pdf">PDF</button>
+      <button data-tab="anon">تواصل مجهول</button>
+      <button data-tab="plugin">إضافة</button>
+      <button data-tab="aicreate">إنشاء بالذكاء</button>
       <button data-tab="notifs">الإشعارات</button>
       <button data-tab="security">الأمان</button>
     </div>
@@ -3840,6 +4777,32 @@ const ADMIN_HTML = `<!doctype html>
       <option value="video">الفيديو</option>
       <option value="products">المنتجات</option>
       <option value="search">البحث عن المستخدمين</option>
+      <optgroup label="أقسام المكتبة">
+        <option value="web">الويب</option>
+        <option value="html">HTML</option>
+        <option value="quiz">الاختبارات</option>
+        <option value="stickers">الصور والملصقات</option>
+        <option value="audio">الصوت</option>
+        <option value="player">قسم الفيديو</option>
+        <option value="social">الفيديو الاجتماعي</option>
+        <option value="chatroom">غرفة دردشة</option>
+        <option value="chatsfinder">البحث عن الدردشات</option>
+        <option value="submenu">قائمة فرعية</option>
+        <option value="rss">RSS / مدونة</option>
+        <option value="cards">بطاقات</option>
+        <option value="textimg">نص وصور</option>
+        <option value="offices">المكاتب</option>
+        <option value="forum">المنتدى</option>
+        <option value="game">الألعاب</option>
+        <option value="latest">آخر الأنشطة</option>
+        <option value="qr">قارئ QR</option>
+        <option value="lastvisited">آخر زيارة</option>
+        <option value="twod">دردشة 2D</option>
+        <option value="pdf">PDF</option>
+        <option value="anon">تواصل مجهول</option>
+        <option value="plugin">إضافة</option>
+        <option value="aicreate">إنشاء بالذكاء</option>
+      </optgroup>
       <option value="notifs">الإشعارات</option>
       <option value="security">الأمان</option>
     </select>
@@ -3997,6 +4960,173 @@ const ADMIN_HTML = `<!doctype html>
       <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">البحث بالاسم شغال في التطبيق النهارده — قائمة المستخدمين بتبحث بالاسم وباسم المستخدم. البحث بالسن مستني تاريخ ميلاد مش موجود في التطبيق، وباللغة والمسافة مستني حقول مش موجودة خالص، وبالجنس محتاج الدليل نفسه يرجع الجنس ويفلتر بيه (الجنس متخزن في البروفايل بس الدليل مش بيستخدمه). الإعدادات اللي تحت كلها محفوظة وبتتخدم للتطبيق، فمش هتحتاج أي ترحيل لما الشغل ده يتم.</p>
       <p class="hint" id="srchUsers" style="font-weight:700;color:var(--text)"></p>
       <div id="srchSettings" class="aset"></div>
+    </div>
+
+    <div class="card hidden" id="tab-web">
+      <h2>الويب — صفحة داخل التطبيق</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">التطبيق لسه مابيفتحش صفحات ويب. الإعدادات محفوظة وجاهزة، والصفحة نفسها هتتفتح في WebView لما الشاشة تتبني.</p>
+      <div id="wbSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-html">
+      <h2>HTML — كود خام</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">التطبيق مابيرندرش HTML خام. الحقل محفوظ للتجربة بس، ومفيش شاشة هتقراه دلوقتي.</p>
+      <div id="hmSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-quiz">
+      <h2>الاختبارات — أسئلة واختيارات</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">مفيش شاشة اختبارات في التطبيق. الأسئلة هتتخزن كـ JSON زي القوائم، فلما الشاشة تتبني مش هتحتاج ترحيل.</p>
+      <div id="qzSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-stickers">
+      <h2>الصور والملصقات</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">الصور بتتخزن على B2 النهارده وبتشتغل في المنشورات، لكن مجموعة ملصقات مستقلة لسه محتاجة شاشة في التطبيق.</p>
+      <div id="stSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-audio">
+      <h2>الصوت — مقاطع ومشغل</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">التخزين على B2 موجود والمشغل موجود في التطبيق للراديو، لكن قسم صوت مستقل لسه محتاج شاشته.</p>
+      <div id="auSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-player">
+      <h2>قسم الفيديو — مشغّل واحد أو بث مباشر</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">التطبيق لسه مابيعرضش قسم فيديو من ده. الإعدادات كلها محفوظة، والمشغّل اللي هنوصّل عليه هو ExoPlayer — التانيين بيتسجلوا كقيمة بس.</p>
+      <div id="plSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-social">
+      <h2>الفيديو الاجتماعي — ريلز</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">الريلز لسه مش في التطبيق. الإعدادات محفوظة، والطول والعرض اللي التطبيق هيرسم بيهم لسه متفقين مع شغل التطبيق.</p>
+      <div id="soSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-chatroom">
+      <h2>غرفة دردشة</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">الدردشة حقيقية النهارده على الغرف والرسائل، وقسم «الدردشة» في اللوحة بيظبطها. الإعدادات دي لغرفة قسم لوحده لسه محتاجة شاشتها.</p>
+      <div id="crSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-chatsfinder">
+      <h2>البحث عن الدردشات</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">البحث في الغرف حقيقي النهارده — /api/rooms بيرجع الغرف بالاسم والوصف. اللي هنا شكل النتيجة وترتيبها، والتطبيق لسه بيرسمها بقائمته.</p>
+      <div id="cfSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-submenu">
+      <h2>قائمة فرعية</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">التطبيق مابيعرفش قوائم فرعية. الأقسام اللي هتتجمع هنا بتتخزن كأسماء، ولما التطبيق يبني القائمة هتشتغل من غير ترحيل.</p>
+      <div id="smSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-rss">
+      <h2>RSS / مدونة</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">السيرفر مابيجيبش خلاصات RSS. الإعدادات محفوظة، والجلب نفسه شغل سيرفر + شاشة في التطبيق لسه ماتعملوش.</p>
+      <div id="rsSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-cards">
+      <h2>بطاقات</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">مفيش شاشة بطاقات. البطاقة (صورة + عنوان + نص) قريبة من المنشورات، فلما الشاشة تتبني البيانات جاهزة.</p>
+      <div id="cdSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-textimg">
+      <h2>نص وصور</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">مفيش شاشة نص وصور. نفس حكاية البطاقات: البيانات جاهزة والشاشة لسه.</p>
+      <div id="tiSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-offices">
+      <h2>المكاتب</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">التطبيق لسه مابيعرضش قسم المكاتب. العنوان والإعدادات المتقدمة محفوظين وجاهزين.</p>
+      <div id="ofSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-forum">
+      <h2>المنتدى</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">المواضيع والأجوبة والتعليقات لسه مش في التطبيق. الغرف والرسائل موجودة، فالموضوع ممكن يبقى غرفة والأجوبة رسايل — الشاشة هي اللي ناقصة.</p>
+      <div id="fmSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-game">
+      <h2>الألعاب</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">مفيش محرك ألعاب في التطبيق. الإعدادات بتتسجل كقيمة بس، ومفيش لعبة هتشتغل من غير شغل تطبيق كامل.</p>
+      <div id="gmSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-latest">
+      <h2>آخر الأنشطة</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">السيرفر بيسجل المشاهدات والقراءات، لكن شاشة نشاط في التطبيق لسه مش موجودة.</p>
+      <div id="ltSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-qr">
+      <h2>قارئ QR</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">القارئ بيشتغل بالكاميرا في التطبيق، ومفيش حاجة السيرفر بيخزنها له. اللي هنا إعدادات الشكل والوجهة بس.</p>
+      <div id="qrSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-lastvisited">
+      <h2>آخر زيارة</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">آخر زيارة بتتحسب على الموبايل نفسه، والسيرفر مابيخزنهاش. الإعدادات شكل بس.</p>
+      <div id="lvSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-twod">
+      <h2>دردشة 2D / متعدد اللاعبين</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">مفيش سيرفر وقت-حقيقي للألعاب. الإعدادات بتتسجل كقيمة، ومفيش حاجة هتشتغل من غير بناء كامل في التطبيق.</p>
+      <div id="tdSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-pdf">
+      <h2>PDF</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">الملفات بتتخزن على B2 النهارده، لكن قارئ PDF جوه التطبيق لسه محتاج شاشته.</p>
+      <div id="pdSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-anon">
+      <h2>تواصل مجهول</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">مفيش شاشة تواصل مجهول. الإعدادات محفوظة، والرسائل نفسها محتاجة راوت وشاشة في التطبيق.</p>
+      <div id="anSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-plugin">
+      <h2>إضافة (Plugin)</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">مفيش واجهة إضافات في السيرفر. الاسم والرابط بيتسجلوا كقيمة بس — مفيش كود بيتنفذ.</p>
+      <div id="pgSettings" class="aset"></div>
+    </div>
+
+
+    <div class="card hidden" id="tab-aicreate">
+      <h2>إنشاء بالذكاء الاصطناعي</h2>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">السيرفر عنده وصلة Gemini للردود، فالحقل ده ممكن يبقى حقيقي، لكن الاستخدام بيصرف حصة ومحتاج شاشة في التطبيق.</p>
+      <div id="aicSettings" class="aset"></div>
     </div>
 
     <div class="card hidden" id="tab-notifs">
@@ -4993,6 +6123,740 @@ const ADMIN_HTML = `<!doctype html>
       .then(function(d){ state.data.settings = d.settings; appSetStatus('srch', 'اتحفظ', false); })
       .catch(function(e){ appSetStatus('srch', appErrText(e), true); });
   }
+  function sfT(id, label, v, mx, ph){
+    return '<div style="margin-top:8px"><div class="m">' + esc(label) + '</div><input id="' + id + '" type="text" maxlength="' + (mx || 60) + '" placeholder="' + esc(ph || '') + '" value="' + esc(String(v === undefined || v === null ? '' : v)) + '"></div>';
+  }
+  function sfSL(id, label, v, opts){
+    var h = '<div style="margin-top:8px"><div class="m">' + esc(label) + '</div><select id="' + id + '">';
+    for (var i = 0; i < opts.length; i++) h += '<option value="' + opts[i][0] + '"' + (String(v) === String(opts[i][0]) ? ' selected' : '') + '>' + esc(opts[i][1]) + '</option>';
+    return h + '</select></div>';
+  }
+  function sfCB(id, on, label){
+    return '<label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="' + id + '"' + (on ? ' checked' : '') + '> ' + esc(label) + '</label>';
+  }
+  function sfIT(h){ return '<div class="item">' + h + '</div>'; }
+  function sfHD(t){ return '<p class="hint" style="font-weight:700;color:var(--text);margin-top:22px">' + esc(t) + '</p>'; }
+
+  var WB_STR = ["web_title", "web_url", "web_ref", "web_search_desc", "web_search_keywords", "web_welcome_title", "web_welcome_body", "web_badge"];
+  var WB_SEL = ["web_engine"];
+  var WB_BOOL = ["web_open_in_app", "web_show_in_list", "web_requires_video_access", "web_pay_access", "web_search_options", "web_no_show_again", "web_no_show_again_default"];
+  var WB_INT = ["web_position", "web_topic"];
+  function renderWebSettings(){
+    var box = $('wbSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('wb-title','عنوان القسم',s.web_title,40,'') + sfT('wb-position','الموضع',s.web_position,3,'') + sfT('wb-url','رابط الصفحة',s.web_url,300,'') + sfSL('wb-engine','طريقة العرض',s.web_engine,[['webview','داخل التطبيق'],['browser','متصفح خارجي']]) + sfCB('wb-open-in-app', s.web_open_in_app !== false, 'افتح داخل التطبيق') + sfT('wb-ref','مرجع',s.web_ref,40,'') + sfCB('wb-show-in-list', s.web_show_in_list !== false, 'إظهار في القائمة') + sfCB('wb-requires-video-access', s.web_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('wb-pay-access', s.web_pay_access === true, 'ادفع للوصول') + sfT('wb-topic','الموضوع',s.web_topic,3,'') + sfCB('wb-search-options', s.web_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('wb-search-desc','وصف البحث',s.web_search_desc,200,'') + sfT('wb-search-keywords','الكلمات المفتاحية (بفاصلة)',s.web_search_keywords,400,'') + sfT('wb-welcome-title','رسالة ترحيب — العنوان',s.web_welcome_title,60,'') + sfT('wb-welcome-body','نص رسالة الترحيب',s.web_welcome_body,500,'') + sfCB('wb-no-show-again', s.web_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('wb-no-show-again-default', s.web_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('wb-badge','رمز القائمة (رابط صورة)',s.web_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="wb-password" type="text" maxlength="60" placeholder="' + (s.web_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="wb-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="wb-save">حفظ الإعدادات</button><span class="m" id="st-wb"></span></div>';
+    box.innerHTML = h;
+    var sv = $('wb-save');
+    if (sv) sv.addEventListener('click', saveWebSettings);
+  }
+  function saveWebSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < WB_STR.length; i++) { el = $('wb-' + WB_STR[i].replace('web_', '').replace(/_/g, '-')); if (el) body[WB_STR[i]] = el.value.trim(); }
+    for (i = 0; i < WB_SEL.length; i++) { el = $('wb-' + WB_SEL[i].replace('web_', '').replace(/_/g, '-')); if (el) body[WB_SEL[i]] = el.value; }
+    for (i = 0; i < WB_BOOL.length; i++) { el = $('wb-' + WB_BOOL[i].replace('web_', '').replace(/_/g, '-')); if (el) body[WB_BOOL[i]] = el.checked; }
+    for (i = 0; i < WB_INT.length; i++) { el = $('wb-' + WB_INT[i].replace('web_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[WB_INT[i]] = nv; } }
+    var pw = $('wb-password'); var pc = $('wb-password-clear');
+    if (pw) { if (pc && pc.checked) body.web_password = ''; else if (pw.value.trim()) body.web_password = pw.value.trim(); }
+    appSetStatus('wb', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('wb', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('wb', appErrText(e), true); });
+  }
+  var HM_STR = ["html_title", "html_html", "html_ref", "html_search_desc", "html_search_keywords", "html_welcome_title", "html_welcome_body", "html_badge"];
+  var HM_SEL = [];
+  var HM_BOOL = ["html_show_in_list", "html_requires_video_access", "html_pay_access", "html_search_options", "html_no_show_again", "html_no_show_again_default"];
+  var HM_INT = ["html_position", "html_topic"];
+  function renderHtmlSettings(){
+    var box = $('hmSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('hm-title','عنوان القسم',s.html_title,40,'') + sfT('hm-position','الموضع',s.html_position,3,'') + sfT('hm-html','كود HTML',s.html_html,4000,'') + sfT('hm-ref','مرجع',s.html_ref,40,'') + sfCB('hm-show-in-list', s.html_show_in_list !== false, 'إظهار في القائمة') + sfCB('hm-requires-video-access', s.html_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('hm-pay-access', s.html_pay_access === true, 'ادفع للوصول') + sfT('hm-topic','الموضوع',s.html_topic,3,'') + sfCB('hm-search-options', s.html_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('hm-search-desc','وصف البحث',s.html_search_desc,200,'') + sfT('hm-search-keywords','الكلمات المفتاحية (بفاصلة)',s.html_search_keywords,400,'') + sfT('hm-welcome-title','رسالة ترحيب — العنوان',s.html_welcome_title,60,'') + sfT('hm-welcome-body','نص رسالة الترحيب',s.html_welcome_body,500,'') + sfCB('hm-no-show-again', s.html_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('hm-no-show-again-default', s.html_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('hm-badge','رمز القائمة (رابط صورة)',s.html_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="hm-password" type="text" maxlength="60" placeholder="' + (s.html_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="hm-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="hm-save">حفظ الإعدادات</button><span class="m" id="st-hm"></span></div>';
+    box.innerHTML = h;
+    var sv = $('hm-save');
+    if (sv) sv.addEventListener('click', saveHtmlSettings);
+  }
+  function saveHtmlSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < HM_STR.length; i++) { el = $('hm-' + HM_STR[i].replace('html_', '').replace(/_/g, '-')); if (el) body[HM_STR[i]] = el.value.trim(); }
+    for (i = 0; i < HM_SEL.length; i++) { el = $('hm-' + HM_SEL[i].replace('html_', '').replace(/_/g, '-')); if (el) body[HM_SEL[i]] = el.value; }
+    for (i = 0; i < HM_BOOL.length; i++) { el = $('hm-' + HM_BOOL[i].replace('html_', '').replace(/_/g, '-')); if (el) body[HM_BOOL[i]] = el.checked; }
+    for (i = 0; i < HM_INT.length; i++) { el = $('hm-' + HM_INT[i].replace('html_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[HM_INT[i]] = nv; } }
+    var pw = $('hm-password'); var pc = $('hm-password-clear');
+    if (pw) { if (pc && pc.checked) body.html_password = ''; else if (pw.value.trim()) body.html_password = pw.value.trim(); }
+    appSetStatus('hm', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('hm', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('hm', appErrText(e), true); });
+  }
+  var QZ_STR = ["quiz_title", "quiz_questions", "quiz_ref", "quiz_search_desc", "quiz_search_keywords", "quiz_welcome_title", "quiz_welcome_body", "quiz_badge"];
+  var QZ_SEL = ["quiz_source"];
+  var QZ_BOOL = ["quiz_show_in_list", "quiz_requires_video_access", "quiz_pay_access", "quiz_search_options", "quiz_no_show_again", "quiz_no_show_again_default"];
+  var QZ_INT = ["quiz_position", "quiz_pass_score", "quiz_topic"];
+  function renderQuizSettings(){
+    var box = $('qzSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('qz-title','عنوان القسم',s.quiz_title,40,'') + sfT('qz-position','الموضع',s.quiz_position,3,'') + sfSL('qz-source','مصدر الأسئلة',s.quiz_source,[['manual','أكتبها بنفسي'],['auto','تتولد تلقائياً']]) + sfT('qz-pass-score','درجة النجاح %',s.quiz_pass_score,3,'') + sfT('qz-questions','الأسئلة (JSON)',s.quiz_questions,4000,'') + sfT('qz-ref','مرجع',s.quiz_ref,40,'') + sfCB('qz-show-in-list', s.quiz_show_in_list !== false, 'إظهار في القائمة') + sfCB('qz-requires-video-access', s.quiz_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('qz-pay-access', s.quiz_pay_access === true, 'ادفع للوصول') + sfT('qz-topic','الموضوع',s.quiz_topic,3,'') + sfCB('qz-search-options', s.quiz_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('qz-search-desc','وصف البحث',s.quiz_search_desc,200,'') + sfT('qz-search-keywords','الكلمات المفتاحية (بفاصلة)',s.quiz_search_keywords,400,'') + sfT('qz-welcome-title','رسالة ترحيب — العنوان',s.quiz_welcome_title,60,'') + sfT('qz-welcome-body','نص رسالة الترحيب',s.quiz_welcome_body,500,'') + sfCB('qz-no-show-again', s.quiz_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('qz-no-show-again-default', s.quiz_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('qz-badge','رمز القائمة (رابط صورة)',s.quiz_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="qz-password" type="text" maxlength="60" placeholder="' + (s.quiz_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="qz-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="qz-save">حفظ الإعدادات</button><span class="m" id="st-qz"></span></div>';
+    box.innerHTML = h;
+    var sv = $('qz-save');
+    if (sv) sv.addEventListener('click', saveQuizSettings);
+  }
+  function saveQuizSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < QZ_STR.length; i++) { el = $('qz-' + QZ_STR[i].replace('quiz_', '').replace(/_/g, '-')); if (el) body[QZ_STR[i]] = el.value.trim(); }
+    for (i = 0; i < QZ_SEL.length; i++) { el = $('qz-' + QZ_SEL[i].replace('quiz_', '').replace(/_/g, '-')); if (el) body[QZ_SEL[i]] = el.value; }
+    for (i = 0; i < QZ_BOOL.length; i++) { el = $('qz-' + QZ_BOOL[i].replace('quiz_', '').replace(/_/g, '-')); if (el) body[QZ_BOOL[i]] = el.checked; }
+    for (i = 0; i < QZ_INT.length; i++) { el = $('qz-' + QZ_INT[i].replace('quiz_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[QZ_INT[i]] = nv; } }
+    var pw = $('qz-password'); var pc = $('qz-password-clear');
+    if (pw) { if (pc && pc.checked) body.quiz_password = ''; else if (pw.value.trim()) body.quiz_password = pw.value.trim(); }
+    appSetStatus('qz', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('qz', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('qz', appErrText(e), true); });
+  }
+  var ST_STR = ["stickers_title", "stickers_categories", "stickers_ref", "stickers_search_desc", "stickers_search_keywords", "stickers_welcome_title", "stickers_welcome_body", "stickers_badge"];
+  var ST_SEL = [];
+  var ST_BOOL = ["stickers_allow_upload", "stickers_show_in_list", "stickers_requires_video_access", "stickers_pay_access", "stickers_search_options", "stickers_no_show_again", "stickers_no_show_again_default"];
+  var ST_INT = ["stickers_position", "stickers_topic"];
+  function renderStickersSettings(){
+    var box = $('stSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('st-title','عنوان القسم',s.stickers_title,40,'') + sfT('st-position','الموضع',s.stickers_position,3,'') + sfT('st-categories','التصنيفات (بفاصلة)',s.stickers_categories,300,'') + sfCB('st-allow-upload', s.stickers_allow_upload !== false, 'السماح برفع ملصقات') + sfT('st-ref','مرجع',s.stickers_ref,40,'') + sfCB('st-show-in-list', s.stickers_show_in_list !== false, 'إظهار في القائمة') + sfCB('st-requires-video-access', s.stickers_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('st-pay-access', s.stickers_pay_access === true, 'ادفع للوصول') + sfT('st-topic','الموضوع',s.stickers_topic,3,'') + sfCB('st-search-options', s.stickers_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('st-search-desc','وصف البحث',s.stickers_search_desc,200,'') + sfT('st-search-keywords','الكلمات المفتاحية (بفاصلة)',s.stickers_search_keywords,400,'') + sfT('st-welcome-title','رسالة ترحيب — العنوان',s.stickers_welcome_title,60,'') + sfT('st-welcome-body','نص رسالة الترحيب',s.stickers_welcome_body,500,'') + sfCB('st-no-show-again', s.stickers_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('st-no-show-again-default', s.stickers_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('st-badge','رمز القائمة (رابط صورة)',s.stickers_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="st-password" type="text" maxlength="60" placeholder="' + (s.stickers_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="st-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="st-save">حفظ الإعدادات</button><span class="m" id="st-st"></span></div>';
+    box.innerHTML = h;
+    var sv = $('st-save');
+    if (sv) sv.addEventListener('click', saveStickersSettings);
+  }
+  function saveStickersSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < ST_STR.length; i++) { el = $('st-' + ST_STR[i].replace('stickers_', '').replace(/_/g, '-')); if (el) body[ST_STR[i]] = el.value.trim(); }
+    for (i = 0; i < ST_SEL.length; i++) { el = $('st-' + ST_SEL[i].replace('stickers_', '').replace(/_/g, '-')); if (el) body[ST_SEL[i]] = el.value; }
+    for (i = 0; i < ST_BOOL.length; i++) { el = $('st-' + ST_BOOL[i].replace('stickers_', '').replace(/_/g, '-')); if (el) body[ST_BOOL[i]] = el.checked; }
+    for (i = 0; i < ST_INT.length; i++) { el = $('st-' + ST_INT[i].replace('stickers_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[ST_INT[i]] = nv; } }
+    var pw = $('st-password'); var pc = $('st-password-clear');
+    if (pw) { if (pc && pc.checked) body.stickers_password = ''; else if (pw.value.trim()) body.stickers_password = pw.value.trim(); }
+    appSetStatus('st', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('st', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('st', appErrText(e), true); });
+  }
+  var AU_STR = ["audio_title", "audio_url", "audio_ref", "audio_search_desc", "audio_search_keywords", "audio_welcome_title", "audio_welcome_body", "audio_badge"];
+  var AU_SEL = [];
+  var AU_BOOL = ["audio_playlist", "audio_loop", "audio_show_in_list", "audio_requires_video_access", "audio_pay_access", "audio_search_options", "audio_no_show_again", "audio_no_show_again_default"];
+  var AU_INT = ["audio_position", "audio_topic"];
+  function renderAudioSettings(){
+    var box = $('auSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('au-title','عنوان القسم',s.audio_title,40,'') + sfT('au-position','الموضع',s.audio_position,3,'') + sfT('au-url','رابط المقطع',s.audio_url,300,'') + sfCB('au-playlist', s.audio_playlist === true, 'استخدم قائمة تشغيل') + sfCB('au-loop', s.audio_loop === true, 'تكرار') + sfT('au-ref','مرجع',s.audio_ref,40,'') + sfCB('au-show-in-list', s.audio_show_in_list !== false, 'إظهار في القائمة') + sfCB('au-requires-video-access', s.audio_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('au-pay-access', s.audio_pay_access === true, 'ادفع للوصول') + sfT('au-topic','الموضوع',s.audio_topic,3,'') + sfCB('au-search-options', s.audio_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('au-search-desc','وصف البحث',s.audio_search_desc,200,'') + sfT('au-search-keywords','الكلمات المفتاحية (بفاصلة)',s.audio_search_keywords,400,'') + sfT('au-welcome-title','رسالة ترحيب — العنوان',s.audio_welcome_title,60,'') + sfT('au-welcome-body','نص رسالة الترحيب',s.audio_welcome_body,500,'') + sfCB('au-no-show-again', s.audio_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('au-no-show-again-default', s.audio_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('au-badge','رمز القائمة (رابط صورة)',s.audio_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="au-password" type="text" maxlength="60" placeholder="' + (s.audio_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="au-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="au-save">حفظ الإعدادات</button><span class="m" id="st-au"></span></div>';
+    box.innerHTML = h;
+    var sv = $('au-save');
+    if (sv) sv.addEventListener('click', saveAudioSettings);
+  }
+  function saveAudioSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < AU_STR.length; i++) { el = $('au-' + AU_STR[i].replace('audio_', '').replace(/_/g, '-')); if (el) body[AU_STR[i]] = el.value.trim(); }
+    for (i = 0; i < AU_SEL.length; i++) { el = $('au-' + AU_SEL[i].replace('audio_', '').replace(/_/g, '-')); if (el) body[AU_SEL[i]] = el.value; }
+    for (i = 0; i < AU_BOOL.length; i++) { el = $('au-' + AU_BOOL[i].replace('audio_', '').replace(/_/g, '-')); if (el) body[AU_BOOL[i]] = el.checked; }
+    for (i = 0; i < AU_INT.length; i++) { el = $('au-' + AU_INT[i].replace('audio_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[AU_INT[i]] = nv; } }
+    var pw = $('au-password'); var pc = $('au-password-clear');
+    if (pw) { if (pc && pc.checked) body.audio_password = ''; else if (pw.value.trim()) body.audio_password = pw.value.trim(); }
+    appSetStatus('au', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('au', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('au', appErrText(e), true); });
+  }
+  var PL_STR = ["player_title", "player_url", "player_code", "player_ua", "player_headers", "player_drm_license", "player_ref", "player_search_desc", "player_search_keywords", "player_welcome_title", "player_welcome_body", "player_badge"];
+  var PL_SEL = ["player_engine", "player_drm", "player_chat_login_type"];
+  var PL_BOOL = ["player_live", "player_custom", "player_playlist", "player_chat_enabled", "player_chat_review_links", "player_chat_photo", "player_chat_private", "player_chat_video", "player_chat_emoji", "player_chat_comments", "player_chat_show_viewers", "player_chat_textcolor", "player_show_in_list", "player_requires_video_access", "player_pay_access", "player_search_options", "player_no_show_again", "player_no_show_again_default"];
+  var PL_INT = ["player_position", "player_topic"];
+  function renderPlayerSettings(){
+    var box = $('plSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('pl-title','عنوان القسم',s.player_title,40,'') + sfT('pl-position','الموضع',s.player_position,3,'') + sfCB('pl-live', s.player_live === true, 'هل هو تلفزيون مباشر (بيبان زرار التشغيل بس)') + sfT('pl-url','رابط المصدر',s.player_url,300,'') + sfSL('pl-engine','مشغل الفيديو',s.player_engine,[['default','مشغل الوسائط الافتراضي'],['exoplayer','ExoPlayer'],['playerjs','PlayerJS']]) + sfCB('pl-custom', s.player_custom === true, 'مشغل مخصص (كود مضمّن)') + sfT('pl-code','كود PlayerJS',s.player_code,4000,'') + sfCB('pl-playlist', s.player_playlist === true, 'استخدم قائمة التشغيل بدل رابط واحد') + sfT('pl-ua','وكيل المستخدم',s.player_ua,200,'') + sfT('pl-headers','رؤوس مخصصة (سطر لكل رأس: Key: Value)',s.player_headers,500,'') + sfSL('pl-drm','إعدادات إدارة الحقوق الرقمية',s.player_drm,[['none','لا شيء'],['widevine','Widevine'],['clearkey','ClearKey']]) + sfT('pl-drm-license','رابط ترخيص DRM',s.player_drm_license,300,'') + sfCB('pl-chat-enabled', s.player_chat_enabled !== false, 'تفعيل الدردشة') + sfCB('pl-chat-review-links', s.player_chat_review_links === true, 'مراجعة الروابط') + sfSL('pl-chat-login-type','نوع تسجيل الدخول',s.player_chat_login_type,[['optional','فيسبوك/جوجل (اختياري)'],['facebook','فيسبوك'],['google','جوجل'],['both','فيسبوك وجوجل'],['off','بدون']]) + sfCB('pl-chat-photo', s.player_chat_photo !== false, 'السماح بصور الملف الشخصي') + sfCB('pl-chat-private', s.player_chat_private !== false, 'السماح بالمحادثات الخاصة') + sfCB('pl-chat-video', s.player_chat_video !== false, 'السماح بمحادثات الفيديو') + sfCB('pl-chat-emoji', s.player_chat_emoji !== false, 'السماح بإرسال رموز تعبيرية') + sfCB('pl-chat-comments', s.player_chat_comments !== false, 'تعليقات الملف الشخصي') + sfCB('pl-chat-show-viewers', s.player_chat_show_viewers === true, 'إظهار من شاهد') + sfCB('pl-chat-textcolor', s.player_chat_textcolor !== false, 'لون نصوص الدردشة') + sfT('pl-ref','مرجع',s.player_ref,40,'') + sfCB('pl-show-in-list', s.player_show_in_list !== false, 'إظهار في القائمة') + sfCB('pl-requires-video-access', s.player_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('pl-pay-access', s.player_pay_access === true, 'ادفع للوصول') + sfT('pl-topic','الموضوع',s.player_topic,3,'') + sfCB('pl-search-options', s.player_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('pl-search-desc','وصف البحث',s.player_search_desc,200,'') + sfT('pl-search-keywords','الكلمات المفتاحية (بفاصلة)',s.player_search_keywords,400,'') + sfT('pl-welcome-title','رسالة ترحيب — العنوان',s.player_welcome_title,60,'') + sfT('pl-welcome-body','نص رسالة الترحيب',s.player_welcome_body,500,'') + sfCB('pl-no-show-again', s.player_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('pl-no-show-again-default', s.player_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('pl-badge','رمز القائمة (رابط صورة)',s.player_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="pl-password" type="text" maxlength="60" placeholder="' + (s.player_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="pl-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="pl-save">حفظ الإعدادات</button><span class="m" id="st-pl"></span></div>';
+    box.innerHTML = h;
+    var sv = $('pl-save');
+    if (sv) sv.addEventListener('click', savePlayerSettings);
+  }
+  function savePlayerSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < PL_STR.length; i++) { el = $('pl-' + PL_STR[i].replace('player_', '').replace(/_/g, '-')); if (el) body[PL_STR[i]] = el.value.trim(); }
+    for (i = 0; i < PL_SEL.length; i++) { el = $('pl-' + PL_SEL[i].replace('player_', '').replace(/_/g, '-')); if (el) body[PL_SEL[i]] = el.value; }
+    for (i = 0; i < PL_BOOL.length; i++) { el = $('pl-' + PL_BOOL[i].replace('player_', '').replace(/_/g, '-')); if (el) body[PL_BOOL[i]] = el.checked; }
+    for (i = 0; i < PL_INT.length; i++) { el = $('pl-' + PL_INT[i].replace('player_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[PL_INT[i]] = nv; } }
+    var pw = $('pl-password'); var pc = $('pl-password-clear');
+    if (pw) { if (pc && pc.checked) body.player_password = ''; else if (pw.value.trim()) body.player_password = pw.value.trim(); }
+    appSetStatus('pl', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('pl', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('pl', appErrText(e), true); });
+  }
+  var SO_STR = ["social_title", "social_url", "social_ref", "social_search_desc", "social_search_keywords", "social_welcome_title", "social_welcome_body", "social_badge"];
+  var SO_SEL = [];
+  var SO_BOOL = ["social_autoplay", "social_show_in_list", "social_requires_video_access", "social_pay_access", "social_search_options", "social_no_show_again", "social_no_show_again_default"];
+  var SO_INT = ["social_position", "social_topic"];
+  function renderSocialSettings(){
+    var box = $('soSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('so-title','عنوان القسم',s.social_title,40,'') + sfT('so-position','الموضع',s.social_position,3,'') + sfT('so-url','رابط المصدر',s.social_url,300,'') + sfCB('so-autoplay', s.social_autoplay !== false, 'تشغيل تلقائي') + sfT('so-ref','مرجع',s.social_ref,40,'') + sfCB('so-show-in-list', s.social_show_in_list !== false, 'إظهار في القائمة') + sfCB('so-requires-video-access', s.social_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('so-pay-access', s.social_pay_access === true, 'ادفع للوصول') + sfT('so-topic','الموضوع',s.social_topic,3,'') + sfCB('so-search-options', s.social_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('so-search-desc','وصف البحث',s.social_search_desc,200,'') + sfT('so-search-keywords','الكلمات المفتاحية (بفاصلة)',s.social_search_keywords,400,'') + sfT('so-welcome-title','رسالة ترحيب — العنوان',s.social_welcome_title,60,'') + sfT('so-welcome-body','نص رسالة الترحيب',s.social_welcome_body,500,'') + sfCB('so-no-show-again', s.social_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('so-no-show-again-default', s.social_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('so-badge','رمز القائمة (رابط صورة)',s.social_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="so-password" type="text" maxlength="60" placeholder="' + (s.social_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="so-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="so-save">حفظ الإعدادات</button><span class="m" id="st-so"></span></div>';
+    box.innerHTML = h;
+    var sv = $('so-save');
+    if (sv) sv.addEventListener('click', saveSocialSettings);
+  }
+  function saveSocialSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < SO_STR.length; i++) { el = $('so-' + SO_STR[i].replace('social_', '').replace(/_/g, '-')); if (el) body[SO_STR[i]] = el.value.trim(); }
+    for (i = 0; i < SO_SEL.length; i++) { el = $('so-' + SO_SEL[i].replace('social_', '').replace(/_/g, '-')); if (el) body[SO_SEL[i]] = el.value; }
+    for (i = 0; i < SO_BOOL.length; i++) { el = $('so-' + SO_BOOL[i].replace('social_', '').replace(/_/g, '-')); if (el) body[SO_BOOL[i]] = el.checked; }
+    for (i = 0; i < SO_INT.length; i++) { el = $('so-' + SO_INT[i].replace('social_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[SO_INT[i]] = nv; } }
+    var pw = $('so-password'); var pc = $('so-password-clear');
+    if (pw) { if (pc && pc.checked) body.social_password = ''; else if (pw.value.trim()) body.social_password = pw.value.trim(); }
+    appSetStatus('so', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('so', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('so', appErrText(e), true); });
+  }
+  var CR_STR = ["chatroom_title", "chatroom_room_id", "chatroom_ref", "chatroom_search_desc", "chatroom_search_keywords", "chatroom_welcome_title", "chatroom_welcome_body", "chatroom_badge"];
+  var CR_SEL = [];
+  var CR_BOOL = ["chatroom_allow_messages", "chatroom_allow_media", "chatroom_show_in_list", "chatroom_requires_video_access", "chatroom_pay_access", "chatroom_search_options", "chatroom_no_show_again", "chatroom_no_show_again_default"];
+  var CR_INT = ["chatroom_position", "chatroom_topic"];
+  function renderChatroomSettings(){
+    var box = $('crSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('cr-title','عنوان القسم',s.chatroom_title,40,'') + sfT('cr-position','الموضع',s.chatroom_position,3,'') + sfT('cr-room-id','الغرفة المرتبطة',s.chatroom_room_id,40,'') + sfCB('cr-allow-messages', s.chatroom_allow_messages !== false, 'السماح بالرسائل') + sfCB('cr-allow-media', s.chatroom_allow_media !== false, 'السماح بالصور والفيديو') + sfT('cr-ref','مرجع',s.chatroom_ref,40,'') + sfCB('cr-show-in-list', s.chatroom_show_in_list !== false, 'إظهار في القائمة') + sfCB('cr-requires-video-access', s.chatroom_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('cr-pay-access', s.chatroom_pay_access === true, 'ادفع للوصول') + sfT('cr-topic','الموضوع',s.chatroom_topic,3,'') + sfCB('cr-search-options', s.chatroom_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('cr-search-desc','وصف البحث',s.chatroom_search_desc,200,'') + sfT('cr-search-keywords','الكلمات المفتاحية (بفاصلة)',s.chatroom_search_keywords,400,'') + sfT('cr-welcome-title','رسالة ترحيب — العنوان',s.chatroom_welcome_title,60,'') + sfT('cr-welcome-body','نص رسالة الترحيب',s.chatroom_welcome_body,500,'') + sfCB('cr-no-show-again', s.chatroom_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('cr-no-show-again-default', s.chatroom_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('cr-badge','رمز القائمة (رابط صورة)',s.chatroom_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="cr-password" type="text" maxlength="60" placeholder="' + (s.chatroom_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="cr-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="cr-save">حفظ الإعدادات</button><span class="m" id="st-cr"></span></div>';
+    box.innerHTML = h;
+    var sv = $('cr-save');
+    if (sv) sv.addEventListener('click', saveChatroomSettings);
+  }
+  function saveChatroomSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < CR_STR.length; i++) { el = $('cr-' + CR_STR[i].replace('chatroom_', '').replace(/_/g, '-')); if (el) body[CR_STR[i]] = el.value.trim(); }
+    for (i = 0; i < CR_SEL.length; i++) { el = $('cr-' + CR_SEL[i].replace('chatroom_', '').replace(/_/g, '-')); if (el) body[CR_SEL[i]] = el.value; }
+    for (i = 0; i < CR_BOOL.length; i++) { el = $('cr-' + CR_BOOL[i].replace('chatroom_', '').replace(/_/g, '-')); if (el) body[CR_BOOL[i]] = el.checked; }
+    for (i = 0; i < CR_INT.length; i++) { el = $('cr-' + CR_INT[i].replace('chatroom_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[CR_INT[i]] = nv; } }
+    var pw = $('cr-password'); var pc = $('cr-password-clear');
+    if (pw) { if (pc && pc.checked) body.chatroom_password = ''; else if (pw.value.trim()) body.chatroom_password = pw.value.trim(); }
+    appSetStatus('cr', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('cr', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('cr', appErrText(e), true); });
+  }
+  var CF_STR = ["chatsfinder_title", "chatsfinder_ref", "chatsfinder_search_desc", "chatsfinder_search_keywords", "chatsfinder_welcome_title", "chatsfinder_welcome_body", "chatsfinder_badge"];
+  var CF_SEL = ["chatsfinder_sort"];
+  var CF_BOOL = ["chatsfinder_search_rooms", "chatsfinder_show_in_list", "chatsfinder_requires_video_access", "chatsfinder_pay_access", "chatsfinder_search_options", "chatsfinder_no_show_again", "chatsfinder_no_show_again_default"];
+  var CF_INT = ["chatsfinder_position", "chatsfinder_topic"];
+  function renderChatsfinderSettings(){
+    var box = $('cfSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('cf-title','عنوان القسم',s.chatsfinder_title,40,'') + sfT('cf-position','الموضع',s.chatsfinder_position,3,'') + sfCB('cf-search-rooms', s.chatsfinder_search_rooms !== false, 'البحث في الغرف') + sfSL('cf-sort','الترتيب',s.chatsfinder_sort,[['active','الأكثر نشاطاً'],['new','الأحدث'],['name','بالاسم']]) + sfT('cf-ref','مرجع',s.chatsfinder_ref,40,'') + sfCB('cf-show-in-list', s.chatsfinder_show_in_list !== false, 'إظهار في القائمة') + sfCB('cf-requires-video-access', s.chatsfinder_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('cf-pay-access', s.chatsfinder_pay_access === true, 'ادفع للوصول') + sfT('cf-topic','الموضوع',s.chatsfinder_topic,3,'') + sfCB('cf-search-options', s.chatsfinder_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('cf-search-desc','وصف البحث',s.chatsfinder_search_desc,200,'') + sfT('cf-search-keywords','الكلمات المفتاحية (بفاصلة)',s.chatsfinder_search_keywords,400,'') + sfT('cf-welcome-title','رسالة ترحيب — العنوان',s.chatsfinder_welcome_title,60,'') + sfT('cf-welcome-body','نص رسالة الترحيب',s.chatsfinder_welcome_body,500,'') + sfCB('cf-no-show-again', s.chatsfinder_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('cf-no-show-again-default', s.chatsfinder_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('cf-badge','رمز القائمة (رابط صورة)',s.chatsfinder_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="cf-password" type="text" maxlength="60" placeholder="' + (s.chatsfinder_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="cf-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="cf-save">حفظ الإعدادات</button><span class="m" id="st-cf"></span></div>';
+    box.innerHTML = h;
+    var sv = $('cf-save');
+    if (sv) sv.addEventListener('click', saveChatsfinderSettings);
+  }
+  function saveChatsfinderSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < CF_STR.length; i++) { el = $('cf-' + CF_STR[i].replace('chatsfinder_', '').replace(/_/g, '-')); if (el) body[CF_STR[i]] = el.value.trim(); }
+    for (i = 0; i < CF_SEL.length; i++) { el = $('cf-' + CF_SEL[i].replace('chatsfinder_', '').replace(/_/g, '-')); if (el) body[CF_SEL[i]] = el.value; }
+    for (i = 0; i < CF_BOOL.length; i++) { el = $('cf-' + CF_BOOL[i].replace('chatsfinder_', '').replace(/_/g, '-')); if (el) body[CF_BOOL[i]] = el.checked; }
+    for (i = 0; i < CF_INT.length; i++) { el = $('cf-' + CF_INT[i].replace('chatsfinder_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[CF_INT[i]] = nv; } }
+    var pw = $('cf-password'); var pc = $('cf-password-clear');
+    if (pw) { if (pc && pc.checked) body.chatsfinder_password = ''; else if (pw.value.trim()) body.chatsfinder_password = pw.value.trim(); }
+    appSetStatus('cf', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('cf', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('cf', appErrText(e), true); });
+  }
+  var SM_STR = ["submenu_title", "submenu_targets", "submenu_ref", "submenu_search_desc", "submenu_search_keywords", "submenu_welcome_title", "submenu_welcome_body", "submenu_badge"];
+  var SM_SEL = ["submenu_layout"];
+  var SM_BOOL = ["submenu_show_in_list", "submenu_requires_video_access", "submenu_pay_access", "submenu_search_options", "submenu_no_show_again", "submenu_no_show_again_default"];
+  var SM_INT = ["submenu_position", "submenu_topic"];
+  function renderSubmenuSettings(){
+    var box = $('smSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('sm-title','عنوان القسم',s.submenu_title,40,'') + sfT('sm-position','الموضع',s.submenu_position,3,'') + sfT('sm-targets','الأقسام (بفاصلة)',s.submenu_targets,300,'') + sfSL('sm-layout','الشكل',s.submenu_layout,[['list','قائمة'],['grid','شبكة']]) + sfT('sm-ref','مرجع',s.submenu_ref,40,'') + sfCB('sm-show-in-list', s.submenu_show_in_list !== false, 'إظهار في القائمة') + sfCB('sm-requires-video-access', s.submenu_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('sm-pay-access', s.submenu_pay_access === true, 'ادفع للوصول') + sfT('sm-topic','الموضوع',s.submenu_topic,3,'') + sfCB('sm-search-options', s.submenu_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('sm-search-desc','وصف البحث',s.submenu_search_desc,200,'') + sfT('sm-search-keywords','الكلمات المفتاحية (بفاصلة)',s.submenu_search_keywords,400,'') + sfT('sm-welcome-title','رسالة ترحيب — العنوان',s.submenu_welcome_title,60,'') + sfT('sm-welcome-body','نص رسالة الترحيب',s.submenu_welcome_body,500,'') + sfCB('sm-no-show-again', s.submenu_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('sm-no-show-again-default', s.submenu_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('sm-badge','رمز القائمة (رابط صورة)',s.submenu_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="sm-password" type="text" maxlength="60" placeholder="' + (s.submenu_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="sm-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="sm-save">حفظ الإعدادات</button><span class="m" id="st-sm"></span></div>';
+    box.innerHTML = h;
+    var sv = $('sm-save');
+    if (sv) sv.addEventListener('click', saveSubmenuSettings);
+  }
+  function saveSubmenuSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < SM_STR.length; i++) { el = $('sm-' + SM_STR[i].replace('submenu_', '').replace(/_/g, '-')); if (el) body[SM_STR[i]] = el.value.trim(); }
+    for (i = 0; i < SM_SEL.length; i++) { el = $('sm-' + SM_SEL[i].replace('submenu_', '').replace(/_/g, '-')); if (el) body[SM_SEL[i]] = el.value; }
+    for (i = 0; i < SM_BOOL.length; i++) { el = $('sm-' + SM_BOOL[i].replace('submenu_', '').replace(/_/g, '-')); if (el) body[SM_BOOL[i]] = el.checked; }
+    for (i = 0; i < SM_INT.length; i++) { el = $('sm-' + SM_INT[i].replace('submenu_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[SM_INT[i]] = nv; } }
+    var pw = $('sm-password'); var pc = $('sm-password-clear');
+    if (pw) { if (pc && pc.checked) body.submenu_password = ''; else if (pw.value.trim()) body.submenu_password = pw.value.trim(); }
+    appSetStatus('sm', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('sm', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('sm', appErrText(e), true); });
+  }
+  var RS_STR = ["rss_title", "rss_feed_url", "rss_ref", "rss_search_desc", "rss_search_keywords", "rss_welcome_title", "rss_welcome_body", "rss_badge"];
+  var RS_SEL = [];
+  var RS_BOOL = ["rss_show_in_list", "rss_requires_video_access", "rss_pay_access", "rss_search_options", "rss_no_show_again", "rss_no_show_again_default"];
+  var RS_INT = ["rss_position", "rss_count", "rss_topic"];
+  function renderRssSettings(){
+    var box = $('rsSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('rs-title','عنوان القسم',s.rss_title,40,'') + sfT('rs-position','الموضع',s.rss_position,3,'') + sfT('rs-feed-url','رابط الخلاصة',s.rss_feed_url,300,'') + sfT('rs-count','عدد العناصر',s.rss_count,3,'') + sfT('rs-ref','مرجع',s.rss_ref,40,'') + sfCB('rs-show-in-list', s.rss_show_in_list !== false, 'إظهار في القائمة') + sfCB('rs-requires-video-access', s.rss_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('rs-pay-access', s.rss_pay_access === true, 'ادفع للوصول') + sfT('rs-topic','الموضوع',s.rss_topic,3,'') + sfCB('rs-search-options', s.rss_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('rs-search-desc','وصف البحث',s.rss_search_desc,200,'') + sfT('rs-search-keywords','الكلمات المفتاحية (بفاصلة)',s.rss_search_keywords,400,'') + sfT('rs-welcome-title','رسالة ترحيب — العنوان',s.rss_welcome_title,60,'') + sfT('rs-welcome-body','نص رسالة الترحيب',s.rss_welcome_body,500,'') + sfCB('rs-no-show-again', s.rss_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('rs-no-show-again-default', s.rss_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('rs-badge','رمز القائمة (رابط صورة)',s.rss_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="rs-password" type="text" maxlength="60" placeholder="' + (s.rss_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="rs-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="rs-save">حفظ الإعدادات</button><span class="m" id="st-rs"></span></div>';
+    box.innerHTML = h;
+    var sv = $('rs-save');
+    if (sv) sv.addEventListener('click', saveRssSettings);
+  }
+  function saveRssSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < RS_STR.length; i++) { el = $('rs-' + RS_STR[i].replace('rss_', '').replace(/_/g, '-')); if (el) body[RS_STR[i]] = el.value.trim(); }
+    for (i = 0; i < RS_SEL.length; i++) { el = $('rs-' + RS_SEL[i].replace('rss_', '').replace(/_/g, '-')); if (el) body[RS_SEL[i]] = el.value; }
+    for (i = 0; i < RS_BOOL.length; i++) { el = $('rs-' + RS_BOOL[i].replace('rss_', '').replace(/_/g, '-')); if (el) body[RS_BOOL[i]] = el.checked; }
+    for (i = 0; i < RS_INT.length; i++) { el = $('rs-' + RS_INT[i].replace('rss_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[RS_INT[i]] = nv; } }
+    var pw = $('rs-password'); var pc = $('rs-password-clear');
+    if (pw) { if (pc && pc.checked) body.rss_password = ''; else if (pw.value.trim()) body.rss_password = pw.value.trim(); }
+    appSetStatus('rs', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('rs', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('rs', appErrText(e), true); });
+  }
+  var CD_STR = ["cards_title", "cards_ref", "cards_search_desc", "cards_search_keywords", "cards_welcome_title", "cards_welcome_body", "cards_badge"];
+  var CD_SEL = ["cards_layout"];
+  var CD_BOOL = ["cards_show_image", "cards_show_in_list", "cards_requires_video_access", "cards_pay_access", "cards_search_options", "cards_no_show_again", "cards_no_show_again_default"];
+  var CD_INT = ["cards_position", "cards_topic"];
+  function renderCardsSettings(){
+    var box = $('cdSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('cd-title','عنوان القسم',s.cards_title,40,'') + sfT('cd-position','الموضع',s.cards_position,3,'') + sfSL('cd-layout','الشكل',s.cards_layout,[['list','قائمة'],['grid','شبكة']]) + sfCB('cd-show-image', s.cards_show_image !== false, 'إظهار الصورة') + sfT('cd-ref','مرجع',s.cards_ref,40,'') + sfCB('cd-show-in-list', s.cards_show_in_list !== false, 'إظهار في القائمة') + sfCB('cd-requires-video-access', s.cards_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('cd-pay-access', s.cards_pay_access === true, 'ادفع للوصول') + sfT('cd-topic','الموضوع',s.cards_topic,3,'') + sfCB('cd-search-options', s.cards_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('cd-search-desc','وصف البحث',s.cards_search_desc,200,'') + sfT('cd-search-keywords','الكلمات المفتاحية (بفاصلة)',s.cards_search_keywords,400,'') + sfT('cd-welcome-title','رسالة ترحيب — العنوان',s.cards_welcome_title,60,'') + sfT('cd-welcome-body','نص رسالة الترحيب',s.cards_welcome_body,500,'') + sfCB('cd-no-show-again', s.cards_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('cd-no-show-again-default', s.cards_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('cd-badge','رمز القائمة (رابط صورة)',s.cards_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="cd-password" type="text" maxlength="60" placeholder="' + (s.cards_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="cd-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="cd-save">حفظ الإعدادات</button><span class="m" id="st-cd"></span></div>';
+    box.innerHTML = h;
+    var sv = $('cd-save');
+    if (sv) sv.addEventListener('click', saveCardsSettings);
+  }
+  function saveCardsSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < CD_STR.length; i++) { el = $('cd-' + CD_STR[i].replace('cards_', '').replace(/_/g, '-')); if (el) body[CD_STR[i]] = el.value.trim(); }
+    for (i = 0; i < CD_SEL.length; i++) { el = $('cd-' + CD_SEL[i].replace('cards_', '').replace(/_/g, '-')); if (el) body[CD_SEL[i]] = el.value; }
+    for (i = 0; i < CD_BOOL.length; i++) { el = $('cd-' + CD_BOOL[i].replace('cards_', '').replace(/_/g, '-')); if (el) body[CD_BOOL[i]] = el.checked; }
+    for (i = 0; i < CD_INT.length; i++) { el = $('cd-' + CD_INT[i].replace('cards_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[CD_INT[i]] = nv; } }
+    var pw = $('cd-password'); var pc = $('cd-password-clear');
+    if (pw) { if (pc && pc.checked) body.cards_password = ''; else if (pw.value.trim()) body.cards_password = pw.value.trim(); }
+    appSetStatus('cd', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('cd', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('cd', appErrText(e), true); });
+  }
+  var TI_STR = ["textimg_title", "textimg_ref", "textimg_search_desc", "textimg_search_keywords", "textimg_welcome_title", "textimg_welcome_body", "textimg_badge"];
+  var TI_SEL = ["textimg_layout"];
+  var TI_BOOL = ["textimg_show_in_list", "textimg_requires_video_access", "textimg_pay_access", "textimg_search_options", "textimg_no_show_again", "textimg_no_show_again_default"];
+  var TI_INT = ["textimg_position", "textimg_topic"];
+  function renderTextimgSettings(){
+    var box = $('tiSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('ti-title','عنوان القسم',s.textimg_title,40,'') + sfT('ti-position','الموضع',s.textimg_position,3,'') + sfSL('ti-layout','الشكل',s.textimg_layout,[['list','قائمة'],['grid','شبكة']]) + sfT('ti-ref','مرجع',s.textimg_ref,40,'') + sfCB('ti-show-in-list', s.textimg_show_in_list !== false, 'إظهار في القائمة') + sfCB('ti-requires-video-access', s.textimg_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('ti-pay-access', s.textimg_pay_access === true, 'ادفع للوصول') + sfT('ti-topic','الموضوع',s.textimg_topic,3,'') + sfCB('ti-search-options', s.textimg_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('ti-search-desc','وصف البحث',s.textimg_search_desc,200,'') + sfT('ti-search-keywords','الكلمات المفتاحية (بفاصلة)',s.textimg_search_keywords,400,'') + sfT('ti-welcome-title','رسالة ترحيب — العنوان',s.textimg_welcome_title,60,'') + sfT('ti-welcome-body','نص رسالة الترحيب',s.textimg_welcome_body,500,'') + sfCB('ti-no-show-again', s.textimg_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('ti-no-show-again-default', s.textimg_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('ti-badge','رمز القائمة (رابط صورة)',s.textimg_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="ti-password" type="text" maxlength="60" placeholder="' + (s.textimg_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="ti-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="ti-save">حفظ الإعدادات</button><span class="m" id="st-ti"></span></div>';
+    box.innerHTML = h;
+    var sv = $('ti-save');
+    if (sv) sv.addEventListener('click', saveTextimgSettings);
+  }
+  function saveTextimgSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < TI_STR.length; i++) { el = $('ti-' + TI_STR[i].replace('textimg_', '').replace(/_/g, '-')); if (el) body[TI_STR[i]] = el.value.trim(); }
+    for (i = 0; i < TI_SEL.length; i++) { el = $('ti-' + TI_SEL[i].replace('textimg_', '').replace(/_/g, '-')); if (el) body[TI_SEL[i]] = el.value; }
+    for (i = 0; i < TI_BOOL.length; i++) { el = $('ti-' + TI_BOOL[i].replace('textimg_', '').replace(/_/g, '-')); if (el) body[TI_BOOL[i]] = el.checked; }
+    for (i = 0; i < TI_INT.length; i++) { el = $('ti-' + TI_INT[i].replace('textimg_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[TI_INT[i]] = nv; } }
+    var pw = $('ti-password'); var pc = $('ti-password-clear');
+    if (pw) { if (pc && pc.checked) body.textimg_password = ''; else if (pw.value.trim()) body.textimg_password = pw.value.trim(); }
+    appSetStatus('ti', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('ti', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('ti', appErrText(e), true); });
+  }
+  var OF_STR = ["offices_title", "offices_ref", "offices_search_desc", "offices_search_keywords", "offices_welcome_title", "offices_welcome_body", "offices_badge"];
+  var OF_SEL = [];
+  var OF_BOOL = ["offices_show_in_list", "offices_requires_video_access", "offices_pay_access", "offices_search_options", "offices_no_show_again", "offices_no_show_again_default"];
+  var OF_INT = ["offices_position", "offices_topic"];
+  function renderOfficesSettings(){
+    var box = $('ofSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('of-title','عنوان القسم',s.offices_title,40,'') + sfT('of-position','الموضع',s.offices_position,3,'') + sfT('of-ref','مرجع',s.offices_ref,40,'') + sfCB('of-show-in-list', s.offices_show_in_list !== false, 'إظهار في القائمة') + sfCB('of-requires-video-access', s.offices_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('of-pay-access', s.offices_pay_access === true, 'ادفع للوصول') + sfT('of-topic','الموضوع',s.offices_topic,3,'') + sfCB('of-search-options', s.offices_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('of-search-desc','وصف البحث',s.offices_search_desc,200,'') + sfT('of-search-keywords','الكلمات المفتاحية (بفاصلة)',s.offices_search_keywords,400,'') + sfT('of-welcome-title','رسالة ترحيب — العنوان',s.offices_welcome_title,60,'') + sfT('of-welcome-body','نص رسالة الترحيب',s.offices_welcome_body,500,'') + sfCB('of-no-show-again', s.offices_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('of-no-show-again-default', s.offices_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('of-badge','رمز القائمة (رابط صورة)',s.offices_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="of-password" type="text" maxlength="60" placeholder="' + (s.offices_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="of-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="of-save">حفظ الإعدادات</button><span class="m" id="st-of"></span></div>';
+    box.innerHTML = h;
+    var sv = $('of-save');
+    if (sv) sv.addEventListener('click', saveOfficesSettings);
+  }
+  function saveOfficesSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < OF_STR.length; i++) { el = $('of-' + OF_STR[i].replace('offices_', '').replace(/_/g, '-')); if (el) body[OF_STR[i]] = el.value.trim(); }
+    for (i = 0; i < OF_SEL.length; i++) { el = $('of-' + OF_SEL[i].replace('offices_', '').replace(/_/g, '-')); if (el) body[OF_SEL[i]] = el.value; }
+    for (i = 0; i < OF_BOOL.length; i++) { el = $('of-' + OF_BOOL[i].replace('offices_', '').replace(/_/g, '-')); if (el) body[OF_BOOL[i]] = el.checked; }
+    for (i = 0; i < OF_INT.length; i++) { el = $('of-' + OF_INT[i].replace('offices_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[OF_INT[i]] = nv; } }
+    var pw = $('of-password'); var pc = $('of-password-clear');
+    if (pw) { if (pc && pc.checked) body.offices_password = ''; else if (pw.value.trim()) body.offices_password = pw.value.trim(); }
+    appSetStatus('of', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('of', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('of', appErrText(e), true); });
+  }
+  var FM_STR = ["forum_title", "forum_categories", "forum_ref", "forum_search_desc", "forum_search_keywords", "forum_welcome_title", "forum_welcome_body", "forum_badge"];
+  var FM_SEL = ["forum_sort_topics", "forum_sort_answers", "forum_sort_comments"];
+  var FM_BOOL = ["forum_publish", "forum_links", "forum_reply_topics", "forum_reply_answers", "forum_reply_comments", "forum_review", "forum_show_in_list", "forum_requires_video_access", "forum_pay_access", "forum_search_options", "forum_no_show_again", "forum_no_show_again_default"];
+  var FM_INT = ["forum_position", "forum_topic"];
+  function renderForumSettings(){
+    var box = $('fmSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('fm-title','عنوان القسم',s.forum_title,40,'') + sfT('fm-position','الموضع',s.forum_position,3,'') + sfCB('fm-publish', s.forum_publish !== false, 'السماح بالنشر') + sfCB('fm-links', s.forum_links !== false, 'السماح بالنقر على الروابط') + sfCB('fm-reply-topics', s.forum_reply_topics !== false, 'الردود على المواضيع') + sfCB('fm-reply-answers', s.forum_reply_answers !== false, 'الردود على الأجوبة') + sfCB('fm-reply-comments', s.forum_reply_comments !== false, 'الردود على التعليقات') + sfSL('fm-sort-topics','ترتيب المواضيع',s.forum_sort_topics,[['new','الأحدث إلى الأقدم'],['old','الأقدم إلى الأحدث'],['top','الأكثر تفاعلاً']]) + sfSL('fm-sort-answers','ترتيب الأجوبة',s.forum_sort_answers,[['new','الأحدث إلى الأقدم'],['old','الأقدم إلى الأحدث'],['top','الأكثر تفاعلاً']]) + sfSL('fm-sort-comments','ترتيب التعليقات',s.forum_sort_comments,[['new','الأحدث إلى الأقدم'],['old','الأقدم إلى الأحدث'],['top','الأكثر تفاعلاً']]) + sfCB('fm-review', s.forum_review === true, 'مراجعة المحتوى قبل النشر') + sfT('fm-categories','التصنيفات (بفاصلة)',s.forum_categories,300,'') + sfT('fm-ref','مرجع',s.forum_ref,40,'') + sfCB('fm-show-in-list', s.forum_show_in_list !== false, 'إظهار في القائمة') + sfCB('fm-requires-video-access', s.forum_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('fm-pay-access', s.forum_pay_access === true, 'ادفع للوصول') + sfT('fm-topic','الموضوع',s.forum_topic,3,'') + sfCB('fm-search-options', s.forum_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('fm-search-desc','وصف البحث',s.forum_search_desc,200,'') + sfT('fm-search-keywords','الكلمات المفتاحية (بفاصلة)',s.forum_search_keywords,400,'') + sfT('fm-welcome-title','رسالة ترحيب — العنوان',s.forum_welcome_title,60,'') + sfT('fm-welcome-body','نص رسالة الترحيب',s.forum_welcome_body,500,'') + sfCB('fm-no-show-again', s.forum_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('fm-no-show-again-default', s.forum_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('fm-badge','رمز القائمة (رابط صورة)',s.forum_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="fm-password" type="text" maxlength="60" placeholder="' + (s.forum_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="fm-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="fm-save">حفظ الإعدادات</button><span class="m" id="st-fm"></span></div>';
+    box.innerHTML = h;
+    var sv = $('fm-save');
+    if (sv) sv.addEventListener('click', saveForumSettings);
+  }
+  function saveForumSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < FM_STR.length; i++) { el = $('fm-' + FM_STR[i].replace('forum_', '').replace(/_/g, '-')); if (el) body[FM_STR[i]] = el.value.trim(); }
+    for (i = 0; i < FM_SEL.length; i++) { el = $('fm-' + FM_SEL[i].replace('forum_', '').replace(/_/g, '-')); if (el) body[FM_SEL[i]] = el.value; }
+    for (i = 0; i < FM_BOOL.length; i++) { el = $('fm-' + FM_BOOL[i].replace('forum_', '').replace(/_/g, '-')); if (el) body[FM_BOOL[i]] = el.checked; }
+    for (i = 0; i < FM_INT.length; i++) { el = $('fm-' + FM_INT[i].replace('forum_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[FM_INT[i]] = nv; } }
+    var pw = $('fm-password'); var pc = $('fm-password-clear');
+    if (pw) { if (pc && pc.checked) body.forum_password = ''; else if (pw.value.trim()) body.forum_password = pw.value.trim(); }
+    appSetStatus('fm', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('fm', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('fm', appErrText(e), true); });
+  }
+  var GM_STR = ["game_title", "game_name", "game_ref", "game_search_desc", "game_search_keywords", "game_welcome_title", "game_welcome_body", "game_badge"];
+  var GM_SEL = [];
+  var GM_BOOL = ["game_enabled", "game_show_in_list", "game_requires_video_access", "game_pay_access", "game_search_options", "game_no_show_again", "game_no_show_again_default"];
+  var GM_INT = ["game_position", "game_topic"];
+  function renderGameSettings(){
+    var box = $('gmSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('gm-title','عنوان القسم',s.game_title,40,'') + sfT('gm-position','الموضع',s.game_position,3,'') + sfCB('gm-enabled', s.game_enabled === true, 'تفعيل الألعاب') + sfT('gm-name','اسم اللعبة',s.game_name,40,'') + sfT('gm-ref','مرجع',s.game_ref,40,'') + sfCB('gm-show-in-list', s.game_show_in_list !== false, 'إظهار في القائمة') + sfCB('gm-requires-video-access', s.game_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('gm-pay-access', s.game_pay_access === true, 'ادفع للوصول') + sfT('gm-topic','الموضوع',s.game_topic,3,'') + sfCB('gm-search-options', s.game_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('gm-search-desc','وصف البحث',s.game_search_desc,200,'') + sfT('gm-search-keywords','الكلمات المفتاحية (بفاصلة)',s.game_search_keywords,400,'') + sfT('gm-welcome-title','رسالة ترحيب — العنوان',s.game_welcome_title,60,'') + sfT('gm-welcome-body','نص رسالة الترحيب',s.game_welcome_body,500,'') + sfCB('gm-no-show-again', s.game_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('gm-no-show-again-default', s.game_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('gm-badge','رمز القائمة (رابط صورة)',s.game_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="gm-password" type="text" maxlength="60" placeholder="' + (s.game_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="gm-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="gm-save">حفظ الإعدادات</button><span class="m" id="st-gm"></span></div>';
+    box.innerHTML = h;
+    var sv = $('gm-save');
+    if (sv) sv.addEventListener('click', saveGameSettings);
+  }
+  function saveGameSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < GM_STR.length; i++) { el = $('gm-' + GM_STR[i].replace('game_', '').replace(/_/g, '-')); if (el) body[GM_STR[i]] = el.value.trim(); }
+    for (i = 0; i < GM_SEL.length; i++) { el = $('gm-' + GM_SEL[i].replace('game_', '').replace(/_/g, '-')); if (el) body[GM_SEL[i]] = el.value; }
+    for (i = 0; i < GM_BOOL.length; i++) { el = $('gm-' + GM_BOOL[i].replace('game_', '').replace(/_/g, '-')); if (el) body[GM_BOOL[i]] = el.checked; }
+    for (i = 0; i < GM_INT.length; i++) { el = $('gm-' + GM_INT[i].replace('game_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[GM_INT[i]] = nv; } }
+    var pw = $('gm-password'); var pc = $('gm-password-clear');
+    if (pw) { if (pc && pc.checked) body.game_password = ''; else if (pw.value.trim()) body.game_password = pw.value.trim(); }
+    appSetStatus('gm', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('gm', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('gm', appErrText(e), true); });
+  }
+  var LT_STR = ["latest_title", "latest_ref", "latest_search_desc", "latest_search_keywords", "latest_welcome_title", "latest_welcome_body", "latest_badge"];
+  var LT_SEL = [];
+  var LT_BOOL = ["latest_show_in_list", "latest_requires_video_access", "latest_pay_access", "latest_search_options", "latest_no_show_again", "latest_no_show_again_default"];
+  var LT_INT = ["latest_position", "latest_count", "latest_topic"];
+  function renderLatestSettings(){
+    var box = $('ltSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('lt-title','عنوان القسم',s.latest_title,40,'') + sfT('lt-position','الموضع',s.latest_position,3,'') + sfT('lt-count','عدد العناصر',s.latest_count,3,'') + sfT('lt-ref','مرجع',s.latest_ref,40,'') + sfCB('lt-show-in-list', s.latest_show_in_list !== false, 'إظهار في القائمة') + sfCB('lt-requires-video-access', s.latest_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('lt-pay-access', s.latest_pay_access === true, 'ادفع للوصول') + sfT('lt-topic','الموضوع',s.latest_topic,3,'') + sfCB('lt-search-options', s.latest_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('lt-search-desc','وصف البحث',s.latest_search_desc,200,'') + sfT('lt-search-keywords','الكلمات المفتاحية (بفاصلة)',s.latest_search_keywords,400,'') + sfT('lt-welcome-title','رسالة ترحيب — العنوان',s.latest_welcome_title,60,'') + sfT('lt-welcome-body','نص رسالة الترحيب',s.latest_welcome_body,500,'') + sfCB('lt-no-show-again', s.latest_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('lt-no-show-again-default', s.latest_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('lt-badge','رمز القائمة (رابط صورة)',s.latest_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="lt-password" type="text" maxlength="60" placeholder="' + (s.latest_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="lt-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="lt-save">حفظ الإعدادات</button><span class="m" id="st-lt"></span></div>';
+    box.innerHTML = h;
+    var sv = $('lt-save');
+    if (sv) sv.addEventListener('click', saveLatestSettings);
+  }
+  function saveLatestSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < LT_STR.length; i++) { el = $('lt-' + LT_STR[i].replace('latest_', '').replace(/_/g, '-')); if (el) body[LT_STR[i]] = el.value.trim(); }
+    for (i = 0; i < LT_SEL.length; i++) { el = $('lt-' + LT_SEL[i].replace('latest_', '').replace(/_/g, '-')); if (el) body[LT_SEL[i]] = el.value; }
+    for (i = 0; i < LT_BOOL.length; i++) { el = $('lt-' + LT_BOOL[i].replace('latest_', '').replace(/_/g, '-')); if (el) body[LT_BOOL[i]] = el.checked; }
+    for (i = 0; i < LT_INT.length; i++) { el = $('lt-' + LT_INT[i].replace('latest_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[LT_INT[i]] = nv; } }
+    var pw = $('lt-password'); var pc = $('lt-password-clear');
+    if (pw) { if (pc && pc.checked) body.latest_password = ''; else if (pw.value.trim()) body.latest_password = pw.value.trim(); }
+    appSetStatus('lt', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('lt', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('lt', appErrText(e), true); });
+  }
+  var QR_STR = ["qr_title", "qr_ref", "qr_search_desc", "qr_search_keywords", "qr_welcome_title", "qr_welcome_body", "qr_badge"];
+  var QR_SEL = ["qr_target"];
+  var QR_BOOL = ["qr_enabled", "qr_show_in_list", "qr_requires_video_access", "qr_pay_access", "qr_search_options", "qr_no_show_again", "qr_no_show_again_default"];
+  var QR_INT = ["qr_position", "qr_topic"];
+  function renderQrSettings(){
+    var box = $('qrSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('qr-title','عنوان القسم',s.qr_title,40,'') + sfT('qr-position','الموضع',s.qr_position,3,'') + sfCB('qr-enabled', s.qr_enabled !== false, 'تفعيل القارئ') + sfSL('qr-target','الوجهة',s.qr_target,[['url','رابط'],['user','مستخدم'],['section','قسم']]) + sfT('qr-ref','مرجع',s.qr_ref,40,'') + sfCB('qr-show-in-list', s.qr_show_in_list !== false, 'إظهار في القائمة') + sfCB('qr-requires-video-access', s.qr_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('qr-pay-access', s.qr_pay_access === true, 'ادفع للوصول') + sfT('qr-topic','الموضوع',s.qr_topic,3,'') + sfCB('qr-search-options', s.qr_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('qr-search-desc','وصف البحث',s.qr_search_desc,200,'') + sfT('qr-search-keywords','الكلمات المفتاحية (بفاصلة)',s.qr_search_keywords,400,'') + sfT('qr-welcome-title','رسالة ترحيب — العنوان',s.qr_welcome_title,60,'') + sfT('qr-welcome-body','نص رسالة الترحيب',s.qr_welcome_body,500,'') + sfCB('qr-no-show-again', s.qr_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('qr-no-show-again-default', s.qr_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('qr-badge','رمز القائمة (رابط صورة)',s.qr_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="qr-password" type="text" maxlength="60" placeholder="' + (s.qr_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="qr-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="qr-save">حفظ الإعدادات</button><span class="m" id="st-qr"></span></div>';
+    box.innerHTML = h;
+    var sv = $('qr-save');
+    if (sv) sv.addEventListener('click', saveQrSettings);
+  }
+  function saveQrSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < QR_STR.length; i++) { el = $('qr-' + QR_STR[i].replace('qr_', '').replace(/_/g, '-')); if (el) body[QR_STR[i]] = el.value.trim(); }
+    for (i = 0; i < QR_SEL.length; i++) { el = $('qr-' + QR_SEL[i].replace('qr_', '').replace(/_/g, '-')); if (el) body[QR_SEL[i]] = el.value; }
+    for (i = 0; i < QR_BOOL.length; i++) { el = $('qr-' + QR_BOOL[i].replace('qr_', '').replace(/_/g, '-')); if (el) body[QR_BOOL[i]] = el.checked; }
+    for (i = 0; i < QR_INT.length; i++) { el = $('qr-' + QR_INT[i].replace('qr_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[QR_INT[i]] = nv; } }
+    var pw = $('qr-password'); var pc = $('qr-password-clear');
+    if (pw) { if (pc && pc.checked) body.qr_password = ''; else if (pw.value.trim()) body.qr_password = pw.value.trim(); }
+    appSetStatus('qr', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('qr', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('qr', appErrText(e), true); });
+  }
+  var LV_STR = ["lastvisited_title", "lastvisited_ref", "lastvisited_search_desc", "lastvisited_search_keywords", "lastvisited_welcome_title", "lastvisited_welcome_body", "lastvisited_badge"];
+  var LV_SEL = [];
+  var LV_BOOL = ["lastvisited_show_in_list", "lastvisited_requires_video_access", "lastvisited_pay_access", "lastvisited_search_options", "lastvisited_no_show_again", "lastvisited_no_show_again_default"];
+  var LV_INT = ["lastvisited_position", "lastvisited_count", "lastvisited_topic"];
+  function renderLastvisitedSettings(){
+    var box = $('lvSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('lv-title','عنوان القسم',s.lastvisited_title,40,'') + sfT('lv-position','الموضع',s.lastvisited_position,3,'') + sfT('lv-count','عدد العناصر',s.lastvisited_count,3,'') + sfT('lv-ref','مرجع',s.lastvisited_ref,40,'') + sfCB('lv-show-in-list', s.lastvisited_show_in_list !== false, 'إظهار في القائمة') + sfCB('lv-requires-video-access', s.lastvisited_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('lv-pay-access', s.lastvisited_pay_access === true, 'ادفع للوصول') + sfT('lv-topic','الموضوع',s.lastvisited_topic,3,'') + sfCB('lv-search-options', s.lastvisited_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('lv-search-desc','وصف البحث',s.lastvisited_search_desc,200,'') + sfT('lv-search-keywords','الكلمات المفتاحية (بفاصلة)',s.lastvisited_search_keywords,400,'') + sfT('lv-welcome-title','رسالة ترحيب — العنوان',s.lastvisited_welcome_title,60,'') + sfT('lv-welcome-body','نص رسالة الترحيب',s.lastvisited_welcome_body,500,'') + sfCB('lv-no-show-again', s.lastvisited_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('lv-no-show-again-default', s.lastvisited_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('lv-badge','رمز القائمة (رابط صورة)',s.lastvisited_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="lv-password" type="text" maxlength="60" placeholder="' + (s.lastvisited_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="lv-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="lv-save">حفظ الإعدادات</button><span class="m" id="st-lv"></span></div>';
+    box.innerHTML = h;
+    var sv = $('lv-save');
+    if (sv) sv.addEventListener('click', saveLastvisitedSettings);
+  }
+  function saveLastvisitedSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < LV_STR.length; i++) { el = $('lv-' + LV_STR[i].replace('lastvisited_', '').replace(/_/g, '-')); if (el) body[LV_STR[i]] = el.value.trim(); }
+    for (i = 0; i < LV_SEL.length; i++) { el = $('lv-' + LV_SEL[i].replace('lastvisited_', '').replace(/_/g, '-')); if (el) body[LV_SEL[i]] = el.value; }
+    for (i = 0; i < LV_BOOL.length; i++) { el = $('lv-' + LV_BOOL[i].replace('lastvisited_', '').replace(/_/g, '-')); if (el) body[LV_BOOL[i]] = el.checked; }
+    for (i = 0; i < LV_INT.length; i++) { el = $('lv-' + LV_INT[i].replace('lastvisited_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[LV_INT[i]] = nv; } }
+    var pw = $('lv-password'); var pc = $('lv-password-clear');
+    if (pw) { if (pc && pc.checked) body.lastvisited_password = ''; else if (pw.value.trim()) body.lastvisited_password = pw.value.trim(); }
+    appSetStatus('lv', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('lv', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('lv', appErrText(e), true); });
+  }
+  var TD_STR = ["twod_title", "twod_ref", "twod_search_desc", "twod_search_keywords", "twod_welcome_title", "twod_welcome_body", "twod_badge"];
+  var TD_SEL = [];
+  var TD_BOOL = ["twod_enabled", "twod_show_in_list", "twod_requires_video_access", "twod_pay_access", "twod_search_options", "twod_no_show_again", "twod_no_show_again_default"];
+  var TD_INT = ["twod_position", "twod_topic"];
+  function renderTwodSettings(){
+    var box = $('tdSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('td-title','عنوان القسم',s.twod_title,40,'') + sfT('td-position','الموضع',s.twod_position,3,'') + sfCB('td-enabled', s.twod_enabled === true, 'تفعيل') + sfT('td-ref','مرجع',s.twod_ref,40,'') + sfCB('td-show-in-list', s.twod_show_in_list !== false, 'إظهار في القائمة') + sfCB('td-requires-video-access', s.twod_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('td-pay-access', s.twod_pay_access === true, 'ادفع للوصول') + sfT('td-topic','الموضوع',s.twod_topic,3,'') + sfCB('td-search-options', s.twod_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('td-search-desc','وصف البحث',s.twod_search_desc,200,'') + sfT('td-search-keywords','الكلمات المفتاحية (بفاصلة)',s.twod_search_keywords,400,'') + sfT('td-welcome-title','رسالة ترحيب — العنوان',s.twod_welcome_title,60,'') + sfT('td-welcome-body','نص رسالة الترحيب',s.twod_welcome_body,500,'') + sfCB('td-no-show-again', s.twod_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('td-no-show-again-default', s.twod_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('td-badge','رمز القائمة (رابط صورة)',s.twod_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="td-password" type="text" maxlength="60" placeholder="' + (s.twod_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="td-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="td-save">حفظ الإعدادات</button><span class="m" id="st-td"></span></div>';
+    box.innerHTML = h;
+    var sv = $('td-save');
+    if (sv) sv.addEventListener('click', saveTwodSettings);
+  }
+  function saveTwodSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < TD_STR.length; i++) { el = $('td-' + TD_STR[i].replace('twod_', '').replace(/_/g, '-')); if (el) body[TD_STR[i]] = el.value.trim(); }
+    for (i = 0; i < TD_SEL.length; i++) { el = $('td-' + TD_SEL[i].replace('twod_', '').replace(/_/g, '-')); if (el) body[TD_SEL[i]] = el.value; }
+    for (i = 0; i < TD_BOOL.length; i++) { el = $('td-' + TD_BOOL[i].replace('twod_', '').replace(/_/g, '-')); if (el) body[TD_BOOL[i]] = el.checked; }
+    for (i = 0; i < TD_INT.length; i++) { el = $('td-' + TD_INT[i].replace('twod_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[TD_INT[i]] = nv; } }
+    var pw = $('td-password'); var pc = $('td-password-clear');
+    if (pw) { if (pc && pc.checked) body.twod_password = ''; else if (pw.value.trim()) body.twod_password = pw.value.trim(); }
+    appSetStatus('td', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('td', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('td', appErrText(e), true); });
+  }
+  var PD_STR = ["pdf_title", "pdf_url", "pdf_ref", "pdf_search_desc", "pdf_search_keywords", "pdf_welcome_title", "pdf_welcome_body", "pdf_badge"];
+  var PD_SEL = [];
+  var PD_BOOL = ["pdf_download", "pdf_show_in_list", "pdf_requires_video_access", "pdf_pay_access", "pdf_search_options", "pdf_no_show_again", "pdf_no_show_again_default"];
+  var PD_INT = ["pdf_position", "pdf_topic"];
+  function renderPdfSettings(){
+    var box = $('pdSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('pd-title','عنوان القسم',s.pdf_title,40,'') + sfT('pd-position','الموضع',s.pdf_position,3,'') + sfT('pd-url','رابط الملف',s.pdf_url,300,'') + sfCB('pd-download', s.pdf_download !== false, 'السماح بالتحميل') + sfT('pd-ref','مرجع',s.pdf_ref,40,'') + sfCB('pd-show-in-list', s.pdf_show_in_list !== false, 'إظهار في القائمة') + sfCB('pd-requires-video-access', s.pdf_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('pd-pay-access', s.pdf_pay_access === true, 'ادفع للوصول') + sfT('pd-topic','الموضوع',s.pdf_topic,3,'') + sfCB('pd-search-options', s.pdf_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('pd-search-desc','وصف البحث',s.pdf_search_desc,200,'') + sfT('pd-search-keywords','الكلمات المفتاحية (بفاصلة)',s.pdf_search_keywords,400,'') + sfT('pd-welcome-title','رسالة ترحيب — العنوان',s.pdf_welcome_title,60,'') + sfT('pd-welcome-body','نص رسالة الترحيب',s.pdf_welcome_body,500,'') + sfCB('pd-no-show-again', s.pdf_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('pd-no-show-again-default', s.pdf_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('pd-badge','رمز القائمة (رابط صورة)',s.pdf_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="pd-password" type="text" maxlength="60" placeholder="' + (s.pdf_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="pd-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="pd-save">حفظ الإعدادات</button><span class="m" id="st-pd"></span></div>';
+    box.innerHTML = h;
+    var sv = $('pd-save');
+    if (sv) sv.addEventListener('click', savePdfSettings);
+  }
+  function savePdfSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < PD_STR.length; i++) { el = $('pd-' + PD_STR[i].replace('pdf_', '').replace(/_/g, '-')); if (el) body[PD_STR[i]] = el.value.trim(); }
+    for (i = 0; i < PD_SEL.length; i++) { el = $('pd-' + PD_SEL[i].replace('pdf_', '').replace(/_/g, '-')); if (el) body[PD_SEL[i]] = el.value; }
+    for (i = 0; i < PD_BOOL.length; i++) { el = $('pd-' + PD_BOOL[i].replace('pdf_', '').replace(/_/g, '-')); if (el) body[PD_BOOL[i]] = el.checked; }
+    for (i = 0; i < PD_INT.length; i++) { el = $('pd-' + PD_INT[i].replace('pdf_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[PD_INT[i]] = nv; } }
+    var pw = $('pd-password'); var pc = $('pd-password-clear');
+    if (pw) { if (pc && pc.checked) body.pdf_password = ''; else if (pw.value.trim()) body.pdf_password = pw.value.trim(); }
+    appSetStatus('pd', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('pd', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('pd', appErrText(e), true); });
+  }
+  var AN_STR = ["anon_title", "anon_notify_email", "anon_ref", "anon_search_desc", "anon_search_keywords", "anon_welcome_title", "anon_welcome_body", "anon_badge"];
+  var AN_SEL = [];
+  var AN_BOOL = ["anon_notify", "anon_show_in_list", "anon_requires_video_access", "anon_pay_access", "anon_search_options", "anon_no_show_again", "anon_no_show_again_default"];
+  var AN_INT = ["anon_position", "anon_topic"];
+  function renderAnonSettings(){
+    var box = $('anSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('an-title','عنوان القسم',s.anon_title,40,'') + sfT('an-position','الموضع',s.anon_position,3,'') + sfT('an-notify-email','بريد استقبال الرسائل',s.anon_notify_email,120,'') + sfCB('an-notify', s.anon_notify !== false, 'إشعار عند وصول رسالة') + sfT('an-ref','مرجع',s.anon_ref,40,'') + sfCB('an-show-in-list', s.anon_show_in_list !== false, 'إظهار في القائمة') + sfCB('an-requires-video-access', s.anon_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('an-pay-access', s.anon_pay_access === true, 'ادفع للوصول') + sfT('an-topic','الموضوع',s.anon_topic,3,'') + sfCB('an-search-options', s.anon_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('an-search-desc','وصف البحث',s.anon_search_desc,200,'') + sfT('an-search-keywords','الكلمات المفتاحية (بفاصلة)',s.anon_search_keywords,400,'') + sfT('an-welcome-title','رسالة ترحيب — العنوان',s.anon_welcome_title,60,'') + sfT('an-welcome-body','نص رسالة الترحيب',s.anon_welcome_body,500,'') + sfCB('an-no-show-again', s.anon_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('an-no-show-again-default', s.anon_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('an-badge','رمز القائمة (رابط صورة)',s.anon_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="an-password" type="text" maxlength="60" placeholder="' + (s.anon_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="an-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="an-save">حفظ الإعدادات</button><span class="m" id="st-an"></span></div>';
+    box.innerHTML = h;
+    var sv = $('an-save');
+    if (sv) sv.addEventListener('click', saveAnonSettings);
+  }
+  function saveAnonSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < AN_STR.length; i++) { el = $('an-' + AN_STR[i].replace('anon_', '').replace(/_/g, '-')); if (el) body[AN_STR[i]] = el.value.trim(); }
+    for (i = 0; i < AN_SEL.length; i++) { el = $('an-' + AN_SEL[i].replace('anon_', '').replace(/_/g, '-')); if (el) body[AN_SEL[i]] = el.value; }
+    for (i = 0; i < AN_BOOL.length; i++) { el = $('an-' + AN_BOOL[i].replace('anon_', '').replace(/_/g, '-')); if (el) body[AN_BOOL[i]] = el.checked; }
+    for (i = 0; i < AN_INT.length; i++) { el = $('an-' + AN_INT[i].replace('anon_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[AN_INT[i]] = nv; } }
+    var pw = $('an-password'); var pc = $('an-password-clear');
+    if (pw) { if (pc && pc.checked) body.anon_password = ''; else if (pw.value.trim()) body.anon_password = pw.value.trim(); }
+    appSetStatus('an', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('an', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('an', appErrText(e), true); });
+  }
+  var PG_STR = ["plugin_title", "plugin_name", "plugin_url", "plugin_ref", "plugin_search_desc", "plugin_search_keywords", "plugin_welcome_title", "plugin_welcome_body", "plugin_badge"];
+  var PG_SEL = [];
+  var PG_BOOL = ["plugin_show_in_list", "plugin_requires_video_access", "plugin_pay_access", "plugin_search_options", "plugin_no_show_again", "plugin_no_show_again_default"];
+  var PG_INT = ["plugin_position", "plugin_topic"];
+  function renderPluginSettings(){
+    var box = $('pgSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('pg-title','عنوان القسم',s.plugin_title,40,'') + sfT('pg-position','الموضع',s.plugin_position,3,'') + sfT('pg-name','اسم الإضافة',s.plugin_name,40,'') + sfT('pg-url','رابط الإضافة',s.plugin_url,300,'') + sfT('pg-ref','مرجع',s.plugin_ref,40,'') + sfCB('pg-show-in-list', s.plugin_show_in_list !== false, 'إظهار في القائمة') + sfCB('pg-requires-video-access', s.plugin_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('pg-pay-access', s.plugin_pay_access === true, 'ادفع للوصول') + sfT('pg-topic','الموضوع',s.plugin_topic,3,'') + sfCB('pg-search-options', s.plugin_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('pg-search-desc','وصف البحث',s.plugin_search_desc,200,'') + sfT('pg-search-keywords','الكلمات المفتاحية (بفاصلة)',s.plugin_search_keywords,400,'') + sfT('pg-welcome-title','رسالة ترحيب — العنوان',s.plugin_welcome_title,60,'') + sfT('pg-welcome-body','نص رسالة الترحيب',s.plugin_welcome_body,500,'') + sfCB('pg-no-show-again', s.plugin_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('pg-no-show-again-default', s.plugin_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('pg-badge','رمز القائمة (رابط صورة)',s.plugin_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="pg-password" type="text" maxlength="60" placeholder="' + (s.plugin_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="pg-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="pg-save">حفظ الإعدادات</button><span class="m" id="st-pg"></span></div>';
+    box.innerHTML = h;
+    var sv = $('pg-save');
+    if (sv) sv.addEventListener('click', savePluginSettings);
+  }
+  function savePluginSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < PG_STR.length; i++) { el = $('pg-' + PG_STR[i].replace('plugin_', '').replace(/_/g, '-')); if (el) body[PG_STR[i]] = el.value.trim(); }
+    for (i = 0; i < PG_SEL.length; i++) { el = $('pg-' + PG_SEL[i].replace('plugin_', '').replace(/_/g, '-')); if (el) body[PG_SEL[i]] = el.value; }
+    for (i = 0; i < PG_BOOL.length; i++) { el = $('pg-' + PG_BOOL[i].replace('plugin_', '').replace(/_/g, '-')); if (el) body[PG_BOOL[i]] = el.checked; }
+    for (i = 0; i < PG_INT.length; i++) { el = $('pg-' + PG_INT[i].replace('plugin_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[PG_INT[i]] = nv; } }
+    var pw = $('pg-password'); var pc = $('pg-password-clear');
+    if (pw) { if (pc && pc.checked) body.plugin_password = ''; else if (pw.value.trim()) body.plugin_password = pw.value.trim(); }
+    appSetStatus('pg', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('pg', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('pg', appErrText(e), true); });
+  }
+  var AIC_STR = ["aicreate_title", "aicreate_ref", "aicreate_search_desc", "aicreate_search_keywords", "aicreate_welcome_title", "aicreate_welcome_body", "aicreate_badge"];
+  var AIC_SEL = ["aicreate_model", "aicreate_language"];
+  var AIC_BOOL = ["aicreate_show_in_list", "aicreate_requires_video_access", "aicreate_pay_access", "aicreate_search_options", "aicreate_no_show_again", "aicreate_no_show_again_default"];
+  var AIC_INT = ["aicreate_position", "aicreate_max_chars", "aicreate_topic"];
+  function renderAicreateSettings(){
+    var box = $('aicSettings');
+    if (!box) return;
+    var s = state.data.settings || {};
+    var h = '';
+    h += sfHD('إعدادات القسم');
+    h += sfIT(sfT('aic-title','عنوان القسم',s.aicreate_title,40,'') + sfT('aic-position','الموضع',s.aicreate_position,3,'') + sfSL('aic-model','الموديل',s.aicreate_model,[['gemini','Gemini']]) + sfSL('aic-language','اللغة',s.aicreate_language,[['ar','العربية'],['en','English']]) + sfT('aic-max-chars','أقصى طول للناتج',s.aicreate_max_chars,3,'') + sfT('aic-ref','مرجع',s.aicreate_ref,40,'') + sfCB('aic-show-in-list', s.aicreate_show_in_list !== false, 'إظهار في القائمة') + sfCB('aic-requires-video-access', s.aicreate_requires_video_access === true, 'يتطلب الوصول لمشاهدة الفيديو') + sfCB('aic-pay-access', s.aicreate_pay_access === true, 'ادفع للوصول') + sfT('aic-topic','الموضوع',s.aicreate_topic,3,'') + sfCB('aic-search-options', s.aicreate_search_options !== false, 'خيارات البحث (تضمين القسم)') + sfT('aic-search-desc','وصف البحث',s.aicreate_search_desc,200,'') + sfT('aic-search-keywords','الكلمات المفتاحية (بفاصلة)',s.aicreate_search_keywords,400,'') + sfT('aic-welcome-title','رسالة ترحيب — العنوان',s.aicreate_welcome_title,60,'') + sfT('aic-welcome-body','نص رسالة الترحيب',s.aicreate_welcome_body,500,'') + sfCB('aic-no-show-again', s.aicreate_no_show_again !== false, 'عدم العرض مرة أخرى') + sfCB('aic-no-show-again-default', s.aicreate_no_show_again_default === true, 'عدم العرض مرة أخرى — افتراضياً') + sfT('aic-badge','رمز القائمة (رابط صورة)',s.aicreate_badge,300,'') + '<div style="margin-top:8px"><div class="m">كلمة مرور الوصول (اختياري)</div><input id="aic-password" type="text" maxlength="60" placeholder="' + (s.aicreate_password_set ? 'محددة — اكتب لتغييرها' : 'مش محددة') + '"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="aic-password-clear"> امسح كلمة المرور</label><div class="m">مفيش حد بيقراها بعد الحفظ. التطبيق بياخد «محددة / مش محددة» بس.</div></div>');
+    h += '<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="aic-save">حفظ الإعدادات</button><span class="m" id="st-aic"></span></div>';
+    box.innerHTML = h;
+    var sv = $('aic-save');
+    if (sv) sv.addEventListener('click', saveAicreateSettings);
+  }
+  function saveAicreateSettings(){
+    var body = {};
+    var i, el;
+    for (i = 0; i < AIC_STR.length; i++) { el = $('aic-' + AIC_STR[i].replace('aicreate_', '').replace(/_/g, '-')); if (el) body[AIC_STR[i]] = el.value.trim(); }
+    for (i = 0; i < AIC_SEL.length; i++) { el = $('aic-' + AIC_SEL[i].replace('aicreate_', '').replace(/_/g, '-')); if (el) body[AIC_SEL[i]] = el.value; }
+    for (i = 0; i < AIC_BOOL.length; i++) { el = $('aic-' + AIC_BOOL[i].replace('aicreate_', '').replace(/_/g, '-')); if (el) body[AIC_BOOL[i]] = el.checked; }
+    for (i = 0; i < AIC_INT.length; i++) { el = $('aic-' + AIC_INT[i].replace('aicreate_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[AIC_INT[i]] = nv; } }
+    var pw = $('aic-password'); var pc = $('aic-password-clear');
+    if (pw) { if (pc && pc.checked) body.aicreate_password = ''; else if (pw.value.trim()) body.aicreate_password = pw.value.trim(); }
+    appSetStatus('aic', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body })
+      .then(function(d){ state.data.settings = d.settings; appSetStatus('aic', 'اتحفظ', false); })
+      .catch(function(e){ appSetStatus('aic', appErrText(e), true); });
+  }
   function appApplyPreset(i){
     var p = PRESETS[i];
     if (!p) return;
@@ -5681,10 +7545,34 @@ const ADMIN_HTML = `<!doctype html>
     { k:'video', label:'الفيديو', cards:['video'] },
     { k:'products', label:'المنتجات', cards:['products'] },
     { k:'search', label:'البحث عن المستخدمين', cards:['search'] },
+    { k:'web', label:'الويب', cards:['web'] },
+    { k:'html', label:'HTML', cards:['html'] },
+    { k:'quiz', label:'الاختبارات', cards:['quiz'] },
+    { k:'stickers', label:'الصور والملصقات', cards:['stickers'] },
+    { k:'audio', label:'الصوت', cards:['audio'] },
+    { k:'player', label:'قسم الفيديو', cards:['player'] },
+    { k:'social', label:'الفيديو الاجتماعي', cards:['social'] },
+    { k:'chatroom', label:'غرفة دردشة', cards:['chatroom'] },
+    { k:'chatsfinder', label:'البحث عن الدردشات', cards:['chatsfinder'] },
+    { k:'submenu', label:'قائمة فرعية', cards:['submenu'] },
+    { k:'rss', label:'RSS / مدونة', cards:['rss'] },
+    { k:'cards', label:'بطاقات', cards:['cards'] },
+    { k:'textimg', label:'نص وصور', cards:['textimg'] },
+    { k:'offices', label:'المكاتب', cards:['offices'] },
+    { k:'forum', label:'المنتدى', cards:['forum'] },
+    { k:'game', label:'الألعاب', cards:['game'] },
+    { k:'latest', label:'آخر الأنشطة', cards:['latest'] },
+    { k:'qr', label:'قارئ QR', cards:['qr'] },
+    { k:'lastvisited', label:'آخر زيارة', cards:['lastvisited'] },
+    { k:'twod', label:'دردشة 2D', cards:['twod'] },
+    { k:'pdf', label:'PDF', cards:['pdf'] },
+    { k:'anon', label:'تواصل مجهول', cards:['anon'] },
+    { k:'plugin', label:'إضافة', cards:['plugin'] },
+    { k:'aicreate', label:'إنشاء بالذكاء', cards:['aicreate'] },
     { k:'notifs', label:'الإشعارات', cards:['notifs'] },
     { k:'security', label:'الأمان', cards:['security'] }
   ];
-  var ALL_CARDS = ['overview','identity','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','reports','posts','rooms','msgs','chat','video','products','search','notifs','security'];
+  var ALL_CARDS = ['overview','identity','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security'];
   function cardEnter(id){
     if (!state.data) state.data = { settings: {}, users: [], rooms: [] };
     if (id === 'appearance' || id === 'fontsounds' || id === 'bars' || id === 'texts' || id === 'behaviour' || id === 'identity' || id === 'screens') renderAppSettings();
@@ -5695,6 +7583,30 @@ const ADMIN_HTML = `<!doctype html>
     if (id === 'video') renderVideo();
     if (id === 'products') { renderProdSettings(); loadProducts(); }
     if (id === 'search') { renderSrchSettings(); }
+    if (id === 'web') { renderWebSettings(); }
+    if (id === 'html') { renderHtmlSettings(); }
+    if (id === 'quiz') { renderQuizSettings(); }
+    if (id === 'stickers') { renderStickersSettings(); }
+    if (id === 'audio') { renderAudioSettings(); }
+    if (id === 'player') { renderPlayerSettings(); }
+    if (id === 'social') { renderSocialSettings(); }
+    if (id === 'chatroom') { renderChatroomSettings(); }
+    if (id === 'chatsfinder') { renderChatsfinderSettings(); }
+    if (id === 'submenu') { renderSubmenuSettings(); }
+    if (id === 'rss') { renderRssSettings(); }
+    if (id === 'cards') { renderCardsSettings(); }
+    if (id === 'textimg') { renderTextimgSettings(); }
+    if (id === 'offices') { renderOfficesSettings(); }
+    if (id === 'forum') { renderForumSettings(); }
+    if (id === 'game') { renderGameSettings(); }
+    if (id === 'latest') { renderLatestSettings(); }
+    if (id === 'qr') { renderQrSettings(); }
+    if (id === 'lastvisited') { renderLastvisitedSettings(); }
+    if (id === 'twod') { renderTwodSettings(); }
+    if (id === 'pdf') { renderPdfSettings(); }
+    if (id === 'anon') { renderAnonSettings(); }
+    if (id === 'plugin') { renderPluginSettings(); }
+    if (id === 'aicreate') { renderAicreateSettings(); }
     if (id === 'overview') loadDashboard();
     if (id === 'posts') loadPosts($('postQ').value.trim());
     if (id === 'users') loadUsers($('userQ').value.trim());
@@ -7634,6 +9546,462 @@ const server = http.createServer(async (req, res) => {
           srch_position: { type: 'int', min: 1, max: 99 },
           srch_idle_minutes: { type: 'int', min: 1, max: 240 },
           srch_topic: { type: 'int', min: 1, max: 99 },
+          web_title: { type: 'string', max: 40 },
+          web_position: { type: 'int', min: 1, max: 99 },
+          web_url: { type: 'string', max: 300 },
+          web_engine: { type: 'enum', values: ['webview', 'browser'] },
+          web_open_in_app: { type: 'bool' },
+          web_ref: { type: 'string', max: 40 },
+          web_show_in_list: { type: 'bool' },
+          web_requires_video_access: { type: 'bool' },
+          web_pay_access: { type: 'bool' },
+          web_topic: { type: 'int', min: 1, max: 99 },
+          web_search_options: { type: 'bool' },
+          web_search_desc: { type: 'string', max: 200 },
+          web_search_keywords: { type: 'string', max: 400 },
+          web_password: { type: 'string', max: 60 },
+          web_welcome_title: { type: 'string', max: 60 },
+          web_welcome_body: { type: 'string', max: 500 },
+          web_no_show_again: { type: 'bool' },
+          web_no_show_again_default: { type: 'bool' },
+          web_badge: { type: 'string', max: 300 },
+          html_title: { type: 'string', max: 40 },
+          html_position: { type: 'int', min: 1, max: 99 },
+          html_html: { type: 'string', max: 4000 },
+          html_ref: { type: 'string', max: 40 },
+          html_show_in_list: { type: 'bool' },
+          html_requires_video_access: { type: 'bool' },
+          html_pay_access: { type: 'bool' },
+          html_topic: { type: 'int', min: 1, max: 99 },
+          html_search_options: { type: 'bool' },
+          html_search_desc: { type: 'string', max: 200 },
+          html_search_keywords: { type: 'string', max: 400 },
+          html_password: { type: 'string', max: 60 },
+          html_welcome_title: { type: 'string', max: 60 },
+          html_welcome_body: { type: 'string', max: 500 },
+          html_no_show_again: { type: 'bool' },
+          html_no_show_again_default: { type: 'bool' },
+          html_badge: { type: 'string', max: 300 },
+          quiz_title: { type: 'string', max: 40 },
+          quiz_position: { type: 'int', min: 1, max: 99 },
+          quiz_source: { type: 'enum', values: ['manual', 'auto'] },
+          quiz_pass_score: { type: 'int', min: 1, max: 100 },
+          quiz_questions: { type: 'string', max: 4000 },
+          quiz_ref: { type: 'string', max: 40 },
+          quiz_show_in_list: { type: 'bool' },
+          quiz_requires_video_access: { type: 'bool' },
+          quiz_pay_access: { type: 'bool' },
+          quiz_topic: { type: 'int', min: 1, max: 99 },
+          quiz_search_options: { type: 'bool' },
+          quiz_search_desc: { type: 'string', max: 200 },
+          quiz_search_keywords: { type: 'string', max: 400 },
+          quiz_password: { type: 'string', max: 60 },
+          quiz_welcome_title: { type: 'string', max: 60 },
+          quiz_welcome_body: { type: 'string', max: 500 },
+          quiz_no_show_again: { type: 'bool' },
+          quiz_no_show_again_default: { type: 'bool' },
+          quiz_badge: { type: 'string', max: 300 },
+          stickers_title: { type: 'string', max: 40 },
+          stickers_position: { type: 'int', min: 1, max: 99 },
+          stickers_categories: { type: 'string', max: 300 },
+          stickers_allow_upload: { type: 'bool' },
+          stickers_ref: { type: 'string', max: 40 },
+          stickers_show_in_list: { type: 'bool' },
+          stickers_requires_video_access: { type: 'bool' },
+          stickers_pay_access: { type: 'bool' },
+          stickers_topic: { type: 'int', min: 1, max: 99 },
+          stickers_search_options: { type: 'bool' },
+          stickers_search_desc: { type: 'string', max: 200 },
+          stickers_search_keywords: { type: 'string', max: 400 },
+          stickers_password: { type: 'string', max: 60 },
+          stickers_welcome_title: { type: 'string', max: 60 },
+          stickers_welcome_body: { type: 'string', max: 500 },
+          stickers_no_show_again: { type: 'bool' },
+          stickers_no_show_again_default: { type: 'bool' },
+          stickers_badge: { type: 'string', max: 300 },
+          audio_title: { type: 'string', max: 40 },
+          audio_position: { type: 'int', min: 1, max: 99 },
+          audio_url: { type: 'string', max: 300 },
+          audio_playlist: { type: 'bool' },
+          audio_loop: { type: 'bool' },
+          audio_ref: { type: 'string', max: 40 },
+          audio_show_in_list: { type: 'bool' },
+          audio_requires_video_access: { type: 'bool' },
+          audio_pay_access: { type: 'bool' },
+          audio_topic: { type: 'int', min: 1, max: 99 },
+          audio_search_options: { type: 'bool' },
+          audio_search_desc: { type: 'string', max: 200 },
+          audio_search_keywords: { type: 'string', max: 400 },
+          audio_password: { type: 'string', max: 60 },
+          audio_welcome_title: { type: 'string', max: 60 },
+          audio_welcome_body: { type: 'string', max: 500 },
+          audio_no_show_again: { type: 'bool' },
+          audio_no_show_again_default: { type: 'bool' },
+          audio_badge: { type: 'string', max: 300 },
+          player_title: { type: 'string', max: 40 },
+          player_position: { type: 'int', min: 1, max: 99 },
+          player_live: { type: 'bool' },
+          player_url: { type: 'string', max: 300 },
+          player_engine: { type: 'enum', values: ['default', 'exoplayer', 'playerjs'] },
+          player_custom: { type: 'bool' },
+          player_code: { type: 'string', max: 4000 },
+          player_playlist: { type: 'bool' },
+          player_ua: { type: 'string', max: 200 },
+          player_headers: { type: 'string', max: 500 },
+          player_drm: { type: 'enum', values: ['none', 'widevine', 'clearkey'] },
+          player_drm_license: { type: 'string', max: 300 },
+          player_chat_enabled: { type: 'bool' },
+          player_chat_review_links: { type: 'bool' },
+          player_chat_login_type: { type: 'enum', values: ['optional', 'facebook', 'google', 'both', 'off'] },
+          player_chat_photo: { type: 'bool' },
+          player_chat_private: { type: 'bool' },
+          player_chat_video: { type: 'bool' },
+          player_chat_emoji: { type: 'bool' },
+          player_chat_comments: { type: 'bool' },
+          player_chat_show_viewers: { type: 'bool' },
+          player_chat_textcolor: { type: 'bool' },
+          player_ref: { type: 'string', max: 40 },
+          player_show_in_list: { type: 'bool' },
+          player_requires_video_access: { type: 'bool' },
+          player_pay_access: { type: 'bool' },
+          player_topic: { type: 'int', min: 1, max: 99 },
+          player_search_options: { type: 'bool' },
+          player_search_desc: { type: 'string', max: 200 },
+          player_search_keywords: { type: 'string', max: 400 },
+          player_password: { type: 'string', max: 60 },
+          player_welcome_title: { type: 'string', max: 60 },
+          player_welcome_body: { type: 'string', max: 500 },
+          player_no_show_again: { type: 'bool' },
+          player_no_show_again_default: { type: 'bool' },
+          player_badge: { type: 'string', max: 300 },
+          social_title: { type: 'string', max: 40 },
+          social_position: { type: 'int', min: 1, max: 99 },
+          social_url: { type: 'string', max: 300 },
+          social_autoplay: { type: 'bool' },
+          social_ref: { type: 'string', max: 40 },
+          social_show_in_list: { type: 'bool' },
+          social_requires_video_access: { type: 'bool' },
+          social_pay_access: { type: 'bool' },
+          social_topic: { type: 'int', min: 1, max: 99 },
+          social_search_options: { type: 'bool' },
+          social_search_desc: { type: 'string', max: 200 },
+          social_search_keywords: { type: 'string', max: 400 },
+          social_password: { type: 'string', max: 60 },
+          social_welcome_title: { type: 'string', max: 60 },
+          social_welcome_body: { type: 'string', max: 500 },
+          social_no_show_again: { type: 'bool' },
+          social_no_show_again_default: { type: 'bool' },
+          social_badge: { type: 'string', max: 300 },
+          chatroom_title: { type: 'string', max: 40 },
+          chatroom_position: { type: 'int', min: 1, max: 99 },
+          chatroom_room_id: { type: 'string', max: 40 },
+          chatroom_allow_messages: { type: 'bool' },
+          chatroom_allow_media: { type: 'bool' },
+          chatroom_ref: { type: 'string', max: 40 },
+          chatroom_show_in_list: { type: 'bool' },
+          chatroom_requires_video_access: { type: 'bool' },
+          chatroom_pay_access: { type: 'bool' },
+          chatroom_topic: { type: 'int', min: 1, max: 99 },
+          chatroom_search_options: { type: 'bool' },
+          chatroom_search_desc: { type: 'string', max: 200 },
+          chatroom_search_keywords: { type: 'string', max: 400 },
+          chatroom_password: { type: 'string', max: 60 },
+          chatroom_welcome_title: { type: 'string', max: 60 },
+          chatroom_welcome_body: { type: 'string', max: 500 },
+          chatroom_no_show_again: { type: 'bool' },
+          chatroom_no_show_again_default: { type: 'bool' },
+          chatroom_badge: { type: 'string', max: 300 },
+          chatsfinder_title: { type: 'string', max: 40 },
+          chatsfinder_position: { type: 'int', min: 1, max: 99 },
+          chatsfinder_search_rooms: { type: 'bool' },
+          chatsfinder_sort: { type: 'enum', values: ['active', 'new', 'name'] },
+          chatsfinder_ref: { type: 'string', max: 40 },
+          chatsfinder_show_in_list: { type: 'bool' },
+          chatsfinder_requires_video_access: { type: 'bool' },
+          chatsfinder_pay_access: { type: 'bool' },
+          chatsfinder_topic: { type: 'int', min: 1, max: 99 },
+          chatsfinder_search_options: { type: 'bool' },
+          chatsfinder_search_desc: { type: 'string', max: 200 },
+          chatsfinder_search_keywords: { type: 'string', max: 400 },
+          chatsfinder_password: { type: 'string', max: 60 },
+          chatsfinder_welcome_title: { type: 'string', max: 60 },
+          chatsfinder_welcome_body: { type: 'string', max: 500 },
+          chatsfinder_no_show_again: { type: 'bool' },
+          chatsfinder_no_show_again_default: { type: 'bool' },
+          chatsfinder_badge: { type: 'string', max: 300 },
+          submenu_title: { type: 'string', max: 40 },
+          submenu_position: { type: 'int', min: 1, max: 99 },
+          submenu_targets: { type: 'string', max: 300 },
+          submenu_layout: { type: 'enum', values: ['list', 'grid'] },
+          submenu_ref: { type: 'string', max: 40 },
+          submenu_show_in_list: { type: 'bool' },
+          submenu_requires_video_access: { type: 'bool' },
+          submenu_pay_access: { type: 'bool' },
+          submenu_topic: { type: 'int', min: 1, max: 99 },
+          submenu_search_options: { type: 'bool' },
+          submenu_search_desc: { type: 'string', max: 200 },
+          submenu_search_keywords: { type: 'string', max: 400 },
+          submenu_password: { type: 'string', max: 60 },
+          submenu_welcome_title: { type: 'string', max: 60 },
+          submenu_welcome_body: { type: 'string', max: 500 },
+          submenu_no_show_again: { type: 'bool' },
+          submenu_no_show_again_default: { type: 'bool' },
+          submenu_badge: { type: 'string', max: 300 },
+          rss_title: { type: 'string', max: 40 },
+          rss_position: { type: 'int', min: 1, max: 99 },
+          rss_feed_url: { type: 'string', max: 300 },
+          rss_count: { type: 'int', min: 1, max: 50 },
+          rss_ref: { type: 'string', max: 40 },
+          rss_show_in_list: { type: 'bool' },
+          rss_requires_video_access: { type: 'bool' },
+          rss_pay_access: { type: 'bool' },
+          rss_topic: { type: 'int', min: 1, max: 99 },
+          rss_search_options: { type: 'bool' },
+          rss_search_desc: { type: 'string', max: 200 },
+          rss_search_keywords: { type: 'string', max: 400 },
+          rss_password: { type: 'string', max: 60 },
+          rss_welcome_title: { type: 'string', max: 60 },
+          rss_welcome_body: { type: 'string', max: 500 },
+          rss_no_show_again: { type: 'bool' },
+          rss_no_show_again_default: { type: 'bool' },
+          rss_badge: { type: 'string', max: 300 },
+          cards_title: { type: 'string', max: 40 },
+          cards_position: { type: 'int', min: 1, max: 99 },
+          cards_layout: { type: 'enum', values: ['list', 'grid'] },
+          cards_show_image: { type: 'bool' },
+          cards_ref: { type: 'string', max: 40 },
+          cards_show_in_list: { type: 'bool' },
+          cards_requires_video_access: { type: 'bool' },
+          cards_pay_access: { type: 'bool' },
+          cards_topic: { type: 'int', min: 1, max: 99 },
+          cards_search_options: { type: 'bool' },
+          cards_search_desc: { type: 'string', max: 200 },
+          cards_search_keywords: { type: 'string', max: 400 },
+          cards_password: { type: 'string', max: 60 },
+          cards_welcome_title: { type: 'string', max: 60 },
+          cards_welcome_body: { type: 'string', max: 500 },
+          cards_no_show_again: { type: 'bool' },
+          cards_no_show_again_default: { type: 'bool' },
+          cards_badge: { type: 'string', max: 300 },
+          textimg_title: { type: 'string', max: 40 },
+          textimg_position: { type: 'int', min: 1, max: 99 },
+          textimg_layout: { type: 'enum', values: ['list', 'grid'] },
+          textimg_ref: { type: 'string', max: 40 },
+          textimg_show_in_list: { type: 'bool' },
+          textimg_requires_video_access: { type: 'bool' },
+          textimg_pay_access: { type: 'bool' },
+          textimg_topic: { type: 'int', min: 1, max: 99 },
+          textimg_search_options: { type: 'bool' },
+          textimg_search_desc: { type: 'string', max: 200 },
+          textimg_search_keywords: { type: 'string', max: 400 },
+          textimg_password: { type: 'string', max: 60 },
+          textimg_welcome_title: { type: 'string', max: 60 },
+          textimg_welcome_body: { type: 'string', max: 500 },
+          textimg_no_show_again: { type: 'bool' },
+          textimg_no_show_again_default: { type: 'bool' },
+          textimg_badge: { type: 'string', max: 300 },
+          offices_title: { type: 'string', max: 40 },
+          offices_position: { type: 'int', min: 1, max: 99 },
+          offices_ref: { type: 'string', max: 40 },
+          offices_show_in_list: { type: 'bool' },
+          offices_requires_video_access: { type: 'bool' },
+          offices_pay_access: { type: 'bool' },
+          offices_topic: { type: 'int', min: 1, max: 99 },
+          offices_search_options: { type: 'bool' },
+          offices_search_desc: { type: 'string', max: 200 },
+          offices_search_keywords: { type: 'string', max: 400 },
+          offices_password: { type: 'string', max: 60 },
+          offices_welcome_title: { type: 'string', max: 60 },
+          offices_welcome_body: { type: 'string', max: 500 },
+          offices_no_show_again: { type: 'bool' },
+          offices_no_show_again_default: { type: 'bool' },
+          offices_badge: { type: 'string', max: 300 },
+          forum_title: { type: 'string', max: 40 },
+          forum_position: { type: 'int', min: 1, max: 99 },
+          forum_publish: { type: 'bool' },
+          forum_links: { type: 'bool' },
+          forum_reply_topics: { type: 'bool' },
+          forum_reply_answers: { type: 'bool' },
+          forum_reply_comments: { type: 'bool' },
+          forum_sort_topics: { type: 'enum', values: ['new', 'old', 'top'] },
+          forum_sort_answers: { type: 'enum', values: ['new', 'old', 'top'] },
+          forum_sort_comments: { type: 'enum', values: ['new', 'old', 'top'] },
+          forum_review: { type: 'bool' },
+          forum_categories: { type: 'string', max: 300 },
+          forum_ref: { type: 'string', max: 40 },
+          forum_show_in_list: { type: 'bool' },
+          forum_requires_video_access: { type: 'bool' },
+          forum_pay_access: { type: 'bool' },
+          forum_topic: { type: 'int', min: 1, max: 99 },
+          forum_search_options: { type: 'bool' },
+          forum_search_desc: { type: 'string', max: 200 },
+          forum_search_keywords: { type: 'string', max: 400 },
+          forum_password: { type: 'string', max: 60 },
+          forum_welcome_title: { type: 'string', max: 60 },
+          forum_welcome_body: { type: 'string', max: 500 },
+          forum_no_show_again: { type: 'bool' },
+          forum_no_show_again_default: { type: 'bool' },
+          forum_badge: { type: 'string', max: 300 },
+          game_title: { type: 'string', max: 40 },
+          game_position: { type: 'int', min: 1, max: 99 },
+          game_enabled: { type: 'bool' },
+          game_name: { type: 'string', max: 40 },
+          game_ref: { type: 'string', max: 40 },
+          game_show_in_list: { type: 'bool' },
+          game_requires_video_access: { type: 'bool' },
+          game_pay_access: { type: 'bool' },
+          game_topic: { type: 'int', min: 1, max: 99 },
+          game_search_options: { type: 'bool' },
+          game_search_desc: { type: 'string', max: 200 },
+          game_search_keywords: { type: 'string', max: 400 },
+          game_password: { type: 'string', max: 60 },
+          game_welcome_title: { type: 'string', max: 60 },
+          game_welcome_body: { type: 'string', max: 500 },
+          game_no_show_again: { type: 'bool' },
+          game_no_show_again_default: { type: 'bool' },
+          game_badge: { type: 'string', max: 300 },
+          latest_title: { type: 'string', max: 40 },
+          latest_position: { type: 'int', min: 1, max: 99 },
+          latest_count: { type: 'int', min: 1, max: 100 },
+          latest_ref: { type: 'string', max: 40 },
+          latest_show_in_list: { type: 'bool' },
+          latest_requires_video_access: { type: 'bool' },
+          latest_pay_access: { type: 'bool' },
+          latest_topic: { type: 'int', min: 1, max: 99 },
+          latest_search_options: { type: 'bool' },
+          latest_search_desc: { type: 'string', max: 200 },
+          latest_search_keywords: { type: 'string', max: 400 },
+          latest_password: { type: 'string', max: 60 },
+          latest_welcome_title: { type: 'string', max: 60 },
+          latest_welcome_body: { type: 'string', max: 500 },
+          latest_no_show_again: { type: 'bool' },
+          latest_no_show_again_default: { type: 'bool' },
+          latest_badge: { type: 'string', max: 300 },
+          qr_title: { type: 'string', max: 40 },
+          qr_position: { type: 'int', min: 1, max: 99 },
+          qr_enabled: { type: 'bool' },
+          qr_target: { type: 'enum', values: ['url', 'user', 'section'] },
+          qr_ref: { type: 'string', max: 40 },
+          qr_show_in_list: { type: 'bool' },
+          qr_requires_video_access: { type: 'bool' },
+          qr_pay_access: { type: 'bool' },
+          qr_topic: { type: 'int', min: 1, max: 99 },
+          qr_search_options: { type: 'bool' },
+          qr_search_desc: { type: 'string', max: 200 },
+          qr_search_keywords: { type: 'string', max: 400 },
+          qr_password: { type: 'string', max: 60 },
+          qr_welcome_title: { type: 'string', max: 60 },
+          qr_welcome_body: { type: 'string', max: 500 },
+          qr_no_show_again: { type: 'bool' },
+          qr_no_show_again_default: { type: 'bool' },
+          qr_badge: { type: 'string', max: 300 },
+          lastvisited_title: { type: 'string', max: 40 },
+          lastvisited_position: { type: 'int', min: 1, max: 99 },
+          lastvisited_count: { type: 'int', min: 1, max: 100 },
+          lastvisited_ref: { type: 'string', max: 40 },
+          lastvisited_show_in_list: { type: 'bool' },
+          lastvisited_requires_video_access: { type: 'bool' },
+          lastvisited_pay_access: { type: 'bool' },
+          lastvisited_topic: { type: 'int', min: 1, max: 99 },
+          lastvisited_search_options: { type: 'bool' },
+          lastvisited_search_desc: { type: 'string', max: 200 },
+          lastvisited_search_keywords: { type: 'string', max: 400 },
+          lastvisited_password: { type: 'string', max: 60 },
+          lastvisited_welcome_title: { type: 'string', max: 60 },
+          lastvisited_welcome_body: { type: 'string', max: 500 },
+          lastvisited_no_show_again: { type: 'bool' },
+          lastvisited_no_show_again_default: { type: 'bool' },
+          lastvisited_badge: { type: 'string', max: 300 },
+          twod_title: { type: 'string', max: 40 },
+          twod_position: { type: 'int', min: 1, max: 99 },
+          twod_enabled: { type: 'bool' },
+          twod_ref: { type: 'string', max: 40 },
+          twod_show_in_list: { type: 'bool' },
+          twod_requires_video_access: { type: 'bool' },
+          twod_pay_access: { type: 'bool' },
+          twod_topic: { type: 'int', min: 1, max: 99 },
+          twod_search_options: { type: 'bool' },
+          twod_search_desc: { type: 'string', max: 200 },
+          twod_search_keywords: { type: 'string', max: 400 },
+          twod_password: { type: 'string', max: 60 },
+          twod_welcome_title: { type: 'string', max: 60 },
+          twod_welcome_body: { type: 'string', max: 500 },
+          twod_no_show_again: { type: 'bool' },
+          twod_no_show_again_default: { type: 'bool' },
+          twod_badge: { type: 'string', max: 300 },
+          pdf_title: { type: 'string', max: 40 },
+          pdf_position: { type: 'int', min: 1, max: 99 },
+          pdf_url: { type: 'string', max: 300 },
+          pdf_download: { type: 'bool' },
+          pdf_ref: { type: 'string', max: 40 },
+          pdf_show_in_list: { type: 'bool' },
+          pdf_requires_video_access: { type: 'bool' },
+          pdf_pay_access: { type: 'bool' },
+          pdf_topic: { type: 'int', min: 1, max: 99 },
+          pdf_search_options: { type: 'bool' },
+          pdf_search_desc: { type: 'string', max: 200 },
+          pdf_search_keywords: { type: 'string', max: 400 },
+          pdf_password: { type: 'string', max: 60 },
+          pdf_welcome_title: { type: 'string', max: 60 },
+          pdf_welcome_body: { type: 'string', max: 500 },
+          pdf_no_show_again: { type: 'bool' },
+          pdf_no_show_again_default: { type: 'bool' },
+          pdf_badge: { type: 'string', max: 300 },
+          anon_title: { type: 'string', max: 40 },
+          anon_position: { type: 'int', min: 1, max: 99 },
+          anon_notify_email: { type: 'string', max: 120 },
+          anon_notify: { type: 'bool' },
+          anon_ref: { type: 'string', max: 40 },
+          anon_show_in_list: { type: 'bool' },
+          anon_requires_video_access: { type: 'bool' },
+          anon_pay_access: { type: 'bool' },
+          anon_topic: { type: 'int', min: 1, max: 99 },
+          anon_search_options: { type: 'bool' },
+          anon_search_desc: { type: 'string', max: 200 },
+          anon_search_keywords: { type: 'string', max: 400 },
+          anon_password: { type: 'string', max: 60 },
+          anon_welcome_title: { type: 'string', max: 60 },
+          anon_welcome_body: { type: 'string', max: 500 },
+          anon_no_show_again: { type: 'bool' },
+          anon_no_show_again_default: { type: 'bool' },
+          anon_badge: { type: 'string', max: 300 },
+          plugin_title: { type: 'string', max: 40 },
+          plugin_position: { type: 'int', min: 1, max: 99 },
+          plugin_name: { type: 'string', max: 40 },
+          plugin_url: { type: 'string', max: 300 },
+          plugin_ref: { type: 'string', max: 40 },
+          plugin_show_in_list: { type: 'bool' },
+          plugin_requires_video_access: { type: 'bool' },
+          plugin_pay_access: { type: 'bool' },
+          plugin_topic: { type: 'int', min: 1, max: 99 },
+          plugin_search_options: { type: 'bool' },
+          plugin_search_desc: { type: 'string', max: 200 },
+          plugin_search_keywords: { type: 'string', max: 400 },
+          plugin_password: { type: 'string', max: 60 },
+          plugin_welcome_title: { type: 'string', max: 60 },
+          plugin_welcome_body: { type: 'string', max: 500 },
+          plugin_no_show_again: { type: 'bool' },
+          plugin_no_show_again_default: { type: 'bool' },
+          plugin_badge: { type: 'string', max: 300 },
+          aicreate_title: { type: 'string', max: 40 },
+          aicreate_position: { type: 'int', min: 1, max: 99 },
+          aicreate_model: { type: 'enum', values: ['gemini'] },
+          aicreate_language: { type: 'enum', values: ['ar', 'en'] },
+          aicreate_max_chars: { type: 'int', min: 50, max: 4000 },
+          aicreate_ref: { type: 'string', max: 40 },
+          aicreate_show_in_list: { type: 'bool' },
+          aicreate_requires_video_access: { type: 'bool' },
+          aicreate_pay_access: { type: 'bool' },
+          aicreate_topic: { type: 'int', min: 1, max: 99 },
+          aicreate_search_options: { type: 'bool' },
+          aicreate_search_desc: { type: 'string', max: 200 },
+          aicreate_search_keywords: { type: 'string', max: 400 },
+          aicreate_password: { type: 'string', max: 60 },
+          aicreate_welcome_title: { type: 'string', max: 60 },
+          aicreate_welcome_body: { type: 'string', max: 500 },
+          aicreate_no_show_again: { type: 'bool' },
+          aicreate_no_show_again_default: { type: 'bool' },
+          aicreate_badge: { type: 'string', max: 300 },
           products_title: { type: 'string', max: 40 },
           products_ref: { type: 'string', max: 40 },
           products_search_desc: { type: 'string', max: 200 },
