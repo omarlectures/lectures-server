@@ -46,7 +46,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.276';
+const SERVER_VER = '4.277';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -850,6 +850,11 @@ async function sbLoadAll() {
   if (KVC_ON) kvcBackfill.pendingKeys = plainKeys;
 }
 // 4.276: طابور حفظ لكل مفتاح — مفيش كتابتين لنفس المفتاح في نفس الوقت، والكتابة الأحدث هي اللي بتوصل أخير.
+// ===== مفتاح إيقاف طابور الحفظ (4.276) =====
+// شغال افتراضياً. لو احتجت تقفله: حط متغير البيئة WRITE_QUEUE=0 في Render وأعد التشغيل.
+// اللي بيرجع لو اتقفل: كل كتابة بتروح لـ Supabase بتبقى من غير ترتيب، فكتابتين لنفس
+// المفتاح ممكن يوصلوا بالعكس (القديمة تكسب)، ومفيش انتظار لتأكيد الحفظ قبل الرد على
+// الطلبات الهدامة زي حذف الحساب. النتيجة: محتوى محذوف بيرجع بعد أول إعادة تشغيل.
 const WRITE_QUEUE = process.env.WRITE_QUEUE !== '0';
 let saveFailures = 0;
 const saveInflight = new Map();
@@ -2331,6 +2336,8 @@ function publicUser(u, viewer) {
     category: u.category || null,
     language: showInfo ? (u.language || null) : null,
     city: showInfo ? (u.city || null) : null,
+    // 4.277: محافظة مصر — حقل جديد، مفيش أي مطابقة أو ترحيل من المدينة/البلد
+    governorate: showInfo ? (u.governorate || null) : null,
     hometown: showInfo ? (u.hometown || null) : null,
     country: showInfo ? (u.country || null) : null,
     relationshipStatus: showInfo ? (u.relationshipStatus || null) : null,
@@ -4121,6 +4128,7 @@ function adminUserDetail(u) {
   row.verifiedAt = u.verifiedAt || null;
   row.bio = u.bio || null;
   row.city = u.city || null;
+  row.governorate = u.governorate || null;
   row.country = u.country || null;
   row.work = Array.isArray(u.work) ? u.work : [];
   row.education = Array.isArray(u.education) ? u.education : [];
@@ -4753,6 +4761,8 @@ function appPageHtml() {
 // الشكل اللي التطبيق بيقراه: String جواه JSON array. أي حاجة غلط بتتشال، والقائمة اللي
 // مفيهاش مربعات بتتشال هي كمان، لأن التطبيق بيعتبرها "مفيش قائمة" ويرجع لشاشته.
 const LIST_TARGETS = ['feed', 'search', 'statuses', 'chats', 'profile', 'radio', 'tasbih', 'settings', 'external', 'theme', 'page'];
+// 4.277: أسماء الأيقونات اللي التطبيق بيرسمها فعلاً — أي اسم برّا القايمة بيتشال بدل ما يتخزن ويطلع مربع فاضي
+const LIST_ICONS = ['feed','chat','status','search','person','people','bell','bell_off','bookmark','heart','heart_outline','star','globe','gallery','photo','camera','video','mic','call','clock','hash','folder','doc','gear','flag','archive','download','link','moon','sun','radio','reels','plus','send','more','lock','tasbih'];
 const LIST_PAGES = ['account', 'security', 'privacy', 'appearance', 'look', 'language', 'notify', 'sound', 'chats', 'radio', 'duas', 'friday', 'agecalc', 'compass', 'steps', 'startuplog', 'tasbih', 'logout'];
 function listIdsOf(raw) {
   let arr = [];
@@ -4786,7 +4796,10 @@ function cleanListsString(raw) {
       if (target !== 'external' && target !== 'page') url = '';
       const image = String(t.image || '').trim().slice(0, 300);
       const subtitle = String(t.subtitle || '').trim().slice(0, 60);
-      items.push({ title: title, target: target, url: url, image: image, subtitle: subtitle });
+      // 4.277: الأيقونة بعد الصورة في الترتيب — صورة، وبعدين أيقونة، وبعدين أول حرف من العنوان
+      const iconRaw = String(t.icon || '').trim().toLowerCase();
+      const icon = LIST_ICONS.indexOf(iconRaw) >= 0 ? iconRaw : '';
+      items.push({ title: title, target: target, url: url, image: image, subtitle: subtitle, icon: icon });
       if (items.length >= 24) break;
     }
     if (!items.length) continue;
@@ -7447,6 +7460,101 @@ const ADMIN_HTML = `<!doctype html>
     return h;
   }
   var LS_TARGETS = ['feed','search','statuses','chats','profile','radio','tasbih','settings','external','theme','page'];
+  // 4.277: أسماء الأيقونات اللي التطبيق بيرسمها، بالعربي، وكل واحد معاه رسمة صغيرة للعرض في اللوحة
+  var LS_ICONS = [
+    ['feed','خلاصة'],['chat','محادثة'],['status','حالة'],['search','بحث'],['person','شخص'],['people','أشخاص'],
+    ['bell','إشعارات'],['bell_off','إشعار مقفول'],['bookmark','محفوظات'],['heart','قلب'],['heart_outline','قلب مفرّغ'],
+    ['star','نجمة'],['globe','عالم'],['gallery','ألبوم'],['photo','صورة'],['camera','كاميرا'],['video','فيديو'],
+    ['mic','ميكروفون'],['call','مكالمة'],['clock','ساعة'],['hash','هاشتاج'],['folder','مجلد'],['doc','مستند'],
+    ['gear','إعدادات'],['flag','علم'],['archive','أرشيف'],['download','تنزيل'],['link','رابط'],['moon','ليل'],
+    ['sun','نهار'],['radio','راديو'],['reels','ريلز'],['plus','إضافة'],['send','إرسال'],['more','المزيد'],
+    ['lock','قفل'],['tasbih','سبحة']
+  ];
+  var LS_ICON_MORE = false;
+  var LS_ICON_AR = {};
+  var LS_GLYPH = {
+    feed:'<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/>',
+    chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+    status:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>',
+    search:'<circle cx="11" cy="11" r="6"/><line x1="16" y1="16" x2="21" y2="21"/>',
+    person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+    people:'<circle cx="8" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5"/><path d="M14 20c0-3 2-4 4-4s4 1 4 4"/>',
+    bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><line x1="10" y1="20" x2="14" y2="20"/>',
+    bell_off:'<path d="M6 16V11a6 6 0 0 1 12 0v5"/><line x1="4" y1="4" x2="20" y2="20"/>',
+    bookmark:'<path d="M6 3h12v18l-6-5-6 5z" fill="currentColor"/>',
+    heart:'<path d="M12 20C5 15 3 12 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 3-2 6-9 11z" fill="currentColor"/>',
+    heart_outline:'<path d="M12 20C5 15 3 12 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 3-2 6-9 11z" fill="none"/>',
+    star:'<path d="M12 3l3 6 6 1-4.5 4.5L18 21l-6-3-6 3 1.5-6.5L3 10l6-1z" fill="currentColor"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3c4 4 4 14 0 18"/>',
+    gallery:'<rect x="3" y="5" width="14" height="12"/><rect x="7" y="9" width="14" height="12"/>',
+    photo:'<rect x="3" y="5" width="18" height="14"/><circle cx="9" cy="10" r="2"/><path d="M3 19l6-6 4 4 3-3 5 5"/>',
+    camera:'<rect x="3" y="7" width="18" height="13"/><circle cx="12" cy="13" r="4"/><rect x="9" y="4" width="6" height="3"/>',
+    video:'<rect x="3" y="6" width="12" height="12"/><path d="M15 12l6-4v8z" fill="currentColor"/>',
+    mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 12a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/>',
+    call:'<path d="M4 5c0 8 7 15 15 15l2-4-5-2-2 2c-2-1-4-3-5-5l2-2-2-5z"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><line x1="12" y1="7" x2="12" y2="12"/><line x1="12" y1="12" x2="16" y2="14"/>',
+    hash:'<line x1="9" y1="3" x2="7" y2="21"/><line x1="17" y1="3" x2="15" y2="21"/><line x1="4" y1="9" x2="20" y2="9"/><line x1="3" y1="15" x2="19" y2="15"/>',
+    folder:'<path d="M3 6h6l2 2h10v12H3z"/>',
+    doc:'<path d="M6 3h8l4 4v14H6z"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="15" y2="16"/>',
+    gear:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+    flag:'<line x1="6" y1="3" x2="6" y2="21"/><path d="M6 4h12l-3 4 3 4H6z"/>',
+    archive:'<rect x="3" y="4" width="18" height="5"/><rect x="4" y="9" width="16" height="11"/><line x1="10" y1="13" x2="14" y2="13"/>',
+    download:'<line x1="12" y1="3" x2="12" y2="15"/><path d="M7 11l5 5 5-5"/><line x1="4" y1="20" x2="20" y2="20"/>',
+    link:'<rect x="2" y="9" width="9" height="6" rx="3"/><rect x="13" y="9" width="9" height="6" rx="3"/>',
+    moon:'<path d="M16 3a9 9 0 1 0 5 15A7 7 0 0 1 16 3z" fill="currentColor"/>',
+    sun:'<circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+    radio:'<circle cx="12" cy="14" r="4"/><path d="M6 8a8 8 0 0 1 12 0"/><path d="M3 5a12 12 0 0 1 18 0"/><line x1="12" y1="18" x2="12" y2="21"/>',
+    reels:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+    plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+    send:'<path d="M3 12l18-8-8 18-2-8z" fill="currentColor"/>',
+    more:'<circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/>',
+    lock:'<rect x="5" y="11" width="14" height="10"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    tasbih:'<circle cx="12" cy="6" r="2" fill="currentColor"/><circle cx="18" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="18" r="2" fill="currentColor"/><circle cx="6" cy="12" r="2" fill="currentColor"/>'
+  };
+  for (var gi = 0; gi < LS_ICONS.length; gi++) LS_ICON_AR[LS_ICONS[gi][0]] = LS_ICONS[gi][1];
+  var LS_STATUS = null;
+  function lsGlyph(name){
+    var g = LS_GLYPH[String(name||'')];
+    if (!g) return '';
+    return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">' + g + '</svg>';
+  }
+  function lsIconAr(name){ return LS_ICON_AR[String(name||'')] || String(name||''); }
+  function lsPickOpen(li, ii){
+    var old = document.getElementById('lsIconPick'); if (old && old.parentNode) old.parentNode.removeChild(old);
+    var d = document.createElement('div');
+    d.id = 'lsIconPick';
+    d.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+    var card = document.createElement('div');
+    card.style.cssText = 'background:#171a21;border:1px solid #2a2f3a;border-radius:16px;padding:14px;width:100%;max-width:560px;max-height:82vh;overflow:auto;color:#e9ecf5';
+    var list = LS_ICON_MORE ? LS_ICONS : LS_ICONS.slice(0, 20);
+    var h = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><div style="font-weight:700">أيقونة المربع</div><button class="small" data-iconclose="1" type="button">إغلاق</button></div>';
+    h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px">';
+    for (var i = 0; i < list.length; i++) {
+      var nm = list[i][0];
+      h += '<button class="small" data-iconpick="' + nm + '" type="button" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 6px">' + lsGlyph(nm) + '<span style="font-size:11px;opacity:.9">' + lsIconAr(nm) + '</span><span style="font-size:9px;opacity:.45" dir="ltr">' + nm + '</span></button>';
+    }
+    h += '</div>';
+    if (!LS_ICON_MORE) h += '<div style="margin-top:12px;text-align:center"><button class="small" data-iconmore="1" type="button">المزيد</button></div>';
+    h += '<div style="margin-top:10px;text-align:center"><button class="small" data-iconpick="" type="button">بدون أيقونة</button></div>';
+    card.innerHTML = h;
+    d.appendChild(card);
+    d.setAttribute('data-li', String(li));
+    d.setAttribute('data-ii', String(ii));
+    document.body.appendChild(d);
+    d.addEventListener('click', function(ev){
+      var t = ev.target;
+      if (t === d) { d.parentNode.removeChild(d); return; }
+      var b = t.closest ? t.closest('button') : null;
+      if (!b) return;
+      if (b.hasAttribute('data-iconclose')) { d.parentNode.removeChild(d); return; }
+      if (b.hasAttribute('data-iconmore')) { LS_ICON_MORE = true; lsPickOpen(li, ii); return; }
+      if (b.hasAttribute('data-iconpick')) {
+        var dd = lsDraft(); var L = dd[li]; if (L && Array.isArray(L.items) && L.items[ii]) L.items[ii].icon = b.getAttribute('data-iconpick');
+        d.parentNode.removeChild(d);
+        renderListsGrid();
+      }
+    });
+  }
   var LS_DRAFT = null;
   function lsParse(raw){ var s=String(raw||'').trim(); if(!s) return []; try{ var a=JSON.parse(s); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
   function lsDraft(){ if(!LS_DRAFT){ LS_DRAFT = lsParse((state.data.settings||{}).lists); } return LS_DRAFT; }
@@ -7457,7 +7565,10 @@ const ADMIN_HTML = `<!doctype html>
     var h='';
     h+='<div class="item"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">';
     h+='<div style="flex:1 1 200px"><div class="m">القائمة اللي تظهر في التطبيق</div><select id="lsActive"><option value="">بدون — الشاشة العادية</option>';
-    for(var i=0;i<d.length;i++) h+='<option value="'+esc(String(d[i].id||''))+'"'+(String(d[i].id||'')===active?' selected':'')+'>'+esc(String(d[i].id||''))+'</option>';
+    for(var i=0;i<d.length;i++){
+      var lbl=String(d[i].title||'').trim()||String(d[i].id||'');
+      h+='<option value="'+esc(String(d[i].id||''))+'"'+(String(d[i].id||'')===active?' selected':'')+'>'+esc(lbl)+'</option>';
+    }
     h+='</select></div>';
     h+='<button class="small primary" data-lssave="1" type="button">حفظ</button><span class="m" id="st-ls"></span></div>';
     h+='<p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">لما تختار قائمة، التطبيق بيعرض المربعات دي بدل شاشته العادية — مش فوقها.</p>';
@@ -7478,6 +7589,7 @@ const ADMIN_HTML = `<!doctype html>
         h+='<div style="flex:0 0 120px"><div class="m">الهدف</div><select data-ls="'+li+'" data-li="'+ii+'" data-f="target">'+lsSel(LS_TARGETS,String(t.target||'feed'))+'</select></div>';
         h+='<div style="flex:1 1 120px"><div class="m">url أو صفحة</div><input data-ls="'+li+'" data-li="'+ii+'" data-f="url" maxlength="300" value="'+esc(String(t.url||''))+'"></div>';
         h+='<div style="flex:0 0 110px"><div class="m">صورة</div><input data-ls="'+li+'" data-li="'+ii+'" data-f="image" maxlength="300" value="'+esc(String(t.image||''))+'"></div>';
+        h+='<div style="flex:0 0 132px"><div class="m">أيقونة</div><button class="small" data-lsicon="'+li+'" data-li="'+ii+'" type="button" style="display:flex;align-items:center;gap:6px;width:100%;justify-content:center">'+(t.icon?lsGlyph(t.icon)+'<span style="font-size:11px">'+esc(lsIconAr(t.icon))+'</span>':'<span style="font-size:11px">اختار أيقونة</span>')+'</button></div>';
         h+='<div style="flex:0 0 110px"><div class="m">سطر تاني</div><input data-ls="'+li+'" data-li="'+ii+'" data-f="subtitle" maxlength="60" value="'+esc(String(t.subtitle||''))+'"></div>';
         h+='<button class="small danger" data-lsdeltile="'+li+'" data-li="'+ii+'" type="button">×</button></div>';
       }
@@ -7486,8 +7598,10 @@ const ADMIN_HTML = `<!doctype html>
     box.innerHTML=h;
     var els=box.querySelectorAll('input[data-ls],select[data-ls]');
     for(var q=0;q<els.length;q++){ els[q].addEventListener('input',lsField); els[q].addEventListener('change',lsField); }
-    var btns=box.querySelectorAll('button[data-lssave],button[data-lsaddlist],button[data-lsaddtile],button[data-lsdellist],button[data-lsdeltile]');
+    var btns=box.querySelectorAll('button[data-lssave],button[data-lsaddlist],button[data-lsaddtile],button[data-lsdellist],button[data-lsdeltile],button[data-lsicon]');
     for(var w=0;w<btns.length;w++) btns[w].addEventListener('click',lsButton);
+    var stEl=$('st-ls');
+    if(stEl && LS_STATUS){ stEl.textContent=LS_STATUS.text; stEl.style.color=LS_STATUS.err?'var(--bad,#e05561)':''; }
   }
   function lsField(ev){
     var el=ev.currentTarget; var d=lsDraft();
@@ -7500,6 +7614,7 @@ const ADMIN_HTML = `<!doctype html>
   }
   function lsButton(ev){
     var b=ev.currentTarget; var d=lsDraft();
+    if(b.hasAttribute('data-lsicon')){ lsPickOpen(Number(b.getAttribute('data-lsicon')), Number(b.getAttribute('data-li'))); return; }
     if(b.hasAttribute('data-lssave')){ lsSave(); return; }
     if(b.hasAttribute('data-lsaddlist')){ d.push({ id:'list_'+(d.length+1), title:'', cols:3, items:[] }); renderListsGrid(); return; }
     if(b.hasAttribute('data-lsaddtile')){
@@ -7517,16 +7632,20 @@ const ADMIN_HTML = `<!doctype html>
   }
   function lsSave(){
     var d=lsDraft(); var sel=$('lsActive'); var active=sel?String(sel.value||''):'';
+    LS_STATUS = null;
     appSetStatus('ls','بيتحفظ…',false);
     api('/api/admin/settings',{method:'POST',body:{lists:JSON.stringify(d),lists_settings:active}}).then(function(res){
       state.data.settings=res.settings; LS_DRAFT=null;
-      appSetStatus('ls','اتحفظ — التطبيق بيقراه أول ما يفتح',false);
+      // 4.277: رسالة الحفظ كانت بتتمسح فوراً لأن إعادة الرسم بتعمل span فاضي — بقت بتتعاد بعد الرسم
+      LS_STATUS={text:'اتحفظ — التطبيق بيقراه أول ما يفتح',err:false};
       renderListsGrid();
+      appSetStatus('ls',LS_STATUS.text,false);
     }).catch(function(e){
       var m=e&&e.message;
       if(m==='bad_lists') m='الشكل مش مظبوط — كل قائمة محتاجة معرّف ومربع واحد على الأقل';
       if(m==='unknown_list') m='القائمة اللي اخترتها مش موجودة';
-      appSetStatus('ls', m||'فشل', true);
+      LS_STATUS={text:m||'فشل',err:true};
+      appSetStatus('ls', LS_STATUS.text, true);
     });
   }
   function renderAppUpdate(){
@@ -10671,6 +10790,7 @@ function profileSharePage(user) {
     '<div style="color:#8b93a7;font-size:14px">@' + escHtml(uname) + '</div></div></div>';
   if (bio) h += '<p style="white-space:pre-wrap;line-height:1.8;margin:14px 0 0;color:#c9d0e0">' + escHtml(bio) + '</p>';
   if (user.city) h += '<div style="color:#8b93a7;font-size:13px;margin-top:8px">' + escHtml(String(user.city)) + '</div>';
+  if (user.governorate) h += '<div style="color:#8b93a7;font-size:13px;margin-top:4px">' + escHtml(String(user.governorate)) + '</div>';
   h += '<div style="color:#8b93a7;font-size:13px;margin-top:8px">' + minePosts.length + ' منشور عام</div>';
   if (shown.length) {
     h += '<div style="margin-top:16px;border-top:1px solid #262b36;padding-top:12px">';
@@ -15861,6 +15981,9 @@ const server = http.createServer(async (req, res) => {
       else if (typeof body.language === 'string') me.language = body.language.trim().slice(0, 20) || null;
       if (body.city === null) me.city = null;
       else if (typeof body.city === 'string') me.city = body.city.trim().slice(0, 80) || null;
+      // 4.277: المحافظة — نص حر لحد ٨٠ حرف، مفيش تحقق من القيمة عشان العميل والسيرفر ما يتعارضوش
+      if (body.governorate === null) me.governorate = null;
+      else if (typeof body.governorate === 'string') me.governorate = body.governorate.trim().slice(0, 80) || null;
       if (body.country === null) me.country = null;
       else if (typeof body.country === 'string') me.country = body.country.trim().slice(0, 80) || null;
       if (body.hometown === null) me.hometown = null;
