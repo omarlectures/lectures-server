@@ -46,7 +46,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.247';
+const SERVER_VER = '4.248';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -3257,6 +3257,125 @@ function textWithin(res, raw, field, limit) {
   const s = String(raw === undefined || raw === null ? '' : raw);
   if (s.length > limit) { failTooLong(res, field, limit, s.length); return null; }
   return s;
+}
+
+
+// ===== 4.248: كل مرجع لحساب اتحذف بيتقفل صراحةً — مش سكان بعدين =====
+function purgeUserReferences(uid) {
+  const who = String(uid || '');
+  const c = { postLikes: 0, postReactions: 0, comments: 0, commentLikes: 0, views: 0, follows: 0, blocks: 0, roomMembers: 0, roomPrefs: 0, roomRequests: 0, reads: 0, receipts: 0, lists: 0, highlights: 0, products: 0, notifActors: 0, pages: 0 };
+  if (!who) return c;
+  for (const p of posts) {
+    if (!p) continue;
+    if (Array.isArray(p.likes) && p.likes.indexOf(who) >= 0) { p.likes = p.likes.filter((x) => x !== who); c.postLikes++; }
+    if (p.reactions && typeof p.reactions === 'object' && p.reactions[who] !== undefined) { delete p.reactions[who]; c.postReactions++; }
+    if (Array.isArray(p.comments)) {
+      const before = p.comments.length;
+      p.comments = p.comments.filter((cm) => cm && String(cm.uid) !== who);
+      if (p.comments.length !== before) c.comments += before - p.comments.length;
+      for (const cm of p.comments) {
+        if (cm && Array.isArray(cm.likes) && cm.likes.indexOf(who) >= 0) { cm.likes = cm.likes.filter((x) => x !== who); c.commentLikes++; }
+      }
+    }
+  }
+  if (c.postLikes || c.postReactions || c.comments || c.commentLikes) savePosts();
+  for (const k of Object.keys(views)) {
+    const arr = views[k];
+    if (Array.isArray(arr) && arr.indexOf(who) >= 0) { views[k] = arr.filter((x) => x !== who); c.views++; }
+  }
+  if (c.views) saveViews();
+  let usersTouched = false;
+  const dropFrom = (obj, key) => {
+    if (!obj || !Array.isArray(obj[key]) || obj[key].indexOf(who) < 0) return false;
+    obj[key] = obj[key].filter((x) => x !== who);
+    usersTouched = true;
+    return true;
+  };
+  for (const u of users) {
+    if (!u) continue;
+    if (dropFrom(u, 'following')) c.follows++;
+    if (dropFrom(u, 'followers')) c.follows++;
+    if (dropFrom(u, 'blocked')) c.blocks++;
+    if (dropFrom(u, 'blockedBy')) c.blocks++;
+    if (dropFrom(u, 'restricted')) c.blocks++;
+    if (dropFrom(u, 'restrictedBy')) c.blocks++;
+    if (dropFrom(u, 'statusNotifUids')) c.follows++;
+    if (u.recs && Array.isArray(u.recs.mutedAuthors) && u.recs.mutedAuthors.indexOf(who) >= 0) { u.recs.mutedAuthors = u.recs.mutedAuthors.filter((x) => x !== who); usersTouched = true; }
+    if (Array.isArray(u.followRequests) && u.followRequests.some((r) => r && String(r.uid) === who)) { u.followRequests = u.followRequests.filter((r) => !(r && String(r.uid) === who)); usersTouched = true; }
+    if (Array.isArray(u.friendRequests) && u.friendRequests.some((r) => r && String(r.uid) === who)) { u.friendRequests = u.friendRequests.filter((r) => !(r && String(r.uid) === who)); usersTouched = true; }
+  }
+  if (usersTouched) saveUsers();
+  let roomsTouched = false;
+  for (const r of rooms) {
+    if (!r) continue;
+    if (Array.isArray(r.members) && r.members.indexOf(who) >= 0) { r.members = r.members.filter((x) => x !== who); roomsTouched = true; c.roomMembers++; }
+    if (r.prefs && typeof r.prefs === 'object' && r.prefs[who] !== undefined) { delete r.prefs[who]; roomsTouched = true; c.roomPrefs++; }
+    if (Array.isArray(r.requests) && r.requests.some((x) => x && String(x.uid) === who)) { r.requests = r.requests.filter((x) => !(x && String(x.uid) === who)); roomsTouched = true; c.roomRequests++; }
+    if (r.req && (String(r.req.from || '') === who || String(r.req.to || '') === who)) { delete r.req; roomsTouched = true; c.roomRequests++; }
+  }
+  if (roomsTouched) saveRooms();
+  if (reads[who]) { delete reads[who]; saveReads(); c.reads++; }
+  let recTouched = false;
+  for (const roomId of Object.keys(receipts)) {
+    const m = receipts[roomId];
+    if (m && typeof m === 'object' && m[who] !== undefined) { delete m[who]; recTouched = true; c.receipts++; }
+  }
+  if (recTouched) saveReceipts();
+  const listsBefore = lists.length;
+  lists = lists.filter((l) => l && String(l.owner || '') !== who);
+  for (const l of lists) {
+    if (l && Array.isArray(l.members) && l.members.indexOf(who) >= 0) { l.members = l.members.filter((x) => x !== who); c.lists++; }
+  }
+  if (lists.length !== listsBefore || c.lists) saveLists();
+  const hlBefore = highlights.length;
+  highlights = highlights.filter((h) => h && String(h.uid || '') !== who);
+  if (highlights.length !== hlBefore) { c.highlights = hlBefore - highlights.length; saveHighlights(); }
+  let prodTouched = false;
+  for (const pr of products) {
+    if (pr && String(pr.sellerId || '') === who) { pr.sellerId = null; prodTouched = true; c.products++; }
+  }
+  if (prodTouched) saveProducts();
+  let nTouched = false;
+  if (notifs[who]) { delete notifs[who]; nTouched = true; }
+  for (const k of Object.keys(notifs)) {
+    const arr = notifs[k];
+    if (!Array.isArray(arr)) continue;
+    const nb = arr.length;
+    const nx = arr.filter((x) => !(x && String(x.from || x.fromId || x.uid || x.actorUid || '') === who));
+    if (nx.length !== nb) { notifs[k] = nx; nTouched = true; c.notifActors += nb - nx.length; }
+  }
+  if (nTouched) saveNotifs();
+  let pageTouched = false;
+  for (const pg of pages) {
+    if (pg && Array.isArray(pg.followers) && pg.followers.indexOf(who) >= 0) { pg.followers = pg.followers.filter((x) => x !== who); pageTouched = true; c.pages++; }
+  }
+  if (pageTouched) savePages();
+  if (pushTokens[who]) { delete pushTokens[who]; savePushTokens(); }
+  if (pushLastByUid[who]) delete pushLastByUid[who];
+  return c;
+}
+// مرة واحدة عند التشغيل: أي مرجع لحساب مش موجود أصلاً بيتشال (اللي اتساب قبل الإصلاح)
+function sweepOrphanReferences() {
+  try {
+    const alive = new Set(users.map((u) => String((u && u.id) || '')));
+    const orphans = new Set();
+    for (const p of posts) {
+      if (!p) continue;
+      if (Array.isArray(p.likes)) for (const x of p.likes) if (x && !alive.has(String(x))) orphans.add(String(x));
+      if (p.reactions && typeof p.reactions === 'object') for (const k of Object.keys(p.reactions)) if (!alive.has(String(k))) orphans.add(String(k));
+      if (Array.isArray(p.comments)) for (const cm of p.comments) {
+        if (!cm) continue;
+        if (cm.uid && !alive.has(String(cm.uid))) orphans.add(String(cm.uid));
+        if (Array.isArray(cm.likes)) for (const x of cm.likes) if (x && !alive.has(String(x))) orphans.add(String(x));
+      }
+    }
+    if (!orphans.size) return { cleaned: 0 };
+    for (const o of orphans) purgeUserReferences(o);
+    console.log('  اتنضف ' + orphans.size + ' مرجع لحسابات مش موجودة');
+    return { cleaned: orphans.size };
+  } catch (e) {
+    return { cleaned: 0, error: String((e && e.message) || e) };
+  }
 }
 
 // ===== 4.245: معاينة الروابط — السيرفر هو اللي بيجيب، فكل حاجة هنا محصّنة =====
@@ -12188,6 +12307,8 @@ const server = http.createServer(async (req, res) => {
       if (reportsN) saveReports();
       // 4.121: توكن الدفع بتاع الحساب المحذوف ميفضلش متسجل — كان بيفضل في العدّاد للأبد
       if (pushTokens[me.id]) { delete pushTokens[me.id]; savePushTokens(); }
+      // 4.248: وكل مرجع ليه في أي بنية تانية — لايكات، تفاعلات، تعليقات، متابعات، غرف، إيصالات، قوائم
+      const purged = purgeUserReferences(me.id);
 
       users = users.filter((u) => u.id !== me.id);
       saveUsers();
@@ -12196,7 +12317,8 @@ const server = http.createServer(async (req, res) => {
         ok: true,
         deleted: {
           messages: msgCount, statuses: myStatuses.length, posts: myPosts.length, files: fids.length,
-          sessions: sessionsN, devices: devicesN, calls: callsN, notifications: notifsN, reports: reportsN
+          sessions: sessionsN, devices: devicesN, calls: callsN, notifications: notifsN, reports: reportsN,
+          references: purged
         }
       });
     }
@@ -15766,6 +15888,7 @@ async function boot() {
     }
   }
   loadState();
+  try { sweepOrphanReferences(); } catch (e) { console.error('orphan sweep error:', e && e.message); }
   try { cleanupTempAccountsOnce(); } catch (e) { console.error('temp cleanup error:', e && e.message); }
   try { cleanupTestData(); } catch (e) { console.error('cleanup error:', e && e.message); }
   attachCallSignaling(server);
