@@ -44,7 +44,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.233';
+const SERVER_VER = '4.234';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -2582,6 +2582,49 @@ function postVisibleTo(post, me) {
   if (a === 'friends') return friendIdsOf(post.uid).indexOf(me.id) >= 0;
   if (a === 'close') return closeIdsOf(post.uid).indexOf(me.id) >= 0;
   return false;
+}
+
+// 4.234: إخفاء المنشورات وكتم الاقتراحات — لكل مستخدم، وبيأثر على كل الترتيبات
+function recsOf(u) {
+  const r = (u && u.recs && typeof u.recs === 'object') ? u.recs : {};
+  return {
+    enabled: r.enabled !== false,
+    showWhy: r.showWhy !== false,
+    mutedTopics: Array.isArray(r.mutedTopics) ? r.mutedTopics.filter((x) => typeof x === 'string') : [],
+    mutedAuthors: Array.isArray(r.mutedAuthors) ? r.mutedAuthors.filter((x) => typeof x === 'string') : []
+  };
+}
+function hiddenPostsOf(u) {
+  return (u && Array.isArray(u.hiddenPosts)) ? u.hiddenPosts.filter((x) => x && typeof x.id === 'string') : [];
+}
+function postHiddenFor(post, me) {
+  if (!post || !me) return false;
+  return hiddenPostsOf(me).some((h) => String(h.id) === String(post.id));
+}
+function postMutedFor(post, me) {
+  if (!post || !me) return false;
+  const r = recsOf(me);
+  if (r.mutedAuthors.indexOf(String(post.uid)) >= 0) return true;
+  return postTopicKeys(post).some((k) => r.mutedTopics.indexOf(k) >= 0);
+}
+// رقم واحد قابل للشرح: لايك + ٢×تعليق + ٠٫٢×مشاهدة
+function postTrendScore(post) {
+  const likes = Object.keys(reactionMap(post)).length;
+  const comments = Array.isArray(post.comments) ? post.comments.length : 0;
+  const viewsN = (views[viewKey('post', post.id)] || []).length;
+  return likes + 2 * comments + 0.2 * viewsN;
+}
+// الكتّاب اللي أنا تفاعلت معاهم فعلًا (لايك أو تعليق) — إشارة الاهتمام الوحيدة المتاحة
+function engagedAuthorsOf(u) {
+  const out = new Set();
+  if (!u) return out;
+  for (const x of posts) {
+    if (!x || String(x.uid) === String(u.id)) continue;
+    const liked = !!myReactionOf(x, u);
+    const commented = Array.isArray(x.comments) && x.comments.some((c) => c && String(c.uid) === String(u.id));
+    if (liked || commented) out.add(String(x.uid));
+  }
+  return out;
 }
 
 function postUrl(post) { return PUBLIC_BASE + '/p/' + post.id; }
@@ -12138,9 +12181,37 @@ const server = http.createServer(async (req, res) => {
       const before = url.searchParams.get('before') || '';
       const wantArchived = url.searchParams.get('archived') === '1';
       const nowFeed = Date.now();
+      const sortF = String(url.searchParams.get('sort') || '').toLowerCase();
+      const recsF = recsOf(me);
       let list = posts.filter((x) => postVisibleTo(x, me) && !x.trashedAt && (wantArchived ? !!x.archivedAt : !x.archivedAt))
         // 4.228: المسودة والمجدول مش في الفيد — لا لصاحبهم ولا لغيره
-        .filter((x) => !(x.draft === true || (x.publishAt && new Date(x.publishAt).getTime() > nowFeed)));
+        .filter((x) => !(x.draft === true || (x.publishAt && new Date(x.publishAt).getTime() > nowFeed)))
+        // 4.234: المنشور المخفي مايظهرش في أي ترتيب
+        .filter((x) => !postHiddenFor(x, me));
+      // 4.234: ترتيب حسب الاهتمامات — قاعدة واحدة قابلة للشرح، مش موديل
+      if (sortF === 'interest' && recsF.enabled) {
+        const myTopicsF = Array.isArray(me.topics) ? me.topics : [];
+        const engagedF = engagedAuthorsOf(me);
+        const scored = list.map((x) => {
+          let sc = 0, why = null;
+          if (postTopicKeys(x).some((k) => myTopicsF.indexOf(k) >= 0)) { sc += 2; why = 'موضوع بتتابعه'; }
+          if (engagedF.has(String(x.uid))) { sc += 1; if (!why) why = 'بتتفاعل مع صاحبه'; }
+          return { p: x, sc: sc, why: why };
+        });
+        scored.sort((a, b) => (b.sc - a.sc) || (new Date(b.p.createdAt) - new Date(a.p.createdAt)));
+        let pageF = scored;
+        if (before) pageF = pageF.filter((x) => new Date(x.p.createdAt) < new Date(before));
+        pageF = pageF.slice(0, limit);
+        return send(res, 200, {
+          sort: 'interest',
+          posts: pageF.map((x) => {
+            const o = postPayload(x.p, me);
+            o.why = recsF.showWhy ? x.why : null;
+            o.interestScore = x.sc;
+            return o;
+          })
+        });
+      }
       list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
       if (before) list = list.filter((x) => new Date(x.createdAt) < new Date(before));
       list = list.slice(0, limit);
@@ -12292,6 +12363,107 @@ const server = http.createServer(async (req, res) => {
       savePosts();
       const out = commentsPayloadOf(post, me);
       return send(res, 200, { ok: true, deletedId: String(c.id), comments: out.comments, count: out.count });
+    }
+
+    // 4.234: المنشورات الرائجة — ترتيب حقيقي بأرقام موجودة، لكل مشاهد لوحده
+    if (p === '/api/posts/trending' && req.method === 'GET') {
+      const daysRaw = parseInt(url.searchParams.get('days') || '7', 10);
+      const daysT = Math.min(Math.max(Number.isFinite(daysRaw) ? daysRaw : 7, 1), 30);
+      const limT = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '30', 10) || 30, 1), 100);
+      const since = Date.now() - daysT * 24 * 3600 * 1000;
+      const nowT = Date.now();
+      const scoredT = posts.filter((x) => x && postVisibleTo(x, me) && !x.trashedAt && !x.archivedAt
+        && !(x.draft === true || (x.publishAt && new Date(x.publishAt).getTime() > nowT))
+        && (new Date(x.createdAt).getTime() >= since)
+        && !postHiddenFor(x, me) && !postMutedFor(x, me))
+        .map((x) => ({ p: x, score: postTrendScore(x) }))
+        .filter((x) => x.score > 0)
+        .sort((a, b) => (b.score - a.score) || (new Date(b.p.createdAt) - new Date(a.p.createdAt)))
+        .slice(0, limT);
+      return send(res, 200, {
+        ok: true, days: daysT, count: scoredT.length,
+        posts: scoredT.map((x) => {
+          const o = postPayload(x.p, me);
+          o.trendScore = Math.round(x.score * 100) / 100;
+          return o;
+        })
+      });
+    }
+    // 4.234: خلاصة المتابَعين — منشورات اللي متابعهم + الصفحات اللي متابعها
+    if (p === '/api/posts/following' && req.method === 'GET') {
+      const limT = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '30', 10) || 30, 1), 100);
+      const beforeT = url.searchParams.get('before') || '';
+      const nowT = Date.now();
+      const myFollow = Array.isArray(me.following) ? me.following.map(String) : [];
+      const myPages = new Set(pages.filter((pg) => pg && Array.isArray(pg.followers) && pg.followers.indexOf(me.id) >= 0).map((pg) => String(pg.id)));
+      let listT = posts.filter((x) => x && postVisibleTo(x, me) && !x.trashedAt && !x.archivedAt
+        && !(x.draft === true || (x.publishAt && new Date(x.publishAt).getTime() > nowT))
+        && !postHiddenFor(x, me)
+        && (myFollow.indexOf(String(x.uid)) >= 0 || (x.pageId && myPages.has(String(x.pageId)))))
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      if (beforeT) listT = listT.filter((x) => new Date(x.createdAt) < new Date(beforeT));
+      listT = listT.slice(0, limT);
+      return send(res, 200, { ok: true, count: listT.length, followingCount: myFollow.length, pagesCount: myPages.size, posts: listT.map((x) => postPayload(x, me)) });
+    }
+    // 4.234: إخفاء منشور (وكتم المشابه لو طلب) / إظهاره
+    const mPostHide = /^\/api\/posts\/([^/]+)\/(hide|unhide)$/.exec(p);
+    if (mPostHide && req.method === 'POST') {
+      const postH = posts.find((x) => x.id === mPostHide[1]);
+      if (!postH) return fail(res, 404, 'post_not_found');
+      if (!postVisibleTo(postH, me)) return fail(res, 403, 'not_allowed');
+      if (!Array.isArray(me.hiddenPosts)) me.hiddenPosts = [];
+      if (mPostHide[2] === 'unhide') {
+        me.hiddenPosts = me.hiddenPosts.filter((h) => h && String(h.id) !== String(postH.id));
+        saveUsers();
+        return send(res, 200, { ok: true, hidden: false, id: postH.id, count: me.hiddenPosts.length });
+      }
+      const bodyH = await readJsonBody(req);
+      const reasonH = String((bodyH && bodyH.reason) || '').slice(0, 200);
+      if (!me.hiddenPosts.some((h) => h && String(h.id) === String(postH.id))) {
+        me.hiddenPosts.push({ id: postH.id, at: new Date().toISOString(), reason: reasonH });
+      }
+      const muted = { authors: 0, topics: 0 };
+      if (bodyH && bodyH.similar === true) {
+        const r = recsOf(me);
+        if (String(postH.uid) !== String(me.id) && r.mutedAuthors.indexOf(String(postH.uid)) < 0) { r.mutedAuthors.push(String(postH.uid)); muted.authors = 1; }
+        for (const k of postTopicKeys(postH)) { if (r.mutedTopics.indexOf(k) < 0) { r.mutedTopics.push(k); muted.topics += 1; } }
+        me.recs = r;
+      }
+      if (me.hiddenPosts.length > 1000) me.hiddenPosts = me.hiddenPosts.slice(-1000);
+      saveUsers();
+      return send(res, 200, { ok: true, hidden: true, id: postH.id, count: me.hiddenPosts.length, muted: muted });
+    }
+    if (p === '/api/me/hidden' && req.method === 'GET') {
+      const limT = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 1), 100);
+      const allH = hiddenPostsOf(me);
+      const listH = allH.slice(-limT).reverse().map((h) => {
+        const ph = posts.find((x) => x && String(x.id) === String(h.id));
+        return { id: h.id, at: h.at || null, reason: h.reason || '', exists: !!ph, text: ph ? String(ph.text || '').slice(0, 200) : '' };
+      });
+      return send(res, 200, { ok: true, count: listH.length, total: allH.length, hidden: listH });
+    }
+    // 4.234: التحكم في التوصيات — تشغيل/إيقاف، إظهار السبب، وكتم مواضيع أو كتّاب
+    if (p === '/api/me/recommendations' && (req.method === 'GET' || req.method === 'POST')) {
+      if (req.method === 'POST') {
+        const bodyR = await readJsonBody(req);
+        if (!bodyR) return fail(res, 400, 'bad_json');
+        const r = recsOf(me);
+        if (typeof bodyR.enabled === 'boolean') r.enabled = bodyR.enabled;
+        if (typeof bodyR.showWhy === 'boolean') r.showWhy = bodyR.showWhy;
+        const addT = Array.isArray(bodyR.muteTopics) ? bodyR.muteTopics.map((x) => normTopic(String(x || ''))).filter(Boolean) : [];
+        const delT = Array.isArray(bodyR.unmuteTopics) ? bodyR.unmuteTopics.map((x) => normTopic(String(x || ''))).filter(Boolean) : [];
+        const addA = Array.isArray(bodyR.muteAuthors) ? bodyR.muteAuthors.filter((x) => typeof x === 'string') : [];
+        const delA = Array.isArray(bodyR.unmuteAuthors) ? bodyR.unmuteAuthors.filter((x) => typeof x === 'string') : [];
+        for (const t of addT) if (r.mutedTopics.indexOf(t) < 0) r.mutedTopics.push(t);
+        for (const t of delT) r.mutedTopics = r.mutedTopics.filter((x) => x !== t);
+        for (const a of addA) if (String(a) !== String(me.id) && r.mutedAuthors.indexOf(a) < 0) r.mutedAuthors.push(a);
+        for (const a of delA) r.mutedAuthors = r.mutedAuthors.filter((x) => x !== a);
+        if (r.mutedTopics.length > 200) r.mutedTopics = r.mutedTopics.slice(-200);
+        if (r.mutedAuthors.length > 200) r.mutedAuthors = r.mutedAuthors.slice(-200);
+        me.recs = r;
+        saveUsers();
+      }
+      return send(res, 200, { ok: true, recs: recsOf(me), hiddenCount: hiddenPostsOf(me).length });
     }
 
     const mPostOne = /^\/api\/posts\/([^/]+)(\/(view|viewers|delete|like|comments|react|reactions|report|notify|save|share|archive|unarchive|trash|restore|audience|publish))?$/.exec(p);
@@ -12690,6 +12862,7 @@ const server = http.createServer(async (req, res) => {
         if (x.trashedAt || x.archivedAt) return false;
         if (x.draft === true || (x.publishAt && new Date(x.publishAt).getTime() > nowT)) return false;
         if (!(new Date(x.createdAt).getTime() >= sinceT)) return false;
+        if (postHiddenFor(x, me) || postMutedFor(x, me)) return false;
         return postVisibleTo(x, me);
       });
       const topT = recs
@@ -12705,7 +12878,7 @@ const server = http.createServer(async (req, res) => {
       const limT = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '20', 10) || 20, 1), 50);
       const myTopics = Array.isArray(me.topics) ? me.topics : [];
       const dispS = topicDisplayMap();
-      const recs = topicCounts((x) => !x.trashedAt && !x.archivedAt && postVisibleTo(x, me))
+      const recs = topicCounts((x) => !x.trashedAt && !x.archivedAt && !postHiddenFor(x, me) && postVisibleTo(x, me))
         .filter((r) => r.key.indexOf(qKey) >= 0)
         .sort((a, b) => b.posts - a.posts)
         .slice(0, limT)
@@ -12715,7 +12888,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/me/topics' && req.method === 'GET') {
       const limT = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '30', 10) || 30, 1), 100);
       const dispM = topicDisplayMap();
-      const recs = topicCounts((x) => !x.trashedAt && !x.archivedAt && postVisibleTo(x, me));
+      const recs = topicCounts((x) => !x.trashedAt && !x.archivedAt && !postHiddenFor(x, me) && postVisibleTo(x, me));
       const byKey = new Map(recs.map((r) => [r.key, r]));
       const mineT = (Array.isArray(me.topics) ? me.topics : []).slice(0, limT).map((key) => {
         const r = byKey.get(key);
@@ -12732,6 +12905,7 @@ const server = http.createServer(async (req, res) => {
       const nowT = Date.now();
       let listT = posts.filter((x) => x && postVisibleTo(x, me) && !x.trashedAt && !x.archivedAt
         && !(x.draft === true || (x.publishAt && new Date(x.publishAt).getTime() > nowT))
+        && !postHiddenFor(x, me)
         && postTopicKeys(x).some((k) => myTopics.indexOf(k) >= 0))
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
       if (beforeT) listT = listT.filter((x) => new Date(x.createdAt) < new Date(beforeT));
@@ -12762,7 +12936,8 @@ const server = http.createServer(async (req, res) => {
       const offT = Math.max(parseInt(url.searchParams.get('offset') || '0', 10) || 0, 0);
       const nowT = Date.now();
       const visible = (x) => !!x && postVisibleTo(x, me) && !x.trashedAt && !x.archivedAt
-        && !(x.draft === true || (x.publishAt && new Date(x.publishAt).getTime() > nowT));
+        && !(x.draft === true || (x.publishAt && new Date(x.publishAt).getTime() > nowT))
+        && !postHiddenFor(x, me);
       const listT = posts.filter((x) => visible(x) && postTopicKeys(x).indexOf(keyP) >= 0)
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
       const recP = topicCounts(visible).find((r) => r.key === keyP);
