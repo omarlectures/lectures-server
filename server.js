@@ -46,7 +46,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.262';
+const SERVER_VER = '4.264';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -2217,6 +2217,7 @@ function publicUser(u, viewer) {
     canAdd: privAllows(u, viewer, 'addMe'),
     canCall: privAllows(u, viewer, 'callMe'),
     category: u.category || null,
+    language: showInfo ? (u.language || null) : null,
     city: showInfo ? (u.city || null) : null,
     hometown: showInfo ? (u.hometown || null) : null,
     country: showInfo ? (u.country || null) : null,
@@ -6341,6 +6342,10 @@ const ADMIN_HTML = `<!doctype html>
     <div class="card hidden" id="tab-lists">
       <h2>القوائم</h2>
       <p class="hint">ترتيب أجزاء الشاشات وإخفاؤها. الترتيب بالسهمين، والإخفاء بالخانة. الجزء اللي مش في الترتيب بيرجع آخر الشاشة، مش بيختفي.</p>
+      <div id="arrangeBar" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="small primary" id="arrangeSaveAll" disabled>مفيش تغيير</button>
+        <span class="m" id="st-arrange"></span>
+      </div>
       <div id="arrangeBox" class="aset"></div>
       <p class="hint" style="margin-top:18px;font-weight:700;color:var(--text)">التغيير بيبان في التطبيق أول ما يفتحه من جديد، مش وهو شغال.</p>
     </div>
@@ -7267,7 +7272,7 @@ const ADMIN_HTML = `<!doctype html>
       for (var r = 0; r < st.order.length; r++) {
         var id = st.order[r], pm = meta[id] || [id, id, 1, ''];
         var pinned = !!pm[2], hidden = st.hidden.indexOf(id) >= 0;
-        h += '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)">';
+        h += '<div data-arrrow="' + esc(g.k) + '|' + esc(id) + '" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-top:1px solid rgba(255,255,255,.06);cursor:pointer">';
         h += '<div style="flex:1 1 160px;min-width:140px"><div>' + esc(pm[1]) + '</div>';
         if (pinned) h += '<div class="m">ثابت — يتخفي بس، مش بيتحرك</div>';
         if (pm[3]) h += '<div class="m" style="color:var(--warn,#e0b341)">' + esc(pm[3]) + '</div>';
@@ -7280,7 +7285,7 @@ const ADMIN_HTML = `<!doctype html>
         h += '</div>';
       }
       var gDirty = st.dirty === true;
-      h += '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="small primary" data-arrsave="' + esc(g.k) + '"' + (gDirty ? '' : ' disabled') + '>' + (gDirty ? 'حفظ' : 'مفيش تغيير') + '</button>' + appStatusHtml('arr_' + g.k) + '</div></div>';
+      h += '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">' + (gDirty ? '<span class="m" style="color:var(--warn,#e0b341);font-weight:700">فيه تغيير مش محفوظ في المجموعة دي</span>' : '<span class="m">مفيش تغيير</span>') + appStatusHtml('arr_' + g.k) + '</div></div>';
     }
     box.innerHTML = h;
     var els = box.querySelectorAll('button[data-arrup]');
@@ -7295,8 +7300,51 @@ const ADMIN_HTML = `<!doctype html>
     for (var hd = 0; hd < els.length; hd++) els[hd].addEventListener('change', function(ev){
       var q = ev.currentTarget.getAttribute('data-arrhide').split('|'); arrToggle(q[0], q[1], ev.currentTarget.checked);
     });
-    els = box.querySelectorAll('button[data-arrsave]');
-    for (var sv = 0; sv < els.length; sv++) els[sv].addEventListener('click', function(ev){ arrSave(ev.currentTarget.getAttribute('data-arrsave')); });
+    els = box.querySelectorAll('[data-arrrow]');
+    for (var rw = 0; rw < els.length; rw++) els[rw].addEventListener('click', function(ev){
+      if (ev.target && ev.target.tagName === 'BUTTON') return;
+      if (ev.target && ev.target.tagName === 'INPUT') return;
+      var q = ev.currentTarget.getAttribute('data-arrrow').split('|');
+      var cb2 = document.querySelector('input[data-arrhide="' + q[0] + '|' + q[1] + '"]');
+      if (!cb2) return;
+      cb2.checked = !cb2.checked;
+      cb2.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    var anyDirty = false;
+    for (var gk in ARR_STATE) { if (ARR_STATE[gk] && ARR_STATE[gk].dirty) { anyDirty = true; break; } }
+    var allBtn = $('arrangeSaveAll');
+    if (allBtn) {
+      allBtn.disabled = !anyDirty;
+      allBtn.textContent = anyDirty ? 'حفظ التغييرات' : 'مفيش تغيير';
+    }
+  }
+  function arrDirtyAny(){
+    for (var gk in ARR_STATE) { if (ARR_STATE[gk] && ARR_STATE[gk].dirty) return true; }
+    return false;
+  }
+  function arrSaveAll(){
+    var body = {};
+    var n = 0;
+    for (var i = 0; i < ARRANGE.length; i++) {
+      var k = ARRANGE[i].k, st = ARR_STATE[k];
+      if (!st || !st.dirty) continue;
+      body['arrange_' + k + '_order'] = st.order.join(',');
+      body['arrange_' + k + '_hidden'] = st.hidden.join(',');
+      n++;
+    }
+    if (!n) return;
+    appSetStatus('arrange', 'بيحفظ…', false);
+    var btn = $('arrangeSaveAll');
+    if (btn) { btn.disabled = true; btn.textContent = 'بيحفظ…'; }
+    api('/api/admin/settings', { method:'POST', body: body }).then(function(d){
+      state.data.settings = d.settings;
+      for (var j = 0; j < ARRANGE.length; j++) {
+        var k2 = ARRANGE[j].k, st2 = ARR_STATE[k2];
+        if (st2) { st2.saved = arrSig(st2); st2.dirty = false; }
+      }
+      renderArrange();
+      appSetStatus('arrange', 'اتحفظ ' + n + (n === 1 ? ' مجموعة' : ' مجموعات') + ' — هيبان في التطبيق أول ما يفتح', false);
+    }).catch(function(e){ appSetStatus('arrange', appErrText(e), true); renderArrange(); });
   }
   function fmtTs(t){
     var n = Number(t) || 0;
@@ -9619,6 +9667,11 @@ const ADMIN_HTML = `<!doctype html>
   }
 
   function showCard(id){
+    try {
+      if (id !== 'lists' && typeof arrDirtyAny === 'function' && arrDirtyAny()) {
+        if (!confirm('فيه تغييرات في القوائم مش محفوظة. تسيبها وتروح؟')) return;
+      }
+    } catch (e) { }
     for (var a=0;a<ALL_CARDS.length;a++) show('tab-' + ALL_CARDS[a], ALL_CARDS[a] === id);
     var subs = document.querySelectorAll('#subTabs button');
     for (var b=0;b<subs.length;b++) subs[b].classList.toggle('on', subs[b].getAttribute('data-card') === id);
@@ -9639,6 +9692,8 @@ const ADMIN_HTML = `<!doctype html>
   }
   var navSel = $('navSel');
   if (navSel) navSel.addEventListener('change', function(ev){ showTab(ev.currentTarget.value); });
+  var arrangeAllBtn = $('arrangeSaveAll');
+  if (arrangeAllBtn) arrangeAllBtn.addEventListener('click', function(){ arrSaveAll(); });
   var crashRefreshBtn = $('crashRefresh');
   if (crashRefreshBtn) crashRefreshBtn.addEventListener('click', function(){ loadCrashes(); });
   var layoutSaveBtn = $('layoutSave');
@@ -13266,7 +13321,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { counts: counts });
     }
 
-    const mUserOne = /^\/api\/users\/([^/]+)(\/(follow|unfollow|followers|following|block|unblock|highlights|restrict|unrestrict|posts))?$/.exec(p);
+    const mUserOne = /^\/api\/users\/([^/]+)(\/(follow|unfollow|followers|following|friends|block|unblock|highlights|restrict|unrestrict|posts))?$/.exec(p);
     if (mUserOne) {
       const other = userById(mUserOne[1]);
       if (!other) return fail(res, 404, 'user_not_found');
@@ -13290,12 +13345,62 @@ const server = http.createServer(async (req, res) => {
           blockedMe: hasBlocked(other, me.id)
         });
       }
+      // 4.264: منشور على بروفايل حد تاني — صاحبه هو الكاتب، wallUid بيقول على بروفايل مين
+      if (act === 'posts' && req.method === 'POST') {
+        if (String(other.id) === String(me.id)) return fail(res, 400, 'self_wall');
+        if (blockBetweenIds(other.id, me.id)) return fail(res, 403, 'not_allowed');
+        // 4.264: الكتابة على بروفايل حد = أصدقاء بس (متابعة متبادلة)، زي قايمة الأصدقاء بالظبط
+        const iFollowW = Array.isArray(me.following) && me.following.indexOf(other.id) >= 0;
+        const theyFollowW = Array.isArray(other.following) && other.following.indexOf(me.id) >= 0;
+        if (!iFollowW || !theyFollowW) return fail(res, 403, 'not_friends');
+        const bodyW = await readJsonBody(req);
+        if (!bodyW) return fail(res, 400, 'bad_json');
+        const rawW = textWithin(res, bodyW.text, 'text', 2000);
+        if (rawW === null) return;
+        const textW = rawW.trim();
+        const rawIdsW = Array.isArray(bodyW.fileIds) ? bodyW.fileIds : [];
+        if (rawIdsW.length > 4) return fail(res, 400, 'media_too_many');
+        const imagesW = [];
+        const mediaW = [];
+        for (const rawFidW of rawIdsW) {
+          const fidW = String(rawFidW || '').trim();
+          const fmW = fidW ? fileMeta[fidW] : null;
+          if (!fmW) return fail(res, 400, 'media_file_not_found');
+          if (!fileOwnedBy(fidW, me)) return fail(res, 403, 'file_not_owned');
+          const mimeW = String(fmW.mime || '');
+          const isImgW = mimeW.indexOf('image/') === 0;
+          const isVidW = mimeW.indexOf('video/') === 0;
+          if (!isImgW && !isVidW) return fail(res, 400, 'media_type_not_allowed');
+          const sizeW = Number(fmW.size) || 0;
+          if (isImgW && sizeW > 10 * 1024 * 1024) return fail(res, 400, 'media_image_too_large');
+          if (isVidW && sizeW > 20 * 1024 * 1024) return fail(res, 400, 'media_video_too_large');
+          if (isImgW) imagesW.push(fidW);
+          mediaW.push(fidW);
+        }
+        if (!textW && !mediaW.length) return fail(res, 400, 'empty_post');
+        const nowW = new Date().toISOString();
+        const postW = {
+          id: newId(), uid: me.id, wallUid: other.id, text: textW, images: imagesW, media: mediaW,
+          audience: 'public', pageId: null, likes: [], reactions: {}, comments: [],
+          commentAudience: cleanCommentAudience(bodyW.commentAudience),
+          commentsOff: bodyW.commentsOff === true,
+          shareAudience: cleanShareAudience(bodyW.shareAudience),
+          audienceInclude: [], audienceExclude: [],
+          draft: false, publishAt: null, publishedAt: nowW, createdAt: nowW,
+          tags: parseTopicsDetailed(textW), bg: null, repostOf: null
+        };
+        posts.push(postW);
+        savePosts();
+        addNotif(other.id, { type: 'mention', actorUid: me.id, postId: postW.id, text: 'كتب على بروفايلك' });
+        notifyMentions(textW, me, { postId: postW.id, pageId: null, refType: 'post' });
+        return send(res, 200, { post: postPayload(postW, me), wallUid: other.id });
+      }
       // 4.243: منشورات البروفايل — المثبّت الأول، والباقي بالأحدث
       if (act === 'posts' && req.method === 'GET') {
         const limitU = Math.min(parseInt(url.searchParams.get('limit') || '30', 10) || 30, 100);
         const beforeU = String(url.searchParams.get('before') || '');
         const nowU = Date.now();
-        let listU = posts.filter((x) => x && String(x.uid) === String(other.id) && postVisibleTo(x, me) && !x.trashedAt && !x.archivedAt
+        let listU = posts.filter((x) => x && (String(x.uid) === String(other.id) || String(x.wallUid || '') === String(other.id)) && postVisibleTo(x, me) && !x.trashedAt && !x.archivedAt
           && !(x.draft === true || (x.publishAt && new Date(x.publishAt).getTime() > nowU)));
         listU = listU.filter((x) => !postHiddenFor(x, me));
         listU.sort((a, b) => {
@@ -13351,6 +13456,27 @@ const server = http.createServer(async (req, res) => {
           ok: true, following: false,
           followersCount: followersOf(other.id).length,
           followingCount: me.following.length
+        });
+      }
+      // 4.264: أصدقاء أي مستخدم — صداقة متبادلة، نفس شكل followers/following
+      if (act === 'friends' && req.method === 'GET') {
+        if (blockBetweenIds(other.id, me.id)) return fail(res, 403, 'not_allowed');
+        const mineF2 = Array.isArray(other.following) ? other.following : [];
+        const allF = [];
+        for (const fid3 of mineF2) {
+          const u3 = userById(fid3);
+          if (!u3) continue;
+          if (!Array.isArray(u3.following) || u3.following.indexOf(other.id) < 0) continue;
+          if (blockBetweenIds(other.id, u3.id)) continue;
+          if (blockBetweenIds(me.id, u3.id)) continue;
+          allF.push(u3.id);
+        }
+        const limitF = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 1), 200);
+        const offsetF = Math.max(parseInt(url.searchParams.get('offset') || '0', 10) || 0, 0);
+        const idsF = allF.slice(offsetF, offsetF + limitF);
+        return send(res, 200, {
+          count: allF.length, total: allF.length, offset: offsetF, limit: limitF,
+          users: idsF.map((id) => userBriefAt(userById(id), other, id, me)).filter(Boolean)
         });
       }
       if (act === 'followers' && req.method === 'GET') {
@@ -14401,7 +14527,7 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, { comment: commentPayload(c, me, post.uid, post.comments), comments: out.comments, count: out.count });
       }
       if (act === 'delete' && req.method === 'POST') {
-        if (post.uid !== me.id) return fail(res, 403, 'not_yours');
+        if (post.uid !== me.id && String(post.wallUid || '') !== String(me.id)) return fail(res, 403, 'not_yours');
         deletePostById(post.id);
         return send(res, 200, { ok: true });
       }
@@ -14992,6 +15118,8 @@ const server = http.createServer(async (req, res) => {
       if (body.links !== undefined) me.links = cleanLinks(body.links);
       if (body.category === null) me.category = null;
       else if (typeof body.category === 'string') me.category = body.category.trim().slice(0, 30) || null;
+      if (body.language === null) me.language = null;
+      else if (typeof body.language === 'string') me.language = body.language.trim().slice(0, 20) || null;
       if (body.city === null) me.city = null;
       else if (typeof body.city === 'string') me.city = body.city.trim().slice(0, 80) || null;
       if (body.country === null) me.country = null;
