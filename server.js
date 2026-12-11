@@ -46,7 +46,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.267';
+const SERVER_VER = '4.268';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -1140,7 +1140,7 @@ function soundUrlOf(slot) {
   if (['s1', 's2', 's3', 's4'].indexOf(mode) >= 0) return '/api/app/sound/' + mode;
   return '';
 }
-function sniffUploadMime(buf) {
+function sniffUploadMime(buf, declared) {
   const b = buf;
   const at = (a, z) => b.slice(a, z).toString('latin1');
   if (b.length > 3 && b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return 'image/jpeg';
@@ -1152,7 +1152,19 @@ function sniffUploadMime(buf) {
   if (b.length > 4 && at(0, 4) === 'fLaC') return 'audio/flac';
   if (b.length > 4 && at(0, 4) === 'OggS') return 'audio/ogg';
   if (b.length > 12 && at(0, 4) === 'RIFF' && at(8, 12) === 'WAVE') return 'audio/wav';
-  if (b.length > 12 && at(4, 8) === 'ftyp') return 'video/mp4';
+  if (b.length > 12 && at(4, 8) === 'ftyp') {
+    // 4.268: صندوق ftyp لوحده مش دليل إن الملف فيديو — HEIC وAVIF بيستخدموه برضه.
+    // الصح إننا نقرا البراند اللي في البايت 8..12، ولو مش عارفينه نرجع لنوع العميل مش نفترض فيديو.
+    const brand = at(8, 12).toLowerCase().trim();
+    if (brand === 'avif' || brand === 'avis') return 'image/avif';
+    if (['heic', 'heix', 'hevc', 'hevx', 'heim', 'heis', 'hevm', 'hevs', 'heif', 'heics'].indexOf(brand) >= 0) return 'image/heic';
+    if (['mif1', 'msf1', 'mif2'].indexOf(brand) >= 0) return 'image/heif';
+    if (['m4a', 'm4b', 'f4a', 'f4b'].indexOf(brand) >= 0) return 'audio/mp4';
+    if (['isom', 'iso2', 'iso4', 'iso5', 'iso6', 'iso8', 'mp41', 'mp42', 'mp71', 'avc1', 'dash', 'm4v', 'm4p', 'qt', '3gp4', '3gp5', '3gp6', '3g2a', 'f4v', 'mjp2', 'mj2s'].indexOf(brand) >= 0) return 'video/mp4';
+    const dec = String(declared || '').toLowerCase().trim();
+    if (/^(image|audio|video)\//.test(dec)) return dec;
+    return '';
+  }
   if (b.length > 4 && at(0, 4) === '\x1a\x45\xdf\xa3') return 'video/webm';
   if (b.length > 4 && at(0, 4) === 'MThd') return 'audio/midi';
   return '';
@@ -4495,6 +4507,148 @@ async function fixTabColorsOnce() {
   } catch (e) { console.error('tab colour fix error:', e && e.message); }
 }
 
+// ===== 4.268: تحديث التطبيق — مانيفست + تحميل + صفحة عامة بشكل المتجر =====
+function appHexOr(v, f) {
+  const s = String(v == null ? '' : v).trim();
+  return /^#[0-9a-fA-F]{6}$/.test(s) ? s : f;
+}
+function appBrand() {
+  const s = settings || {};
+  const d = (s.layout && s.layout.design) || {};
+  return {
+    name: String(s.appName || DEFAULT_SETTINGS.appName || 'TOPY One'),
+    primary: appHexOr(s.primaryColor || d.primaryColor, DEFAULT_SETTINGS.primaryColor || '#7B3DFF'),
+    accent: appHexOr(s.accentColor || d.accentColor, DEFAULT_SETTINGS.accentColor || '#35C2FF'),
+    bg: appHexOr(d.themeBg || s.theme_bg, '#000000'),
+    bg2: appHexOr(d.themeBg2 || s.theme_bg_2, '#000000'),
+    text: appHexOr(d.themeTopbarIcon || s.theme_topbar_icon, '#FFFFFF'),
+    muted: appHexOr(d.themeTabInactive || s.theme_tab_inactive, '#6B6B6B'),
+    divider: appHexOr(d.themeMenuLine || s.theme_menu_line, d.themeDivider || s.theme_divider || '#1C1C22'),
+    desc: String(s.app_description || '').trim().slice(0, 300),
+    logo: (s.appLogo && fileMeta[s.appLogo]) ? '/api/app/logo' : null,
+    font: (String(s.app_font || 'default') === 'custom' && s.app_font_file) ? '/api/app/font' : null
+  };
+}
+const APP_MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+function appDateAr(iso) {
+  const t = Date.parse(String(iso || ''));
+  if (!Number.isFinite(t)) return '';
+  const dt = new Date(t);
+  return dt.getUTCDate() + ' ' + APP_MONTHS_AR[dt.getUTCMonth()] + ' ' + dt.getUTCFullYear();
+}
+function appDateArShort(iso) {
+  const t = Date.parse(String(iso || ''));
+  if (!Number.isFinite(t)) return '';
+  const dt = new Date(t);
+  return dt.getUTCDate() + ' ' + APP_MONTHS_AR[dt.getUTCMonth()];
+}
+function appLatestOrNull() {
+  const L = settings.appLatest;
+  if (!L || !Number(L.versionCode)) return null;
+  return {
+    versionCode: Number(L.versionCode),
+    versionName: String(L.versionName || ''),
+    url: '/api/app/download',
+    size: Number(L.size) || 0,
+    sha256: String(L.sha256 || ''),
+    notes: String(L.notes || ''),
+    publishedAt: L.publishedAt || null
+  };
+}
+function appNoteLines(notes) {
+  const raw = String(notes || '').split(/\r?\n/);
+  const out = [];
+  for (let i = 0; i < raw.length; i++) {
+    let ln = raw[i].trim();
+    if (!ln) continue;
+    ln = ln.replace(/^[-*•·\u2013\u2014]\s*/, '');
+    if (ln) out.push(ln.slice(0, 300));
+    if (out.length >= 20) break;
+  }
+  return out;
+}
+function appPageHtml() {
+  const B = appBrand();
+  const L = appLatestOrNull();
+  const muted = 'rgba(255,255,255,.58)';
+  const hair = 'rgba(255,255,255,.10)';
+  let icon = '';
+  if (B.logo) {
+    icon = '<img class="icon" src="' + escHtml(B.logo) + '" alt="' + escHtml(B.name) + '">';
+  }
+  const head = '<div class="hdr">'
+    + '<div class="hinfo">'
+    + '<div class="hname">' + escHtml(B.name) + '</div>'
+    + '<div class="hdev">من ' + escHtml(B.name) + '</div>'
+    + '<div class="hdesc">' + escHtml(B.desc || 'منصة TOPY One للمحاضرات والمنشورات والمحتوى في مكان واحد.') + '</div>'
+    + '<div class="hnote">تثبيت مباشر من المطوّر — مش شراء من متجر</div>'
+    + '</div>' + icon + '</div>';
+  let body = '';
+  if (!L) {
+    body = head + '<div class="empty">مفيش إصدار منشور لسه.</div>';
+  } else {
+    const mb = (L.size / (1024 * 1024));
+    const sizeTxt = mb >= 1 ? (mb.toFixed(1) + ' ميجا') : (Math.max(1, Math.round(L.size / 1024)) + ' كيلو');
+    const dayAr = appDateAr(L.publishedAt);
+    const lines = appNoteLines(L.notes);
+    let li = '';
+    for (let i = 0; i < lines.length; i++) li += '<li>' + escHtml(lines[i]) + '</li>';
+    const whats = lines.length
+      ? '<div class="sec"><div class="secT">ما الجديد؟</div>' + (dayAr ? '<div class="secD">' + escHtml(dayAr) + '</div>' : '') + '<ul class="cl">' + li + '</ul></div>'
+      : '<div class="sec"><div class="secT">ما الجديد؟</div>' + (dayAr ? '<div class="secD">' + escHtml(dayAr) + '</div>' : '') + '<div class="secE">مفيش تفاصيل مكتوبة للإصدار ده.</div></div>';
+    body = head
+      + '<div class="btns">'
+      + '<a class="btn primary" href="/api/app/download">تحديث</a>'
+      + '<button class="btn ghost" id="cp" type="button">نسخ الرابط</button>'
+      + '</div>'
+      + '<div class="stats">'
+      + '<div class="st"><div class="stk">الإصدار</div><div class="stv">' + escHtml(L.versionName || String(L.versionCode)) + '</div></div>'
+      + '<div class="st"><div class="stk">الحجم</div><div class="stv">' + sizeTxt + '</div></div>'
+      + '<div class="st"><div class="stk">آخر تحديث</div><div class="stv">' + escHtml(appDateArShort(L.publishedAt) || '—') + '</div></div>'
+      + '</div>'
+      + whats;
+  }
+  const css = 'body{margin:0;background:' + B.bg + ';color:' + B.text + ';font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;-webkit-font-smoothing:antialiased}'
+    + '*{box-sizing:border-box}'
+    + '.wrap{max-width:520px;margin:0 auto;padding:18px 16px 34px}'
+    + '.hdr{display:flex;align-items:center;gap:14px;padding:6px 2px 18px}'
+    + '.hinfo{flex:1 1 auto;min-width:0;text-align:right}'
+    + '.hname{font-size:24px;font-weight:800;letter-spacing:-.2px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    + '.hdev{font-size:14px;font-weight:600;color:' + B.primary + ';margin-top:3px}'
+    + '.hdesc{font-size:13px;color:rgba(255,255,255,.78);margin-top:6px;line-height:1.6}'
+    + '.hnote{font-size:12px;color:' + muted + ';margin-top:5px;line-height:1.5}'
+    + '.icon{width:78px;height:78px;border-radius:20px;flex:0 0 auto;object-fit:cover;background:' + B.bg2 + ';border:1px solid ' + hair + '}'
+    + '.btns{display:flex;gap:10px;margin:2px 0 20px}'
+    + '.btn{flex:1 1 0;text-align:center;font-size:16px;font-weight:800;padding:14px 10px;border-radius:14px;text-decoration:none;border:0;font-family:inherit;cursor:pointer}'
+    + '.primary{background:linear-gradient(135deg,' + B.primary + ',' + B.accent + ');color:#fff}'
+    + '.ghost{background:transparent;color:' + B.text + ';border:1px solid ' + hair + ';flex:0 0 40%}'
+    + '.stats{display:flex;border-top:1px solid ' + hair + ';border-bottom:1px solid ' + hair + ';padding:14px 0;margin-bottom:22px}'
+    + '.st{flex:1 1 0;text-align:center;padding:0 6px}'
+    + '.st+.st{border-inline-start:1px solid ' + hair + '}'
+    + '.stk{font-size:12px;color:' + muted + ';margin-bottom:5px}'
+    + '.stv{font-size:15px;font-weight:800}'
+    + '.secT{font-size:18px;font-weight:800;margin-bottom:4px}'
+    + '.secD{font-size:12px;color:' + muted + ';margin-bottom:12px}'
+    + '.cl{margin:0;padding:0 18px 0 0;list-style:disc}'
+    + '.cl li{font-size:14px;line-height:1.85;color:rgba(255,255,255,.86);margin-bottom:6px}'
+    + '.cl li::marker{color:' + B.accent + '}'
+    + '.secE{font-size:14px;color:' + muted + '}'
+    + '.empty{font-size:15px;color:' + muted + ';padding:26px 0;text-align:center;border-top:1px solid ' + hair + '}'
+    + '.toast{position:fixed;inset-inline:0;bottom:22px;text-align:center;font-size:13px;color:' + B.accent + ';opacity:0;transition:opacity .18s}'
+    + '.toast.on{opacity:1}';
+  const js = '(function(){var b=document.getElementById("cp");if(!b)return;'
+    + 'var t=document.createElement("div");t.className="toast";t.textContent="اتنسخ الرابط";document.body.appendChild(t);'
+    + 'function done(){t.className="toast on";setTimeout(function(){t.className="toast";},1600);}'
+    + 'b.addEventListener("click",function(){var u=location.origin+"/api/app/download";'
+    + 'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,fb);}else{fb();}'
+    + 'function fb(){var a=document.createElement("textarea");a.value=u;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(a);}'
+    + '});})();';
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+    + '<meta name="theme-color" content="' + B.bg + '">'
+    + '<title>' + escHtml(B.name) + ' — تحديث التطبيق</title>'
+    + '<style>' + css + '</style></head><body><div class="wrap">' + body + '</div><script>' + js + '</script></body></html>';
+}
 function publicSettings() {
   return {
     appName: settings.appName || DEFAULT_SETTINGS.appName,
@@ -6598,6 +6752,21 @@ const ADMIN_HTML = `<!doctype html>
       <div id="crashList" class="aset"></div>
     </div>
 
+    <div class="card hidden" id="tab-appupdate">
+      <h2>تحديث التطبيق</h2>
+      <p class="hint">ارفع ملف APK هنا، والسيرفر بيحسب البصمة بنفسه ويرفعه على B2. التطبيق بيحمّل من <code>/api/app/download</code>، والصفحة العامة <code>/app</code> بتعرض نفس الحاجة للناس بشكل صفحة متجر.</p>
+      <div class="aset"><div class="item">
+        <div class="m" id="auCur" style="font-weight:700;color:var(--text)">بيتحمّل…</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <div style="flex:1 1 140px"><div class="m">رقم الإصدار (versionCode)</div><input id="au-code" type="number" min="1" placeholder="301"></div>
+          <div style="flex:1 1 140px"><div class="m">اسم الإصدار</div><input id="au-name" type="text" maxlength="40" placeholder="4.301"></div>
+        </div>
+        <div style="margin-top:10px"><div class="m">الجديد في الإصدار — سطر لكل نقطة</div><textarea id="au-notes" rows="5" maxlength="1200" style="width:100%" placeholder="إصلاح مشكلة في تسجيل الدخول"></textarea></div>
+        <div style="margin-top:10px"><div class="m">ملف APK (لحد 60 ميجا)</div><input id="au-file" type="file" accept=".apk,application/vnd.android.package-archive" style="width:auto"></div>
+        <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="small primary" id="au-go" type="button">انشر الإصدار</button><span class="m" id="au-st"></span></div>
+      </div></div>
+    </div>
+
     <div class="card hidden" id="tab-devices">
       <h2>الأجهزة</h2>
       <p class="hint" style="font-weight:700;color:var(--text)">دي الجلسات الحقيقية على السيرفر. «اقفل» بينهي الجلسة فعلاً، فالتطبيق على الجهاز ده بيخرج في أول طلب بعده. مفيش IP ولا بصمة جهاز مخزّنة — اللي العميل بيبعته بس: اسم الجهاز، النوع، وإصدار التطبيق. الجهاز «معروف» لما الجلسة تكون جاية باسم جهاز أو موديل، و«مجهول» لما العميل يدخل من غير ما يبعت أي واحد منهم.</p>
@@ -7115,6 +7284,62 @@ const ADMIN_HTML = `<!doctype html>
     for (var i = 0; i < NAME_CHIPS.length; i++) h += '<button type="button" class="small" data-chip="' + esc(NAME_CHIPS[i]) + '">' + esc(NAME_CHIPS[i]) + '</button>';
     h += '</div>' + asetSave('feature_name');
     return h;
+  }
+  function renderAppUpdate(){
+    var cur = $('auCur'); if (!cur) return;
+    var go = $('au-go'); if (go) go.onclick = appPublishGo;
+    cur.textContent = 'بيتحمّل…';
+    api('/api/admin/app/latest').then(function(d){
+      var L = d && d.latest;
+      if (!L) { cur.textContent = 'مفيش إصدار منشور لسه.'; return; }
+      var kb = Math.round(Number(L.size || 0) / 1024);
+      cur.textContent = 'المنشور دلوقتي: ' + (L.versionName || L.versionCode) + ' — كود ' + L.versionCode + ' — ' + kb + ' كيلو — ' + String(L.publishedAt || '').slice(0, 10);
+      var c = $('au-code'); if (c && !c.value) c.value = String(Number(L.versionCode) + 1);
+    }).catch(function(){ cur.textContent = 'مقدرتش أجيب حالة الإصدار.'; });
+  }
+  function appB64(s){ return btoa(unescape(encodeURIComponent(String(s || '')))); }
+  function appPublishGo(){
+    var st = $('au-st');
+    var code = String(($('au-code') || {}).value || '').trim();
+    var name = String(($('au-name') || {}).value || '').trim();
+    var notes = String(($('au-notes') || {}).value || '').trim();
+    var inp = $('au-file');
+    var f = (inp && inp.files) ? inp.files[0] : null;
+    if (!code || Number(code) <= 0) { st.textContent = 'اكتب رقم الإصدار'; return; }
+    if (!f) { st.textContent = 'اختار ملف APK الأول'; return; }
+    if (f.size > 60 * 1024 * 1024) { st.textContent = 'الملف أكبر من 60 ميجا'; return; }
+    if (f.size < 1024) { st.textContent = 'الملف فاضي أو مش APK'; return; }
+    st.textContent = 'بيرفع ' + (Math.round(f.size / 1048576 * 10) / 10) + ' ميجا…';
+    fetch('/api/admin/app/publish', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + token,
+        'Content-Type': 'application/octet-stream',
+        'X-Version-Code': code,
+        'X-Version-Name-B64': appB64(name),
+        'X-Notes-B64': appB64(notes)
+      },
+      body: f
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){
+        if (!r.ok) {
+          var m = j.error || ('http_' + r.status);
+          if (m === 'version_not_higher') m = 'الرقم لازم يكون أكبر من المنشور';
+          else if (m === 'not_an_apk') m = 'الملف ده مش APK';
+          else if (m === 'too_large') m = 'الملف أكبر من المسموح';
+          else if (m === 'storage_not_configured') m = 'التخزين (B2) مش متظبط على السيرفر';
+          else if (m === 'b2_failed') m = 'الرفع على B2 فشل';
+          else if (m === 'empty_file') m = 'الملف فاضي';
+          throw new Error(m);
+        }
+        return j;
+      });
+    }).then(function(j){
+      st.textContent = 'اتنشر ' + (j.versionName || j.versionCode) + ' — ' + Math.round(Number(j.size || 0) / 1024) + ' كيلو';
+      if (inp) inp.value = '';
+      var c = $('au-code'); if (c) c.value = '';
+      renderAppUpdate();
+    }).catch(function(e){ st.textContent = e.message || 'فشل'; });
   }
   function renderAppSettings(){
     var s = state.data.settings || {};
@@ -9476,6 +9701,7 @@ const ADMIN_HTML = `<!doctype html>
     { k:'users', label:'المستخدمون', cards:['users'] },
     { k:'devices', label:'الأجهزة', cards:['devices'] },
     { k:'crashes', label:'الأعطال', cards:['crashes'] },
+    { k:'appupdate', label:'تحديث التطبيق', cards:['appupdate'] },
     { k:'content', label:'المحتوى', cards:['reports','posts'] },
     { k:'rooms', label:'الغرف', cards:['rooms','msgs'] },
     { k:'chat', label:'الدردشة', cards:['chat'] },
@@ -9509,12 +9735,13 @@ const ADMIN_HTML = `<!doctype html>
     { k:'notifs', label:'الإشعارات', cards:['notifs'] },
     { k:'security', label:'الأمان', cards:['security'] }
   ];
-  var ALL_CARDS = ['overview','layout','identity','crashes','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security'];
+  var ALL_CARDS = ['overview','layout','identity','crashes','appupdate','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security'];
   function cardEnter(id){
     if (!state.data) state.data = { settings: {}, users: [], rooms: [] };
     if (id === 'appearance' || id === 'fontsounds' || id === 'bars' || id === 'texts' || id === 'behaviour' || id === 'identity' || id === 'screens') renderAppSettings();
     if (id === 'layout') renderLayout();
     if (id === 'crashes') loadCrashes();
+    if (id === 'appupdate') renderAppUpdate();
     if (id === 'texts') { refreshPolicy(); renderPrivacy(); renderTerms(); }
     if (id === 'screens') renderBanner();
     if (id === 'lists') renderArrange();
@@ -11083,6 +11310,46 @@ const server = http.createServer(async (req, res) => {
       });
       return res.end(sBuf);
     }
+    if (p === '/api/app/latest' && req.method === 'GET') {
+      const L = appLatestOrNull();
+      if (!L) return fail(res, 404, 'no_release');
+      return send(res, 200, Object.assign({ ok: true }, L));
+    }
+    if (p === '/api/app/download' && req.method === 'GET') {
+      const L = settings.appLatest;
+      if (!L || !L.key) return fail(res, 404, 'no_release');
+      if (!B2_ON) return fail(res, 503, 'storage_not_configured');
+      let r = null;
+      try { r = await b2SignedFetch('GET', String(L.key), null, null); } catch (e) { r = null; }
+      if (!r || !r.ok) return fail(res, (r && r.status === 404) ? 404 : 502, (r && r.status === 404) ? 'not_found' : 'download_failed');
+      // بنمرر الملف من غير ما نحشره كله في الذاكرة — الرام على الخطة المجانية صغيرة
+      res.writeHead(200, {
+        'Content-Type': 'application/vnd.android.package-archive',
+        'Content-Disposition': 'attachment; filename="topy-one-' + String(L.versionCode || 'latest') + '.apk"',
+        'Cache-Control': 'no-cache'
+      });
+      try {
+        const reader = (r.body && typeof r.body.getReader === 'function') ? r.body.getReader() : null;
+        if (reader) {
+          while (true) {
+            const step = await reader.read();
+            if (step.done) break;
+            if (step.value && step.value.length) {
+              if (!res.write(Buffer.from(step.value))) {
+                await new Promise(function (ok) { res.once('drain', ok); });
+              }
+            }
+          }
+        } else if (r.arrayBuffer) {
+          res.write(Buffer.from(await r.arrayBuffer()));
+        }
+      } catch (e) { /* العميل قطع التحميل */ }
+      return res.end();
+    }
+    if ((p === '/app' || p === '/app/') && req.method === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+      return res.end(appPageHtml());
+    }
     if (p === '/api/settings' && req.method === 'GET') {
       return send(res, 200, { settings: publicSettings() });
     }
@@ -11616,6 +11883,46 @@ const server = http.createServer(async (req, res) => {
       }
       // 4.218: الأجهزة — جلسات حقيقية، والقفل بينهي الجلسة فعلاً على السيرفر
       // 4.261: الأعطال في اللوحة — بجلسة الأدمن، مش بمفتاح الـenv
+      if (p === '/api/admin/app/latest' && req.method === 'GET') {
+        return send(res, 200, { ok: true, latest: appLatestOrNull() });
+      }
+      // 4.268: نشر إصدار — بيتحقق من الرقم، ويحسب الـsha بنفسه، ويرفع على B2
+      if (p === '/api/admin/app/publish' && req.method === 'POST') {
+        const vcRaw = String(req.headers['x-version-code'] || '').trim();
+        const vc = parseInt(vcRaw, 10);
+        if (!Number.isFinite(vc) || vc <= 0) return fail(res, 400, 'version_code_required');
+        const b64Name = String(req.headers['x-version-name-b64'] || '').trim();
+        let vnRaw = '';
+        try { vnRaw = b64Name ? Buffer.from(b64Name, 'base64').toString('utf8') : String(req.headers['x-version-name'] || ''); } catch (e) { vnRaw = ''; }
+        vnRaw = vnRaw.trim().slice(0, 40);
+        let notes = '';
+        try { notes = Buffer.from(String(req.headers['x-notes-b64'] || req.headers['x-notes'] || ''), 'base64').toString('utf8'); } catch (e) { notes = ''; }
+        notes = notes.slice(0, 1200);
+        const cur = appLatestOrNull();
+        if (cur && vc <= cur.versionCode) return fail(res, 409, 'version_not_higher');
+        let buf = null;
+        try { buf = await readBody(req, 60 * 1024 * 1024); } catch (e) { return fail(res, 413, 'too_large'); }
+        if (!buf || buf.length < 1024) return fail(res, 400, 'empty_file');
+        if (buf[0] !== 0x50 || buf[1] !== 0x4b) return fail(res, 400, 'not_an_apk');
+        if (!B2_ON) return fail(res, 503, 'storage_not_configured');
+        const sha = b2Sha256(buf);
+        const key = 'app/topy-one-' + vc + '.apk';
+        const put = await b2SignedFetch('PUT', key, buf, 'application/vnd.android.package-archive');
+        if (!put.ok) return fail(res, 502, 'b2_failed');
+        const next = Object.assign({}, settings, {
+          appLatest: {
+            versionCode: vc,
+            versionName: vnRaw || String(vc),
+            key: key,
+            size: buf.length,
+            sha256: sha,
+            notes: notes,
+            publishedAt: new Date().toISOString()
+          }
+        });
+        await saveSettings(next);
+        return send(res, 200, Object.assign({ ok: true }, appLatestOrNull()));
+      }
       if (p === '/api/admin/crashes' && req.method === 'GET') {
         const listC = crashes.slice().sort((a, b) => String((b && b.at) || '').localeCompare(String((a && a.at) || '')));
         return send(res, 200, { ok: true, count: listC.length, cap: 200, crashes: listC });
@@ -16605,9 +16912,9 @@ const server = http.createServer(async (req, res) => {
       }
       const buf = await readBody(req, MAX_UPLOAD);
       if (!buf.length) return fail(res, 400, 'empty_file');
-      const sniffed = sniffUploadMime(buf);
-      if (!sniffed) return fail(res, 415, 'unsupported_file_type');
-      if (/^(text\/html|image\/svg|application\/javascript|text\/javascript)/i.test(mime)) return fail(res, 415, 'unsupported_file_type');
+      const sniffed = sniffUploadMime(buf, mime);
+      if (!sniffed) return send(res, 415, mediaErrBody('unsupported_file_type', { sniffed: '', declared: String(mime || '') }));
+      if (/^(text\/html|image\/svg|application\/javascript|text\/javascript)/i.test(mime)) return send(res, 415, mediaErrBody('unsupported_file_type', { sniffed: sniffed, declared: String(mime || '') }));
       let safeMimeCheck = mime;
       if (!/^(image|audio|video|application)\//.test(mime)) safeMimeCheck = sniffed;
       else if (mime.split('/')[0] !== sniffed.split('/')[0]) {
