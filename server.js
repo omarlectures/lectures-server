@@ -49,7 +49,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.320';
+const SERVER_VER = '4.321';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -145,6 +145,11 @@ const DEFAULT_SETTINGS = {
   accentColor: '#35C2FF',
   banner: '',
   bannerOn: false,
+  // 4.321: شاشة البداية — التطبيق بيقراها من 4.194 والسيرفر كان مش بيبعتها
+  splash_loader: '',
+  splash_seconds: 0,
+  splash_image_url: '',
+  splash_file: '',
   privacyAr: "آخر تحديث: ديسمبر 2026\n\nما نجمعه\nبيانات الحساب: اسم المستخدم، الاسم الظاهر، وصورة الملف إن أضفتها. النبذة والنوع اختياريان ولا يظهران إلا إذا كتبتهما.\nالمحتوى الذي تنشره: المنشورات والحالات والرسائل والصور التي ترفعها.\nبيانات التشغيل: نوع الجهاز وإصدار التطبيق ومعرّف الإشعارات، لكي يعمل التطبيق وتصل الإشعارات.\nسجلات الأعطال: أخطاء التطبيق، دون محتوى رسائلك.\n\nكيف نستخدمها\nلتشغيل التطبيق: توصيل الرسائل، وعرض المنشورات والحالات، وتشغيل الراديو.\nلإرسال الإشعارات التي تخصك.\nلإصلاح الأعطال وتحسين الأداء.\n\nما لا نفعله\nلا نبيع بياناتك.\nلا نعرض إعلانات من طرف ثالث.\nلا نقرأ رسائلك لأغراض إعلانية.\n\nمن يرى ماذا\nمنشوراتك وحالاتك: حسب إعدادات الخصوصية التي تختارها.\nرسائلك: أنت ومن ترسل له فقط.\nصورتك: حسب إعداد «من يرى صورتي».\n\nالتخزين\nتُخزَّن بياناتك على خوادمنا، والصور والوسائط تُخزَّن عند مزوّد استضافة الوسائط.\n\nحقوقك\nتعديل أو حذف منشوراتك وحالاتك ورسائلك.\nتغيير من يرى صورتك وحالتك من الإعدادات.\nحذف حسابك بالكامل من الإعدادات، ويُحذف معه محتواك.\n\nالأطفال\nالتطبيق غير مخصص لمن هم دون 13 عامًا.\n\nالتغييرات\nإذا تغيّرت هذه السياسة نحدّث التاريخ أعلاه، ويظهر التغيير داخل التطبيق.\n\nللتواصل\nراسلنا من داخل التطبيق.",
   privacyEn: "Last updated: December 2026\n\nWhat we collect\nAccount data: username, display name, and your profile photo if you add one. Your bio and gender are optional and appear only if you write them.\nContent you post: posts, statuses, messages, and the images you upload.\nOperational data: device type, app version, and notification identifier, so the app works and notifications reach you.\nCrash logs: app errors, without the content of your messages.\n\nHow we use it\nTo run the app: delivering messages, showing posts and statuses, and playing the radio.\nTo send you notifications that concern you.\nTo fix crashes and improve performance.\n\nWhat we do not do\nWe do not sell your data.\nWe do not show third-party ads.\nWe do not read your messages for advertising.\n\nWho sees what\nYour posts and statuses: according to the privacy settings you choose.\nYour messages: only you and the person you send them to.\nYour photo: according to the \"who can see my photo\" setting.\n\nStorage\nYour data is stored on our servers, and images and media are stored with a media hosting provider.\n\nYour rights\nEdit or delete your posts, statuses, and messages.\nChange who can see your photo and status from Settings.\nDelete your account entirely from Settings, and your content is deleted with it.\n\nChildren\nThe app is not intended for anyone under 13.\n\nChanges\nIf this policy changes we update the date above, and the change appears inside the app.\n\nContact\nWrite to us from inside the app.",
   srch_allow_edit_fb: true,
@@ -5049,6 +5054,10 @@ function publicSettings() {
     appLogo: (settings.appLogo && fileMeta[settings.appLogo]) ? settings.appLogo : null,
     appLogoUrl: (settings.appLogo && fileMeta[settings.appLogo]) ? '/api/app/logo' : null,
     bannerOn: !!settings.bannerOn,
+    // 4.321: شاشة البداية
+    splash_loader: String(settings.splash_loader || ''),
+    splash_seconds: Math.max(0, Math.min(10, Math.floor(Number(settings.splash_seconds) || 0))),
+    splash_image_url: (settings.splash_file && fileMeta[settings.splash_file]) ? ('/api/app/splash?v=' + String(settings.splash_file).slice(0, 8)) : String(settings.splash_image_url || ''),
     privacyAr: settings.privacyAr || '',
     privacyEn: settings.privacyEn || '',
     maxUploadMb: MAX_UPLOAD_MB,
@@ -7097,7 +7106,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
 
     <div class="card hidden" id="tab-screens">
       <h2>الشاشات</h2>
-      <p class="hint">رسالة البداية، وشريط الإعلانات، ورسالة الخروج. شاشة البداية وخلفية التطبيق لسه ما اتبنوش.</p>
+      <p class="hint">رسالة البداية، وشريط الإعلانات، ورسالة الخروج، وشاشة البداية. خلفية التطبيق لسه ما اتبنتش.</p>
       <div id="screensList" class="aset"></div>
       <p class="hint" style="font-weight:700;color:var(--text);margin-top:22px">شريط الإعلانات</p>
       <p class="hint">رسالة قصيرة تظهر أعلى شاشة الرئيسية في التطبيق (مثلاً: صيانة، محاضرة جديدة).</p>
@@ -7975,6 +7984,25 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
   function asetBoolRow(s, key, title, hint){
     return '<div class="item">' + appRowHead(title, hint) + '<label style="display:flex;gap:10px;align-items:center;margin:0;color:var(--text)"><input id="in-' + esc(key) + '" type="checkbox"' + (s[key] === true ? ' checked' : '') + ' style="width:auto"> مفعّل</label>' + asetSave(key);
   }
+  function asetNumRow(s, key, title, hint, lo, hi){
+    var v = parseInt(s[key], 10); if (!isFinite(v)) v = lo;
+    return '<div class="item">' + appRowHead(title, hint) + '<input id="in-' + esc(key) + '" type="number" min="' + lo + '" max="' + hi + '" value="' + v + '">' + asetSave(key);
+  }
+  function splashImgRow(s){
+    var u = String(s.splash_image_url || '');
+    var h = '<div class="item"><div class="t">صورة شاشة البداية</div>';
+    h += '<div class="m" style="margin-bottom:8px">PNG أو JPEG أو WebP، ٢ ميجا كحد أقصى. بتظهر لما تختار «صورة» أو «صورة واسم» فوق.</div>';
+    if (u) h += '<img src="' + esc(u) + '" alt="" style="max-height:120px;border-radius:8px;display:block;margin-bottom:10px">';
+    h += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">';
+    h += '<input id="splashFile" type="file" accept="image/png,image/jpeg,image/webp" style="max-width:260px">';
+    h += '<button type="button" class="small primary" id="splashUp">ارفع الصورة</button>';
+    if (u) h += '<button type="button" class="small" id="splashDel">امسح الصورة</button>';
+    h += '</div><div style="margin-top:10px">' + appStatusHtml('splash') + '</div></div>';
+    h += '<div class="item">' + appRowHead('أو رابط صورة', 'لو الصورة مستضافة بره، حط رابطها هنا. الرفع فوق بيلغي الرابط.');
+    h += '<input id="in-splash_image_url" type="text" maxlength="500" value="' + esc(u) + '">' + asetSave('splash_image_url');
+    h += '</div>';
+    return h;
+  }
   function asetNameRow(s){
     var h = '<div class="item">' + appRowHead('اسم قسم الحالات', 'الاسم اللي بيظهر في الشريط السفلي وفي عنوان الصفحة. سيب الخانة فاضية والتطبيق يستخدم اسمه.');
     h += '<input id="in-feature_name" type="text" maxlength="30" placeholder="يومك" value="' + esc(String(s.feature_name || '')) + '">';
@@ -8281,6 +8309,9 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       sx += radioRow(s, 'exit_notice_mode', 'إشعار الخروج', 'مفيش، أو نص جاهز، أو النص اللي تحت.', [['off','مفيش'],['default','نص جاهز'],['custom','نص مخصص']]);
       sx += asetAreaRow(s, 'exit_notice_body', 'نص إشعار الخروج', 'بيتستخدم لما تختار «نص مخصص».', 500);
       sx += asetBoolRow(s, 'confirm_exit', 'تأكيد قبل الخروج', 'لو مفعّل، التطبيق يسأل قبل ما يقفل.');
+      sx += radioRow(s, 'splash_loader', 'شكل شاشة البداية', '«الحالي» = الشعار والاسم زي دلوقتي. «صورة» = صورة اللوحة بس. «صورة واسم» = الصورة وتحتها اسم التطبيق. «من غير رسم» = لون الهوية بس.', [['','الحالي'],['image','صورة'],['image_text','صورة واسم'],['none','من غير رسم']]);
+      sx += asetNumRow(s, 'splash_seconds', 'مدة شاشة البداية (ثانية)', 'صفر = ٧٠٠ مللي زي دلوقتي. الحد الأقصى ١٠ ثواني.', 0, 10);
+      sx += splashImgRow(s);
       sBox.innerHTML = sx;
     }
     var cBox = $('barsColours');
@@ -9911,7 +9942,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     var el = $('in-' + key);
     var body = {};
     if (el && el.type === 'checkbox') body[key] = el.checked === true;
-    else if (key === 'theme_indicator_style' || key === 'theme_mode' || key === 'exit_notice_mode') {
+    else if (key === 'theme_indicator_style' || key === 'theme_mode' || key === 'exit_notice_mode' || key === 'splash_loader') {
       var rd = document.querySelector('input[name="rd-' + key + '"]:checked');
       body[key] = rd ? rd.value : '';
     } else if (key.indexOf('theme_') === 0) {
@@ -9923,6 +9954,9 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
         var g2 = $('in-theme_bg_2');
         body.theme_bg_2 = (g && g.checked && g2) ? appHex(g2.value) : '';
       }
+    } else if (key === 'splash_seconds') {
+      var sv = parseInt(el && el.value, 10); if (!isFinite(sv)) sv = 0;
+      body[key] = Math.max(0, Math.min(10, sv));
     } else body[key] = String(el && el.value || '');
     appPost(body, key);
   }
@@ -9983,6 +10017,8 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     if (code === 'sound_too_large') return 'الملف أكبر من ٥٠٠ كيلو';
     if (code === 'logo_not_image') return 'الملف ده مش صورة PNG أو JPEG أو WebP';
     if (code === 'logo_too_large') return 'الصورة أكبر من ٥٠٠ كيلو';
+    if (code === 'splash_not_image') return 'الملف ده مش صورة PNG أو JPEG أو WebP';
+    if (code === 'splash_too_large') return 'الصورة أكبر من ٢ ميجا';
     if (code === 'empty_file') return 'الملف فاضي';
     if (code === 'rate_limited') return 'محاولات كتير، استنى دقيقة';
     if (code === 'upload_failed') return 'الرفع فشل، جرب تاني';
@@ -10093,6 +10129,21 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
         .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) { var e = new Error(j.error || ('http_' + r.status)); e.status = r.status; throw e; } return j; }); })
         .then(function(d){ state.data.settings = d.settings; renderAppSettings(); appSetStatus('top_logo', 'اتمسح', false); })
         .catch(function(e){ appSetStatus('top_logo', appUploadErr(e.message), true); });
+    });
+    var spUp = list.querySelector('#splashUp');
+    if (spUp) spUp.addEventListener('click', function(){
+      var spIn = $('splashFile');
+      var spF = spIn && spIn.files && spIn.files[0];
+      if (!spF) { appSetStatus('splash', 'اختار صورة الأول', true); return; }
+      appUpload('/api/owner/splash', spF, 'splash', function(d){ state.data.settings = d.settings; renderAppSettings(); appSetStatus('splash', 'اترفع', false); });
+    });
+    var spDel = list.querySelector('#splashDel');
+    if (spDel) spDel.addEventListener('click', function(){
+      appSetStatus('splash', 'بيمسح…', false);
+      fetch('/api/owner/splash', { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token } })
+        .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) { var e = new Error(j.error || ('http_' + r.status)); e.status = r.status; throw e; } return j; }); })
+        .then(function(d){ state.data.settings = d.settings; renderAppSettings(); appSetStatus('splash', 'اتمسح', false); })
+        .catch(function(e){ appSetStatus('splash', appUploadErr(e.message), true); });
     });
     bindTopDrag();
     els = list.querySelectorAll('button[data-anav]');
@@ -12212,6 +12263,13 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(302, { Location: fileUrl(lidL), 'Cache-Control': 'public, max-age=60' });
       return res.end();
     }
+    // 4.321: صورة شاشة البداية
+    if (p === '/api/app/splash' && req.method === 'GET') {
+      const sidS = settings.splash_file;
+      if (!sidS || !fileMeta[sidS]) return fail(res, 404, 'no_splash');
+      res.writeHead(302, { Location: fileUrl(sidS), 'Cache-Control': 'public, max-age=60' });
+      return res.end();
+    }
     if (p === '/api/health') {
       // 4.124: /api/health بقى للتشغيل بس — العدادات والإعدادات اتشالت ورا /api/admin/stats
       return send(res, 200, {
@@ -12496,6 +12554,54 @@ const server = http.createServer(async (req, res) => {
       settings.top_logo_file = lid;
       saveSettings(settings);
       return send(res, 200, { ok: true, fileId: lid, mime: lmime, size: lbuf.length, settings: publicSettings() });
+    }
+
+    // ===== 4.321: صورة شاشة البداية — رفع وحذف من اللوحة أو المالك =====
+    if (p === '/api/owner/splash' && (req.method === 'POST' || req.method === 'DELETE')) {
+      let meSp = null;
+      if (adminAuthed(req, url)) meSp = { id: 'panel-admin', panel: true };
+      else {
+        meSp = authUser(req, url);
+        if (!meSp) return fail(res, 401, 'unauthorized');
+        if (!isAppOwner(meSp)) return fail(res, 403, 'forbidden');
+      }
+      if (!rateLimit('ownsplash:' + clientIp(req), 10, 60000)) return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
+      if (req.method === 'DELETE') {
+        const oldSp = String(settings.splash_file || '');
+        if (oldSp) await deleteStoredFile(oldSp);
+        settings.splash_file = '';
+        saveSettings(settings);
+        return send(res, 200, { ok: true, settings: publicSettings() });
+      }
+      let sbuf = null;
+      try { sbuf = await readBody(req, 2 * 1024 * 1024 + 1); } catch (e) { return fail(res, 413, 'splash_too_large'); }
+      if (!sbuf || !sbuf.length) return fail(res, 400, 'empty_file');
+      if (sbuf.length > 2 * 1024 * 1024) return fail(res, 413, 'splash_too_large');
+      const smime = sniffUploadMime(sbuf);
+      if (!smime || smime.indexOf('image/') !== 0) return fail(res, 415, 'splash_not_image');
+      const sext = smime === 'image/png' ? '.png' : (smime === 'image/webp' ? '.webp' : '.jpg');
+      const sid = newId();
+      const sobj = 'splash/' + sid + sext;
+      let sback = 'local'; let sstored = sid + sext; let sput = false;
+      if (SB_ON) {
+        try {
+          const up = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + sobj, { method: 'POST', headers: sbHeaders({ 'Content-Type': smime, 'x-upsert': 'true' }), body: sbuf });
+          if (up.ok) { sback = 'supabase'; sstored = sobj; sput = true; }
+        } catch (e) { }
+      }
+      if (!sput && B2_ON) {
+        try { const upB2 = await b2SignedFetch('PUT', sobj, sbuf, smime); if (upB2.ok) { sback = 'b2'; sstored = sobj; sput = true; } } catch (e) { }
+      }
+      if (!sput) { try { fs.writeFileSync(path.join(UPLOADS, sstored), sbuf); sback = 'local'; sput = true; } catch (e) { } }
+      if (!sput) return fail(res, 500, 'upload_failed');
+      const oldSp2 = String(settings.splash_file || '');
+      fileMeta[sid] = { id: sid, name: 'topy-splash' + sext, mime: smime, size: sbuf.length, stored: sstored, uploadedBy: meSp.id, createdAt: new Date().toISOString(), backend: sback, settingFile: true };
+      if (sback === 'b2') fileMeta[sid].b2 = { key: sobj, at: new Date().toISOString(), size: sbuf.length };
+      saveFiles();
+      if (oldSp2 && oldSp2 !== sid) { try { await deleteStoredFile(oldSp2); } catch (e) { } }
+      settings.splash_file = sid;
+      saveSettings(settings);
+      return send(res, 200, { ok: true, fileId: sid, mime: smime, size: sbuf.length, settings: publicSettings() });
     }
 
     // ===== أدمن التطبيق (صاحب الحساب فقط عبر ADMIN_UID) =====
@@ -13328,6 +13434,9 @@ const server = http.createServer(async (req, res) => {
         // 4.181: إعدادات التطبيق — تحقق صارم على السيرفر. الحقل الغايب = من غير تغيير،
         // والقيمة الغلط = 400 بأسماء الحقول، مش تجاهل صامت ولا تحويل نوع.
         const appSetRules = {
+          splash_loader: { type: 'enum', values: ['', 'image', 'image_text', 'none'] },
+          splash_seconds: { type: 'int', min: 0, max: 10 },
+          splash_image_url: { type: 'string', max: 500 },
           app_description: { type: 'string', max: 300 },
           launchMessage: { type: 'string', max: 120 },
           exitMessage: { type: 'string', max: 200 },
