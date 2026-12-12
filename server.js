@@ -49,7 +49,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.348';
+const SERVER_VER = '4.349';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -2040,6 +2040,12 @@ function mutedFor(u, otherId) {
   if (String(u.id) === String(otherId)) return false;
   return mutedUsersOf(u).indexOf(String(otherId)) >= 0;
 }
+// 4.349: المفضّلون — حسابات بحددها أنا، وليها خلاصة لوحدها
+function favoriteUsersOf(u) {
+  if (!u) return [];
+  if (!Array.isArray(u.favoriteUsers)) u.favoriteUsers = [];
+  return u.favoriteUsers.map(String);
+}
 function senderMutedFor(uid, actorUid) {
   if (!uid || !actorUid) return false;
   const u = userById(uid);
@@ -2615,6 +2621,8 @@ function publicUser(u, viewer) {
   const out = {
     id: u.id, username: u.username, displayName: u.displayName, color: u.color,
     verified: u.verified === true,
+    // 4.349: حساب خاص (عام/خاص)
+    isPrivate: u.privateAccount === true,
     avatar: showPhoto ? (u.avatar || null) : null,
     avatarUrl: (showPhoto && u.avatar) ? (fileMeta[u.avatar] ? fileUrl(u.avatar) : String(u.avatar)) : null,
     phone: (viewer && viewer.id === u.id) ? (u.phone || null) : null,
@@ -3214,7 +3222,12 @@ function postVisibleTo(post, me) {
   if (audienceIds(post, 'audienceExclude').indexOf(me.id) >= 0) return false;
   if (audienceIds(post, 'audienceInclude').indexOf(me.id) >= 0) return true;
   const a = postAudience(post);
-  if (a === 'public') return true;
+  if (a === 'public') {
+    // 4.349: صاحب الحساب الخاص — منشوراته العامة للمتابعين المعتمدين بس
+    const ownerPv = userById(post.uid);
+    if (ownerPv && ownerPv.privateAccount === true) return followersOf(ownerPv.id).indexOf(me.id) >= 0;
+    return true;
+  }
   if (a === 'friends') return friendIdsOf(post.uid).indexOf(me.id) >= 0;
   if (a === 'close') return closeIdsOf(post.uid).indexOf(me.id) >= 0;
   return false;
@@ -14935,10 +14948,33 @@ const server = http.createServer(async (req, res) => {
         const m = sessionMetaOf(t);
         return { id: m.id, device: m.device || 'جهاز', platform: m.platform || 'unknown',
           model: m.model || null, app: m.app || null,
-          createdAt: m.createdAt || null, lastSeenAt: m.lastSeenAt || null, current: t === curTok };
+          createdAt: m.createdAt || null, lastSeenAt: m.lastSeenAt || null, current: t === curTok,
+          // 4.349: جهاز موثوق — علامة بحددها صاحب الحساب بنفسه
+          trusted: m.trusted === true, trustedAt: m.trustedAt || null };
       }).sort((a, b) => String(b.lastSeenAt || '').localeCompare(String(a.lastSeenAt || '')));
       saveSessionMeta();
       return send(res, 200, { ok: true, sessions: list });
+    }
+    // 4.349: تعليم جهاز كموثوق أو شيل العلامة — لصاحب الجلسة بس
+    const mSessTrust = /^\/api\/sessions\/([^/]+)\/trust$/.exec(p);
+    if (mSessTrust && req.method === 'POST') {
+      const meT = authUser(req, url);
+      if (!meT) return fail(res, 401, 'unauthorized');
+      const sidT = String(mSessTrust[1]);
+      const bodyT = await readJsonBody(req);
+      const onT = !(bodyT && bodyT.on === false);
+      let hitT = null;
+      for (const tT of Object.keys(sessionMeta)) {
+        const mT = sessionMeta[tT];
+        if (!mT || String(mT.id) !== sidT) continue;
+        if (String(sessions[tT]) !== String(meT.id)) return fail(res, 403, 'not_yours');
+        hitT = mT;
+      }
+      if (!hitT) return fail(res, 404, 'session_not_found');
+      hitT.trusted = onT;
+      hitT.trustedAt = onT ? new Date().toISOString() : null;
+      saveSessionMeta();
+      return send(res, 200, { ok: true, sessionId: sidT, trusted: onT, trustedAt: hitT.trustedAt });
     }
     if (p === '/api/sessions/revoke-others' && req.method === 'POST') {
       const meRv = authUser(req, url);
@@ -15557,7 +15593,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, count: items.length, total: ranked.length, hasMore: hasMoreN, nextOffset: hasMoreN ? (offN + items.length) : null, items: items });
     }
 
-    const mUserOne = /^\/api\/users\/([^/]+)(\/(follow|unfollow|followers|following|friends|block|unblock|highlights|restrict|unrestrict|mute|unmute|follower|stats|posts))?$/.exec(p);
+    const mUserOne = /^\/api\/users\/([^/]+)(\/(follow|unfollow|followers|following|friends|block|unblock|highlights|restrict|unrestrict|mute|unmute|follower|favorite|stats|posts))?$/.exec(p);
     if (mUserOne) {
       const other = userById(mUserOne[1]);
       if (!other) return fail(res, 404, 'user_not_found');
@@ -15569,6 +15605,7 @@ const server = http.createServer(async (req, res) => {
         pu.isRestricted = isRestrictedBy(me, other.id);
         pu.restrictsMe = isRestrictedBy(other, me.id);
         pu.isMuted = mutedFor(me, other.id);
+        pu.isFavorite = favoriteUsersOf(me).indexOf(String(other.id)) >= 0;
         pu.followState = followStateOf(other, me);
         return send(res, 200, {
           user: pu,
@@ -15812,6 +15849,18 @@ const server = http.createServer(async (req, res) => {
           removeNotif(me.id, { type: 'follow', actorUid: other.id });
         }
         return send(res, 200, { ok: true, removed: iF >= 0, userId: other.id, followersCount: followersOf(me.id).length });
+      }
+      // 4.349: المفضّلون — ضيف/شيل حساب من قايمة المفضلين (مالوش علاقة بالمتابعة)
+      if (act === 'favorite' && req.method === 'POST') {
+        if (String(other.id) === String(me.id)) return fail(res, 400, 'self');
+        const bodyFv = await readJsonBody(req);
+        const onFv = !(bodyFv && bodyFv.on === false);
+        const hadFv = favoriteUsersOf(me).indexOf(String(other.id)) >= 0;
+        if (onFv && !hadFv) me.favoriteUsers.push(String(other.id));
+        if (!onFv && hadFv) me.favoriteUsers = favoriteUsersOf(me).filter((x) => x !== String(other.id));
+        if (Array.isArray(me.favoriteUsers) && me.favoriteUsers.length > 200) me.favoriteUsers = me.favoriteUsers.slice(-200);
+        if (onFv !== hadFv) saveUsers();
+        return send(res, 200, { ok: true, favorite: onFv, userId: other.id, count: favoriteUsersOf(me).length });
       }
       // 4.348: إحصائيات حساب أي حد — أرقام محسوبة من البيانات الحقيقية، وبتخضع لنفس قواعد الخصوصية
       if (act === 'stats' && req.method === 'GET') {
@@ -17446,7 +17495,8 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/me/privacy' && req.method === 'GET') {
       const cur = privacyOf(me);
       const st = privacySettingsOf(me);
-      return send(res, 200, { ok: true, privacy: Object.assign({}, cur, st), settings: st, modes: PRIV_MODES });
+      // 4.349: حساب خاص — مفتاح واحد على مستوى الحساب
+      return send(res, 200, { ok: true, privacy: Object.assign({}, cur, st, { privateAccount: me.privateAccount === true }), settings: st, modes: PRIV_MODES });
     }
     if (p === '/api/me/privacy' && (req.method === 'POST' || req.method === 'PUT')) {
       const body = await readJsonBody(req);
@@ -17457,6 +17507,8 @@ const server = http.createServer(async (req, res) => {
         if (me.privacy && me.privacy[k] !== undefined) cur[k] = normPrivField(me.privacy[k]);
       }
       if (typeof body.lastSeen === 'string') cur.lastSeen = ['everyone', 'contacts', 'nobody', 'custom'].includes(body.lastSeen) ? body.lastSeen : 'everyone';
+      // 4.349: عام/خاص — خاص = المنشورات العامة بتتشاف للمتابعين المعتمدين بس
+      if (typeof body.privateAccount === 'boolean') me.privateAccount = body.privateAccount;
       if (body.profilePhoto !== undefined) {
         const pv = normVis(body.profilePhoto, false);
         const badPv = [].concat(pv.ids || [], pv.close || []).filter((id) => !userById(id));
@@ -17497,7 +17549,7 @@ const server = http.createServer(async (req, res) => {
       }
       me.privacy = cur;
       saveUsers();
-      return send(res, 200, { ok: true, privacy: Object.assign({}, privacyOf(me), privacySettingsOf(me)), settings: privacySettingsOf(me) });
+      return send(res, 200, { ok: true, privacy: Object.assign({}, privacyOf(me), privacySettingsOf(me), { privateAccount: me.privateAccount === true }), settings: privacySettingsOf(me) });
     }
 
     const mPrefs = /^\/api\/rooms\/([^/]+)\/prefs$/.exec(p);
@@ -19212,6 +19264,72 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, { ok: true, removed: before - l.members.length, list: listOut(l) });
       }
       return fail(res, 405, 'method_not_allowed');
+    }
+
+    // ===== 4.349: المفضّلون + تصدير بياناتي + إحصائيات المنشور =====
+    if (p === '/api/me/favorites' && req.method === 'GET') {
+      const outFv = favoriteUsersOf(me).map((id) => { const uFv = userById(id); return uFv ? publicUser(uFv, me) : { id: id }; });
+      return send(res, 200, { ok: true, count: outFv.length, users: outFv });
+    }
+    if (p === '/api/me/favorites/posts' && req.method === 'GET') {
+      const limFv = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '30', 10) || 30, 1), 100);
+      const favsFv = favoriteUsersOf(me);
+      const nowFv = Date.now();
+      let listFv = posts.filter((x) => x && postVisibleTo(x, me) && !x.trashedAt && !x.archivedAt
+        && !(x.draft === true || (x.publishAt && new Date(x.publishAt).getTime() > nowFv))
+        && !postHiddenFor(x, me)
+        && favsFv.indexOf(String(x.uid)) >= 0)
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+        .slice(0, limFv);
+      return send(res, 200, { ok: true, count: listFv.length, favoritesCount: favsFv.length, posts: listFv.map((x) => postPayload(x, me)) });
+    }
+    const mPostIns = /^\/api\/posts\/([^/]+)\/insights$/.exec(p);
+    if (mPostIns && req.method === 'GET') {
+      const poI = posts.find((x) => x && String(x.id) === String(mPostIns[1]));
+      if (!poI) return fail(res, 404, 'post_not_found');
+      if (String(poI.uid) !== String(me.id)) return fail(res, 403, 'not_yours');
+      const countsI = reactionCounts(poI);
+      let totalI = 0;
+      const byTypeI = {};
+      for (const kI of Object.keys(countsI)) { const nI = Number(countsI[kI]) || 0; if (nI > 0) { byTypeI[kI] = nI; totalI += nI; } }
+      const commentsI = (poI.comments || []).filter((c) => c && c.deleted !== true && !c.hiddenAt).length;
+      return send(res, 200, {
+        ok: true, postId: poI.id, createdAt: poI.createdAt || null, audience: postAudience(poI),
+        insights: {
+          views: viewCount('post', poI.id),
+          reactions: totalI,
+          byType: byTypeI,
+          comments: commentsI,
+          shares: Number(poI.shares) || 0,
+          reposts: posts.filter((x) => x && String(x.repostOf || '') === String(poI.id)).length
+        }
+      });
+    }
+    if (p === '/api/me/export' && req.method === 'GET') {
+      if (!rateLimit('export:' + me.id, 3, 3600000)) return send(res, 429, { error: 'rate_limited', retryAfterSec: 600 });
+      const myPostsE = posts.filter((x) => x && String(x.uid) === String(me.id) && !x.trashedAt).map((x) => postPayload(x, me));
+      const myStsE = statuses.filter((s) => s && String(s.uid) === String(me.id)).map((s) => statusOut(s, me));
+      const roomsE = rooms.filter((r) => canAccessRoom(r, me)).map((r) => ({ id: r.id, kind: r.kind || 'room', name: r.name || '', members: (r.members || []).length, messages: (roomIndex[r.id] || []).length, createdAt: r.createdAt || null }));
+      const peopleE = (ids) => ids.map((id) => { const uE = userById(id); return uE ? { id: uE.id, username: uE.username, displayName: uE.displayName } : { id: id }; });
+      return send(res, 200, {
+        ok: true,
+        exportedAt: new Date().toISOString(),
+        ver: SERVER_VER,
+        account: publicUser(me, me),
+        privacy: Object.assign({}, privacyOf(me), { privateAccount: me.privateAccount === true }),
+        stats: { posts: myPostsE.length, statuses: myStsE.length, followers: followersOf(me.id).length, following: Array.isArray(me.following) ? me.following.length : 0, rooms: roomsE.length },
+        following: peopleE(Array.isArray(me.following) ? me.following : []),
+        followers: peopleE(followersOf(me.id)),
+        favorites: peopleE(favoriteUsersOf(me)),
+        muted: peopleE(mutedUsersOf(me)),
+        blocked: peopleE(blockedIds(me)),
+        restricted: peopleE(restrictedIds(me)),
+        posts: myPostsE,
+        statuses: myStsE,
+        rooms: roomsE,
+        notifications: visibleNotifsOf(me.id, me).slice(0, 500).map((n) => notifPayload(n, me)),
+        messagesNote: 'نصوص الرسايل مش بتتصدّر هنا — فيها كلام ناس تانية.'
+      });
     }
 
     // ===== 4.348: إحصائياتي — كل رقم بيتحسب من البيانات، مفيش عدّاد مخزّن =====
