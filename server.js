@@ -49,7 +49,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.315';
+const SERVER_VER = '4.316';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -5873,7 +5873,7 @@ async function geminiTranslate(text, to) {
   const t0 = Date.now();
   const tgt = String(to || 'ar').toLowerCase().slice(0, 2);
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 20000);
+  const timer = setTimeout(() => ctrl.abort(), 12000);
   try {
     const prompt = 'Translate the text into ' + (tgt === 'ar' ? 'Arabic' : ('the language with ISO code ' + tgt)) + '. '
       + 'Reply with a JSON object only, no prose, with exactly two keys: src (the ISO 639-1 code of the language the text is written in, such as en or fr) and translation (the translated text).'
@@ -5883,7 +5883,7 @@ async function geminiTranslate(text, to) {
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': String(process.env.GEMINI_API_KEY || '') },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.2, maxOutputTokens: 1024, responseMimeType: 'application/json' }
+        generationConfig: { temperature: 0.1, maxOutputTokens: Math.max(160, Math.min(1024, Math.ceil(text.length * 4) + 120)), responseMimeType: 'application/json' }
       }),
       signal: ctrl.signal
     });
@@ -5912,6 +5912,133 @@ async function geminiTranslate(text, to) {
     clearTimeout(timer);
   }
 }
+// ===== 4.316: ترجمة سريعة — كاش بمفتاح (hash النص + اللغة الهدف)، وبعده محرك فوري، والموديل آخر حل =====
+const TR_CACHE_FILE = path.join(DATA, 'translate-cache.json');
+const TR_CACHE_MAX = 2500;
+const TR_CACHE_KEEP = 1200;
+const TR_CACHE_VER = 1;
+let trCache = new Map();
+let trCacheLoaded = false;
+let trCacheDirty = false;
+let trCacheTimer = null;
+let trStats = { hits: 0, fast: 0, model: 0, fastFail: 0, lastMs: 0, lastEngine: '', lastAt: null };
+let trProbe = { fast: null, model: null };
+function trKey(text, to) {
+  return crypto.createHash('sha256').update(TR_CACHE_VER + '|' + to + '|' + String(text).replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 40);
+}
+function trCacheLoad() {
+  if (trCacheLoaded) return;
+  trCacheLoaded = true;
+  try {
+    const raw = readJson(TR_CACHE_FILE, null);
+    if (raw && raw.v === TR_CACHE_VER && raw.items && typeof raw.items === 'object') {
+      const ks = Object.keys(raw.items);
+      for (let i = 0; i < ks.length; i++) {
+        const it = raw.items[ks[i]];
+        if (it && typeof it.text === 'string') trCache.set(ks[i], it);
+      }
+    }
+  } catch (e) { }
+}
+function trCacheSave() {
+  if (!trCacheDirty) return;
+  trCacheDirty = false;
+  try {
+    const items = {};
+    let n = 0;
+    trCache.forEach((v, k) => {
+      if (n >= TR_CACHE_KEEP) return;
+      if (!v || typeof v.text !== 'string' || v.text.length > 600) return;
+      items[k] = v; n++;
+    });
+    writeJson(TR_CACHE_FILE, { v: TR_CACHE_VER, at: new Date().toISOString(), items: items });
+  } catch (e) { }
+}
+function trCachePut(key, val) {
+  trCacheLoad();
+  trCache.set(key, val);
+  while (trCache.size > TR_CACHE_MAX) {
+    const first = trCache.keys().next();
+    if (first.done) break;
+    trCache.delete(first.value);
+  }
+  trCacheDirty = true;
+  if (!trCacheTimer) {
+    trCacheTimer = setTimeout(() => { trCacheTimer = null; trCacheSave(); }, 30000);
+    if (trCacheTimer && trCacheTimer.unref) trCacheTimer.unref();
+  }
+}
+const TR_FAST_BASE = String(process.env.TRANSLATE_FAST_BASE || 'https://translate.googleapis.com').replace(/\/+$/, '');
+function trFastOn() { return String(process.env.TRANSLATE_FAST || 'on').toLowerCase() !== 'off'; }
+function trDetectSrc(text) {
+  const s = String(text || '');
+  const ar = (s.match(/[\u0600-\u06FF]/g) || []).length;
+  const lat = (s.match(/[A-Za-z]/g) || []).length;
+  if (ar && ar >= lat) return 'ar';
+  if (lat) return 'en';
+  return '';
+}
+async function trFast(text, to) {
+  const t0 = Date.now();
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 6000);
+  try {
+    const body = 'q=' + encodeURIComponent(text) + '&sl=auto&tl=' + encodeURIComponent(to) + '&dt=t&client=gtx';
+    const r = await fetch(TR_FAST_BASE + '/translate_a/single', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'User-Agent': 'Mozilla/5.0 (Linux; Android 13) TOPYOne/1' },
+      body: body,
+      signal: ctrl.signal
+    });
+    if (!r.ok) { const e = new Error('fast ' + r.status); e.code = 'fast'; throw e; }
+    let j = null;
+    try { j = await r.json(); } catch (e) { j = null; }
+    const segs = (j && Array.isArray(j[0])) ? j[0] : [];
+    let out = '';
+    for (let i = 0; i < segs.length; i++) {
+      const g = segs[i];
+      if (g && typeof g[0] === 'string') out += g[0];
+    }
+    out = out.trim();
+    if (!out) { const e = new Error('fast empty'); e.code = 'fast'; throw e; }
+    let src = (j && typeof j[2] === 'string') ? j[2].toLowerCase().slice(0, 2) : '';
+    if (!src) src = trDetectSrc(text);
+    const same = !!src && src === to;
+    return { engine: 'fast', src: src, text: same ? '' : out.slice(0, 4000), same: same, ms: Date.now() - t0 };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+async function trBootProbe() {
+  try {
+    if (trFastOn()) {
+      try {
+        const f = await trFast('Good morning', 'ar');
+        trProbe.fast = { ok: !!(f && f.text), ms: f.ms, at: new Date().toISOString() };
+      } catch (e) {
+        trProbe.fast = { ok: false, ms: 0, err: String((e && e.message) || 'fail').slice(0, 60), at: new Date().toISOString() };
+      }
+    }
+    const key = String(process.env.GEMINI_API_KEY || '').trim();
+    if (key) {
+      const t0 = Date.now();
+      try {
+        const r = await fetch(GEMINI_BASE + '/v1beta/models/' + encodeURIComponent(GEMINI_MODEL) + ':generateContent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Reply with the word ok only.' }] }], generationConfig: { temperature: 0, maxOutputTokens: 8 } })
+        });
+        let j = null;
+        try { j = await r.json(); } catch (e) { j = null; }
+        const mv = (j && j.modelVersion) ? String(j.modelVersion) : '';
+        trProbe.model = { ok: r.ok, status: r.status, ms: Date.now() - t0, model: GEMINI_MODEL, served: mv, at: new Date().toISOString() };
+      } catch (e) {
+        trProbe.model = { ok: false, status: 0, ms: Date.now() - t0, model: GEMINI_MODEL, err: String((e && e.message) || 'fail').slice(0, 60), at: new Date().toISOString() };
+      }
+    }
+  } catch (e) { }
+}
+setTimeout(trBootProbe, 5000);
 // ===== 4.133: GIF — جيبي من السيرفر بس، والمفتاح مش بيطلع للتطبيق =====
 const GIPHY_BASE = String(process.env.GIPHY_BASE || 'https://api.giphy.com').replace(/\/+$/, '');
 const gifCache = new Map();
@@ -12054,6 +12181,8 @@ const server = http.createServer(async (req, res) => {
         save: { failures: saveFailures, dirty: saveDirty.size, queue: WRITE_QUEUE },
         // 4.288: هل مفتاح الترجمة متظبط على السيرفر، وآخر نتيجة فعلية
         aitr: { key: !!String(process.env.GEMINI_API_KEY || '').trim(), last: aiLast.ok, err: aiLast.err, at: aiLast.at },
+        // 4.316: الترجمة — عدادات حقيقية (كاش/فوري/موديل) + آخر قياس فعلي من السيرفر
+        tr: { hits: trStats.hits, fast: trStats.fast, model: trStats.model, fastFail: trStats.fastFail, cache: trCacheLoaded ? trCache.size : 0, lastMs: trStats.lastMs, lastEngine: trStats.lastEngine, lastAt: trStats.lastAt, probe: trProbe },
 
         push: { attempts: pushStats.attempts, ok: pushStats.ok, failed: pushStats.failed, pruned: pushStats.pruned, last: pushStats.last },
         pushReg: { attempts: pushReg.attempts, ok: pushReg.ok, unauthorized: pushReg.unauthorized, bad: pushReg.bad, last: pushReg.last },
@@ -14446,7 +14575,7 @@ const server = http.createServer(async (req, res) => {
       else if (/\/comments$/.test(p) || /\/messages$/.test(p) || /^\/api\/posts$/.test(p) || /^\/api\/statuses$/.test(p) || /\/react$/.test(p) || /\/(pin|unpin)$/.test(p)) lim = ['writeU', 60, 60000];
       else if (p === '/api/ai') lim = ['aiU', 10, 60000];
       else if (p === '/api/verify/request') lim = ['verifyU', 3, 86400000];
-      else if (p === '/api/translate') lim = ['aiU', 10, 60000];
+      else if (p === '/api/translate') lim = ['trU', 60, 60000];
       else if (p === '/api/gifs') lim = ['gifU', 30, 60000];
       if (lim && !rateLimit(lim[0] + ':u:' + me.id, lim[1], lim[2])) {
         return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
@@ -16995,7 +17124,7 @@ const server = http.createServer(async (req, res) => {
       }
       return send(res, 200, { ok: true, task: task, lang: langAi, model: aiOut.model, text: aiOut.text, ms: aiOut.ms });
     }
-    // 4.288: ترجمة نص — الترجمة ولغة النص الأصلي في رد واحد
+    // 4.316: ترجمة — الكاش أول (نفس النص مرة واحدة)، وبعده المحرك الفوري، والموديل آخر حل
     if (p === '/api/translate' && req.method === 'POST') {
       const bodyTr = await readJsonBody(req);
       if (!bodyTr) return fail(res, 400, 'bad_json');
@@ -17004,18 +17133,38 @@ const server = http.createServer(async (req, res) => {
       if (textTr.length > 2000) return fail(res, 400, 'text_too_long');
       const wantTo = String(bodyTr.to || bodyTr.lang || '').trim();
       const toTr = /^[a-z]{2}(-[A-Za-z]{2})?$/.test(wantTo) ? wantTo : 'ar';
-      if (!String(process.env.GEMINI_API_KEY || '').trim()) return fail(res, 503, 'ai_not_configured');
-      let trOut = null;
-      try {
-        trOut = await geminiTranslate(textTr, toTr);
-        aiLast = { at: new Date().toISOString(), ok: true, err: '' };
-      } catch (e) {
-        const code = String((e && e.code) || 'upstream');
-        aiLast = { at: new Date().toISOString(), ok: false, err: code };
-        if (code === 'quota') return fail(res, 503, 'ai_quota');
-        return fail(res, 502, 'ai_unavailable');
+      const tgtTr = toTr.slice(0, 2);
+      const ck = trKey(textTr, tgtTr);
+      const hit = trCache.get(ck);
+      if (hit) {
+        trStats.hits++; trStats.lastMs = 0; trStats.lastEngine = 'cache'; trStats.lastAt = new Date().toISOString();
+        return send(res, 200, { ok: true, to: toTr, src: hit.src, srcName: aiLangName(hit.src), same: hit.same === true, text: hit.text, model: hit.model || 'cache', ms: 0, cache: true, engine: 'cache' });
       }
-      return send(res, 200, { ok: true, to: toTr, src: trOut.src, srcName: aiLangName(trOut.src), same: trOut.same === true, text: trOut.text, model: trOut.model, ms: trOut.ms });
+      let trOut = null;
+      if (trFastOn()) {
+        try { trOut = await trFast(textTr, tgtTr); trStats.fast++; } catch (e) { trStats.fastFail++; trOut = null; }
+      }
+      if (!trOut) {
+        if (!String(process.env.GEMINI_API_KEY || '').trim()) {
+          if (!trFastOn()) return fail(res, 503, 'ai_not_configured');
+          return fail(res, 502, 'ai_unavailable');
+        }
+        if (!rateLimit('aiG:u:' + me.id, 10, 60000)) return fail(res, 503, 'ai_quota');
+        try {
+          trOut = await geminiTranslate(textTr, toTr);
+          trOut.engine = 'model';
+          trStats.model++;
+          aiLast = { at: new Date().toISOString(), ok: true, err: '' };
+        } catch (e) {
+          const code = String((e && e.code) || 'upstream');
+          aiLast = { at: new Date().toISOString(), ok: false, err: code };
+          if (code === 'quota') return fail(res, 503, 'ai_quota');
+          return fail(res, 502, 'ai_unavailable');
+        }
+      }
+      trStats.lastMs = trOut.ms; trStats.lastEngine = trOut.engine; trStats.lastAt = new Date().toISOString();
+      trCachePut(ck, { to: tgtTr, src: trOut.src || '', text: trOut.text || '', same: trOut.same === true, model: trOut.model || trOut.engine || '', at: new Date().toISOString() });
+      return send(res, 200, { ok: true, to: toTr, src: trOut.src, srcName: aiLangName(trOut.src), same: trOut.same === true, text: trOut.text, model: trOut.model || trOut.engine, ms: trOut.ms, cache: false, engine: trOut.engine });
     }
     if (p === '/api/statuses' && req.method === 'POST') {
       const body = await readJsonBody(req);
