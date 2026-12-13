@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.415';
+const SERVER_VER = '4.416';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: 'SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMwAAAAAAAAAAAAAA//twwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAARAAAWCgAcHBwcHCoqKioqKjg4ODg4OEdHR0dHR1VVVVVVVWNjY2NjY3FxcXFxcYCAgICAgI6Ojo6OnJycnJycqqqqqqqquLi4uLi4x8fHx8fH1dXV1dXV4+Pj4+Pj8fHx8fHx//////8AAAAATGF2YzYyLjI4AAAAAAAAAAAAAAAAJAVYAAAAAAAAFgrYFjVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7cMQAAA+UgvAVzIAJ9ItiXzzwAE0zA4VMQicxKGwgDGIiQZsQhn4jGHzubgYBlYxnCcGfT+Z+XWnUWyZNGhoZPGiikepZoynfWcK5nkmOGYIJZsuOWgLwIqJiKkXYxBnDXGdtfct33/f9/3/jcORiMRiMSykpKSnp6enp6enp7djAAAAADDw8PDwAAAABGHh4AANAhFIrOR7LDQqBWo4YAoVrwmAwCmYU4S5kQpQmE6DUZrAoxjMAkGbdxEZ5YZ5gGAYGxaA0YUAFBnMjAGDkCu+YQ6GEEyOmL7ObPYv0ii3/6U113GYXgJb0BIDA53F0Bo8eIOqypBmUzN1kbSlSKV/eALbSiVx2tvs9li0AIQqLZestqglEQBUYD+BIGBJhkBglITEYT6B8GDsiSxjUItEcq6btmNz/+3LEFQISSKsC3fmAAk+z30H0DjlCnokJEGArgIhgUIF4YC6AImAcAFoHXACSgNNZLVUktVdFa6m11KetJ6kVX6KHU1bvqV61JzBEpBqZshteVa28xZXYQFOoqOnTg8djWnxJCoWYLtYfk0vYaSbkhZyXqSikKJNqRy9X5feVeYjpKABGBmCnIAAGzAAQAgwCEASMB6AXz+lFAgwToAZBQD0LAEKQTVnXp7l2tXFYyvqudvUelXMb8POyq8VUhTrpH6/rrSKeaYR4etpl+umywpyctN/l5vDlU1NF+4flh9RIiHXdDbVQ0je6QiyNTnU/Gi5pCWH9JG+w17wGj0HFD7e7GUmw0pezpxvrxgwLkuwqyu3JmAiAADMDrFLjAAQBowAIALMAgAFzAewGw/iVaNME3AHgMA8iQP/7cMQUA5MZzPoPoHHKKadfhf0JUQ8kC0KBJRM63Fz93xH0nDXWPVLbtXmLj38gKilVVyltXxVRNtNQG7Hdt93UMuUOKp602P+Ofvwpbpc2BlKdJ/fQrk0mZgkL7nOZqZ80GS9pJ0jbIqS1SOaoUMWWcLN2NWcn0U2uIuCjXAFqjlLycWdtF7tjsRTKMDmEdzAHgA8wA8ACMAZAHjARgOs9d5WOOxpM6cMMBQHM1kdDKrN8lLyMjKx2onG1JShWmyOgLZHd96O2x5ZAY+zOmr10OzDkJS7pfKcErnus1CVhLqXdiLSsyWswcncFouio4YKtAUx7z2W+KrHcw9ZLRmE5i1VE51tMm8FrXuTN0SF4VcqvaV/kJJglYnoYB+AJGASACpgFQCmYCuDKH2fs5J6M0ZEWmBhhe1n/+3LEFAPSCej6D+xqijinX0H9oVEUfn5bavZLZOl+Tjyloe7fkvHIyrYIXnw+mZb5Q8mOB206S5l8y4GpXPPXKGcbYMeIM/qbkGLdocRpN0vrQvl0+5HDXNeS622wr3LSkc9HK0v9yZfQZSLWyUgrTiFIdjelwHvewtrshfeV6eiqRRgnQmCYB8AGmARgCRgE4CgYCYDKnxoNix3E2Y6WAANL3Mhkk5Fr19OL+trvn+kuprjvle+G7rgLo8U/ddfVVMws0NMkbvPU//1tVx8Jv8pETE030ywvxQ1Nub1fivRYm9oK81twdqUDJu7bQM+tX2Qfpq96qeyOPFe7ZnGSQOc9WHbTMZOoMWGqAAAnLe87ZkS6TA9Q3owCsAAMASABzAFADcwCsEwOnhVtT58DFHQqCUpblH79m//7cMQXAhDdYv8P6KqCDyef2f0NUFxHPcux5yEqytRHuszHouucNNZWmmP2IVLq0MVvvquVyOOK90Qz9HfZUVbWeyDWVF3RGK3Sm1CarfW62pEJovFySMYxLRE4CCj2uY9poTE59dJ/EV44ytEYNkRVw1y1OsGMD8DUQMAqmAJgAhgCYBsYBECYnP4LMR3OJhTgWBqrPDEJyjvd0iciJyOR174V1JO7qU/h75eeXn1f3mnmN5ET//+RudhHZTmU81iL7fgr7hPk+bwpIVk5mDVkNFg2+JBiyxxdBJofPIUvD4pNjkERdgkShWikHYojKkRty+1ZkS1TBKw5oDAMxgCwAOYAoAgmAQgrh1orQ2arBGBEYhBlDWfROX0V/VlS+r+i3ZjW9+79KjO9eft8zuwIS1QCNuoW0V3/+3LEI4BPSKr8D+xKgeSUX5XflRAMqOGZ0BqcMYoWVpafDZ4QXZIyHc4yxToeuExJhCKMcIzQ0RThYAGA+OSgYAlBFRddqmugDXHuPZ1fxpdtYOGUwXAQwTD4wBYFbOkCahjAOgIECgEQiAB1FmwwACA4qqdlbI1bXM+9JqGnWqPqCI6URmf7IQ45AjF7BDXcdC0mNkVIS9kfeJADmkuLiJq1Oi8IoYVnb56OqipuciFEvPva4o+9Iw6qSYw05jz1agBAB3l+9I2KmmOdBgxGCgBmBwemAEgqxzXrWWYA6BABYAjGQAZVFqkBgcEH3d8mtGRqOutVexa6ZaoKu9/d+1+rGDbLciuZbQn1pFGBKs6UvVPpReBNOkyWQaPPHL/HpNT5FShiCBYTNeLcavYBCLHaeZ8vzinzTP/7cMQ8As4orPyu/KiBqKGfgd+VEDCRIYTBUADAsOgIConI6NcQUAfxkAgIAAVWZsb6AQNHaIuhPVv3/t+Z1EPRu9L6SImP2ydq9GlRaWe/3W1m6PlEPToUtZ1ig0tI9tz0gNXa9yF8MKWh5xAvIpM3Pe9oYt48tbXLmd6RrMNX9AHh2MGADMDBDFQXw5ut6TMAGAkCUApKgAQlOzx24vIL+7dey6NSxVpvITRLtoPq+h9TL6qjKKNqHjc/OL0bnAyMPvVPHhVsdLHnBIyDCn5EiBl3KtuaZtYSS1C1uEj3CW5ahrBYUqpYtY+cc820NP7hRyBWM1awkrDYBBcYDiAIQXU5E55UMArAjRAATDoASkozNwIpP3sk9Udi6rs72bX5+66Bt7qu7/nVEYaxrLrEJKvUEmzpx+//+3LEYAJOuKr6DvxIwcQVH1XflRgjQVceSWUHoCFbCGE1zFi7KHW2OMvS6eOThdDrAuAkTxl+eoILMG3vOzkXTUNic4GiDMHABMBhLMAGBpDmZYhUwFgCgAoBeKABiHNeDK4fkF//vZNEarcelzTOrqu1CiiuuxZ2k7u7ajCKrdiIfXXUXNtIExe0XY+qm1xUuZSGVKQecDDTwZqc6plLBsAC1w5YueYYZJLSpz45p9p+FzYFCiK395bljLzfX7GiAGBIKiYwAUELNf0WmDARwGEEACiCNeDpv4BAcc9KEUzP1tTtR/Sq+9fv+na75R33/1U+lu6/ah+/m2GL+TLAQoVOtoUgfWcFZkamYMmqJlqg/Va5ufT7s9/uQAA3oiq7ztiXtcNp5QWGYkAREGzACAN400dNROVOAv/7cMR/Ag78qvgO/EjBnKGf5c+VEI1Ixkb6Q3L7HTAzUOSKi4AUK3tldbtLVdcgv1YXbLocJ4u2eACntPFq/EBhA6zJJQUuuaL3nrwKE20KX7P/oA7sv7zOWM7MDKBbw4AsFgAIZAGDAEQNc0YxKyO3LMAMRvYA7cMAQXZ0po+btuur6qvOifjl0pZ02fXcgM4F0ckpUeS1tXS1C1OiFrLbiGh7ebUnoHf0KgAAKyvvM6SH0hDlv2AxbEgqMC8wDAE+NdzalzqHYxUdBAEj2wxrcPyy25ck6OcyqmimcUd3pOmpgxI/yEXch+pVtC9s7W1U45IPjEFxVaCOBWppcjWt7surGdhvZzlCAAHFQotJ49wp38R7OPcExQABoJFUUGAcgmJqejKsYF2A4mAMADQFAA0hGHs4hyX/+3LEoYJLuCsBLn9IAVmP4CX9FUj2OnZyvdndJVad7Fne4NHdTN3hvVtudaZTohhfs2nnU5DmNohnsdHVilK8/lWrgn0drN3IlSVy7WsyqRXJhQQGCUY0XLJYDawsMNDFip+mLssMFu7t7ExBTUUzLjEwMKqqqqqqqqqqqqrtiVv4l+YAQAOGFjiAxgQ4BqLAOoNAhzAzgvo7ifuZOJkwMdxnMKgsMEQVMBAGLJpjssh+olTeM+WuHpoWzIZ16aUnyWmb8YJ7p10obNLW3wMWOw3BPVbjZ5mrqSLleJM6XimnhrbirZKvjOTNmqoxLeVnPSjYeRC9a7SIvuFu+FjmLahlNcStXN2tGvEt6wNhVmYO6xv47hnYmTnADRYYmH6MynIqgJMZAAAAPrKmkk/z/Oo6ZgxBHl6Gzv/7cMTZgAvUKvsOf2gCFaufac+JGIeGAmDabqlFx1ToKAMTdyNxgAO2UiGd3ctGbK3Z5VRXc7Lrx7rEuvFUsExS73JDtRXQ5LVl1RpJj8rQ6pTrITtfYN3NxsjkZsZVzqRtrCCcwAoAsMK9DfjAiwFMIAaDAHQIEwRoMIOcr6czCzgTYwKMBpMBAALjAHQBcwAwAGMADAA0H10P3hPIZiFVUUxaqbHIVDyIYjoSogqqDC2RGq7mK6Op3S4TZVuzPrR+cxlLZskz+IrndUkuhQlN9pSqQql210Ig4kozummYhJ18NIZi84vm/J1Mjj95wIeRyw6ha2A8nW0Ha+RDAuSi1khkthJ3EL+hhhw0BBgBIBeYT0F8mA/ALBgFYAGYBUA4GCWhapwWmnwd6pCZWDAYjhWYQAkYHgP/+3LE8AAVHc7sD/UKiXEP4PXtCUyYCAAiouuHPWiMR1RllU6kO7PUuktSHMt1Goz039u6oNaNBOij2dHqZaKRzX5kprdBjq7SRrSOMdLqxEetCqUpENdqXoyoximLUqEdVsxrLersZ9XZdk1RTUIVpkOXuYyGu66p7xXbVjOFcOF1ACkIq7qSt2FKwIID1feMpkMwkAjEpDMDuB/DUWZC0wloDGMCHAOzAMgBQwBUAFAwAYW3VO1yX/lfhdIul03mZS8NyPLmf0R+WZX4bfbpDxqvP7/Jl0kL2Mp9nZ5HS1qL57JG/levlNTTpQMMPF3C8Eio595EWe43MBQyAkLEyLLj1yEtMBRL72IrMlHsqAlUha1XiDppGAEVnptyZWKxg8HmNiEYJGEKmjmRsBhZ4GeYFEAfGAhgC//7cMT/g9UyBOoPlHHCdD0dQf6VUZgDgAMYAaAAgYAATEa/GM7Mtbp2JZ0VCVZrI11S67BhGs6s5j3mRUYqOgqqdL6Pts7pexfl9ZEVZN6lyVTStHRdD3bTdDI5zkZ1qPcndyrd7MrVUj3dVxR7t5lrRC94bT11pebRQtUAABiRZbcxE24IIzAA4PG4AyybTBQcMnj0wVwIiM5Hg8TDUANQwMcBBMBSAGDAKQAkwBIAAMAFAAUJa7I3hnusi/SP5Ph2b97D77ehfP+nCh5nNswX3P/z/4d4tO0i8vhGkL7W4Xop/ekdnVnbenAa31pbzJf32O7n9I/nynSh4bQ2uHbabvfMus0nt2ugWqAlYlVrR90FVxADDBJlPlZ8z0tDBJFNIEgwiMLVMxEkdDFGQR8wTwBcMCNAJzD/+3LE7gIRuTruznxowkIz3aXPlRgSgBQwCsANMAUADAAABJDuxbKxLoqtyzTM66L3fGJa8Ee+9croldwFlCC56mK7/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -6542,25 +6542,61 @@ function imgPrune() {
     IMG_CACHE.delete(firstKey);
   }
 }
-async function imgProvider(prompt) {
-  const url = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(String(prompt).slice(0, 400)) + '?width=768&height=768&nologo=true&seed=' + Math.floor(Math.random() * 1000000);
+const IMG_PROVIDERS = [
+  { name: 'flux', kind: 'pollinations', model: 'flux' },
+  { name: 'a0', kind: 'a0' },
+  { name: 'turbo', kind: 'pollinations', model: 'turbo' }
+];
+let imgForceSkip = 0;
+function imgProviderUrl(prov, prompt) {
+  const p = String(prompt).slice(0, 400);
+  if (prov.kind === 'a0') return 'https://api.a0.dev/assets/image?text=' + encodeURIComponent(p) + '&aspect=1:1';
+  return 'https://image.pollinations.ai/prompt/' + encodeURIComponent(p) + '?width=768&height=768&nologo=true&model=' + encodeURIComponent(prov.model || 'flux') + '&seed=' + Math.floor(Math.random() * 1000000);
+}
+async function imgFetchProvider(prov, prompt) {
   const ctl = new AbortController();
-  const t = setTimeout(() => { try { ctl.abort(); } catch (e) { } }, 60000);
+  const t = setTimeout(() => { try { ctl.abort(); } catch (e) { } }, 45000);
   try {
-    const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TOPYOne/1.0)' }, signal: ctl.signal });
+    const r = await fetch(imgProviderUrl(prov, prompt), { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TOPYOne/1.0)' }, redirect: 'follow', signal: ctl.signal });
     const ct = String(r.headers.get('content-type') || '');
     if (r.status === 402 || r.status === 429) {
       const ra = Number(r.headers.get('retry-after') || 0) || 40;
       const err = new Error('busy');
       err.retryAfter = ra;
+      err.provider = prov.name;
       throw err;
     }
     if (!r.ok) throw new Error('http_' + r.status);
     if (ct.indexOf('image/') !== 0) throw new Error('not_image');
     const buf = Buffer.from(await r.arrayBuffer());
     if (!buf.length || buf.length < 1000) throw new Error('empty_image');
-    return { buf: buf, mime: ct.split(';')[0] || 'image/jpeg' };
+    return { buf: buf, mime: ct.split(';')[0] || 'image/jpeg', provider: prov.name };
   } finally { clearTimeout(t); }
+}
+async function imgGenerateWithFallback(prompt) {
+  const tried = [];
+  let busyErr = null;
+  for (let i = 0; i < IMG_PROVIDERS.length; i++) {
+    const prov = IMG_PROVIDERS[i];
+    if (imgForceSkip > i) { tried.push({ provider: prov.name, result: 'skipped' }); continue; }
+    try {
+      const out = await imgFetchProvider(prov, prompt);
+      tried.push({ provider: prov.name, result: 'ok' });
+      out.tried = tried;
+      return out;
+    } catch (e) {
+      const msg = String((e && e.message) || e);
+      tried.push({ provider: prov.name, result: msg });
+      if (msg === 'busy') { if (!busyErr) busyErr = e; continue; }
+    }
+  }
+  if (busyErr) { busyErr.tried = tried; throw busyErr; }
+  const err = new Error('all_failed');
+  err.tried = tried;
+  throw err;
+}
+async function imgProvider(prompt) {
+  return await imgGenerateWithFallback(prompt);
 }
 async function imgGenerate(prompt) {
   // 4.402: المزوّد بيفهم الإنجليزي أحسن بكتير — لو الوصف عربي بنترجمه الأول
@@ -6616,7 +6652,7 @@ async function imgGenerate(prompt) {
     imgStats.made++;
     imgStats.lastMs = Date.now() - t0;
     imgStats.lastAt = new Date().toISOString();
-    return { id: id, cached: false, ms: imgStats.lastMs, usedPrompt: finalPrompt };
+    return { id: id, cached: false, ms: imgStats.lastMs, usedPrompt: finalPrompt, provider: out.provider || '', tried: out.tried || [] };
   } finally {
     imgQueueDepth = Math.max(0, imgQueueDepth - 1);
   }
@@ -8290,6 +8326,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
         <textarea id="igPrompt" rows="2" maxlength="400" placeholder="قاعة مذاكرة هادية، إضاءة دافئة، فن رقمي">قاعة مذاكرة هادية، إضاءة دافئة، فن رقمي</textarea>
         <div class="lprow lpc">
           <select id="igStyle" style="flex:1 1 130px"><option value="realistic">واقعي</option><option value="anime">أنمي</option><option value="digital" selected>فن رقمي</option><option value="3d">3D</option><option value="sketch">رسم يدوي</option></select>
+          <select id="igSkip" style="flex:0 0 132px"><option value="0">كل المزوّدين</option><option value="1">تخطّي الأول (اختبار)</option></select>
           <button class="small primary" id="igGo" type="button">أنشئ</button><span class="m" id="igGoSt"></span>
         </div>
         <img id="igImg" alt="" style="display:none;margin-top:10px;width:100%;border-radius:12px;border:1px solid var(--line)">
@@ -10461,12 +10498,13 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     if (st) st.textContent = 'بيولّد… (ممكن ياخد لحد ١٥ ثانية)';
     var sty = $('igStyle');
     var t0 = Date.now();
-    api('/api/admin/imagegen-test', { method: 'POST', body: { prompt: v, style: String((sty && sty.value) || 'digital') } }).then(function (r) {
+    var sk = $('igSkip');
+    api('/api/admin/imagegen-test', { method: 'POST', body: { prompt: v, style: String((sty && sty.value) || 'digital'), forceSkip: Number((sk && sk.value) || 0) } }).then(function (r) {
       var secs = Math.max(1, Math.round((Number(r && r.ms) || (Date.now() - t0)) / 1000));
       if (img && r && r.url) { img.src = r.url + '?t=' + Date.now(); img.style.display = 'block'; }
       if (ok) {
         ok.style.display = 'block';
-        ok.textContent = (r && r.cached ? 'تم — الصورة من الكاش' : 'تم توليد الصورة') + ' في ' + secs + ' ثانية';
+        ok.textContent = (r && r.cached ? 'تم — الصورة من الكاش' : 'تم توليد الصورة') + ' في ' + secs + ' ثانية' + (r && r.provider ? ' · ' + r.provider : '');
       }
       if (st) st.textContent = '';
       if (out) out.textContent = JSON.stringify(r, null, 2);
@@ -10478,9 +10516,15 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       if (ok) { ok.style.display = 'none'; ok.textContent = ''; }
       if (er) {
         er.style.display = 'block';
-        er.textContent = (code === 402 || code === 429 || msg === 'busy')
-          ? 'المزوّد مشغول دلوقتي — استنى ~٤٥ ثانية وجرّب تاني.'
-          : ('فشل: ' + msg);
+        er.innerHTML = '';
+        var isBusy = (code === 402 || code === 429 || msg === 'busy');
+        var line = document.createElement('div');
+        line.textContent = isBusy ? 'المزوّد مشغول دلوقتي — استنى شوية وجرّب تاني.' : 'مفيش مزوّد قدر يولّد الصورة دلوقتي. جرّب تاني بعد شوية.';
+        er.appendChild(line);
+        var rb = document.createElement('button');
+        rb.type = 'button'; rb.className = 'small'; rb.style.marginTop = '8px'; rb.textContent = 'جرّب تاني';
+        rb.addEventListener('click', function () { igGo(); });
+        er.appendChild(rb);
       }
       if (st) st.textContent = '';
       if (out) out.textContent = 'فشل: ' + msg;
@@ -16347,15 +16391,18 @@ const server = http.createServer(async (req, res) => {
         const prIT = String(bIT.prompt || '').trim().slice(0, 400);
         if (prIT.length < 3) return fail(res, 400, 'prompt_required');
         if (!imageGenOn()) return fail(res, 503, 'imagegen_off');
+        imgForceSkip = Math.max(0, Math.min(3, Number(bIT.forceSkip) || 0));
         const stRaw = String(bIT.style || '').trim().toLowerCase();
         const stOk = IMG_STYLE_MAP[stRaw] ? stRaw : '';
         const stWords = IMG_STYLE_MAP[stOk] || 'digital art, high detail';
         try {
           const madeIT = await imgGenerate(prIT + ', ' + stWords);
-          return send(res, 200, { ok: true, id: madeIT.id, url: '/api/imagegen/' + madeIT.id, image: '/api/imagegen/' + madeIT.id, prompt: prIT, style: stOk, usedPrompt: madeIT.usedPrompt || prIT, cached: madeIT.cached, ms: madeIT.ms, stats: imgStats, coolSec: Math.max(0, Math.ceil((imgCoolUntil - Date.now()) / 1000)) });
+          imgForceSkip = 0;
+          return send(res, 200, { ok: true, id: madeIT.id, url: '/api/imagegen/' + madeIT.id, image: '/api/imagegen/' + madeIT.id, prompt: prIT, style: stOk, usedPrompt: madeIT.usedPrompt || prIT, cached: madeIT.cached, ms: madeIT.ms, provider: madeIT.provider || '', tried: madeIT.tried || [], stats: imgStats, coolSec: Math.max(0, Math.ceil((imgCoolUntil - Date.now()) / 1000)) });
         } catch (e) {
-          if (e && e.message === 'busy') return send(res, 429, { error: 'busy', message: 'busy', retryAfterSec: Number(e.retryAfter) || 40 });
-          return send(res, 502, { error: 'imagegen_unavailable', reason: String((e && e.message) || e).slice(0, 80) });
+          imgForceSkip = 0;
+          if (e && e.message === 'busy') return send(res, 429, { error: 'busy', message: 'busy', retryAfterSec: Number(e.retryAfter) || 40, tried: (e && e.tried) || [] });
+          return send(res, 502, { error: 'imagegen_unavailable', reason: String((e && e.message) || e).slice(0, 80), tried: (e && e.tried) || [] });
         }
       }
       // 4.400: تحويل هاندل/رابط قناة يوتيوب لكود قناة حقيقي
