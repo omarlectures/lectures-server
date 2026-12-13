@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.420';
+const SERVER_VER = '4.421';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -8110,7 +8110,9 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       <button data-tab="translate">الترجمة</button>
       <button data-tab="youtube">يوتيوب</button>
       <button data-tab="tiktok">تيك توك</button>
+      <div class="navGroup">المساعد</div>
       <button data-tab="ai">المساعد الذكي</button>
+      <button data-tab="aisettings">إعدادات المساعد</button>
       <button data-tab="imagegen">الصور بالذكاء الاصطناعي</button>
       <div class="navGroup">المراقبة والأمان</div>
       <button data-tab="devices">الأجهزة</button>
@@ -8402,24 +8404,65 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     </div>
 
     <div class="card hidden" id="tab-ai">
+      <style>
+        #tab-ai{--ai-fs:14px}
+        #tab-ai.ai-fs-s{--ai-fs:12.5px}
+        #tab-ai.ai-fs-l{--ai-fs:16px}
+        #tab-ai.ai-dark{background:#0f1216;border-color:#262b33;color:#e7eaee}
+        #tab-ai.ai-dark .lpcard{background:#151a20;border-color:#262b33;color:#e7eaee}
+        #tab-ai.ai-dark .hint,#tab-ai.ai-dark .m,#tab-ai.ai-dark .lpid{color:#98a2ae}
+        #tab-ai.ai-dark #aiLog{background:#0b0e12;border-color:#262b33}
+        #tab-ai.ai-dark .aibub-bot{background:#1a2027;border-color:#2b323b;color:#e7eaee}
+        #tab-ai.ai-dark #aiIn{background:#151a20;color:#e7eaee;border-color:#2b323b}
+        #tab-ai.ai-dark #aiChips button{background:#151a20;border-color:#2b323b;color:#e7eaee}
+        #aiLog .aibub{max-width:88%;padding:9px 11px;border-radius:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word;font-size:var(--ai-fs)}
+        #aiLog .aibub-user{align-self:flex-start;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+        #aiLog .aibub-bot{align-self:flex-end;background:#fff;border:1px solid var(--line);color:var(--text);border-bottom-left-radius:4px}
+        #aiLog .aibub img{display:block;width:100%;height:auto;border-radius:10px;margin-top:6px}
+        #aiLog .aibub .aidl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;text-decoration:none;font-size:12px;font-weight:700;color:inherit;background:rgba(0,0,0,.04)}
+        #aiChips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
+        #aiChips button{white-space:nowrap;font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--text);max-width:200px;overflow:hidden;text-overflow:ellipsis}
+        #aiChips button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+      </style>
       <h2>المساعد الذكي</h2>
-      <p class="hint">مساعد جوه اللوحة يعرف أقسامها ومفاتيحها. المحادثات بتتحفظ على الجهاز، وتقدر ترجع لأي محادثة قديمة.</p>
-      <div class="lprow" style="gap:8px;margin-bottom:8px">
+      <div class="lprow" style="gap:8px;margin:6px 0 8px">
         <button class="small primary" id="aiNew" type="button">محادثة جديدة</button>
+        <button class="small" id="aiSetBtn" type="button">الإعدادات</button>
         <span class="m" id="aiCnt"></span>
       </div>
-      <details id="aiChatsBox" style="margin-bottom:8px">
-        <summary style="cursor:pointer;font-size:12px;color:#6b7280">المحادثات المحفوظة</summary>
-        <div id="aiChatList" style="margin-top:6px"></div>
-      </details>
-      <div id="aiLog" style="height:52vh;min-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px 8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:10px"></div>
+      <div id="aiChips"></div>
+      <div id="aiLog" style="height:50vh;min-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)"></div>
       <div id="aiErr" style="display:none;margin-top:8px;font-size:13px;font-weight:700;color:#a12b1f;background:#fff1f0;border:1px solid #f0a9a2;border-radius:8px;padding:8px 10px"></div>
       <div id="aiComposer" style="position:sticky;bottom:0;background:var(--panel);padding-top:8px;margin-top:8px">
         <div class="lprow" style="gap:8px">
-          <input id="aiIn" type="text" placeholder="اسأل: إزاي أقفل الترجمة؟ أو إيه معنى youtube_channels؟" style="flex:1 1 180px">
+          <input id="aiIn" type="text" placeholder="اكتب سؤالك… أو اطلب صورة" style="flex:1 1 160px">
           <button class="small primary" id="aiSend" type="button">ابعت</button>
+          <button class="small" id="aiImgBtn" type="button">🎨 صورة</button>
         </div>
         <div class="lprow" style="margin-top:6px"><span class="m" id="aiNote"></span></div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="tab-aisettings">
+      <h2>إعدادات المساعد</h2>
+      <p class="hint">شكل المساعد وحجم الخط بيتحفظوا على الجهاز. الأقسام اللي تحت هي أقسام المساعد — أي قسم جديد يتحط هنا.</p>
+      <div class="item lpcard">
+        <div class="lprow"><div class="lpnamewrap"><div class="lpname">المظهر</div><div class="lpid">light · dark · system</div></div></div>
+        <div class="lprow lpc">
+          <select id="aiTheme" style="flex:1 1 160px"><option value="light">فاتح</option><option value="dark">غامق</option><option value="system">حسب النظام</option></select>
+          <span class="m" id="aiThemeSt"></span>
+        </div>
+      </div>
+      <div class="item lpcard">
+        <div class="lprow"><div class="lpnamewrap"><div class="lpname">حجم الخط</div><div class="lpid">text size</div></div></div>
+        <div class="lprow lpc">
+          <select id="aiFs" style="flex:1 1 160px"><option value="s">صغير</option><option value="m">عادي</option><option value="l">كبير</option></select>
+          <span class="m" id="aiFsSt"></span>
+        </div>
+      </div>
+      <div class="item lpcard">
+        <div class="lprow"><div class="lpnamewrap"><div class="lpname">أقسام المساعد</div><div class="lpid">assistant sections</div></div></div>
+        <div id="aiSecList" style="margin-top:8px"></div>
       </div>
     </div>
 
@@ -10813,12 +10856,56 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     return a[a.length - 1];
   }
   function aiUpd(c) { var a = aiChats().map(function (x) { return x.id === c.id ? c : x; }); aiStore(a); }
-  function aiBubble(role, text) {
+  function aiTheme() { try { return localStorage.getItem('topy_ai_theme') || 'system'; } catch (e) { return 'system'; } }
+  function aiFs() { try { return localStorage.getItem('topy_ai_fs') || 'm'; } catch (e) { return 'm'; } }
+  function aiApplyLook() {
+    var th = aiTheme(), fs = aiFs();
+    var cards = [document.getElementById('tab-ai'), document.getElementById('tab-aisettings')];
+    var dark = th === 'dark' || (th === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    for (var i = 0; i < cards.length; i++) {
+      var el = cards[i];
+      if (!el) continue;
+      el.classList.toggle('ai-dark', !!dark);
+      el.classList.remove('ai-fs-s', 'ai-fs-m', 'ai-fs-l');
+      el.classList.add('ai-fs-' + (fs === 's' ? 's' : (fs === 'l' ? 'l' : 'm')));
+    }
+    var selT = $('aiTheme'), selF = $('aiFs');
+    if (selT) selT.value = th;
+    if (selF) selF.value = fs;
+  }
+  function aiBubbleMsg(m) {
     var box = $('aiLog');
     if (!box) return null;
     var d = document.createElement('div');
-    d.style.cssText = 'max-width:88%;padding:9px 11px;border-radius:14px;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:break-word;' + (role === 'user' ? 'align-self:flex-start;background:var(--accent);color:#fff;border-bottom-right-radius:4px' : 'align-self:flex-end;background:#fff;border:1px solid var(--line);color:var(--text);border-bottom-left-radius:4px');
-    d.textContent = text;
+    if (m.role === 'user') d.className = 'aibub aibub-user';
+    else d.className = 'aibub aibub-bot';
+    if (m.image) {
+      var t = document.createElement('div');
+      t.textContent = m.prompt ? ('🎨 ' + m.prompt) : '🎨 صورة';
+      d.appendChild(t);
+      var im = document.createElement('img');
+      im.src = m.image;
+      im.alt = '';
+      var a = document.createElement('a');
+      a.className = 'aidl';
+      a.href = m.image;
+      a.download = 'topy-image.jpg';
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = '⬇ تحميل الصورة';
+      d.appendChild(im);
+      d.appendChild(a);
+      if (m.provider) {
+        var p = document.createElement('div');
+        p.className = 'm';
+        p.style.fontSize = '11px';
+        p.style.marginTop = '4px';
+        p.textContent = 'المزوّد: ' + m.provider;
+        d.appendChild(p);
+      }
+    } else {
+      d.textContent = m.content || '';
+    }
     box.appendChild(d);
     box.scrollTop = box.scrollHeight;
     return d;
@@ -10826,28 +10913,42 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
   function aiRender() {
     var c = aiCur(), box = $('aiLog');
     if (!box) return;
+    aiApplyLook();
     box.innerHTML = '';
-    if (!c.messages.length) aiBubble('assistant', 'أهلاً. أنا مساعد اللوحة — اسألني عن أي قسم أو مفتاح إعداد، وأقولك هو فين وبيفتح إيه.');
-    else for (var i = 0; i < c.messages.length; i++) aiBubble(c.messages[i].role === 'user' ? 'user' : 'assistant', c.messages[i].content);
+    if (!c.messages.length) aiBubbleMsg({ role: 'assistant', content: 'أهلاً. أنا مساعد اللوحة — اسألني عن أي قسم أو مفتاح إعداد، أو اطلب صورة بزر 🎨.' });
+    else for (var i = 0; i < c.messages.length; i++) aiBubbleMsg(c.messages[i]);
     box.scrollTop = box.scrollHeight;
-    var lst = $('aiChatList'), cnt = $('aiCnt');
+    var chips = $('aiChips'), cnt = $('aiCnt');
     var all = aiChats().slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
     if (cnt) cnt.textContent = all.length + ' محادثة';
-    if (lst) {
+    if (chips) {
       var h = '';
       for (var j = 0; j < all.length; j++) {
         var it = all[j];
-        h += '<div class="lprow" style="justify-content:space-between;gap:6px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-top:6px' + (it.id === c.id ? ';background:#eaf5ea' : '') + '">';
-        h += '<button class="small" data-aichat="' + esc(it.id) + '" type="button" style="flex:1 1 auto;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(it.title || 'محادثة') + '</button>';
-        h += '<button class="small" data-aidel="' + esc(it.id) + '" type="button">حذف</button></div>';
+        h += '<button type="button" data-aichat="' + esc(it.id) + '" class="' + (it.id === c.id ? 'on' : '') + '">' + esc(it.title || 'محادثة') + '</button>';
       }
-      lst.innerHTML = h || '<p class="hint" style="margin:0">مفيش محادثات محفوظة.</p>';
-      var open = lst.querySelectorAll('[data-aichat]');
-      for (var k = 0; k < open.length; k++) (function (b) {
+      chips.innerHTML = h;
+      var bs = chips.querySelectorAll('[data-aichat]');
+      for (var k = 0; k < bs.length; k++) (function (b) {
         b.addEventListener('click', function () { aiSetActive(b.getAttribute('data-aichat')); aiRender(); });
-      })(open[k]);
-      var dels = lst.querySelectorAll('[data-aidel]');
-      for (var d2 = 0; d2 < dels.length; d2++) (function (b) {
+      })(bs[k]);
+    }
+    var lst = $('aiChatList');
+    if (lst) {
+      var h2 = '';
+      for (var m2 = 0; m2 < all.length; m2++) {
+        var it2 = all[m2];
+        h2 += '<div class="lprow" style="justify-content:space-between;gap:6px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-top:6px">';
+        h2 += '<button class="small" data-aichat2="' + esc(it2.id) + '" type="button" style="flex:1 1 auto;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(it2.title || 'محادثة') + '</button>';
+        h2 += '<button class="small" data-aidel="' + esc(it2.id) + '" type="button">حذف</button></div>';
+      }
+      lst.innerHTML = h2 || '<p class="hint" style="margin:0">مفيش محادثات محفوظة.</p>';
+      var b3 = lst.querySelectorAll('[data-aichat2]');
+      for (var n3 = 0; n3 < b3.length; n3++) (function (b) {
+        b.addEventListener('click', function () { aiSetActive(b.getAttribute('data-aichat2')); aiRender(); });
+      })(b3[n3]);
+      var b4 = lst.querySelectorAll('[data-aidel]');
+      for (var n4 = 0; n4 < b4.length; n4++) (function (b) {
         b.addEventListener('click', function () {
           var id = b.getAttribute('data-aidel');
           var rest = aiChats().filter(function (x) { return x.id !== id; });
@@ -10855,22 +10956,28 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
           if (aiActive() === id) aiSetActive(rest.length ? rest[rest.length - 1].id : '');
           aiRender();
         });
-      })(dels[d2]);
+      })(b4[n4]);
     }
   }
   function aiBusyUI(on) {
-    var b = $('aiSend'), i = $('aiIn');
-    if (b) { b.disabled = !!on; b.textContent = on ? 'بيجاوب…' : 'ابعت'; }
+    var b = $('aiSend'), i = $('aiIn'), g = $('aiImgBtn');
+    if (b) { b.disabled = !!on; b.textContent = on ? '…' : 'ابعت'; }
+    if (g) g.disabled = !!on;
     if (i) i.disabled = !!on;
   }
   function aiClearErr() { var e = $('aiErr'); if (e) { e.style.display = 'none'; e.textContent = ''; } if (aiTimer) { clearInterval(aiTimer); aiTimer = null; } }
-  function aiShowErr(isBusy, msg) {
+  function aiShowErr(isBusy, msg, secs) {
     var e = $('aiErr');
     if (!e) return;
     e.style.display = 'block';
-    if (!isBusy) { e.textContent = 'مش قادر أوصل للمزوّد دلوقتي (' + msg + '). جرّب تاني.'; return; }
-    var left = 45;
     e.innerHTML = '';
+    if (!isBusy) {
+      var l0 = document.createElement('div');
+      l0.textContent = 'مش قادر أوصل للمزوّد دلوقتي (' + msg + '). جرّب تاني.';
+      e.appendChild(l0);
+      return;
+    }
+    var left = Number(secs) || 45;
     var t = document.createElement('span');
     e.appendChild(t);
     var btn = document.createElement('button');
@@ -10878,13 +10985,21 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     btn.addEventListener('click', function () { aiClearErr(); var inp = $('aiIn'); if (inp && !inp.value) inp.value = aiRetryMsg; aiSend(); });
     e.appendChild(btn);
     function tick() {
-      t.textContent = 'المزوّد المجاني مشغول دلوقتي — إعادة المحاولة بعد ' + left + ' ثانية. سؤالك محفوظ.';
-      if (left <= 0) { clearInterval(aiTimer); aiTimer = null; t.textContent = 'المزوّد المجاني مشغول دلوقتي — جرّب تاني دلوقتي. سؤالك محفوظ.'; return; }
+      t.textContent = 'مفيش رد دلوقتي — إعادة المحاولة بعد ' + left + ' ثانية. سؤالك محفوظ.';
+      if (left <= 0) { clearInterval(aiTimer); aiTimer = null; t.textContent = 'جرّب تاني دلوقتي. سؤالك محفوظ.'; return; }
       left--;
     }
     tick();
     if (aiTimer) clearInterval(aiTimer);
     aiTimer = setInterval(tick, 1000);
+  }
+  function aiPush(m) {
+    var c = aiCur();
+    c.messages.push(m);
+    c.at = Date.now();
+    if (!c.title || c.title === 'محادثة جديدة') c.title = String(m.content || m.prompt || 'محادثة').slice(0, 40);
+    aiUpd(c);
+    aiRender();
   }
   function aiSend() {
     if (aiPending) return;
@@ -10894,26 +11009,19 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     aiClearErr();
     aiRetryMsg = q;
     var c = aiCur();
-    var hist = c.messages.slice(-8);
-    c.messages.push({ role: 'user', content: q });
-    if (!c.title || c.title === 'محادثة جديدة') c.title = q.slice(0, 40);
-    c.at = Date.now();
-    aiUpd(c);
+    var hist = c.messages.filter(function (m) { return !m.image; }).slice(-8).map(function (m) { return { role: m.role, content: m.content || '' }; });
     if (inp) inp.value = '';
-    aiRender();
+    aiPush({ role: 'user', content: q });
     aiPending = true; aiBusyUI(true);
-    var typing = aiBubble('assistant', 'يكتب…');
+    var typing = aiBubbleMsg({ role: 'assistant', content: 'يكتب…' });
     var note = $('aiNote');
     if (note) note.textContent = '';
     api('/api/admin/ai/chat', { method: 'POST', body: { message: q, history: hist } }).then(function (r) {
       aiPending = false; aiBusyUI(false);
       var reply = String((r && r.reply) || '').trim() || 'مفيش رد';
-      var c2 = aiCur();
-      c2.messages.push({ role: 'assistant', content: reply });
-      c2.at = Date.now();
-      aiUpd(c2);
+      if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+      aiPush({ role: 'assistant', content: reply });
       aiRetryMsg = '';
-      aiRender();
       if (note) note.textContent = (r && r.ms) ? (r.ms + 'ms') : '';
     }).catch(function (e) {
       aiPending = false; aiBusyUI(false);
@@ -10921,17 +11029,92 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       var msg = (e && e.message) || 'unknown';
       var isBusy = msg === 'busy' || (e && (e.status === 429 || e.status === 402));
       var c2 = aiCur();
-      if (c2.messages.length && c2.messages[c2.messages.length - 1].role === 'user' && c2.messages[c2.messages.length - 1].content === q) c2.messages.pop();
+      if (c2.messages.length && c2.messages[c2.messages.length - 1].role === 'user') c2.messages.pop();
       aiUpd(c2);
       aiRender();
       var ip = $('aiIn'); if (ip) ip.value = q;
       aiShowErr(isBusy, msg);
     });
   }
+  function aiMakeImage() {
+    if (aiPending) return;
+    var inp = $('aiIn');
+    var q = String((inp && inp.value) || '').trim();
+    if (!q) { var n0 = $('aiNote'); if (n0) n0.textContent = 'اكتب وصف الصورة الأول'; return; }
+    aiClearErr();
+    if (inp) inp.value = '';
+    aiPush({ role: 'user', content: '🎨 ' + q });
+    aiPending = true; aiBusyUI(true);
+    var typing = aiBubbleMsg({ role: 'assistant', content: 'بولّد الصورة…' });
+    var note = $('aiNote');
+    if (note) note.textContent = '';
+    api('/api/admin/imagegen-test', { method: 'POST', body: { prompt: q, style: 'realistic', forceSkip: 0 } }).then(function (r) {
+      aiPending = false; aiBusyUI(false);
+      if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+      aiPush({ role: 'assistant', image: r.url, provider: r.provider || '', prompt: q });
+      if (note) note.textContent = (r && r.ms) ? (Math.round(r.ms / 1000) + 's') : '';
+    }).catch(function (e) {
+      aiPending = false; aiBusyUI(false);
+      if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+      var msg = (e && e.message) || 'unknown';
+      var isBusy = msg === 'busy' || (e && (e.status === 429 || e.status === 402));
+      var secs = (e && e.body && Number(e.body.retryAfterSec)) || 45;
+      var c2 = aiCur();
+      if (c2.messages.length && c2.messages[c2.messages.length - 1].role === 'user') c2.messages.pop();
+      aiUpd(c2);
+      aiRender();
+      var ip = $('aiIn'); if (ip) ip.value = q;
+      aiShowErr(isBusy, msg, secs);
+    });
+  }
+  function aiSetPaint() {
+    var secs = [
+      { t: 'المحادثة', d: 'مساعد نصي بيعرف أقسام اللوحة ومفاتيحها', tab: 'ai' },
+      { t: 'توليد الصور', d: 'زر 🎨 جوه المحادثة — نفس مسار الصور والبابا', tab: 'imagegen' },
+      { t: 'الإعدادات', d: 'المظهر وحجم الخط', tab: 'aisettings' }
+    ];
+    var box = $('aiSecList');
+    if (!box) return;
+    var h = '';
+    for (var i = 0; i < secs.length; i++) {
+      h += '<div class="lprow" style="justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px">';
+      h += '<div class="lpnamewrap"><div class="lpname" style="font-size:13px">' + esc(secs[i].t) + '</div><div class="lpid">' + esc(secs[i].d) + '</div></div>';
+      h += '<button class="small" type="button" data-aigo="' + esc(secs[i].tab) + '">افتح</button></div>';
+    }
+    box.innerHTML = h;
+    var bs = box.querySelectorAll('[data-aigo]');
+    for (var j = 0; j < bs.length; j++) (function (b) {
+      b.addEventListener('click', function () { showTab(b.getAttribute('data-aigo')); });
+    })(bs[j]);
+  }
+  function aiSetAttach() {
+    aiApplyLook();
+    aiSetPaint();
+    var t = $('aiTheme');
+    if (t && !t.getAttribute('data-b')) {
+      t.setAttribute('data-b', '1');
+      t.addEventListener('change', function () {
+        try { localStorage.setItem('topy_ai_theme', t.value); } catch (e) { }
+        aiApplyLook();
+        var st = $('aiThemeSt'); if (st) st.textContent = 'اتحفظ';
+      });
+    }
+    var f = $('aiFs');
+    if (f && !f.getAttribute('data-b')) {
+      f.setAttribute('data-b', '1');
+      f.addEventListener('change', function () {
+        try { localStorage.setItem('topy_ai_fs', f.value); } catch (e) { }
+        aiApplyLook();
+        var st = $('aiFsSt'); if (st) st.textContent = 'اتحفظ';
+      });
+    }
+  }
   function aiAttach() {
     aiRender();
     var b1 = $('aiSend'); if (b1 && !b1.getAttribute('data-b')) { b1.setAttribute('data-b', '1'); b1.addEventListener('click', aiSend); }
     var b2 = $('aiNew'); if (b2 && !b2.getAttribute('data-b')) { b2.setAttribute('data-b', '1'); b2.addEventListener('click', function () { aiClearErr(); aiRetryMsg = ''; aiNewChat(); }); }
+    var b3 = $('aiImgBtn'); if (b3 && !b3.getAttribute('data-b')) { b3.setAttribute('data-b', '1'); b3.addEventListener('click', aiMakeImage); }
+    var b4 = $('aiSetBtn'); if (b4 && !b4.getAttribute('data-b')) { b4.setAttribute('data-b', '1'); b4.addEventListener('click', function () { showTab('aisettings'); }); }
     var inp = $('aiIn'); if (inp && !inp.getAttribute('data-b')) { inp.setAttribute('data-b', '1'); inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); aiSend(); } }); }
   }
   function trPaint() {
@@ -13626,6 +13809,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     { k:'youtube', label:'يوتيوب', cards:['youtube'] },
     { k:'tiktok', label:'تيك توك', cards:['tiktok'] },
     { k:'ai', label:'المساعد الذكي', cards:['ai'] },
+    { k:'aisettings', label:'إعدادات المساعد', cards:['aisettings'] },
     { k:'imagegen', label:'الصور بالذكاء الاصطناعي', cards:['imagegen'] },
     { k:'overview', label:'نظرة عامة', cards:['overview'] },
     { k:'identity', label:'الهوية', cards:['identity'] },
@@ -13656,7 +13840,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
   var NOTBUILT = ['video', 'products', 'search', 'web', 'html', 'quiz', 'stickers', 'audio', 'player', 'social', 'chatroom', 'chatsfinder', 'submenu', 'rss', 'cards', 'textimg', 'offices', 'forum', 'game', 'latest', 'qr', 'lastvisited', 'twod', 'pdf', 'anon', 'plugin', 'aicreate', 'notifs'];
   var NOTBUILT_NOTE = 'قيد البناء — البيانات بتتحفظ ومش بتظهر.';
   var curTabKey = 'overview';
-  var ALL_CARDS = ['imagegen','youtube','tiktok','ai','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review'];
+  var ALL_CARDS = ['imagegen','youtube','tiktok','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review'];
   var revOpen = null;
   var revData = null;
   function renderReview(){
@@ -13758,6 +13942,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     if (id === 'tiktok') { ttPaint(); ttAttach(); }
     if (id === 'notifs') { bcAttach(); }
     if (id === 'ai') { aiAttach(); }
+    if (id === 'aisettings') { aiSetAttach(); }
     if (id === 'imagegen') { igPaint(); igAttach(); }
     if (id === 'chat') { loadChatMsgs(); loadChatUsers(); }
     if (id === 'video') renderVideo();
