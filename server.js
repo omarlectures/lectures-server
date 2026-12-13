@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.440';
+const SERVER_VER = '4.441';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -6718,9 +6718,9 @@ function imgPrune() {
   }
 }
 const IMG_PROVIDERS = [
-  { name: 'a0', kind: 'a0' },
   { name: 'flux', kind: 'pollinations', model: 'flux' },
-  { name: 'turbo', kind: 'pollinations', model: 'turbo' }
+  { name: 'turbo', kind: 'pollinations', model: 'turbo' },
+  { name: 'a0', kind: 'a0' }
 ];
 let imgForceSkip = 0;
 function imgProviderUrl(prov, prompt) {
@@ -6750,24 +6750,25 @@ async function imgFetchProvider(prov, prompt) {
 }
 async function imgGenerateWithFallback(prompt) {
   const tried = [];
-  let busyErr = null;
   for (let i = 0; i < IMG_PROVIDERS.length; i++) {
     const prov = IMG_PROVIDERS[i];
     if (imgForceSkip > i) { tried.push({ provider: prov.name, result: 'skipped' }); continue; }
-    try {
-      const out = await imgFetchProvider(prov, prompt);
-      tried.push({ provider: prov.name, result: 'ok' });
-      out.tried = tried;
-      return out;
-    } catch (e) {
-      const msg = String((e && e.message) || e);
-      tried.push({ provider: prov.name, result: msg });
-      if (msg === 'busy') { if (!busyErr) busyErr = e; continue; }
+    // 4.441: نفس البرومبت ونفس المزوّد مرتين قبل تغيير المزوّد — مفيش صورة عشوائية بدل الصح
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const out = await imgFetchProvider(prov, prompt);
+        tried.push({ provider: prov.name, result: 'ok', attempt: attempt });
+        out.tried = tried;
+        return out;
+      } catch (e) {
+        const msg = String((e && e.message) || e);
+        tried.push({ provider: prov.name, result: msg, attempt: attempt });
+        if (msg === 'busy') await new Promise((r) => setTimeout(r, 4000));
+      }
     }
   }
-  if (busyErr) { busyErr.tried = tried; throw busyErr; }
-  const err = new Error('busy');
-  err.retryAfter = 45;
+  const err = new Error('img_failed');
+  err.retryAfter = 5;
   err.tried = tried;
   throw err;
 }
@@ -6906,6 +6907,34 @@ async function imgGemini(prompt) {
 function imgEngineOrder() {
   return String(settings.img_engine || '').trim().toLowerCase() === 'gemini' ? 'gemini' : 'chain';
 }
+const IMG_JOBS = new Map();
+function imgJobStart(prompt, style) {
+  const jid = 'j' + crypto.randomBytes(8).toString('hex');
+  const rec = { id: jid, at: Date.now(), status: 'queued', prompt: String(prompt || '').slice(0, 400), imgId: null, error: null, provider: '', style: String(style || '') };
+  IMG_JOBS.set(jid, rec);
+  (async function () {
+    rec.status = 'running';
+    try {
+      const made = await imgGenerate(rec.prompt);
+      rec.status = 'done';
+      rec.imgId = made.id;
+      rec.provider = made.provider || '';
+      rec.usedPrompt = made.usedPrompt || rec.prompt;
+    } catch (e) {
+      rec.status = 'error';
+      rec.error = String((e && e.message) || e).slice(0, 80);
+    }
+    try { for (const kv of IMG_JOBS) { if (Date.now() - kv[1].at > 3600000) IMG_JOBS.delete(kv[0]); } } catch (e) { }
+  })();
+  return rec;
+}
+function imgJobPayload(rec) {
+  if (!rec) return null;
+  const out = { job: rec.id, status: rec.status, at: new Date(rec.at).toISOString() };
+  if (rec.status === 'done') { out.image = '/api/imagegen/' + rec.imgId; out.url = out.image; out.provider = rec.provider || ''; out.prompt_used = rec.usedPrompt || rec.prompt; }
+  if (rec.status === 'error') out.error = rec.error || 'img_failed';
+  return out;
+}
 async function imgProvider(prompt, opts) {
   const o = opts || {};
   const raw = String(prompt);
@@ -6969,25 +6998,13 @@ async function imgGenerate(prompt, opts) {
   const key = crypto.createHash('sha1').update(String(prompt)).digest('hex');
   const hit = IMG_CACHE.get(key);
   if (hit && IMG_BYTES.has(hit.id)) { imgStats.cached++; return { id: hit.id, cached: true, ms: 0 }; }
-  const now = Date.now();
-  if (now < imgCoolUntil) {
-    imgStats.busy++;
-    const e = new Error('busy');
-    e.retryAfter = Math.ceil((imgCoolUntil - now) / 1000);
-    throw e;
-  }
-  if (imgQueueDepth >= 3) {
-    imgStats.busy++;
-    const e = new Error('busy');
-    e.retryAfter = 20;
-    throw e;
-  }
+  // 4.441: مفيش بوّابة انتظار للعميل — بنصطف بصمت ونولّد
   imgQueueDepth++;
   try {
     // طابور بسعة واحدة: لو فيه توليد شغال، بنستنى دورنا
     let waited = 0;
-    while (imgBusy && waited < 25000) { await new Promise((r) => setTimeout(r, 400)); waited += 400; }
-    if (imgBusy) { imgStats.busy++; const e = new Error('busy'); e.retryAfter = 15; throw e; }
+    while (imgBusy && waited < 90000) { await new Promise((r) => setTimeout(r, 400)); waited += 400; }
+    if (imgBusy) { imgStats.busy++; const e = new Error('img_failed'); e.retryAfter = 5; throw e; }
     imgBusy = true;
     const t0 = Date.now();
     let out = null;
@@ -7009,7 +7026,6 @@ async function imgGenerate(prompt, opts) {
     IMG_CACHE.set(key, { id: id, at: Date.now(), prompt: String(prompt).slice(0, 200) });
     imgPrune();
     // 4.437: الـ45 ثانية كانت لمزوّد pollinations؛ Gemini مالوش الحد ده
-    if (String(out.provider || '').indexOf('gemini') !== 0) imgCoolUntil = Date.now() + 45000;
     imgStats.made++;
     imgStats.lastMs = Date.now() - t0;
     imgStats.lastAt = new Date().toISOString();
@@ -11904,33 +11920,44 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     if (g) g.disabled = !!on;
     if (i) i.disabled = !!on;
   }
+  function imgJobPoll(jobId, prompt, typing, note) {
+    // 4.441: بنسأل عن الصورة في الخلفية — الكلام مفتوح في الوقت ده
+    var tries = 0;
+    function stopTyping() { if (typing && typing.parentNode) typing.parentNode.removeChild(typing); }
+    function failNow() { stopTyping(); aiPush({ role: 'assistant', content: 'مش قادر أولّد الصورة دلوقتي — جرّب تاني.' }); }
+    function tickJob() {
+      tries++;
+      api('/api/admin/ai/image-job/' + encodeURIComponent(jobId), { method: 'GET' }).then(function (r) {
+        if (r && r.status === 'done' && r.image) {
+          stopTyping();
+          aiPush({ role: 'assistant', image: r.image, provider: r.provider || '', prompt: prompt });
+          if (note) note.textContent = r.prompt_used ? ('البرومبت اللي اتبعت: ' + r.prompt_used) : '';
+          return;
+        }
+        if (r && r.status === 'error') { failNow(); return; }
+        if (tries > 60) { failNow(); return; }
+        setTimeout(tickJob, 2000);
+      }).catch(function () {
+        if (tries > 60) { failNow(); return; }
+        setTimeout(tickJob, 2500);
+      });
+    }
+    setTimeout(tickJob, 1200);
+  }
   function aiClearErr() { var e = $('aiErr'); if (e) { e.style.display = 'none'; e.textContent = ''; } if (aiTimer) { clearInterval(aiTimer); aiTimer = null; } }
   function aiShowErr(isBusy, msg, secs) {
+    // 4.441: مفيش عدّاد انتظار ولا «سؤال محفوظ» — سطر عربي واحد وزرار محاولة
     var e = $('aiErr');
     if (!e) return;
     e.style.display = 'block';
     e.innerHTML = '';
-    if (!isBusy) {
-      var l0 = document.createElement('div');
-      l0.textContent = 'مش قادر أوصل للمزوّد دلوقتي (' + msg + '). جرّب تاني.';
-      e.appendChild(l0);
-      return;
-    }
-    var left = Number(secs) || 45;
-    var t = document.createElement('span');
-    e.appendChild(t);
+    var l0 = document.createElement('div');
+    l0.textContent = 'مش قادر أرد دلوقتي. جرّب تاني.';
+    e.appendChild(l0);
     var btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'small'; btn.style.marginRight = '8px'; btn.textContent = 'إعادة المحاولة';
+    btn.type = 'button'; btn.className = 'small'; btn.style.marginTop = '8px'; btn.textContent = 'جرّب تاني';
     btn.addEventListener('click', function () { aiClearErr(); var inp = $('aiIn'); if (inp && !inp.value) inp.value = aiRetryMsg; aiSend(); });
     e.appendChild(btn);
-    function tick() {
-      t.textContent = 'مفيش رد دلوقتي — إعادة المحاولة بعد ' + left + ' ثانية. سؤالك محفوظ.';
-      if (left <= 0) { clearInterval(aiTimer); aiTimer = null; t.textContent = 'جرّب تاني دلوقتي. سؤالك محفوظ.'; return; }
-      left--;
-    }
-    tick();
-    if (aiTimer) clearInterval(aiTimer);
-    aiTimer = setInterval(tick, 1000);
   }
   function aiPush(m) {
     var c = aiCur();
@@ -11957,6 +11984,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     if (note) note.textContent = '';
     api('/api/admin/ai/chat', { method: 'POST', body: { message: q, history: hist, engine: (c && c.engine) || aiEngine(), lastImage: !!(c && c.messages && c.messages.some(function (m) { return m.image; })) } }).then(function (r) {
       aiPending = false; aiBusyUI(false);
+      if (r && r.job) { imgJobPoll(String(r.job), q, typing, note); return; }
       if (r && r.image) {
         if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
         aiPush({ role: 'assistant', image: r.image, provider: r.provider || '', prompt: q });
@@ -11984,7 +12012,6 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     });
   }
   function aiMakeImage() {
-    if (aiPending) return;
     var inp = $('aiIn');
     var q = String((inp && inp.value) || '').trim();
     if (!q) { var n0 = $('aiNote'); if (n0) n0.textContent = 'اكتب وصف الصورة الأول'; return; }
@@ -11995,44 +12022,19 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     var typing = aiBubbleMsg({ role: 'assistant', content: 'بولّد الصورة…' });
     var note = $('aiNote');
     if (note) note.textContent = '';
-    var attemptImg = 0;
-    var runImg = function () {
-    api('/api/admin/imagegen-test', { method: 'POST', body: { prompt: q, style: 'realistic', forceSkip: 0 } }).then(function (r) {
+    api('/api/admin/ai/image-job', { method: 'POST', body: { prompt: q } }).then(function (r) {
       aiPending = false; aiBusyUI(false);
-      if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
-      aiPush({ role: 'assistant', image: r.url, provider: r.provider || '', prompt: q });
-      if (note) note.textContent = (aiTouch().time && r && r.ms) ? (Math.round(r.ms / 1000) + 's') : '';
-      try { if (aiTouch().haptic && navigator.vibrate) navigator.vibrate(20); } catch (e) { }
-    }).catch(function (e) {
-      var msg = (e && e.message) || 'unknown';
-      var isBusy = msg === 'busy' || (e && (e.status === 429 || e.status === 402));
-      var secs = (e && e.body && Number(e.body.retryAfterSec)) || 45;
-      if (isBusy && attemptImg < 2 && secs <= 120) {
-        attemptImg++;
-        var left = secs;
-        if (typing) typing.textContent = 'الصورة مستنية دورها — هتبدأ بعد ' + left + ' ثانية…';
-        var tick = setInterval(function () {
-          left--;
-          if (typing) typing.textContent = 'الصورة مستنية دورها — هتبدأ بعد ' + Math.max(0, left) + ' ثانية…';
-          if (left <= 0) {
-            clearInterval(tick);
-            if (typing) typing.textContent = 'بولّد الصورة…';
-            runImg();
-          }
-        }, 1000);
+      if (!r || !r.job) {
+        if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+        aiPush({ role: 'assistant', content: 'مش قادر أولّد الصورة دلوقتي — جرّب تاني.' });
         return;
       }
+      imgJobPoll(String(r.job), q, typing, note);
+    }).catch(function () {
       aiPending = false; aiBusyUI(false);
       if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
-      var c2 = aiCur();
-      if (c2.messages.length && c2.messages[c2.messages.length - 1].role === 'user') c2.messages.pop();
-      aiUpd(c2);
-      aiRender();
-      var ip = $('aiIn'); if (ip) ip.value = q;
-      aiShowErr(isBusy, msg, secs);
+      aiPush({ role: 'assistant', content: 'مش قادر أولّد الصورة دلوقتي — جرّب تاني.' });
     });
-    };
-    runImg();
   }
   function aiSetPaint() {
     var secs = [
@@ -17095,13 +17097,9 @@ const server = http.createServer(async (req, res) => {
         const imgWant = aiWantsImage(msgAi);
         if (imgWant) {
           if (!imageGenOn()) return send(res, 200, { ok: true, reply: 'توليد الصور مقفول دلوقتي في الإعدادات.', engine: 'image_off' });
-          try {
-            const made = await imgGenerate(imgWant);
-            return send(res, 200, { ok: true, reply: 'اتفضل الصورة', image: '/api/imagegen/' + made.id, provider: made.provider || '', prompt: imgWant, prompt_used: made.usedPrompt || imgWant, tried: made.tried || [], ms: made.ms, cached: made.cached, engine: 'image', limit: aiChatLimit(), stats: aiCool.stats });
-          } catch (e) {
-            if (e && e.message === 'busy') return send(res, 429, { error: 'busy', message: 'busy', retryAfterSec: Number(e.retryAfter) || 45, tried: (e && e.tried) || [] });
-            return send(res, 200, { ok: true, reply: 'مش قادر أولّد الصورة دلوقتي — جرّب تاني بعد شوية.', engine: 'image_fail' });
-          }
+          // 4.441: الصورة بتتولّد في الخلفية — الرد بيرجع فورًا والكلام مش بيتوقف
+          const jobRec = imgJobStart(imgWant, '');
+          return send(res, 200, { ok: true, reply: '', job: jobRec.id, engine: 'image_queued', prompt: imgWant });
         }
         const act = await aiTryAction(msgAi).catch(() => null);
         if (act) return send(res, 200, { ok: true, reply: act.reply, ms: 0, engine: 'action', action: act.action, limit: aiChatLimit(), stats: aiCool.stats });
@@ -17755,6 +17753,21 @@ const server = http.createServer(async (req, res) => {
         if (!ownerOk) return fail(res, 401, 'unauthorized');
       }
       if (!(await adminConfirmOk(req, p, req.method))) return fail(res, 400, 'confirm_required');
+      // 4.441: وظيفة صورة في الخلفية — الرد فوري والعميل بيسأل عن حالتها
+      if (p === '/api/admin/ai/image-job' && req.method === 'POST') {
+        const bJ = await readJsonBody(req);
+        const prJ = String((bJ && bJ.prompt) || '').trim().slice(0, 400);
+        if (prJ.length < 3) return fail(res, 400, 'prompt_required');
+        if (!imageGenOn()) return send(res, 200, { ok: false, error: 'imagegen_off' });
+        const recJ = imgJobStart(prJ, String((bJ && bJ.style) || ''));
+        return send(res, 200, { ok: true, job: recJ.id, status: recJ.status });
+      }
+      const mJob = /^\/api\/admin\/ai\/image-job\/([a-z0-9]+)$/.exec(p);
+      if (mJob && req.method === 'GET') {
+        const recG = IMG_JOBS.get(mJob[1]);
+        if (!recG) return send(res, 200, { ok: false, error: 'job_not_found' });
+        return send(res, 200, Object.assign({ ok: true }, imgJobPayload(recG)));
+      }
       // 4.439: اختبار رفع حقيقي على archive.org — ملف صغير ويرجّع رابطه
       if (p === '/api/admin/archive/test' && req.method === 'POST') {
         if (!archiveReady()) return send(res, 200, { ok: false, error: 'archive_not_configured' });
@@ -24618,8 +24631,11 @@ const server = http.createServer(async (req, res) => {
         if (backend === 'b2') fileMeta[id].b2 = { key: b2Key, at: new Date().toISOString(), size: buf.length };
       }
       if (iaInfo) {
-        try { iaInfo.ready = await archiveAwaitReady(iaInfo.url, 45000); } catch (e) { iaInfo.ready = false; }
         fileMeta[id].archive = iaInfo;
+        // 4.441: الرد مابيستناش تجهيز archive.org
+        (async function () {
+          try { const okIa = await archiveAwaitReady(iaInfo.url, 120000); if (okIa) { iaInfo.ready = true; try { saveFiles(); } catch (e) { } } } catch (e) { }
+        })();
       }
       saveFiles();
       // 4.135: نسخة احتياطية على B2 في الخلفية — مش بتأخر الرد ومش بتوقّفه
