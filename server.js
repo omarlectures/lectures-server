@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.436';
+const SERVER_VER = '4.437';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -770,6 +770,7 @@ const DEFAULT_SETTINGS = {
   aichat_limit_per_hour: '',
   gemini_key: '',
   gemini_model: '',
+  gemini_image_model: '',
   xai_key: '',
   xai_model: '',
   imagegen_on: '',
@@ -1542,8 +1543,8 @@ const NOTIF_TYPE_AR = {
   post: 'منشور جديد', image: 'صورة جديدة', video: 'فيديو جديد', comment: 'تعليق',
   share: 'مشاركة', like: 'إعجاب', feed_item: 'عنصر خلاصة', generic: 'نشاط'
 };
-// feed_item مقفول من الأول: العنصر بيوصل لكل المستخدمين دفعة واحدة، والقرار ده للمالك مش للكود
-const NOTIF_TYPES_DEFAULT = { post: '1', image: '1', video: '1', comment: '1', share: '1', like: '1', feed_item: '0', generic: '1' };
+// feed_item مفتوح زي الباقي — المالك قرر إن إشعارات الخلاصات توصل، والمفتاح في اللوحة يقفلها في أي وقت
+const NOTIF_TYPES_DEFAULT = { post: '1', image: '1', video: '1', comment: '1', share: '1', like: '1', feed_item: '1', generic: '1' };
 // الأنواع اللي بترسم إشعار في شريط النظام والتطبيق مقفول
 const ACTIVITY_PUSH_TYPES = ['post', 'image', 'video', 'comment', 'reply', 'share', 'like', 'reaction', 'follow', 'follow_request', 'follow_accept', 'feed_item', 'generic', 'mention', 'verify', 'status_view'];
 function notifTypesMap() {
@@ -3483,7 +3484,7 @@ function feedNoteItems(feedUrl, chTitle, items) {
     feedSeenSave();
     if (!fresh.length) return 0;
     if (!notifTypeOn('feed_item')) return 0;
-    const take = fresh.slice(0, 3);
+    const take = fresh.slice(0, 1);
     const targets = users.filter((x) => x && x.id).map((x) => String(x.id));
     notifSaveSuspended = true;
     let made = 0;
@@ -5902,6 +5903,7 @@ function publicSettings() {
     gemini_key: '',
     gemini_key_set: String(settings.gemini_key || '') ? '1' : '',
     gemini_model: String(settings.gemini_model || ''),
+    gemini_image_model: String(settings.gemini_image_model || ''),
     xai_key: '',
     xai_key_set: String(settings.xai_key || '') ? '1' : '',
     xai_model: String(settings.xai_model || ''),
@@ -6204,6 +6206,7 @@ function publicSettings() {
     gemini_key: '',
     gemini_key_set: String(settings.gemini_key || '') ? '1' : '',
     gemini_model: String(settings.gemini_model || ''),
+    gemini_image_model: String(settings.gemini_image_model || ''),
     xai_key: '',
     xai_key_set: String(settings.xai_key || '') ? '1' : '',
     xai_model: String(settings.xai_model || ''),
@@ -6749,18 +6752,111 @@ async function imgGenerateWithFallback(prompt) {
   err.tried = tried;
   throw err;
 }
-async function imgProvider(prompt) {
-  return await imgGenerateWithFallback(prompt);
+// ===== 4.437: صور Gemini الأول (نفس مفتاح جيميناي)، وسلسلة pollinations احتياطي =====
+const GEMINI_IMG_CANDIDATES = ['gemini-3.5-flash-image', 'gemini-3-flash-image', 'gemini-2.5-flash-image', 'gemini-2.5-flash-image-preview', 'gemini-2.0-flash-preview-image-generation'];
+function geminiKeyNow() { return String(settings.gemini_key || '').trim(); }
+function imgGeminiModels() {
+  const one = String(settings.gemini_image_model || '').trim();
+  return one ? [one] : GEMINI_IMG_CANDIDATES.slice();
 }
-async function imgGenerate(prompt) {
-  // 4.402: المزوّد بيفهم الإنجليزي أحسن بكتير — لو الوصف عربي بنترجمه الأول
-  let finalPrompt = String(prompt);
-  if (/[\u0600-\u06FF]/.test(finalPrompt)) {
+async function geminiImageTry(model, prompt) {
+  const key = geminiKeyNow();
+  if (!key) throw new Error('no_gemini_key');
+  const ctl = new AbortController();
+  const t = setTimeout(function () { try { ctl.abort(); } catch (e) { } }, 45000);
+  const t0 = Date.now();
+  try {
+    const r = await fetch(GEMINI_BASE + '/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: ctl.signal,
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: String(prompt) }] }],
+        generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
+      })
+    });
+    const txt = await r.text();
+    let j = null;
+    try { j = JSON.parse(txt); } catch (e) { j = null; }
+    if (!r.ok) {
+      const e = new Error('gemini_http_' + r.status);
+      e.status = r.status;
+      e.detail = String(txt || '').slice(0, 400);
+      throw e;
+    }
+    const cands = (j && Array.isArray(j.candidates)) ? j.candidates : [];
+    for (const c of cands) {
+      const parts = (c && c.content && Array.isArray(c.content.parts)) ? c.content.parts : [];
+      for (const p of parts) {
+        const inline = p && (p.inlineData || p.inline_data);
+        if (inline && inline.data) {
+          return { buf: Buffer.from(String(inline.data), 'base64'), mime: String(inline.mimeType || inline.mime_type || 'image/png'), model: model, ms: Date.now() - t0 };
+        }
+      }
+    }
+    const e2 = new Error('gemini_no_image');
+    e2.detail = String(txt || '').slice(0, 400);
+    throw e2;
+  } finally { clearTimeout(t); }
+}
+async function imgGemini(prompt) {
+  const tried = [];
+  const models = imgGeminiModels();
+  for (const model of models) {
     try {
-      const trImg = await trFast(finalPrompt, 'en');
-      if (trImg && trImg.text && String(trImg.text).trim().length > 3 && trImg.same !== true) finalPrompt = String(trImg.text).trim();
+      const g = await geminiImageTry(model, prompt);
+      tried.push({ provider: 'gemini:' + model, result: 'ok' });
+      return { buf: g.buf, mime: g.mime, provider: 'gemini:' + model, tried: tried, ms: g.ms };
+    } catch (e) {
+      const msg = String((e && e.message) || e);
+      tried.push({ provider: 'gemini:' + model, result: msg, detail: String((e && e.detail) || '').slice(0, 240) });
+      if (msg === 'no_gemini_key') break;
+    }
+  }
+  const err = new Error('gemini_failed');
+  err.tried = tried;
+  throw err;
+}
+async function imgProvider(prompt, opts) {
+  const o = opts || {};
+  const raw = String(prompt);
+  const tried = [];
+  const wantGemini = o.engine !== 'pollinations';
+  // 4.437: جيميناي بيفهم العربي زي ما هو، فبنبعتله نص المستخدم بالحرف
+  if (wantGemini && geminiKeyNow()) {
+    try {
+      const g = await imgGemini(raw);
+      g.tried = tried.concat(g.tried || []);
+      g.sentPrompt = raw;
+      return g;
+    } catch (e) {
+      const t = (e && e.tried) || [{ provider: 'gemini', result: String((e && e.message) || e) }];
+      for (const x of t) tried.push(x);
+    }
+  }
+  // احتياطي pollinations: المزوّد ده بيفهم الإنجليزي أحسن، فبنترجم العربي قبل ما نبعته
+  let sent = raw;
+  if (/[\u0600-\u06FF]/.test(sent)) {
+    try {
+      const tr = await trFast(sent, 'en');
+      if (tr && tr.text && String(tr.text).trim().length > 3 && tr.same !== true) sent = String(tr.text).trim();
     } catch (e) { }
   }
+  try {
+    const p = await imgGenerateWithFallback(sent);
+    p.tried = tried.concat(p.tried || []);
+    p.sentPrompt = sent;
+    return p;
+  } catch (e) {
+    if (e && e.tried) e.tried = tried.concat(e.tried);
+    else if (e) e.tried = tried;
+    if (e) e.sentPrompt = sent;
+    throw e;
+  }
+}
+async function imgGenerate(prompt, opts) {
+  // 4.437: الترجمة بقت جوه imgProvider — جيميناي بياخد نص المستخدم زي ما هو، والترجمة للاحتياطي بس
+  const finalPrompt = String(prompt);
   const key = crypto.createHash('sha1').update(String(prompt)).digest('hex');
   const hit = IMG_CACHE.get(key);
   if (hit && IMG_BYTES.has(hit.id)) { imgStats.cached++; return { id: hit.id, cached: true, ms: 0 }; }
@@ -6787,7 +6883,7 @@ async function imgGenerate(prompt) {
     const t0 = Date.now();
     let out = null;
     try {
-      out = await imgProvider(finalPrompt);
+      out = await imgProvider(finalPrompt, opts);
     } catch (e) {
       if (e && e.message === 'busy') {
         imgCoolUntil = Date.now() + (Number(e.retryAfter) || 40) * 1000;
@@ -6803,11 +6899,13 @@ async function imgGenerate(prompt) {
     IMG_BYTES.set(id, { buf: out.buf, mime: out.mime, at: Date.now() });
     IMG_CACHE.set(key, { id: id, at: Date.now(), prompt: String(prompt).slice(0, 200) });
     imgPrune();
-    imgCoolUntil = Date.now() + 45000;
+    // 4.437: الـ45 ثانية كانت لمزوّد pollinations؛ Gemini مالوش الحد ده
+    if (String(out.provider || '').indexOf('gemini') !== 0) imgCoolUntil = Date.now() + 45000;
     imgStats.made++;
     imgStats.lastMs = Date.now() - t0;
     imgStats.lastAt = new Date().toISOString();
-    return { id: id, cached: false, ms: imgStats.lastMs, usedPrompt: finalPrompt, provider: out.provider || '', tried: out.tried || [] };
+    imgStats.last = { at: new Date().toISOString(), input: String(prompt).slice(0, 300), sent: String(finalPrompt).slice(0, 400), provider: out.provider || '', tried: (out.tried || []).slice(0, 8) };
+    return { id: id, cached: false, ms: imgStats.lastMs, usedPrompt: String(out.sentPrompt || finalPrompt), provider: out.provider || '', tried: out.tried || [], model: out.model || '' };
   } finally {
     imgQueueDepth = Math.max(0, imgQueueDepth - 1);
   }
@@ -6878,12 +6976,14 @@ const AI_APP_KB = [
   'أقسام شاشة الإعدادات في التطبيق: الحساب (الاسم الظاهر، اسم المستخدم، تسجيل الخروج، حذف الحساب)، الخصوصية (مين يشوف صورتك ويومك، منع لقط الشاشة في المحادثات، مين يشوف آخر ظهور، مين يقدر يفتح محادثة)، المظهر (فاتح/غامق/حسب النظام)، اللغة (عربي/إنجليزي، والتطبيق بيعيد فتح نفسه بعد التغيير)، الإشعارات (تنبيه رسائل جديدة، فتح الرسالة أوتوماتيك، أصوات الإشعارات، نغمة الرسالة، اهتزاز الرسائل)، الصوت والاهتزاز (نغمة رنين المكالمة، اهتزاز المكالمة، أصوات المحادثة)، إعدادات الدردشة، الخصوصية والسلامة (المحظورين والمقيدين وطلبات المراسلة)، المحادثات المؤرشفة، مساعدة، الشروط والأحكام وسياسة الخصوصية.',
   'اللي شغال فعلاً في التطبيق دلوقتي: المحادثات والنشر واليوميات والإشعارات والملف الشخصي والإعدادات وترجمة النصوص (زرار عرض الترجمة جوه الرسالة، بيستخدم السيرفر ومفتاح translate_on).',
   'اللي لسه مش مبني في التطبيق (مهم جدًا: لو حد سأل عنه قول إنه لسه مش موجود في التطبيق، وماتوصفش خطوات وهمية): شاشة يوتيوب جوه التطبيق، شاشة تيك توك، شاشة توليد الصور، شاشة المساعد الذكي، توليد الفيديو، المكالمات الصوتية/الفيديو، السلة والدفع والطلبات. دي موجودة على السيرفر واللوحة بس، والتطبيق هيستقبلها في بناء جديد.',
+  'توليد الصور نفسه شغال في المساعد اللي بتكلمه دلوقتي (زر 🎨 في المحادثة): لو طلب صورة بتتولد فعلًا وبترجع له في نفس الرد. اللي لسه مش مبني هي «شاشة» مستقلة اسمها توليد الصور جوه تطبيق الأندرويد — مش القدرة نفسها. فلو سأل «إنت بتعمل صور؟» بعد ما ولّدت له واحدة، الجواب نعم، وماتقولش إنها مش موجودة.',
   'قاعدة الجمهور: لو السؤال عن استخدام التطبيق من الموبايل، جاوب بخطوات على الشاشة (افتح كذا ← اضغط كذا ← هيحصل كذا) وبأسماء الأزرار زي ما هي في التطبيق. ممنوع تمامًا تذكر أسماء مفاتيح السيرفر أو كلمة لوحة التحكم في الرد ده.'
 ].join('\n');
 const AI_PANEL_KB = [
   'لوحة التحكم (على المتصفح) فيها أقسام: نظرة عامة، الهوية، السلوك، الشاشات، النصوص، تحديث التطبيق، المظهر، الأشرطة، التخطيط والأقسام، ترتيب التطبيق، ترتيب الشاشات، شبكة الإعدادات، القوائم، المستخدمون، المحتوى، الأقسام، التقارير، الإشعارات، يوتيوب، تيك توك، المساعد الذكي، إعدادات المساعد، الترجمة، الصور بالذكاء الاصطناعي، الإعدادات المتقدمة.',
   'مفاتيح بتقفل ميزات في التطبيق: youtube_on (قسم يوتيوب)، tiktok_on (قسم تيك توك)، translate_on (زرار الترجمة)، imagegen_on و imagegen_limit_per_hour (توليد الصور)، aichat_on (المساعد)، lists_settings، arrange_* (ترتيب وإخفاء عناصر الشاشات)، page_titles و row_subs (نصوص الشاشات)، storage_provider (b2 أو r2).',
   'الميزات اللي شغالة على السيرفر بس ولسه مالهاش شاشة في التطبيق: يوتيوب، تيك توك، توليد الصور، المساعد الذكي. الترجمة هي الوحيدة اللي ليها زرار جوه التطبيق دلوقتي.',
+  'توليد الصور شغال جوه المساعد نفسه (زر 🎨 في المحادثة) — الشاشة المستقلة بس هي اللي مش مبنية في تطبيق الأندرويد. ماتقولش «توليد الصور مش موجود» لو الصورة اتولدت في المحادثة.',
   'قاعدة الجمهور: السؤال هنا عن اللوحة أو عن تشغيل/قفل ميزة، فجاوب باسم المفتاح والقسم اللي فيه وخطوات الحفظ.'
 ].join('\n');
 function aiAudience(message) {
@@ -6892,7 +6992,12 @@ function aiAudience(message) {
   for (const w of panelWords) if (q.indexOf(w) >= 0) return 'panel';
   return 'app';
 }
-function aiPanelContext(message) {
+function aiPanelContext(message, extra) {
+  const ctx = aiPanelContextBase(message);
+  const ex = String(extra || '').trim();
+  return ex ? (ctx + '\n\n' + ex) : ctx;
+}
+function aiPanelContextBase(message) {
   const aud = aiAudience(message);
   const base = 'أنت مساعد ذكي لتطبيق TOPY One ولمالكه. جاوب بالعربي المصري، باختصار وبخطوات عملية. لو المعلومة مش في اللي تحت، قول إنك مش متأكد بدل ما تخترع.';
   const keys = Object.keys(DEFAULT_SETTINGS).length;
@@ -6990,7 +7095,7 @@ async function aiTryAction(message) {
   }
   return null;
 }
-async function aiGeminiReply(message, history) {
+async function aiGeminiReply(message, history, extra) {
   const key = String(settings.gemini_key || '').trim();
   if (!key) return null;
   const primary = String(settings.gemini_model || '').trim() || 'gemini-3.5-flash';
@@ -7007,7 +7112,7 @@ async function aiGeminiReply(message, history) {
     contents.push({ role: r === 'assistant' ? 'model' : 'user', parts: [{ text: c }] });
   }
   contents.push({ role: 'user', parts: [{ text: String(message || '').slice(0, 4000) }] });
-  const bodyG = { systemInstruction: { parts: [{ text: aiPanelContext(message) }] }, contents: contents, generationConfig: { temperature: 0.6, maxOutputTokens: 1200 } };
+  const bodyG = { systemInstruction: { parts: [{ text: aiPanelContext(message, extra) }] }, contents: contents, generationConfig: { temperature: 0.6, maxOutputTokens: 1200 } };
   for (const model of chain) {
     const ctl = new AbortController();
     const t0 = Date.now();
@@ -7036,11 +7141,11 @@ async function aiGeminiReply(message, history) {
   }
   return null;
 }
-async function aiGrokReply(message, history) {
+async function aiGrokReply(message, history, extra) {
   const key = String(settings.xai_key || '').trim();
   if (!key) return null;
   const model = String(settings.xai_model || '').trim() || 'grok-4';
-  const msgs = [{ role: 'system', content: aiPanelContext(message) }];
+  const msgs = [{ role: 'system', content: aiPanelContext(message, extra) }];
   const turns = Array.isArray(history) ? history.slice(-8) : [];
   for (const t of turns) {
     const r = String((t && t.role) || '');
@@ -7070,14 +7175,14 @@ async function aiGrokReply(message, history) {
     return null;
   } finally { clearTimeout(timer); }
 }
-async function aiReply(message, history, engine) {
+async function aiReply(message, history, engine, extra) {
   const want = String(engine || 'gemini').toLowerCase();
   if (want === 'grok') {
-    const x = await aiGrokReply(message, history).catch(() => null);
+    const x = await aiGrokReply(message, history, extra).catch(() => null);
     if (x) return x;
   }
   if (want === 'gemini') {
-    const g = await aiGeminiReply(message, history).catch(() => null);
+    const g = await aiGeminiReply(message, history, extra).catch(() => null);
     if (g) return Object.assign({ engine: 'gemini' }, g);
   }
   if (Date.now() < aiCool.until) {
@@ -7094,7 +7199,7 @@ async function aiReply(message, history, engine) {
     body += (r === 'assistant' ? 'المساعد: ' : 'المستخدم: ') + c + '\n';
   }
   body += 'المستخدم: ' + String(message || '').slice(0, 1500) + '\nالمساعد:';
-  const u = 'https://text.pollinations.ai/' + encodeURIComponent(body.slice(-4000)) + '?model=openai&system=' + encodeURIComponent(aiPanelContext(message));
+  const u = 'https://text.pollinations.ai/' + encodeURIComponent(body.slice(-4000)) + '?model=openai&system=' + encodeURIComponent(aiPanelContext(message, extra));
   const t0 = Date.now();
   let r;
   try {
@@ -7123,6 +7228,33 @@ async function aiReply(message, history, engine) {
   aiCool.stats.lastMs = Date.now() - t0;
   aiCool.stats.lastAt = new Date().toISOString();
   return { reply: out.slice(0, 4000), ms: aiCool.stats.lastMs };
+}
+// ===== 4.437: سحب الخلاصات لوحده كل ربع ساعة — عشان العنصر الجديد يوصل من غير ما حد يفتح التطبيق =====
+let feedSweepTimer = null;
+async function feedSweepOnce() {
+  const out = { feeds: 0, items: 0 };
+  try {
+    if (!feedsOn()) return out;
+    const list = feedsList();
+    for (const f of list) {
+      try {
+        const xml = await feedFetchXml(f.feedUrl);
+        if (!xml) continue;
+        const items = feedParse(xml, 20);
+        const ct = feedChannelTitle(xml) || f.title || f.feedUrl;
+        FEED_CACHE.set(f.feedUrl, { at: Date.now(), items: items, title: ct });
+        feedNoteItems(f.feedUrl, ct, items);
+        out.feeds += 1;
+        out.items += items.length;
+      } catch (e) { }
+    }
+  } catch (e) { }
+  return out;
+}
+function feedSweepStart() {
+  if (feedSweepTimer) return;
+  feedSweepTimer = setInterval(function () { feedSweepOnce().catch(function () { }); }, 15 * 60 * 1000);
+  if (feedSweepTimer.unref) feedSweepTimer.unref();
 }
 // ===== 4.432: خلاصات RSS/Atom — لينك واحد، والسيرفر بيجيب العناصر والصور =====
 const FEED_CACHE = new Map();
@@ -11370,7 +11502,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     ['feed_item', 'عنصر خلاصة', 'عنصر جديد في الخلاصات — بيوصل لكل المستخدمين'],
     ['generic', 'باقي الأنشطة', 'متابعة، منشن، رسالة، تنبيهات الإدارة']
   ];
-  var NT_DEF = { post: '1', image: '1', video: '1', comment: '1', share: '1', like: '1', feed_item: '0', generic: '1' };
+  var NT_DEF = { post: '1', image: '1', video: '1', comment: '1', share: '1', like: '1', feed_item: '1', generic: '1' };
   function ntMap() {
     var s = (state.data && state.data.settings) || {};
     var raw = {};
@@ -11644,14 +11776,14 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     aiClearErr();
     aiRetryMsg = q;
     var c = aiCur();
-    var hist = c.messages.filter(function (m) { return !m.image; }).slice(-8).map(function (m) { return { role: m.role, content: m.content || '' }; });
+    var hist = c.messages.slice(-8).map(function (m) { return { role: m.role, content: m.image ? ('[ولّدت صورة: ' + String(m.prompt || '') + ']') : String(m.content || '') }; }).filter(function (m) { return m.content; });
     if (inp) inp.value = '';
     aiPush({ role: 'user', content: q });
     aiPending = true; aiBusyUI(true);
     var typing = aiBubbleMsg({ role: 'assistant', content: 'يكتب…' });
     var note = $('aiNote');
     if (note) note.textContent = '';
-    api('/api/admin/ai/chat', { method: 'POST', body: { message: q, history: hist, engine: (c && c.engine) || aiEngine() } }).then(function (r) {
+    api('/api/admin/ai/chat', { method: 'POST', body: { message: q, history: hist, engine: (c && c.engine) || aiEngine(), lastImage: !!(c && c.messages && c.messages.some(function (m) { return m.image; })) } }).then(function (r) {
       aiPending = false; aiBusyUI(false);
       if (r && r.image) {
         if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
@@ -16782,7 +16914,7 @@ const server = http.createServer(async (req, res) => {
           if (!imageGenOn()) return send(res, 200, { ok: true, reply: 'توليد الصور مقفول دلوقتي في الإعدادات.', engine: 'image_off' });
           try {
             const made = await imgGenerate(imgWant);
-            return send(res, 200, { ok: true, reply: 'اتفضل الصورة', image: '/api/imagegen/' + made.id, provider: made.provider || '', prompt: imgWant, ms: made.ms, cached: made.cached, engine: 'image', limit: aiChatLimit(), stats: aiCool.stats });
+            return send(res, 200, { ok: true, reply: 'اتفضل الصورة', image: '/api/imagegen/' + made.id, provider: made.provider || '', prompt: imgWant, prompt_used: made.usedPrompt || imgWant, tried: made.tried || [], ms: made.ms, cached: made.cached, engine: 'image', limit: aiChatLimit(), stats: aiCool.stats });
           } catch (e) {
             if (e && e.message === 'busy') return send(res, 429, { error: 'busy', message: 'busy', retryAfterSec: Number(e.retryAfter) || 45, tried: (e && e.tried) || [] });
             return send(res, 200, { ok: true, reply: 'مش قادر أولّد الصورة دلوقتي — جرّب تاني بعد شوية.', engine: 'image_fail' });
@@ -16790,7 +16922,9 @@ const server = http.createServer(async (req, res) => {
         }
         const act = await aiTryAction(msgAi).catch(() => null);
         if (act) return send(res, 200, { ok: true, reply: act.reply, ms: 0, engine: 'action', action: act.action, limit: aiChatLimit(), stats: aiCool.stats });
-        const resAi = await aiReply(msgAi, bAi.history, bAi.engine);
+        const hadImg = bAi.lastImage === true || (Array.isArray(bAi.history) && bAi.history.some((h) => /\[ولّدت صورة/.test(String((h && h.content) || ''))));
+        const imgHint = hadImg ? 'ملاحظة مهمة: إنت ولّدت صورة فعلًا في المحادثة دي قبل شوية. فلو سأل «إنت بتعمل صور؟» أو «تقدر تولّد صورة؟» الجواب إنك بتعملها وبتبعتله الصورة. ممنوع تقول إن توليد الصور مش موجود أو مش مدعوم. اللي لسه مش مبني هو «شاشة» مستقلة اسمها توليد الصور جوه تطبيق الأندرويد، مش قدرتك إنت.' : '';
+        const resAi = await aiReply(msgAi, bAi.history, bAi.engine, imgHint);
         return send(res, 200, { ok: true, reply: resAi.reply, ms: resAi.ms, engine: resAi.engine || 'free', model: resAi.model || '', limit: aiChatLimit(), stats: aiCool.stats });
       } catch (e) {
         if (e && e.message === 'busy') return send(res, 429, { error: 'busy', message: 'المزوّد المجاني مشغول دلوقتي', retryAfterSec: Number(e.retryAfter) || 45 });
@@ -17438,6 +17572,37 @@ const server = http.createServer(async (req, res) => {
         if (!ownerOk) return fail(res, 401, 'unauthorized');
       }
       if (!(await adminConfirmOk(req, p, req.method))) return fail(res, 400, 'confirm_required');
+      // 4.437: قايمة موديلات الصور المتاحة على مفتاح جيميناي — طلب حقيقي مش تخمين
+      if (p === '/api/admin/ai/image-models' && req.method === 'GET') {
+        const keyIM = geminiKeyNow();
+        if (!keyIM) return send(res, 200, { ok: false, error: 'no_gemini_key' });
+        try {
+          const rIM = await fetch(GEMINI_BASE + '/v1beta/models?key=' + encodeURIComponent(keyIM) + '&pageSize=200', { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TOPYOne/1.0)' } });
+          const tIM = await rIM.text();
+          let jIM = null;
+          try { jIM = JSON.parse(tIM); } catch (e) { jIM = null; }
+          const all = ((jIM && jIM.models) || []).map((m) => String((m && m.name) || '').replace(/^models\//, ''));
+          const img = all.filter((n) => /image|imagen/i.test(n));
+          return send(res, 200, { ok: rIM.ok, status: rIM.status, total: all.length, count: img.length, models: img, raw: rIM.ok ? undefined : String(tIM).slice(0, 500) });
+        } catch (e) {
+          return send(res, 200, { ok: false, error: 'probe_failed', message: String((e && e.message) || e).slice(0, 200) });
+        }
+      }
+      // 4.437: تجربة الموديلات واحد واحد بمفتاح جيميناي — بيرجّع رد جوجل الحقيقي لكل موديل
+      if (p === '/api/admin/ai/image-probe' && req.method === 'POST') {
+        const bPb = await readJsonBody(req);
+        const prPb = String((bPb && bPb.prompt) || 'A red apple on a white table').slice(0, 200);
+        const outPb = [];
+        for (const model of imgGeminiModels()) {
+          try {
+            const gPb = await geminiImageTry(model, prPb);
+            outPb.push({ model: model, ok: true, bytes: gPb.buf.length, mime: gPb.mime, ms: gPb.ms });
+          } catch (e) {
+            outPb.push({ model: model, ok: false, error: String((e && e.message) || e).slice(0, 120), status: (e && e.status) || 0, detail: String((e && e.detail) || '').slice(0, 300) });
+          }
+        }
+        return send(res, 200, { ok: true, prompt: prPb, results: outPb });
+      }
       // 4.401: تجربة توليد صورة من اللوحة
       if (p === '/api/admin/imagegen-test' && req.method === 'POST') {
         const bIT = await readJsonBody(req);
@@ -17450,9 +17615,9 @@ const server = http.createServer(async (req, res) => {
         const stOk = IMG_STYLE_MAP[stRaw] ? stRaw : '';
         const stWords = IMG_STYLE_MAP[stOk] || 'digital art, high detail';
         try {
-          const madeIT = await imgGenerate(prIT + ', ' + stWords);
+          const madeIT = await imgGenerate(prIT + ', ' + stWords, { engine: String((bIT && bIT.engine) || '').toLowerCase() === 'pollinations' ? 'pollinations' : '' });
           imgForceSkip = 0;
-          return send(res, 200, { ok: true, id: madeIT.id, url: '/api/imagegen/' + madeIT.id, image: '/api/imagegen/' + madeIT.id, prompt: prIT, style: stOk, usedPrompt: madeIT.usedPrompt || prIT, cached: madeIT.cached, ms: madeIT.ms, provider: madeIT.provider || '', tried: madeIT.tried || [], stats: imgStats, coolSec: Math.max(0, Math.ceil((imgCoolUntil - Date.now()) / 1000)) });
+          return send(res, 200, { ok: true, id: madeIT.id, url: '/api/imagegen/' + madeIT.id, image: '/api/imagegen/' + madeIT.id, prompt: prIT, style: stOk, usedPrompt: madeIT.usedPrompt || prIT, tried: madeIT.tried || [], cached: madeIT.cached, ms: madeIT.ms, provider: madeIT.provider || '', tried: madeIT.tried || [], stats: imgStats, coolSec: Math.max(0, Math.ceil((imgCoolUntil - Date.now()) / 1000)) });
         } catch (e) {
           imgForceSkip = 0;
           if (e && e.message === 'busy') return send(res, 429, { error: 'busy', message: 'busy', retryAfterSec: Number(e.retryAfter) || 45, tried: (e && e.tried) || [] });
@@ -18746,6 +18911,7 @@ const server = http.createServer(async (req, res) => {
           aichat_limit_per_hour: { type: 'int', min: 0, max: 200 },
           gemini_key: { type: 'string', max: 300 },
           gemini_model: { type: 'string', max: 60 },
+          gemini_image_model: { type: 'string', max: 60 },
           xai_key: { type: 'string', max: 300 },
           xai_model: { type: 'string', max: 60 },
           imagegen_on: { type: 'string', max: 10 },
@@ -22288,7 +22454,7 @@ const server = http.createServer(async (req, res) => {
       }
       try {
         const made = await imgGenerate(fullPrompt);
-        return send(res, 200, { ok: true, id: made.id, url: '/api/imagegen/' + made.id, image: '/api/imagegen/' + made.id, prompt: promptImg, style: styleImg, cached: made.cached, ms: made.ms, usedPrompt: made.usedPrompt || fullPrompt });
+        return send(res, 200, { ok: true, id: made.id, url: '/api/imagegen/' + made.id, image: '/api/imagegen/' + made.id, prompt: promptImg, prompt_used: made.usedPrompt || promptImg, provider: made.provider || '', tried: made.tried || [], style: styleImg, cached: made.cached, ms: made.ms, usedPrompt: made.usedPrompt || fullPrompt });
       } catch (e) {
         // 4.403: المزوّد مزحوم = 429 "busy" (التطبيق عنده رسالة إعادة محاولة)، مش 500 ومش 404
         if (e && e.message === 'busy') return send(res, 429, { error: 'busy', message: 'busy', retryAfterSec: Number(e.retryAfter) || 40 });
@@ -24635,6 +24801,8 @@ async function boot() {
     setTimeout(function () { b2Usage(false).catch(function () { }); }, 12000);
     setInterval(function () { b2Usage(false).catch(function () { }); }, 30 * 60 * 1000);
   }
+  // 4.437: سحب الخلاصات كل ربع ساعة يبدأ مع تشغيل السيرفر
+  try { feedSweepStart(); } catch (e) { }
   server.listen(PORT, '0.0.0.0', () => {
     console.log('');
     console.log('  سيرفر TOPY One شغال');
