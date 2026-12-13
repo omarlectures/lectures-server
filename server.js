@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.448';
+const SERVER_VER = '4.449';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -3505,7 +3505,7 @@ function feedNoteItems(feedUrl, chTitle, items) {
     const name = String(chTitle || 'الخلاصات');
     for (const uid of targets) {
       for (const it of take) {
-        pushInteraction(uid, 'feed_item', { title: name.slice(0, 120), body: String(it.title || '').slice(0, 180) });
+        pushInteraction(uid, 'feed_item', { title: name.slice(0, 120), body: String(it.title || '').slice(0, 180), route: '/app/feeds' });
       }
     }
     return made;
@@ -5411,6 +5411,118 @@ function appPageHtml() {
     + '<meta name="theme-color" content="' + B.bg + '">'
     + '<title>' + escHtml(B.name) + ' — تحديث التطبيق</title>'
     + '<style>' + css + '</style></head><body><div class="wrap">' + body + '</div>' + '<script>' + js + '</script></body></html>';
+}
+// ===== 4.449: شاشة الأيقونات في /app — شبكة أيقونات بنفس لغة التصميم =====
+function appTiles() {
+  const ic = {
+    feeds: '<path d="M4 5h16"/><path d="M4 12h10"/><path d="M4 19h7"/><circle cx="18" cy="17" r="3"/>',
+    update: '<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/>',
+    youtube: '<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M11 10l4 2-4 2z"/>',
+    tiktok: '<path d="M14 4v9a4 4 0 1 1-3-3.9"/><path d="M14 6a5 5 0 0 0 5 4"/>',
+    bell: '<path d="M6 9a6 6 0 1 1 12 0c0 4 2 5 2 5H4s2-1 2-5z"/><path d="M10 20h4"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+    image: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l5-5 4 4 3-3 2 2"/>'
+  };
+  return [
+    { href: '/app/feeds', label: 'الخلاصات', icon: 'feeds' },
+    { href: '/app/notifications', label: 'الإشعارات', icon: 'bell' },
+    { href: '/app/youtube', label: 'يوتيوب', icon: 'youtube' },
+    { href: '/app/tiktok', label: 'تيك توك', icon: 'tiktok' },
+    { href: '/app/update', label: 'تحديث التطبيق', icon: 'update' },
+    { href: '/admin', label: 'المساعد', icon: 'chat' },
+    { href: '/admin#imagegen', label: 'الصور', icon: 'image' }
+  ].map(function (t) {
+    return '<a class="tile" href="' + t.href + '"><span class="tic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + ic[t.icon] + '</svg></span><span class="tl">' + t.label + '</span></a>';
+  }).join('');
+}
+function appHomeHtml() {
+  const B = appBrand();
+  const muted = 'rgba(255,255,255,.58)';
+  const hair = 'rgba(255,255,255,.10)';
+  let icon = '';
+  if (B.logo) icon = '<img class="icon" src="' + escHtml(B.logo) + '" alt="">';
+  const css = 'body{margin:0;background:' + B.bg + ';color:' + B.text + ';font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;-webkit-font-smoothing:antialiased}'
+    + '*{box-sizing:border-box}'
+    + '.wrap{max-width:520px;margin:0 auto;padding:18px 16px 34px}'
+    + '.hdr{display:flex;align-items:center;gap:14px;padding:6px 2px 20px}'
+    + '.hinfo{flex:1 1 auto;min-width:0;text-align:right}'
+    + '.hname{font-size:24px;font-weight:800;letter-spacing:-.2px}'
+    + '.hdesc{font-size:13px;color:rgba(255,255,255,.78);margin-top:6px;line-height:1.6}'
+    + '.icon{width:70px;height:70px;border-radius:20px;flex:0 0 auto;object-fit:cover;background:rgba(255,255,255,.05);border:1px solid ' + hair + '}'
+    + '.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}'
+    + '.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:16px 6px;border-radius:18px;border:1px solid ' + hair + ';background:rgba(255,255,255,.045);text-decoration:none;color:' + B.text + '}'
+    + '.tile:active{background:rgba(255,255,255,.10)}'
+    + '.tic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:' + B.accent + ';background:rgba(255,255,255,.05);border:1px solid ' + hair + '}'
+    + '.tl{font-size:12.5px;font-weight:700;text-align:center;line-height:1.4}'
+    + '.foot{margin-top:22px;font-size:12px;color:' + muted + ';line-height:1.7;text-align:center}'
+    + '.foot a{color:' + B.accent + ';text-decoration:underline;text-underline-offset:3px}';
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+    + '<meta name="theme-color" content="' + B.bg + '">'
+    + '<title>' + escHtml(B.name) + '</title><style>' + css + '</style></head><body><div class="wrap">'
+    + '<div class="hdr"><div class="hinfo"><div class="hname">' + escHtml(B.name) + '</div><div class="hdesc">' + escHtml(B.desc || 'منصة TOPY One للمحاضرات والمنشورات والمحتوى في مكان واحد.') + '</div></div>' + icon + '</div>'
+    + '<div class="grid">' + appTiles() + '</div>'
+    + '<div class="foot">الإشعارات بتوصل على تطبيق الأندرويد — <a href="/app/update">تحديث التطبيق</a></div>'
+    + '</div><script>try{if(navigator.serviceWorker){navigator.serviceWorker.register("/app/sw.js",{scope:"/app/"}).catch(function(){})}}catch(e){}</script>'
+    + '</body></html>';
+}
+// صفحة عامة بسيطة لأي قائمة (يوتيوب / تيك توك) بنفس الشكل
+function appListHtml(kind) {
+  const B = appBrand();
+  const muted = 'rgba(255,255,255,.58)';
+  const hair = 'rgba(255,255,255,.10)';
+  const isYt = String(kind) === 'youtube';
+  const title = isYt ? 'يوتيوب' : 'تيك توك';
+  const apiUrl = isYt ? '/api/youtube' : '/api/tiktok';
+  const css = 'body{margin:0;background:' + B.bg + ';color:' + B.text + ';font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;-webkit-font-smoothing:antialiased}'
+    + '*{box-sizing:border-box}'
+    + '.wrap{max-width:520px;margin:0 auto;padding:14px 14px 40px}'
+    + '.top{display:flex;align-items:center;gap:10px;padding:4px 2px 16px}'
+    + '.ico{width:40px;height:40px;border-radius:13px;border:1px solid ' + hair + ';background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:' + B.text + ';text-decoration:none;font-size:19px;line-height:1;padding:0}'
+    + '.t1{font-size:20px;font-weight:800}'
+    + '.t2{font-size:12px;color:' + muted + ';margin-top:3px}'
+    + '.card{display:block;text-decoration:none;color:inherit;border:1px solid ' + hair + ';border-radius:18px;overflow:hidden;background:rgba(255,255,255,.045);margin-bottom:12px}'
+    + '.thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}'
+    + '.cb{padding:12px 13px 14px}'
+    + '.ct{font-size:15px;font-weight:800;line-height:1.6;margin:0 0 8px}'
+    + '.cm{font-size:12px;color:' + muted + '}'
+    + '.empty{font-size:15px;color:' + muted + ';padding:30px 8px;text-align:center;border-top:1px solid ' + hair + '}';
+  const js = '(function(){var box=document.getElementById("list"),st=document.getElementById("st");'
+    + 'function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}'
+    + 'function line(t){var d=document.createElement("div");d.className="empty";d.textContent=t;box.appendChild(d);}'
+    + 'fetch("' + apiUrl + '",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){'
+    + 'box.innerHTML="";if(!d||d.on===false||d.on===undefined&&!(d.videos||[]).length){line("القسم ده مقفول دلوقتي.");return;}'
+    + 'var v=(d.videos||[]);if(!v.length){line("مفيش حاجة هنا دلوقتي.");return;}'
+    + 'for(var i=0;i<v.length;i++){var it=v[i];var a=document.createElement("a");a.className="card";a.href=String(it.url||it.embed||"#");a.target="_blank";a.rel="noopener noreferrer";'
+    + 'var h="";if(it.thumb||it.cover)h+="<img class=\"thumb\" loading=\"lazy\" alt=\"\" src=\""+esc(it.thumb||it.cover)+"\">";'
+    + 'h+="<div class=\"cb\"><div class=\"ct\">"+esc(it.title||"بدون عنوان")+"</div><div class=\"cm\">"+esc(it.channel||it.author||"")+"</div></div>";'
+    + 'a.innerHTML=h;box.appendChild(a);}st.textContent=v.length+" عنصر";'
+    + '}).catch(function(){box.innerHTML="";line("مش قادر أجيب القسم ده دلوقتي.");});})();';
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+    + '<meta name="theme-color" content="' + B.bg + '">'
+    + '<title>' + escHtml(B.name) + ' — ' + title + '</title><style>' + css + '</style></head><body><div class="wrap">'
+    + '<div class="top"><a class="ico" href="/app" aria-label="رجوع">&#8250;</a><div style="flex:1 1 auto;min-width:0;text-align:right"><div class="t1">' + title + '</div><div class="t2" id="st">بيجيب المحتوى…</div></div></div>'
+    + '<div id="list"></div></div><script>' + js + '</script></body></html>';
+}
+function appNotificationsHtml() {
+  const B = appBrand();
+  const muted = 'rgba(255,255,255,.58)';
+  const hair = 'rgba(255,255,255,.10)';
+  const css = 'body{margin:0;background:' + B.bg + ';color:' + B.text + ';font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif}'
+    + '*{box-sizing:border-box}.wrap{max-width:520px;margin:0 auto;padding:14px}'
+    + '.top{display:flex;align-items:center;gap:10px;padding:4px 2px 16px}'
+    + '.ico{width:40px;height:40px;border-radius:13px;border:1px solid ' + hair + ';background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:' + B.text + ';text-decoration:none;font-size:19px;line-height:1;padding:0}'
+    + '.t1{font-size:20px;font-weight:800}'
+    + '.box{border:1px solid ' + hair + ';border-radius:18px;padding:18px 14px;background:rgba(255,255,255,.045);font-size:14px;line-height:1.9;color:' + muted + '}'
+    + '.box b{color:' + B.text + '}';
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+    + '<meta name="theme-color" content="' + B.bg + '"><title>' + escHtml(B.name) + ' — الإشعارات</title><style>' + css + '</style></head><body><div class="wrap">'
+    + '<div class="top"><a class="ico" href="/app" aria-label="رجوع">&#8250;</a><div style="flex:1 1 auto;min-width:0;text-align:right"><div class="t1">الإشعارات</div></div></div>'
+    + '<div class="box">الإشعارات بتوصل على تطبيق الأندرويد على موبايلك، ولما تضغط عليها بتفتح الشاشة اللي تخصها.<br><br>'
+    + 'جوه الويب هنا مفيش إشعارات لسه — <b>الخلاصات</b> و<b>يوتيوب</b> و<b>تيك توك</b> بتتفتح من أيقوناتهم في الشاشة الرئيسية.</div>'
+    + '</div></body></html>';
 }
 function appFeedsHtml() {
   const B = appBrand();
@@ -8422,6 +8534,7 @@ function pushInteraction(uid, kind, opts) {
       body: String(o.body || '').slice(0, 180)
     };
     if (o.postId) data.postId = String(o.postId);
+    if (o.route) data.route = String(o.route).slice(0, 200);
     if (o.userId) data.userId = String(o.userId);
     fcmSendToUser(uid, data).catch(() => { });
   } catch (e) { }
@@ -17143,7 +17256,35 @@ const server = http.createServer(async (req, res) => {
     }
     if ((p === '/app' || p === '/app/') && req.method === 'GET') {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+      return res.end(appHomeHtml());
+    }
+    // 4.449: شاشات /app — تحديث التطبيق، يوتيوب، تيك توك، الإشعارات، وservice worker للإشعارات
+    if ((p === '/app/update' || p === '/app/update/') && req.method === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
       return res.end(appPageHtml());
+    }
+    if (p === '/app/youtube' && req.method === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+      return res.end(appListHtml('youtube'));
+    }
+    if (p === '/app/tiktok' && req.method === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+      return res.end(appListHtml('tiktok'));
+    }
+    if (p === '/app/notifications' && req.method === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+      return res.end(appNotificationsHtml());
+    }
+    if (p === '/app/sw.js' && req.method === 'GET') {
+      const sw = 'self.addEventListener("install",function(e){self.skipWaiting()});'
+        + 'self.addEventListener("activate",function(e){e.waitUntil(self.clients.claim())});'
+        + 'self.addEventListener("notificationclick",function(e){e.notification.close();'
+        + 'var r=(e.notification.data&&e.notification.data.route)||"/app/";'
+        + 'e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(function(l){'
+        + 'for(var i=0;i<l.length;i++){if(l[i].url.indexOf(r)>=0){return l[i].focus();}}'
+        + 'return self.clients.openWindow(r);}));});';
+      res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'no-cache' });
+      return res.end(sw);
     }
     // 4.436: الخلاصات في الويب — شاشة للموبايل تحت /app/feeds
     if ((p === '/app/feeds' || p === '/app/feeds/') && req.method === 'GET') {
