@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.435';
+const SERVER_VER = '4.436';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -764,6 +764,7 @@ const DEFAULT_SETTINGS = {
   tiktok_on: '',
   feeds_on: '',
   feeds_list: '',
+  notifTypes: '',
   tiktok_links: '',
   aichat_on: '',
   aichat_limit_per_hour: '',
@@ -1534,6 +1535,37 @@ function pushCategory(data) {
   if (NOTIF_CATEGORIES.indexOf(explicit) >= 0) return explicit;
   return PUSH_TYPE_CATEGORY[String(data.type || '')] || null;
 }
+// ===== 4.436: أنواع النشاط اللي بتعمل إشعار — مفتاح واحد لكل نوع في اللوحة =====
+// كل إشعار قديم بيتحوّل لنوع واحد من التمانية دول، والمفتاح بيتشيّك في مكان واحد بس
+const NOTIF_TYPES = ['post', 'image', 'video', 'comment', 'share', 'like', 'feed_item', 'generic'];
+const NOTIF_TYPE_AR = {
+  post: 'منشور جديد', image: 'صورة جديدة', video: 'فيديو جديد', comment: 'تعليق',
+  share: 'مشاركة', like: 'إعجاب', feed_item: 'عنصر خلاصة', generic: 'نشاط'
+};
+// feed_item مقفول من الأول: العنصر بيوصل لكل المستخدمين دفعة واحدة، والقرار ده للمالك مش للكود
+const NOTIF_TYPES_DEFAULT = { post: '1', image: '1', video: '1', comment: '1', share: '1', like: '1', feed_item: '0', generic: '1' };
+// الأنواع اللي بترسم إشعار في شريط النظام والتطبيق مقفول
+const ACTIVITY_PUSH_TYPES = ['post', 'image', 'video', 'comment', 'reply', 'share', 'like', 'reaction', 'follow', 'follow_request', 'follow_accept', 'feed_item', 'generic', 'mention', 'verify', 'status_view'];
+function notifTypesMap() {
+  let raw = {};
+  try { raw = JSON.parse(String(settings.notifTypes || '{}')); } catch (e) { raw = {}; }
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) raw = {};
+  const out = {};
+  for (const k of NOTIF_TYPES) out[k] = (raw[k] === undefined || raw[k] === null || raw[k] === '') ? NOTIF_TYPES_DEFAULT[k] : (String(raw[k]) === '1' ? '1' : '0');
+  return out;
+}
+function notifCatOf(rec) {
+  const t = String((rec && rec.type) || '');
+  if (NOTIF_TYPES.indexOf(t) >= 0) return t;
+  if (t === 'reaction' || t === 'status_reaction') return 'like';
+  if (t === 'comment' || t === 'reply') return 'comment';
+  if (t === 'share' || t === 'repost') return 'share';
+  return 'generic';
+}
+function notifTypeOn(type) {
+  const cat = notifCatOf({ type: type });
+  return notifTypesMap()[cat] === '1';
+}
 function notifPrefsOf(u) {
   const p = (u && u.notifPrefs && typeof u.notifPrefs === 'object') ? u.notifPrefs : {};
   const out = {};
@@ -1619,6 +1651,9 @@ async function fcmSendToUser(uid, data) {
     notifObj = { title: String(data.title || 'TOPY One').slice(0, 120), body: String(data.body || '').slice(0, 240) };
   } else if (data.roomId) {
     notifObj = { title: String(data.title || 'TOPY One').slice(0, 120), body: 'رسالة جديدة' };
+  } else if (ACTIVITY_PUSH_TYPES.indexOf(String(data.type || '')) >= 0) {
+    // 4.436: كل نشاط بقى notification payload — data-only مش بيرسم والتطبيق مقفول
+    notifObj = { title: String(data.title || 'TOPY One').slice(0, 120), body: String(data.body || '').slice(0, 180) };
   } else if (String(data.type || '') === 'status_reaction') {
     // 4.346: تفاعل الحالة كمان notification payload — data-only مش بيرسم والتطبيق مقفول
     notifObj = { title: String(data.title || 'TOPY One').slice(0, 120), body: String(data.body || 'تفاعل على حالتك').slice(0, 180) };
@@ -2029,7 +2064,8 @@ function savePosts() { writeJson(path.join(DATA, 'posts.json'), posts); }
 function saveProducts() { writeJson(path.join(DATA, 'products.json'), products); }
 function saveLists() { writeJson(path.join(DATA, 'lists.json'), lists); }
 function savePages() { writeJson(path.join(DATA, 'pages.json'), pages); }
-function saveNotifs() { writeJson(path.join(DATA, 'notifs.json'), notifs); }
+let notifSaveSuspended = false;
+function saveNotifs() { if (notifSaveSuspended) return; writeJson(path.join(DATA, 'notifs.json'), notifs); }
 
 function notifListOf(uid) {
   if (!Array.isArray(notifs[uid])) notifs[uid] = [];
@@ -2053,11 +2089,13 @@ function notifKeyOf(rec) {
   const t = String((rec && rec.type) || '');
   // 4.302: كل طالب صف لوحده — الصف بيخص شخص واحد والأزرار بتتطابق بالـ actorUid
   if (t === 'follow_request') return t + '|' + String((rec && rec.actorUid) || '');
-  const target = (rec && rec.postId) ? ('post:' + rec.postId)
-    : ((rec && rec.statusId) ? ('status:' + rec.statusId)
-      : ((rec && rec.pageId) ? ('page:' + rec.pageId)
-        // 4.335: إشعار الرسايل بيتجمع لكل محادثة — رسالة جديدة بتحدّث نفس الصف بدل صف لكل رسالة
-        : ((rec && rec.roomId) ? ('room:' + rec.roomId) : '')));
+  // 4.436: عنصر الخلاصة بيتمنع تكراره بلينكه — كل لينك صف واحد
+  const target = (rec && rec.feedLink) ? ('feed:' + String(rec.feedLink).slice(0, 200))
+    : ((rec && rec.postId) ? ('post:' + rec.postId)
+      : ((rec && rec.statusId) ? ('status:' + rec.statusId)
+        : ((rec && rec.pageId) ? ('page:' + rec.pageId)
+          // 4.335: إشعار الرسايل بيتجمع لكل محادثة — رسالة جديدة بتحدّث نفس الصف بدل صف لكل رسالة
+          : ((rec && rec.roomId) ? ('room:' + rec.roomId) : ''))));
   return t + '|' + target;
 }
 // 4.314: كتم المرسل — قايمة uids جوه تفضيلات الإشعارات، والفحص بيحصل وقت الإنشاء والدفع مع بعض
@@ -2091,6 +2129,8 @@ function senderMutedFor(uid, actorUid) {
 }
 function addNotif(uid, rec) {
   if (!uid) return;
+  // 4.436: مفتاح النوع مقفول = مفيش صف جديد ولا تحديث لصف قديم
+  if (!notifTypeOn(notifCatOf(rec))) return;
   // 4.222: مفتاح إشعارات الأصدقاء — لو مقفول، مفيش إشعار متابعة جديد بيتسجل
   if ((String(rec.type || '') === 'follow' || String(rec.type || '') === 'follow_request') && !friendNotifsOn(uid)) return;
   // 4.314: المرسل المكنوت مايتسجلش له إشعار جديد ولا بيتحدّث صفه
@@ -2128,6 +2168,8 @@ function addNotif(uid, rec) {
     if (rec.refType) row.refType = rec.refType;
     if (rec.statusId) row.statusId = rec.statusId;
     if (rec.pageId) row.pageId = rec.pageId;
+    if (rec.link) row.link = String(rec.link);
+    if (rec.source) row.source = String(rec.source).slice(0, 120);
     list.unshift(row);
   } else {
     list.unshift({
@@ -2147,6 +2189,8 @@ function addNotif(uid, rec) {
       roomId: rec.roomId || null,
       messageId: rec.messageId || null,
       msgCount: rec.messageId ? 1 : 0,
+      link: rec.link ? String(rec.link) : null,
+      source: rec.source ? String(rec.source).slice(0, 120) : null,
       text: String(rec.text || '').slice(0, 140)
     });
   }
@@ -2263,6 +2307,8 @@ function notifPayload(n, viewer) {
     msgCount: Number(n.msgCount) || 0,
     refType: n.refType || null,
     text: n.text || '',
+    link: n.link || null,
+    source: n.source || null,
     postUrl: n.postId ? (PUBLIC_BASE + '/p/' + n.postId) : null,
     // 4.250: التجميع — عدد الفاعلين وآخر تلاتة للرسم
     key: n.key || null,
@@ -3377,10 +3423,93 @@ function createReport(type, targetId, me, body) {
   return rec;
 }
 
+// ===== 4.436: منشور جديد لمتابعينك — صورة أو فيديو أو نص، كل واحد بمفتاحه =====
+function notifyNewPost(post, actor) {
+  try {
+    if (!post || !actor || post.draft === true) return 0;
+    let cat = 'post';
+    const mids = Array.isArray(post.media) ? post.media : [];
+    for (const fid of mids) {
+      const fm = fileMeta[fid];
+      if (fm && String(fm.mime || '').indexOf('video/') === 0) { cat = 'video'; break; }
+    }
+    if (cat !== 'video' && Array.isArray(post.images) && post.images.length) cat = 'image';
+    if (!notifTypeOn(cat)) return 0;
+    const name = String(actor.displayName || actor.username || 'TOPY One');
+    const plain = String(post.text || '').replace(/\s+/g, ' ').trim();
+    const bodyTxt = (plain || (cat === 'video' ? 'فيديو جديد' : (cat === 'image' ? 'صورة جديدة' : 'منشور جديد'))).slice(0, 140);
+    const ids = [];
+    const push = (id) => { const s = String(id || ''); if (s && s !== String(actor.id) && ids.indexOf(s) < 0) ids.push(s); };
+    for (const f of followersOf(actor.id)) push(f);
+    if (post.pageId) {
+      const pg = pageById(post.pageId);
+      if (pg && Array.isArray(pg.followers)) for (const f of pg.followers) push(f);
+    }
+    let sent = 0;
+    for (const uid of ids.slice(0, 500)) {
+      const viewer = userById(uid);
+      if (!viewer) continue;
+      if (blockBetweenIds(actor.id, uid)) continue;
+      if (!postVisibleTo(post, viewer)) continue;
+      addNotif(uid, { type: cat, actorUid: actor.id, postId: post.id, pageId: post.pageId || null, text: bodyTxt });
+      pushInteraction(uid, cat, { title: (name + ' • ' + NOTIF_TYPE_AR[cat]), body: bodyTxt, postId: post.id, userId: actor.id });
+      sent += 1;
+    }
+    return sent;
+  } catch (e) { return 0; }
+}
+// ===== 4.436: عناصر الخلاصة — أول سحب صامت، وبعدها الجديد بس، وتمنع التكرار باللينك =====
+let feedSeen = null;
+function feedSeenLoad() {
+  if (!feedSeen || typeof feedSeen !== 'object') feedSeen = readJson(path.join(DATA, 'feed-seen.json'), {}) || {};
+  return feedSeen;
+}
+function feedSeenSave() { try { writeJson(path.join(DATA, 'feed-seen.json'), feedSeen || {}); } catch (e) { } }
+function feedNoteItems(feedUrl, chTitle, items) {
+  try {
+    const u = String(feedUrl || '');
+    if (!u || !Array.isArray(items) || !items.length) return 0;
+    const store = feedSeenLoad();
+    const links = items.map((x) => String((x && x.link) || '')).filter(Boolean);
+    const prev = Array.isArray(store[u]) ? store[u] : null;
+    if (!prev) { store[u] = links.slice(0, 300); feedSeenSave(); return 0; }
+    const fresh = [];
+    for (const it of items) {
+      const l = String((it && it.link) || '');
+      if (l && prev.indexOf(l) < 0 && fresh.indexOf(it) < 0) fresh.push(it);
+    }
+    const merged = links.concat(prev).filter((v, i, a) => a.indexOf(v) === i).slice(0, 300);
+    store[u] = merged;
+    feedSeenSave();
+    if (!fresh.length) return 0;
+    if (!notifTypeOn('feed_item')) return 0;
+    const take = fresh.slice(0, 3);
+    const targets = users.filter((x) => x && x.id).map((x) => String(x.id));
+    notifSaveSuspended = true;
+    let made = 0;
+    try {
+      for (const uid of targets) {
+        for (const it of take) {
+          addNotif(uid, { type: 'feed_item', feedLink: String(it.link), link: String(it.link), source: String(chTitle || ''), text: String(it.title || '').slice(0, 140) });
+          made += 1;
+        }
+      }
+    } finally { notifSaveSuspended = false; }
+    saveNotifs();
+    const name = String(chTitle || 'الخلاصات');
+    for (const uid of targets) {
+      for (const it of take) {
+        pushInteraction(uid, 'feed_item', { title: name.slice(0, 120), body: String(it.title || '').slice(0, 180) });
+      }
+    }
+    return made;
+  } catch (e) { return 0; }
+}
 // إشعارات المنشور: اللي مشغل الإشعارات على المنشور ده، وصاحب المنشور إلا لو قفلها
 function notifyPostWatchers(post, actor, kind, extra) {
   try {
     if (!fcmServiceAccount()) return;
+    if (!notifTypeOn(kind === 'comment' ? 'comment' : 'like')) return;
     const actorName = (actor && (actor.displayName || actor.username)) || 'TOPY One';
     const data = {
       postId: String(post.id),
@@ -5767,6 +5896,7 @@ function publicSettings() {
     tiktok_links: String(settings.tiktok_links || ''),
     feeds_on: String(settings.feeds_on || ''),
     feeds_list: String(settings.feeds_list || ''),
+    notifTypes: String(settings.notifTypes || ''),
     aichat_on: String(settings.aichat_on || ''),
     aichat_limit_per_hour: String(settings.aichat_limit_per_hour || ''),
     gemini_key: '',
@@ -6068,6 +6198,7 @@ function publicSettings() {
     tiktok_links: String(settings.tiktok_links || ''),
     feeds_on: String(settings.feeds_on || ''),
     feeds_list: String(settings.feeds_list || ''),
+    notifTypes: String(settings.notifTypes || ''),
     aichat_on: String(settings.aichat_on || ''),
     aichat_limit_per_hour: String(settings.aichat_limit_per_hour || ''),
     gemini_key: '',
@@ -7900,6 +8031,8 @@ function notifyPostShare(post, actor, roomName) {
 function pushInteraction(uid, kind, opts) {
   try {
     if (!uid) return;
+    // 4.436: نفس مفتاح النوع على الدفع كمان
+    if (!notifTypeOn(kind)) return;
     const o = opts || {};
     // 4.314: نفس قاعدة الكتم على الدفع كمان، مش على التخزين بس
     if (senderMutedFor(uid, o.userId)) return;
@@ -9232,6 +9365,12 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     <div class="card hidden" id="tab-notifs">
       <h2>الإشعارات</h2>
       <p class="hint">ابعت إشعار لكل المستخدمين المسجّلين على أجهزتهم. بيوصل حتى لو التطبيق مقفول (Firebase). تحت كل اللي اتبعت قبل كده وكم جهاز وصله.</p>
+      <div class="item lpcard" id="ntCard">
+        <div class="lprow"><div class="lpnamewrap"><div class="lpname">أنواع الإشعارات</div><div class="lpid">notifTypes · مفتاح لكل نوع نشاط</div></div></div>
+        <p class="hint" style="margin:6px 0 0">المفتاح المقفول يعني مفيش إشعار جديد من النوع ده — لا في جرس التطبيق ولا على الموبايل. اللي اتسجل قبل كده بيفضل زي ما هو.</p>
+        <div id="ntRows" style="display:flex;flex-direction:column;gap:6px;margin-top:10px"></div>
+        <div class="lprow lpc" style="margin-top:10px"><button class="small primary" id="ntSave" type="button">حفظ الأنواع</button><span class="m" id="ntSt"></span></div>
+      </div>
       <div class="item lpcard">
         <div class="lprow"><div class="lpnamewrap"><div class="lpname">العنوان</div><div class="lpid">title · ١٢٠ حرف</div></div></div>
         <div class="lprow lpc"><input id="bcTitle" type="text" maxlength="120" placeholder="مثال: نزلت المحاضرة الجديدة" style="flex:1 1 220px"></div>
@@ -11220,6 +11359,60 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       h += '</div>';
     }
     box.innerHTML = h;
+  }
+  var NT_LIST = [
+    ['post', 'منشور جديد', 'لما حد تتابعه ينشر منشور نصي'],
+    ['image', 'صورة', 'منشور فيه صورة'],
+    ['video', 'فيديو', 'منشور فيه فيديو'],
+    ['comment', 'تعليق', 'تعليق أو رد على منشورك'],
+    ['share', 'مشاركة', 'لما حد يشارك منشورك'],
+    ['like', 'إعجاب', 'تفاعل على منشورك أو حالتك'],
+    ['feed_item', 'عنصر خلاصة', 'عنصر جديد في الخلاصات — بيوصل لكل المستخدمين'],
+    ['generic', 'باقي الأنشطة', 'متابعة، منشن، رسالة، تنبيهات الإدارة']
+  ];
+  var NT_DEF = { post: '1', image: '1', video: '1', comment: '1', share: '1', like: '1', feed_item: '0', generic: '1' };
+  function ntMap() {
+    var s = (state.data && state.data.settings) || {};
+    var raw = {};
+    try { raw = JSON.parse(String(s.notifTypes || '{}')); } catch (e) { raw = {}; }
+    if (!raw || typeof raw !== 'object' || Object.prototype.toString.call(raw) === '[object Array]') raw = {};
+    var out = {};
+    for (var i = 0; i < NT_LIST.length; i++) {
+      var k = NT_LIST[i][0];
+      out[k] = (raw[k] === undefined || raw[k] === null || raw[k] === '') ? NT_DEF[k] : (String(raw[k]) === '1' ? '1' : '0');
+    }
+    return out;
+  }
+  function ntPaint() {
+    var box = $('ntRows');
+    if (!box) return;
+    var m = ntMap();
+    var h = '';
+    for (var i = 0; i < NT_LIST.length; i++) {
+      var k = NT_LIST[i][0];
+      h += '<label style="display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:9px 11px">'
+        + '<input type="checkbox" data-nt="' + k + '"' + (m[k] === '1' ? ' checked' : '') + ' style="width:auto;margin-top:2px">'
+        + '<span style="min-width:0"><span class="lpname" style="font-size:13px;display:block">' + NT_LIST[i][1] + '</span>'
+        + '<span class="m" style="font-size:11.5px;line-height:1.5">' + NT_LIST[i][2] + '</span></span></label>';
+    }
+    box.innerHTML = h;
+  }
+  function ntSave() {
+    var st = $('ntSt'), box = $('ntRows');
+    if (!box) return;
+    var m = {};
+    var ins = box.querySelectorAll('[data-nt]');
+    for (var i = 0; i < ins.length; i++) m[ins[i].getAttribute('data-nt')] = ins[i].checked ? '1' : '0';
+    if (st) st.textContent = 'بيحفظ…';
+    api('/api/admin/settings', { method: 'POST', body: { notifTypes: JSON.stringify(m) } }).then(function (d) {
+      if (d && d.settings) state.data.settings = d.settings;
+      if (st) st.textContent = 'اتحفظ';
+      ntPaint();
+    }).catch(function () { if (st) st.textContent = 'مش قادر أحفظ — جرّب تاني'; });
+  }
+  function ntAttach() {
+    ntPaint();
+    var b = $('ntSave'); if (b && !b.getAttribute('data-b')) { b.setAttribute('data-b', '1'); b.addEventListener('click', ntSave); }
   }
   function bcLoad() {
     var st = $('bcCnt');
@@ -14547,7 +14740,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     if (id === 'translate') { trPaint(); trAttach(); }
     if (id === 'youtube') { ytPaint(); ytAttach(); }
     if (id === 'tiktok') { ttPaint(); ttAttach(); }
-    if (id === 'notifs') { bcAttach(); }
+    if (id === 'notifs') { bcAttach(); ntAttach(); }
     if (id === 'ai') { aiAttach(); }
     if (id === 'feeds') { fdAttach(); }
     if (id === 'aisettings') { aiSetAttach(); }
@@ -16631,6 +16824,8 @@ const server = http.createServer(async (req, res) => {
               FEED_CACHE.set(f.feedUrl, { at: Date.now(), items: parsed, title: chTitle });
             }
             for (const it of (parsed || [])) items.push(Object.assign({ source: chTitle }, it));
+            // 4.436: الجديد في الخلاصة بيبقى إشعار — أول سحب صامت
+            try { feedNoteItems(f.feedUrl, chTitle, parsed || []); } catch (e) { }
           } catch (e) { }
         }
         items.sort((a, b) => String(b.published).localeCompare(String(a.published)));
@@ -18545,6 +18740,7 @@ const server = http.createServer(async (req, res) => {
           tiktok_on: { type: 'string', max: 10 },
           feeds_on: { type: 'string', max: 10 },
           feeds_list: { type: 'string', max: 20000 },
+          notifTypes: { type: 'string', max: 2000 },
           tiktok_links: { type: 'string', max: 60000 },
           aichat_on: { type: 'string', max: 10 },
           aichat_limit_per_hour: { type: 'int', min: 0, max: 200 },
@@ -20468,6 +20664,8 @@ const server = http.createServer(async (req, res) => {
       savePosts();
       // المسودة والمجدول مايبعتوش إشعارات لحد — الإشعار وقت النشر الفعلي
       if (!isDraft && !publishAt) notifyMentions(text, me, { postId: post.id, pageId: post.pageId || null, refType: 'post' });
+      // 4.436: منشور جديد لمتابعين الكاتب ولمتابعي الصفحة
+      if (!isDraft && !publishAt) { try { notifyNewPost(post, me); } catch (e) { } }
       return send(res, 200, { post: postPayload(post, me) });
     }
 
