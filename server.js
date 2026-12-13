@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const crypto = require('crypto');
+const { Readable } = require('stream');
 const tls = require('tls');
 const net = require('net');
 const https = require('https');
@@ -49,7 +50,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.357';
+const SERVER_VER = '4.358';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -4464,6 +4465,10 @@ function adminPostDetail(post) {
   const u = userById(post.uid);
   const imgs = (Array.isArray(post.images) ? post.images : []).filter((fid) => !!fileMeta[fid])
     .map((fid) => ({ id: String(fid), name: fileMeta[fid].name || '', mime: fileMeta[fid].mime || '', url: fileUrl(fid) }));
+  // 4.358: مرفقات الفيديو بتتخزن في post.media مش post.images — من غير السطر ده
+  // اللوحة كانت بتوري منشور الفيديو كأنه فاضي (images: [])
+  const meds = (Array.isArray(post.media) ? post.media : []).filter((fid) => !!fileMeta[fid])
+    .map((fid) => ({ id: String(fid), name: fileMeta[fid].name || '', mime: fileMeta[fid].mime || '', size: Number(fileMeta[fid].size) || 0, durationMs: Number(fileMeta[fid].durationMs) || 0, url: fileUrl(fid) }));
   const cmts = (Array.isArray(post.comments) ? post.comments : []).map((c) => {
     const cu = userById(c.uid);
     return {
@@ -4486,6 +4491,7 @@ function adminPostDetail(post) {
     authorUsername: u ? (u.username || '') : '',
     text: String(post.text || ''),
     images: imgs,
+    media: meds,
     createdAt: post.createdAt || null,
     likes: Object.keys(reactionMap(post)).length,
     commentsCount: cmts.length,
@@ -6526,9 +6532,11 @@ async function b2Usage(force) {
 async function serveFromB2(req, res, meta) {
   if (!B2_ON || !meta || !meta.b2 || !meta.b2.key) return false;
   try {
-    const r = await b2SignedFetch('GET', meta.b2.key, null, null);
+    const totalB = Number(meta.size) || 0;
+    const reqRangeB = String(req.headers.range || '');
+    // 4.358: الـRange بيتبعت لـB2 نفسه، والرد بيتنقل ستريم — مفيش تحميل كامل في الذاكرة
+    const r = await b2SignedFetch('GET', meta.b2.key, null, reqRangeB ? { Range: reqRangeB } : null);
     if (!r.ok) return false;
-    const buf = Buffer.from(await r.arrayBuffer());
     const base = {
       'Content-Type': safeServeMime(meta.mime),
       'X-Content-Type-Options': 'nosniff',
@@ -6537,16 +6545,34 @@ async function serveFromB2(req, res, meta) {
       'Accept-Ranges': 'bytes',
       'X-Backup-Source': 'b2'
     };
-    const pr = parseRangeHeader(req.headers.range, buf.length);
-    if (pr === 'invalid') { res.writeHead(416, { 'Content-Range': 'bytes */' + buf.length, 'Accept-Ranges': 'bytes' }); res.end(); return true; }
-    if (pr) {
-      const slice = buf.slice(pr.start, pr.end + 1);
-      base['Content-Range'] = 'bytes ' + pr.start + '-' + pr.end + '/' + buf.length;
-      base['Content-Length'] = slice.length;
-      res.writeHead(206, base); res.end(slice); return true;
+    const upRangeB = r.headers.get('content-range');
+    if (r.status === 206 && upRangeB) {
+      base['Content-Range'] = upRangeB;
+      const upLenB = Number(r.headers.get('content-length')) || 0;
+      if (upLenB) base['Content-Length'] = upLenB;
+      res.writeHead(206, base);
+      pipeWebStream(res, r.body, 0, null);
+      return true;
     }
-    base['Content-Length'] = buf.length;
-    res.writeHead(200, base); res.end(buf); return true;
+    const sizeB = totalB || (Number(r.headers.get('content-length')) || 0);
+    const prB = sizeB ? parseRangeHeader(reqRangeB, sizeB) : null;
+    if (prB === 'invalid') {
+      try { if (r.body && r.body.cancel) r.body.cancel(); } catch (e) { }
+      res.writeHead(416, { 'Content-Range': 'bytes */' + sizeB, 'Accept-Ranges': 'bytes' });
+      res.end();
+      return true;
+    }
+    if (prB) {
+      base['Content-Range'] = 'bytes ' + prB.start + '-' + prB.end + '/' + sizeB;
+      base['Content-Length'] = prB.end - prB.start + 1;
+      res.writeHead(206, base);
+      pipeWebStream(res, r.body, prB.start, prB.end);
+      return true;
+    }
+    if (sizeB) base['Content-Length'] = sizeB;
+    res.writeHead(200, base);
+    pipeWebStream(res, r.body, 0, null);
+    return true;
   } catch (e) {
     b2State.lastError = String((e && e.message) || e);
     return false;
@@ -11580,8 +11606,39 @@ function escHtml(s) {
 
 function safeServeMime(mime) {
   const m = String(mime || '').toLowerCase();
-  if (/^(image\/(jpeg|png|gif|webp)|audio\/(mpeg|mp4|ogg|wav|flac|midi|aac)|video\/(mp4|webm)|application\/pdf)$/.test(m)) return m;
+  // 4.358: أي فيديو بيتقدم زي ما هو — قبل كده كان mp4/webm بس، وأي نوع تاني
+  // (quicktime/3gpp/x-matroska) كان بيتقدم application/octet-stream والمشغل يرفضه
+  if (/^video\/[a-z0-9][a-z0-9.+-]*$/.test(m)) return m;
+  if (/^(image\/(jpeg|png|gif|webp)|audio\/(mpeg|mp4|ogg|wav|flac|midi|aac)|application\/pdf)$/.test(m)) return m;
   return 'application/octet-stream';
+}
+// 4.358: تمرير ستريم ويب لـres من غير ما الملف كله يتجمع في الذاكرة.
+// start/end بالبايت (end شامل) — لو end = null يمشي لآخر الملف.
+function pipeWebStream(res, body, start, end) {
+  if (!body) { try { res.end(); } catch (e) { } return; }
+  let node = null;
+  try { node = Readable.fromWeb(body); } catch (e) { try { res.end(); } catch (e2) { } return; }
+  const skip = Math.max(0, Number(start) || 0);
+  const last = (end === null || end === undefined) ? Infinity : Number(end);
+  let pos = 0;
+  node.on('data', (chunk) => {
+    try {
+      const c = chunk;
+      const cStart = pos;
+      const cEnd = pos + c.length - 1;
+      pos += c.length;
+      if (cEnd < skip || cStart > last) return;
+      let a = 0;
+      let b = c.length;
+      if (cStart < skip) a = skip - cStart;
+      if (cEnd > last) b = last - cStart + 1;
+      const out = (a === 0 && b === c.length) ? c : c.subarray(a, b);
+      if (out.length && !res.write(out)) { try { node.pause(); } catch (e) { } res.once('drain', () => { try { node.resume(); } catch (e) { } }); }
+    } catch (e) { }
+  });
+  node.on('end', () => { try { res.end(); } catch (e) { } });
+  node.on('error', () => { try { res.end(); } catch (e) { } });
+  res.on('close', () => { try { node.destroy(); } catch (e) { } });
 }
 
 async function servePublicFile(res, meta) {
@@ -11855,6 +11912,35 @@ async function serveFile(req, res, id) {
     filesAnonCount++;
     filesAnonLast = { id: id, at: new Date().toISOString(), referer: String(req.headers.referer || '').slice(0, 120) };
   }
+  const totalF = Number(meta.size) || 0;
+  const reqRangeF = String(req.headers.range || '');
+  const headF = req.method === 'HEAD';
+  const baseF = {
+    'Content-Type': safeServeMime(meta.mime),
+    'X-Content-Type-Options': 'nosniff',
+    'Content-Disposition': 'inline; filename="' + encodeURIComponent(meta.name) + '"',
+    'Cache-Control': 'private, max-age=86400',
+    'Accept-Ranges': 'bytes'
+  };
+  // 4.358: HEAD بيرد من بيانات الملف المسجلة — نفس صلاحية GET، من غير جسم ومن غير تنزيل
+  if (headF) {
+    const prH = totalF ? parseRangeHeader(reqRangeF, totalF) : null;
+    if (prH === 'invalid') { res.writeHead(416, { 'Content-Range': 'bytes */' + totalF, 'Accept-Ranges': 'bytes' }); return res.end(); }
+    if (prH) {
+      baseF['Content-Range'] = 'bytes ' + prH.start + '-' + prH.end + '/' + totalF;
+      baseF['Content-Length'] = prH.end - prH.start + 1;
+      res.writeHead(206, baseF);
+      return res.end();
+    }
+    if (totalF) baseF['Content-Length'] = totalF;
+    res.writeHead(200, baseF);
+    return res.end();
+  }
+  // 4.358: مدى غير صالح بيترد من بيانات الملف قبل أي طلب للتخزين
+  if (totalF > 0 && reqRangeF) {
+    const prPre = parseRangeHeader(reqRangeF, totalF);
+    if (prPre === 'invalid') { res.writeHead(416, { 'Content-Range': 'bytes */' + totalF, 'Accept-Ranges': 'bytes' }); return res.end(); }
+  }
   // 4.135: الملفات اللي اتحفظت على B2 وقت ما Supabase كان مليان
   if (meta.backend === 'b2') {
     if (await serveFromB2(req, res, meta)) return;
@@ -11862,46 +11948,39 @@ async function serveFile(req, res, id) {
   }
   if (SB_ON) {
     try {
-      const reqRange = String(req.headers.range || '');
-      const upHeaders = sbHeaders(reqRange ? { Range: reqRange } : {});
+      const upHeaders = sbHeaders(reqRangeF ? { Range: reqRangeF } : {});
       const r = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + meta.stored, { headers: upHeaders });
       if (!r.ok) {
         // 4.135: لو الأصل مش موجود، بنجرب النسخة الاحتياطية
         if (await serveFromB2(req, res, meta)) return;
         return fail(res, 404, 'file_missing');
       }
-      const base = {
-        'Content-Type': safeServeMime(meta.mime),
-        'X-Content-Type-Options': 'nosniff',
-        'Content-Disposition': 'inline; filename="' + encodeURIComponent(meta.name) + '"',
-        'Cache-Control': 'private, max-age=86400',
-        'Accept-Ranges': 'bytes'
-      };
+      // 4.358: التخزين نفسه احترم الـRange — بنمرره ستريم زي ما هو
       const upRange = r.headers.get('content-range');
-      const buf = Buffer.from(await r.arrayBuffer());
-      // لو التخزين نفسه رجّع 206 نمرّره زي ما هو
       if (r.status === 206 && upRange) {
-        base['Content-Range'] = upRange;
-        base['Content-Length'] = buf.length;
-        res.writeHead(206, base);
-        return res.end(buf);
+        baseF['Content-Range'] = upRange;
+        const upLen = Number(r.headers.get('content-length')) || 0;
+        if (upLen) baseF['Content-Length'] = upLen;
+        res.writeHead(206, baseF);
+        return pipeWebStream(res, r.body, 0, null);
       }
-      // غير كده نقصّه إحنا
-      const pr = parseRangeHeader(reqRange, buf.length);
-      if (pr === 'invalid') {
-        res.writeHead(416, { 'Content-Range': 'bytes */' + buf.length, 'Accept-Ranges': 'bytes' });
+      // التخزين رجّع الملف كله — بنقص الـRange من الستريم نفسه بدل ما نحبس الملف في الذاكرة
+      const sizeF = totalF || (Number(r.headers.get('content-length')) || 0);
+      const prF = sizeF ? parseRangeHeader(reqRangeF, sizeF) : null;
+      if (prF === 'invalid') {
+        try { if (r.body && r.body.cancel) r.body.cancel(); } catch (e) { }
+        res.writeHead(416, { 'Content-Range': 'bytes */' + sizeF, 'Accept-Ranges': 'bytes' });
         return res.end();
       }
-      if (pr) {
-        const slice = buf.slice(pr.start, pr.end + 1);
-        base['Content-Range'] = 'bytes ' + pr.start + '-' + pr.end + '/' + buf.length;
-        base['Content-Length'] = slice.length;
-        res.writeHead(206, base);
-        return res.end(slice);
+      if (prF) {
+        baseF['Content-Range'] = 'bytes ' + prF.start + '-' + prF.end + '/' + sizeF;
+        baseF['Content-Length'] = prF.end - prF.start + 1;
+        res.writeHead(206, baseF);
+        return pipeWebStream(res, r.body, prF.start, prF.end);
       }
-      base['Content-Length'] = buf.length;
-      res.writeHead(200, base);
-      return res.end(buf);
+      if (sizeF) baseF['Content-Length'] = sizeF;
+      res.writeHead(200, baseF);
+      return pipeWebStream(res, r.body, 0, null);
     } catch (e) {
       return fail(res, 500, 'file_error');
     }
@@ -15245,7 +15324,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     const mFilePub = /^\/files\/([^/]+)$/.exec(p);
-    if (mFilePub && req.method === 'GET') return serveFile(req, res, mFilePub[1]);
+    if (mFilePub && (req.method === 'GET' || req.method === 'HEAD')) return serveFile(req, res, mFilePub[1]);
     let me = authUser(req, url);
     // 4.281: اللوحة بتنشئ غرفة وترفع صورتها باسم المالك — نفس مسار المستخدم، مفيش مسار تاني لإنشاء غرفة
     if (!me && adminAuthed(req, url) && req.method === 'POST' && (p === '/api/rooms' || p === '/api/upload')) {
@@ -19866,7 +19945,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     const mFile = /^\/files\/([^/]+)$/.exec(p);
-    if (mFile && req.method === 'GET') return serveFile(req, res, mFile[1]);
+    if (mFile && (req.method === 'GET' || req.method === 'HEAD')) return serveFile(req, res, mFile[1]);
 
     return fail(res, 404, 'not_found');
   } catch (err) {
