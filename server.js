@@ -32,6 +32,8 @@ const IMAGE_MAX_BYTES = IMAGE_MAX_MB * 1024 * 1024;
 // ===== 4.134: سقف التخزين الكلي + رسائل خطأ واضحة بالعربي =====
 // Supabase Free = 1 جيجا. لو المخزن قرب يخلص، الرفع بيترفض برسالة واضحة بدل 500.
 const APP_STORAGE_MB = Number(process.env.APP_STORAGE_MB || 1024);
+// 4.363: نسبة التحويل التلقائي على B2 قبل ما مساحة Supabase تتملي (٨٥٪ افتراضي)
+const B2_SPILL_PCT = Math.min(99, Math.max(50, Number(process.env.B2_SPILL_AT || 85)));
 const APP_STORAGE_BYTES = APP_STORAGE_MB * 1024 * 1024;
 const UPLOAD_AR = {
   file_too_large: 'الملف أكبر من الحد المسموح',
@@ -50,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.362';
+const SERVER_VER = '4.363';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -755,6 +757,10 @@ const DEFAULT_SETTINGS = {
   arrange_profile_menu_hidden: '',
   arrange_home_order: '',
   arrange_home_hidden: '',
+  // 4.363: مزوّد تخزين الملفات — b2 أو r2، والتبديل من اللوحة مش من الكود
+  storage_provider: 'b2',
+  storage_r2_endpoint: '',
+  storage_r2_bucket: '',
   lists: '',
   lists_settings: '',
   legal: { version: 1, updatedAt: '2026-12-11T00:00:00.000Z' },
@@ -5889,6 +5895,9 @@ function publicSettings() {
     arrange_profile_menu_hidden: String(settings.arrange_profile_menu_hidden || ''),
     arrange_home_order: String(settings.arrange_home_order || ''),
     arrange_home_hidden: String(settings.arrange_home_hidden || ''),
+    storage_provider: String(settings.storage_provider || 'b2'),
+    storage_r2_endpoint: String(settings.storage_r2_endpoint || ''),
+    storage_r2_bucket: String(settings.storage_r2_bucket || ''),
     // 4.273: شبكة الأقسام في الإعدادات — JSONString جوه String، والكلاينت بيرفض أي شكل تاني
     lists: String(settings.lists || ''),
     lists_settings: String(settings.lists_settings || ''),
@@ -5981,6 +5990,110 @@ function appStorageBytes() {
   }
   return n;
 }
+// ===== 4.363: عدّاد بيانات حقيقي — الخروج من كل مصدر، والداخل من الرفع، وتنبيه عند ٧٠٪ =====
+const NETSTATS_KEY = 'netstats';
+let netStats = { day: '', out: { supabase: 0, b2: 0, local: 0 }, up: 0, files: 0, savedAt: 0 };
+function netDayNow() { return new Date().toISOString().slice(0, 10); }
+function netResetDay() { netStats.day = netDayNow(); netStats.out = { supabase: 0, b2: 0, local: 0 }; netStats.up = 0; netStats.files = 0; }
+function netInit() {
+  let v = null;
+  try { v = cache.get(NETSTATS_KEY); } catch (e) { v = null; }
+  if (v && typeof v === 'object') {
+    netStats = {
+      day: String(v.day || netDayNow()),
+      out: {
+        supabase: Number((v.out || {}).supabase) || 0,
+        b2: Number((v.out || {}).b2) || 0,
+        local: Number((v.out || {}).local) || 0
+      },
+      up: Number(v.up) || 0,
+      files: Number(v.files) || 0,
+      savedAt: Number(v.savedAt) || 0
+    };
+  } else {
+    netResetDay();
+  }
+  if (netStats.day !== netDayNow()) netResetDay();
+}
+function netSave(force) {
+  const now = Date.now();
+  if (!force && now - (Number(netStats.savedAt) || 0) < 20000) return;
+  netStats.savedAt = now;
+  try { cache.set(NETSTATS_KEY, netStats); scheduleSave(NETSTATS_KEY, netStats); } catch (e) { }
+}
+function netAdd(kind, bytes) {
+  const n = Math.max(0, Math.floor(Number(bytes) || 0));
+  if (!n) return;
+  if (netStats.day !== netDayNow()) netResetDay();
+  if (kind === 'up') netStats.up += n;
+  else if (netStats.out[kind] !== undefined) { netStats.out[kind] += n; netStats.files += 1; }
+  else return;
+  netSave(false);
+}
+// البايتات اللي خرجت فعلًا — بنمررها بالمقاس اللي إحنا عارفينه، والعدّ بيحصل بعد ما الرد يخلص
+function trackOut(res, kind, bytes) {
+  try {
+    const len = Math.max(0, Math.floor(Number(bytes) || 0));
+    if (!len) return;
+    res.on('finish', function () {
+      try {
+        if (res.req && res.req.method === 'HEAD') return;
+        netAdd(kind, len);
+      } catch (e) { }
+    });
+  } catch (e) { }
+}
+// حجم قاعدة البيانات الفعلي — مجموع كل صفوف الـKV بعد فك التشفير
+function kvBytesNow() {
+  let total = 0;
+  try {
+    for (const v of cache.values()) {
+      try { total += Buffer.byteLength(JSON.stringify(v === undefined ? null : v)); } catch (e) { }
+    }
+  } catch (e) { }
+  return total;
+}
+const SUPABASE_FREE = { dbBytes: 500 * 1024 * 1024, fileBytes: 1024 * 1024 * 1024, egressBytes: 5 * 1024 * 1024 * 1024 };
+function pctOf(used, limit) { return limit > 0 ? Math.round((used / limit) * 1000) / 10 : 0; }
+// تنبيهات الحصص — أي حصة عدّت ٧٠٪ بترجع هنا، وبتظهر في /api/health وفي اللوحة
+// مجموع بايتات الملفات المتخزنة على مزوّد معيّن (b2 أو r2)
+function remoteBytesOf(provider) {
+  let n = 0;
+  const want = String(provider || '').toLowerCase();
+  for (const k of Object.keys(fileMeta)) {
+    const fm = fileMeta[k];
+    if (!fm) continue;
+    const pv = String((fm.remote && fm.remote.provider) || (fm.backend === 'b2' ? 'b2' : ''));
+    if (pv !== want) continue;
+    n += Number(fm.size) || 0;
+  }
+  return n;
+}
+function storageAlertsNow() {
+  const out = [];
+  const filesUsed = appStorageBytes();
+  const filesPct = pctOf(filesUsed, APP_STORAGE_BYTES);
+  if (filesPct >= 70) out.push({ key: 'supabase_files', label: 'ملفات Supabase', pct: filesPct, usedMb: mbRound(filesUsed), limitMb: APP_STORAGE_MB, hint: 'الرفع الجديد بيتحوّل على مزوّد التخزين التاني تلقائيًا عند ' + B2_SPILL_PCT + '%' });
+  const r2Used = remoteBytesOf('r2');
+  const r2Limit = 10 * 1024 * 1024 * 1024;
+  const r2Pct = pctOf(r2Used, r2Limit);
+  if (r2Pct >= 70) out.push({ key: 'r2', label: 'Cloudflare R2', pct: r2Pct, usedMb: mbRound(r2Used), limitMb: 10240, hint: 'الخطة المجانية ١٠ جيجا وبدون تكلفة تنزيل' });
+  if (B2_ON && b2State.usage) {
+    const b2Used = Number(b2State.usage.bytes) || 0;
+    const b2LimitBytes = (Number(B2_FREE_MB) || 10240) * 1024 * 1024;
+    const b2Pct = pctOf(b2Used, b2LimitBytes);
+    if (b2Pct >= 70) out.push({ key: 'b2', label: 'Backblaze B2', pct: b2Pct, usedMb: mbRound(b2Used), limitMb: B2_FREE_MB, hint: 'الخطة المجانية ١٠ جيجا' });
+  }
+  const kvb = kvBytesNow();
+  const dbPct = pctOf(kvb, SUPABASE_FREE.dbBytes);
+  if (dbPct >= 70) out.push({ key: 'db', label: 'قاعدة البيانات', pct: dbPct, usedMb: mbRound(kvb), limitMb: Math.round(SUPABASE_FREE.dbBytes / (1024 * 1024)), hint: 'الخطة المجانية ٥٠٠ ميجا' });
+  const outBytes = netStats.out.supabase + netStats.out.b2 + netStats.out.local;
+  const proj = outBytes * 30;
+  const egPct = pctOf(proj, SUPABASE_FREE.egressBytes);
+  if (egPct >= 70) out.push({ key: 'egress', label: 'باندويدث (تقدير شهري)', pct: egPct, usedMb: mbRound(proj), limitMb: Math.round(SUPABASE_FREE.egressBytes / (1024 * 1024)), hint: 'تقدير من بايتات النهاردة × ٣٠ — الخطة المجانية ٥ جيجا' });
+  return out;
+}
+
 // ===== 4.130: TURN — بيانات مؤقتة من المزوّد =====
 // لو مفيش أي مفاتيح في env الدالة turnIceFor بترجع null والسيرفر بيرجع STUN بس (نفس سلوك 4.129 بالظبط).
 const TURN_CF_BASE = String(process.env.TURN_CF_BASE || 'https://rtc.live.cloudflare.com').replace(/\/+$/, '');
@@ -6403,6 +6516,60 @@ function b2EncodePath(p) {
     return encodeURIComponent(s).replace(/[!'()*]/g, function (c) { return '%' + c.charCodeAt(0).toString(16).toUpperCase(); });
   }).join('/');
 }
+// 4.363: طبقة S3 متوافقة — B2 أو Cloudflare R2. نفس التوقيع (SigV4)، اللي بيتغير
+// هو الـendpoint والمفاتيح والمنطقة، فالمزوّد بقى إعداد في اللوحة مش كود.
+function s3CfgOf(name) {
+  const p = String(name || 'b2').toLowerCase();
+  if (p === 'r2') {
+    return {
+      name: 'r2',
+      endpoint: String(settings.storage_r2_endpoint || process.env.R2_ENDPOINT || '').replace(/\/+$/, ''),
+      bucket: String(settings.storage_r2_bucket || process.env.R2_BUCKET || ''),
+      keyId: String(process.env.R2_ACCESS_KEY_ID || '').trim(),
+      appKey: String(process.env.R2_SECRET_ACCESS_KEY || '').trim(),
+      region: 'auto'
+    };
+  }
+  return { name: 'b2', endpoint: B2_ENDPOINT, bucket: B2_BUCKET, keyId: B2_KEY_ID, appKey: B2_APP_KEY, region: B2_REGION };
+}
+function s3CfgReady(cfg) { return !!(cfg && cfg.endpoint && cfg.bucket && cfg.keyId && cfg.appKey); }
+function activeMediaCfg() { return s3CfgOf(String(settings.storage_provider || 'b2')); }
+function s3SignedFetch(cfg, method, key, body, contentType, query) {
+  const now = new Date();
+  const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, '');
+  const dateStamp = amzDate.slice(0, 8);
+  const payload = body ? Buffer.from(body) : Buffer.alloc(0);
+  const payloadHash = b2Sha256(payload);
+  const endpoint = String(cfg.endpoint || '').replace(/\/+$/, '');
+  const host = endpoint.replace(/^https?:\/\//, '');
+  const canonUri = '/' + b2EncodePath(cfg.bucket + (key ? '/' + key : ''));
+  const canonQuery = query || '';
+  const signHeaders = { host: host, 'x-amz-content-sha256': payloadHash, 'x-amz-date': amzDate };
+  if (contentType) signHeaders['content-type'] = contentType;
+  const signedList = Object.keys(signHeaders).sort();
+  const canonHeaders = signedList.map(function (h) { return h + ':' + String(signHeaders[h]).trim() + '\n'; }).join('');
+  const signedHeaders = signedList.join(';');
+  const canonRequest = [method, canonUri, canonQuery, canonHeaders, signedHeaders, payloadHash].join('\n');
+  const scope = dateStamp + '/' + cfg.region + '/s3/aws4_request';
+  const stringToSign = ['AWS4-HMAC-SHA256', amzDate, scope, b2Sha256(Buffer.from(canonRequest, 'utf8'))].join('\n');
+  let k = b2Hmac('AWS4' + cfg.appKey, dateStamp);
+  k = b2Hmac(k, cfg.region); k = b2Hmac(k, 's3'); k = b2Hmac(k, 'aws4_request');
+  const signature = crypto.createHmac('sha256', k).update(stringToSign, 'utf8').digest('hex');
+  const sendHeaders = {};
+  Object.keys(signHeaders).forEach(function (h) { if (h !== 'host') sendHeaders[h] = signHeaders[h]; });
+  sendHeaders.authorization = 'AWS4-HMAC-SHA256 Credential=' + cfg.keyId + '/' + scope + ', SignedHeaders=' + signedHeaders + ', Signature=' + signature;
+  const ctrl = new AbortController();
+  const timer = setTimeout(function () { ctrl.abort(); }, 20000);
+  const url = endpoint + canonUri + (canonQuery ? '?' + canonQuery : '');
+  const init = { method: method, headers: sendHeaders, signal: ctrl.signal };
+  if (method !== 'GET' && method !== 'HEAD') init.body = payload;
+  return fetch(url, init).finally(function () { clearTimeout(timer); });
+}
+function remoteFetch(provider, method, key, body, contentType, query) {
+  const cfg = s3CfgOf(provider);
+  if (!s3CfgReady(cfg)) return Promise.reject(new Error('storage_provider_not_configured'));
+  return s3SignedFetch(cfg, method, key, body, contentType, query);
+}
 function b2SignedFetch(method, key, body, contentType, query) {
   const now = new Date();
   const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, '');
@@ -6572,12 +6739,17 @@ async function b2Usage(force) {
   }
 }
 async function serveFromB2(req, res, meta) {
-  if (!B2_ON || !meta || !meta.b2 || !meta.b2.key) return false;
+  // 4.363: الملف بيتقرأ من المزوّد اللي اتخزن عليه وقت الرفع (b2 أو r2)
+  const prov = String((meta && meta.remote && meta.remote.provider) || 'b2');
+  const provKey = (meta && meta.remote && meta.remote.key) || (meta && meta.b2 && meta.b2.key) || '';
+  if (!provKey) return false;
+  const provCfg = s3CfgOf(prov);
+  if (!s3CfgReady(provCfg)) return false;
   try {
     const totalB = Number(meta.size) || 0;
     const reqRangeB = String(req.headers.range || '');
     // 4.358: الـRange بيتبعت لـB2 نفسه، والرد بيتنقل ستريم — مفيش تحميل كامل في الذاكرة
-    const r = await b2SignedFetch('GET', meta.b2.key, null, reqRangeB ? { Range: reqRangeB } : null);
+    const r = await s3SignedFetch(provCfg, 'GET', provKey, null, reqRangeB ? { Range: reqRangeB } : null);
     if (!r.ok) return false;
     const base = {
       'Content-Type': safeServeMime(meta.mime),
@@ -6585,7 +6757,7 @@ async function serveFromB2(req, res, meta) {
       'Content-Disposition': 'inline; filename="' + encodeURIComponent(meta.name) + '"',
       'Cache-Control': 'private, max-age=86400',
       'Accept-Ranges': 'bytes',
-      'X-Backup-Source': 'b2'
+      'X-Backup-Source': prov
     };
     const upRangeB = r.headers.get('content-range');
     if (r.status === 206 && upRangeB) {
@@ -6593,6 +6765,7 @@ async function serveFromB2(req, res, meta) {
       const upLenB = Number(r.headers.get('content-length')) || 0;
       if (upLenB) base['Content-Length'] = upLenB;
       res.writeHead(206, base);
+      trackOut(res, 'b2', upLenB);
       pipeWebStream(res, r.body, 0, null);
       return true;
     }
@@ -6613,6 +6786,7 @@ async function serveFromB2(req, res, meta) {
     }
     if (sizeB) base['Content-Length'] = sizeB;
     res.writeHead(200, base);
+    trackOut(res, 'b2', sizeB);
     pipeWebStream(res, r.body, 0, null);
     return true;
   } catch (e) {
@@ -7325,6 +7499,19 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
         <button class="small primary" id="bcSend">ابعت للكل</button>
         <span class="m" id="st-bc"></span>
       </div>
+      <p class="hint" style="font-weight:700;color:var(--text);margin-top:26px">تخزين الملفات</p>
+      <p class="hint">المزوّد اللي بيتخزن عليه الملفات الجديدة لما مساحة Supabase تقرب تتملي (٨٥٪). المفاتيح السرية بتتظبط في متغيرات Render، مش هنا.</p>
+      <div class="m">المزوّد</div>
+      <select id="provSel" style="max-width:340px">
+        <option value="b2">Backblaze B2 — ١٠ جيجا مجاني</option>
+        <option value="r2">Cloudflare R2 — ١٠ جيجا مجاني وتنزيل بدون تكلفة</option>
+      </select>
+      <div style="margin-top:8px"><div class="m">R2 endpoint</div><input id="r2Endpoint" type="text" placeholder="https://ACCOUNT_ID.r2.cloudflarestorage.com" maxlength="200"></div>
+      <div style="margin-top:8px"><div class="m">R2 bucket</div><input id="r2Bucket" type="text" placeholder="topyone" maxlength="100"></div>
+      <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="small primary" id="provSave">حفظ مزوّد التخزين</button>
+        <span class="m" id="st-prov"></span>
+      </div>
     </div>
 
     <div class="card hidden" id="tab-identity">
@@ -7890,9 +8077,15 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     loadData();
   }
 
+  function renderStorageProvider(){
+    var s = (state.data && state.data.settings) || {};
+    var sel = $('provSel'); if (sel) sel.value = String(s.storage_provider || 'b2');
+    var ep = $('r2Endpoint'); if (ep) ep.value = String(s.storage_r2_endpoint || '');
+    var bk = $('r2Bucket'); if (bk) bk.value = String(s.storage_r2_bucket || '');
+  }
   function loadData(){
     return api('/api/admin/data').then(function(d){
-      state.data = d; setMode(); renderBrand(); renderBanner(); renderPrivacy(); renderRooms(); renderMsgRooms(); loadDashboard(); markUnwired();
+      state.data = d; setMode(); renderBrand(); renderBanner(); renderPrivacy(); renderRooms(); renderMsgRooms(); loadDashboard(); markUnwired(); renderStorageProvider();
     }).catch(function(e){
       if (e.status === 401) { localStorage.removeItem(TOKEN_KEY); token=''; show('panel', false); show('authScreen', true); err('الجلسة انتهت، دخل تاني.'); }
       else err(e.message);
@@ -10577,7 +10770,14 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     }).catch(function(e){ $('dashGrid').innerHTML = ''; err(e.message); });
     api('/api/admin/storage').then(function(d){
       var st = d.storage;
-      $('dashStorage').innerHTML = '<div class="m">تخزين التطبيق: ' + st.usedMb + ' ميجا من ' + st.limitMb + ' (' + st.usedPct + '%) · ' + st.files + ' ملف · أقصى حجم للملف ' + st.maxUploadMb + ' ميجا</div>' + dashBar(st.usedPct);
+      var al = st.alerts || [];
+      var alHtml = '';
+      if (al.length) {
+        alHtml = '<div class="m" style="color:var(--warn,#e0b341);font-weight:700;margin-bottom:6px">⚠ تحذير حصص: ' + al.map(function(a){ return a.label + ' ' + a.pct + '%'; }).join(' · ') + '</div>';
+      }
+      var net = st.net || {};
+      var netHtml = '<div class="m" style="margin-top:6px">بيانات النهاردة (' + (net.day || '') + '): خروج ' + (net.outMb || 0) + ' ميجا · دخول ' + (net.upMb || 0) + ' ميجا · ' + (net.requests || 0) + ' ملف · قاعدة البيانات ' + Math.round((st.kvBytes || 0) / 1024) + ' كيلو · التحويل على B2 عند ' + (st.spillPct || 85) + '%</div>';
+      $('dashStorage').innerHTML = alHtml + '<div class="m">تخزين التطبيق: ' + st.usedMb + ' ميجا من ' + st.limitMb + ' (' + st.usedPct + '%) · ' + st.files + ' ملف · أقصى حجم للملف ' + st.maxUploadMb + ' ميجا</div>' + dashBar(st.usedPct) + netHtml;
     }).catch(function(e){ $('dashStorage').innerHTML = ''; err(e.message); });
     api('/api/admin/storage/b2').then(function(d){
       var b = d.b2;
@@ -11454,6 +11654,21 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
   if (crashRefreshBtn) crashRefreshBtn.addEventListener('click', function(){ loadCrashes(); });
   var layoutSaveBtn = $('layoutSave');
   if (layoutSaveBtn) layoutSaveBtn.addEventListener('click', function(){ saveLayout(); });
+  var provBtn = $('provSave');
+  if (provBtn) provBtn.addEventListener('click', function(){
+    var psel = $('provSel'), pep = $('r2Endpoint'), pbk = $('r2Bucket');
+    var body = {
+      storage_provider: psel ? psel.value : 'b2',
+      storage_r2_endpoint: pep ? String(pep.value || '').trim() : '',
+      storage_r2_bucket: pbk ? String(pbk.value || '').trim() : ''
+    };
+    appSetStatus('prov', 'بيحفظ…', false);
+    api('/api/admin/settings', { method:'POST', body: body }).then(function(d){
+      state.data.settings = d.settings;
+      appSetStatus('prov', 'اتحفظ — الملفات الجديدة هتتخزن على ' + (body.storage_provider === 'r2' ? 'R2' : 'B2'), false);
+      loadDashboard();
+    }).catch(function(e){ appSetStatus('prov', appErrText(e), true); });
+  });
   var bcBtn = $('bcSend');
   if (bcBtn) bcBtn.addEventListener('click', function(){
     var t = $('bcTitle').value.trim();
@@ -12051,6 +12266,7 @@ async function serveFile(req, res, id) {
         const upLen = Number(r.headers.get('content-length')) || 0;
         if (upLen) baseF['Content-Length'] = upLen;
         res.writeHead(206, baseF);
+        trackOut(res, 'supabase', upLen);
         return pipeWebStream(res, r.body, 0, null);
       }
       // التخزين رجّع الملف كله — بنقص الـRange من الستريم نفسه بدل ما نحبس الملف في الذاكرة
@@ -12065,10 +12281,12 @@ async function serveFile(req, res, id) {
         baseF['Content-Range'] = 'bytes ' + prF.start + '-' + prF.end + '/' + sizeF;
         baseF['Content-Length'] = prF.end - prF.start + 1;
         res.writeHead(206, baseF);
+        trackOut(res, 'supabase', prF.end - prF.start + 1);
         return pipeWebStream(res, r.body, prF.start, prF.end);
       }
       if (sizeF) baseF['Content-Length'] = sizeF;
       res.writeHead(200, baseF);
+      trackOut(res, 'supabase', sizeF);
       return pipeWebStream(res, r.body, 0, null);
     } catch (e) {
       return fail(res, 500, 'file_error');
@@ -12090,10 +12308,12 @@ async function serveFile(req, res, id) {
     headers['Content-Range'] = 'bytes ' + pr.start + '-' + pr.end + '/' + stat.size;
     headers['Content-Length'] = pr.end - pr.start + 1;
     res.writeHead(206, headers);
+    trackOut(res, 'local', pr.end - pr.start + 1);
     return fs.createReadStream(p, { start: pr.start, end: pr.end }).pipe(res);
   }
   headers['Content-Length'] = stat.size;
   res.writeHead(200, headers);
+  trackOut(res, 'local', stat.size);
   fs.createReadStream(p).pipe(res);
 }
 
@@ -12821,6 +13041,24 @@ const server = http.createServer(async (req, res) => {
         pushPreview: { hits: pushPreviewStat.hits, last: pushPreviewStat.last },
         appAuto: { on: AUTO_PUBLISH, count: autoState.count, last: autoState.last, lastCheck: autoState.lastCheck, lastOk: autoState.lastOk, nextCheckMs: autoState.nextCheckMs, error: autoState.lastError },
         fileAuth: { mode: FILES_AUTH_MODE, unauth: fileAuthStats.unauth, last: fileAuthStats.last },
+        // 4.363: بايتات حقيقية + حجم قاعدة البيانات + تنبيهات الحصص عند ٧٠٪
+        net: {
+          day: netStats.day,
+          outMb: mbRound(netStats.out.supabase + netStats.out.b2 + netStats.out.local),
+          bySource: { supabase: netStats.out.supabase, b2: netStats.out.b2, local: netStats.out.local },
+          upMb: mbRound(netStats.up),
+          requests: netStats.files
+        },
+        kvBytes: kvBytesNow(),
+        spillPct: B2_SPILL_PCT,
+        storage: {
+          active: String(settings.storage_provider || 'b2'),
+          ready: s3CfgReady(activeMediaCfg()),
+          b2: { ready: s3CfgReady(s3CfgOf('b2')), usedMb: b2State.usage ? mbRound(Number(b2State.usage.bytes) || 0) : null, objects: b2State.usage ? (Number(b2State.usage.objects) || 0) : null },
+          r2: { ready: s3CfgReady(s3CfgOf('r2')), usedMb: mbRound(remoteBytesOf('r2')) },
+          supabaseFilesMb: mbRound(appStorageBytes())
+        },
+        alerts: storageAlertsNow(),
         fileKey: { src: (function () { try { fileUrlKey(); } catch (e) { } return fileUrlKeySource || ''; })() },
         pushReg: { attempts: pushReg.attempts, ok: pushReg.ok, unauthorized: pushReg.unauthorized, bad: pushReg.bad, last: pushReg.last },
         time: new Date().toISOString()
@@ -12930,6 +13168,7 @@ const server = http.createServer(async (req, res) => {
       }
       let r = null;
       try { r = await b2SignedFetch('GET', String(L.key), null, rangeHdr ? { Range: rangeHdr } : null); } catch (e) { r = null; }
+
       if (!r || !(r.ok || r.status === 206)) return fail(res, (r && r.status === 404) ? 404 : 502, (r && r.status === 404) ? 'not_found' : 'download_failed');
       // بنمرر الملف من غير ما نحشره كله في الذاكرة — الرام على الخطة المجانية صغيرة
       if (prDl) {
@@ -13311,6 +13550,10 @@ const server = http.createServer(async (req, res) => {
           if (!oldest || fm.createdAt < oldest) oldest = fm.createdAt;
         }
         return send(res, 200, { ok: true, storage: {
+          alerts: storageAlertsNow(),
+          net: { day: netStats.day, outMb: mbRound(netStats.out.supabase + netStats.out.b2 + netStats.out.local), bySource: netStats.out, upMb: mbRound(netStats.up), requests: netStats.files },
+          kvBytes: kvBytesNow(),
+          spillPct: B2_SPILL_PCT,
           usedBytes: usedNow, usedMb: mbRound(usedNow),
           limitMb: APP_STORAGE_MB, limitBytes: APP_STORAGE_BYTES,
           freeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - usedNow)),
@@ -14711,6 +14954,9 @@ const server = http.createServer(async (req, res) => {
           arrange_profile_menu_hidden: { type: 'string', max: 400 },
           arrange_home_order: { type: 'string', max: 400 },
           arrange_home_hidden: { type: 'string', max: 400 },
+          storage_provider: { type: 'enum', values: ['b2', 'r2'] },
+          storage_r2_endpoint: { type: 'string', max: 200 },
+          storage_r2_bucket: { type: 'string', max: 100 },
           lists: { type: 'string', max: 20000 },
           lists_settings: { type: 'string', max: 60 },
           top_item_1_on: { type: 'bool' },
@@ -20001,7 +20247,11 @@ const server = http.createServer(async (req, res) => {
       const appUsedPre = appStorageBytes();
       // 4.135: لو المخزن الأساسي اتملى و B2 متظبط، بنكمل على B2 بدل ما نرفض
       const appFull = (appUsedPre + Math.max(declared, 0) > APP_STORAGE_BYTES);
-      if (appFull && !B2_ON) {
+      // 4.363: قربنا من السقف — بنحوّل على B2 قبل ما تتملي، مش بعدها
+      const mediaCfgPre = activeMediaCfg();
+      const mediaReady = s3CfgReady(mediaCfgPre);
+      const appSpill = mediaReady && APP_STORAGE_BYTES > 0 && (appUsedPre + Math.max(declared, 0)) > (APP_STORAGE_BYTES * B2_SPILL_PCT / 100);
+      if (appFull && !mediaReady) {
         return send(res, 507, mediaErrBody('storage_full', {
           usedMb: mbRound(appUsedPre), limitMb: APP_STORAGE_MB, usedBytes: appUsedPre,
           limitBytes: APP_STORAGE_BYTES, freeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - appUsedPre))
@@ -20009,6 +20259,7 @@ const server = http.createServer(async (req, res) => {
       }
       const buf = await readBody(req, MAX_UPLOAD);
       if (!buf.length) return fail(res, 400, 'empty_file');
+      netAdd('up', buf.length);
       const sniffed = sniffUploadMime(buf, mime);
       if (!sniffed) return send(res, 415, mediaErrBody('unsupported_file_type', { sniffed: '', declared: String(mime || '') }));
       if (/^(text\/html|image\/svg|application\/javascript|text\/javascript)/i.test(mime)) return send(res, 415, mediaErrBody('unsupported_file_type', { sniffed: sniffed, declared: String(mime || '') }));
@@ -20029,7 +20280,7 @@ const server = http.createServer(async (req, res) => {
       if (USER_STORAGE_BYTES > 0 && usedBytes + buf.length > USER_STORAGE_BYTES) {
         return send(res, 403, mediaErrBody('storage_quota', { usedMb: mbRound(usedBytes), limitMb: USER_STORAGE_MB }));
       }
-      if ((appUsedPre + buf.length > APP_STORAGE_BYTES) && !B2_ON) {
+      if ((appUsedPre + buf.length > APP_STORAGE_BYTES) && !mediaReady) {
         return send(res, 507, mediaErrBody('storage_full', {
           usedMb: mbRound(appUsedPre), limitMb: APP_STORAGE_MB, usedBytes: appUsedPre,
           limitBytes: APP_STORAGE_BYTES, freeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - appUsedPre))
@@ -20042,7 +20293,8 @@ const server = http.createServer(async (req, res) => {
       let backend = 'supabase';
       let fallbackReason = '';
       const b2Key = 'media/' + id + ext;
-      if (SB_ON && !appFull) {
+      const spillNow = mediaReady && APP_STORAGE_BYTES > 0 && (appUsedPre + buf.length) > (APP_STORAGE_BYTES * B2_SPILL_PCT / 100);
+      if (SB_ON && !appFull && !spillNow) {
         const key = 'files/' + id + ext;
         const up = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + key, {
           method: 'POST',
@@ -20070,17 +20322,17 @@ const server = http.createServer(async (req, res) => {
         } else {
           stored = key;
         }
-      } else if (SB_ON && appFull) {
-        backend = 'b2'; fallbackReason = 'primary_full';
+      } else if (SB_ON && (appFull || spillNow)) {
+        backend = mediaCfgPre.name; fallbackReason = appFull ? 'primary_full' : 'spill';
       } else {
         fs.writeFileSync(path.join(UPLOADS, id + ext), buf);
       }
-      if (backend === 'b2') {
+      if (backend === 'b2' || backend === 'r2') {
         try {
-          const upB2 = await b2SignedFetch('PUT', b2Key, buf, safeMime || 'application/octet-stream');
-          if (!upB2.ok) throw new Error('b2 put ' + upB2.status);
+          const upB2 = await remoteFetch(backend, 'PUT', b2Key, buf, safeMime || 'application/octet-stream');
+          if (!upB2.ok) throw new Error(backend + ' put ' + upB2.status);
           stored = b2Key;
-          b2State.backed++;
+          if (backend === 'b2') b2State.backed++;
         } catch (e) {
           b2State.failed++;
           b2State.lastError = String((e && e.message) || e);
@@ -20090,7 +20342,23 @@ const server = http.createServer(async (req, res) => {
               limitBytes: APP_STORAGE_BYTES, freeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - appUsedPre))
             }));
           }
-          backend = 'supabase';
+          // 4.363: لو التحويل على B2 فشل ولسه فيه مساحة على Supabase، بنرفع هناك بدل ما نضيّع الملف
+          if (fallbackReason === 'spill' && !appFull) {
+            try {
+              const keyFb = 'files/' + id + ext;
+              const upFb = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + keyFb, {
+                method: 'POST',
+                headers: sbHeaders({ 'Content-Type': safeMime, 'x-upsert': 'true' }),
+                body: buf
+              });
+              if (upFb.ok) { stored = keyFb; backend = 'supabase'; fallbackReason = 'b2_failed'; }
+              else return send(res, 507, mediaErrBody('storage_full', { usedMb: mbRound(appUsedPre), limitMb: APP_STORAGE_MB, usedBytes: appUsedPre, limitBytes: APP_STORAGE_BYTES, freeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - appUsedPre)) }));
+            } catch (e) {
+              return send(res, 507, mediaErrBody('storage_full', { usedMb: mbRound(appUsedPre), limitMb: APP_STORAGE_MB, usedBytes: appUsedPre, limitBytes: APP_STORAGE_BYTES, freeMb: mbRound(Math.max(0, APP_STORAGE_BYTES - appUsedPre)) }));
+            }
+          } else {
+            backend = 'supabase';
+          }
         }
       }
       // 3.40: الموجة الحقيقية بتيجي في هيدر X-Wave (أرقام 0..100 مفصولة بفاصلة) وبتتخزن مع الملف.
@@ -20099,7 +20367,10 @@ const server = http.createServer(async (req, res) => {
       let finalDur = durationMs;
       if (!finalDur && String(safeMime).indexOf('video/') === 0) finalDur = mp4DurationMs(buf);
       fileMeta[id] = { id, name, mime: safeMime, size: buf.length, durationMs: finalDur, wave: wave, stored, uploadedBy: me.id, createdAt: new Date().toISOString(), width: dims.width || 0, height: dims.height || 0, backend: backend, alt: altIn };
-      if (backend === 'b2') fileMeta[id].b2 = { key: b2Key, at: new Date().toISOString(), size: buf.length };
+      if (backend === 'b2' || backend === 'r2') {
+        fileMeta[id].remote = { provider: backend, key: b2Key, at: new Date().toISOString(), size: buf.length };
+        if (backend === 'b2') fileMeta[id].b2 = { key: b2Key, at: new Date().toISOString(), size: buf.length };
+      }
       saveFiles();
       // 4.135: نسخة احتياطية على B2 في الخلفية — مش بتأخر الرد ومش بتوقّفه
       if (backend === 'supabase') b2Enqueue(id);
@@ -20481,6 +20752,7 @@ async function boot() {
   }
   loadState();
   try { fileUrlKey(); console.log('  مفتاح روابط الملفات: ' + (fileUrlKeySource || '?')); } catch (e) { console.error('file url key error:', e && e.message); }
+  try { netInit(); console.log('  عدّاد البيانات: ' + netStats.day + ' · خروج ' + mbRound(netStats.out.supabase + netStats.out.b2 + netStats.out.local) + ' ميجا · دخول ' + mbRound(netStats.up) + ' ميجا'); } catch (e) { console.error('net init error:', e && e.message); }
   if (AUTO_PUBLISH) {
     scheduleAutoTick(25000);
   }
