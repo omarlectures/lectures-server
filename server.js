@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.368';
+const SERVER_VER = '4.369';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -4917,6 +4917,31 @@ const broadcastState = { lastAt: 0, lastTitle: '' };
 const APP_WIRED_KEYS = ["allow_screenshots", "appName", "app_bg_image_url", "app_bg_on", "app_description", "app_font", "app_language", "arrange_chats_hidden", "arrange_chats_order", "arrange_menu_hidden", "arrange_menu_order", "arrange_profile_hidden", "arrange_profile_order", "arrange_statuses_hidden", "arrange_statuses_order", "banner", "block_rooted", "chat_sound_incoming", "chat_sound_incoming_url", "chat_sound_outgoing", "chat_sound_outgoing_url", "confirm_exit", "exit_message", "exit_notice_body", "exit_notice_mode", "feature_name", "inactivity_reminder_days", "keep_screen_on", "launch_message_allow_dont_show", "launch_message_body", "launch_message_dont_show_default", "launch_message_title", "lists", "lists_settings", "maxUploadBytes", "maxUploadMb", "nav_bg_color", "nav_item_1_icon", "nav_item_1_label", "nav_item_1_target", "nav_item_1_url", "nav_item_2_icon", "nav_item_2_label", "nav_item_2_target", "nav_item_2_url", "nav_item_3_icon", "nav_item_3_label", "nav_item_3_target", "nav_item_3_url", "nav_item_4_icon", "nav_item_4_label", "nav_item_4_target", "nav_item_4_url", "nav_item_5_icon", "nav_item_5_label", "nav_item_5_target", "nav_item_5_url", "nav_title_color", "open_links_in_app", "rateEnabled", "ratePrompt", "show_notification_icon", "signup_ask_bio", "signup_ask_gender", "signup_require_photo", "splash_image_url", "splash_loader", "splash_seconds", "terms_ar", "terms_en", "theme_bg", "theme_bg_2", "theme_divider", "theme_icon", "theme_indicator", "theme_indicator_style", "theme_menu_line", "theme_mode", "theme_tab_active", "theme_tab_inactive", "theme_topbar_icon", "top_item_1_icon", "top_item_1_on", "top_item_1_order", "top_item_1_target", "top_item_1_url", "top_item_2_icon", "top_item_2_on", "top_item_2_order", "top_item_2_target", "top_item_2_url", "top_item_3_icon", "top_item_3_on", "top_item_3_order", "top_item_3_target", "top_item_3_url", "top_item_4_icon", "top_item_4_on", "top_item_4_order", "top_item_4_target", "top_item_4_url", "top_logo_url", "web_zoom"];
 const APP_DEAD_REASONS = {"accentColor": "لون قديم — التطبيق مابيقراش المفتاح", "aicreate_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "aicreate_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "anon_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "anon_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "audio_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "audio_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "bannerOn": "سويتش البانر — التطبيق بيرسم البانر من النص ومابيقراش السويتش", "cards_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "cards_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "chatroom_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "chatroom_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "chatsfinder_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "chatsfinder_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "forum_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "forum_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "game_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "game_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "html_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "html_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "lastvisited_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "lastvisited_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "latest_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "latest_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "offices_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "offices_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "pdf_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "pdf_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "player_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "player_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "plugin_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "plugin_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "primaryColor": "لون قديم — التطبيق مابيقراش المفتاح", "privacyAr": "التطبيق بيقرا الخصوصية من /api/legal/privacy مش من المفتاح", "privacyEn": "التطبيق بيقرا الخصوصية من /api/legal/privacy مش من المفتاح", "products_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "products_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "qr_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "qr_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "quiz_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "quiz_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "rss_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "rss_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "social_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "social_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "srch_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "srch_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "stickers_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "stickers_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "submenu_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "submenu_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "textimg_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "textimg_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "twod_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "twod_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "web_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "web_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "arrange_profile_menu_order": "اللوحة بتبعته والتطبيق بيقرا arrange_menu_order بدل منه", "arrange_profile_menu_hidden": "اللوحة بتبعته والتطبيق بيقرا arrange_menu_hidden بدل منه", "arrange_home_order": "مفيش حقل في التطبيق — الرئيسية تابات ثابتة في Tabs.kt", "arrange_home_hidden": "مفيش حقل في التطبيق — الرئيسية تابات ثابتة في Tabs.kt"};
 const APP_DEAD_PREFIXES = {"srch": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "web": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "html": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "quiz": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "stickers": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "audio": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "player": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "social": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "chatroom": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "chatsfinder": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "submenu": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "rss": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "cards": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "textimg": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "offices": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "forum": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "game": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "latest": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "qr": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "lastvisited": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "twod": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "pdf": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "anon": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "plugin": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "aicreate": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "products": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر"};
+// 4.369: عناصر أقسام اللوحة — بتتخزن JSON نص وبتتنشر مصفوفة نضيفة في /api/settings
+const SECTION_ITEMS_MAX = 80;
+function parseSectionItems(raw) {
+  let arr = [];
+  if (Array.isArray(raw)) arr = raw;
+  else if (typeof raw === 'string' && raw.trim()) {
+    try { arr = JSON.parse(raw); } catch (e) { arr = []; }
+  }
+  if (!Array.isArray(arr)) return [];
+  const out = [];
+  for (let i = 0; i < arr.length && out.length < SECTION_ITEMS_MAX; i++) {
+    const x = arr[i] || {};
+    const rec = {
+      id: String(x.id || ('it' + (i + 1))).slice(0, 40),
+      on: x.on !== false,
+      title: String(x.title == null ? '' : x.title).slice(0, 80),
+      text: String(x.text == null ? '' : x.text).slice(0, 400),
+      image: String(x.image == null ? '' : x.image).slice(0, 400),
+      url: String(x.url == null ? '' : x.url).slice(0, 400)
+    };
+    if (!rec.title && !rec.text && !rec.image && !rec.url) continue;
+    out.push(rec);
+  }
+  return out;
+}
 function defaultLayout() {
   return {
     version: 1,
@@ -5358,6 +5383,7 @@ function publicSettings() {
     srch_topic: Number.isInteger(settings.srch_topic) ? settings.srch_topic : 41,
     srch_password_set: !!(settings.srch_password && String(settings.srch_password).length),
     web_title: String(settings.web_title || 'الويب'),
+    web_items: parseSectionItems(settings.web_items),
     web_position: Number.isInteger(settings.web_position) ? settings.web_position : 42,
     web_mode: String(settings.web_mode || 'same'),
     web_bg_color: String(settings.web_bg_color || '#ffffff'),
@@ -5611,6 +5637,7 @@ function publicSettings() {
     rss_badge: String(settings.rss_badge || ''),
     rss_password_set: !!(settings.rss_password && String(settings.rss_password).length),
     cards_title: String(settings.cards_title || 'بطاقات'),
+    cards_items: parseSectionItems(settings.cards_items),
     cards_position: Number.isInteger(settings.cards_position) ? settings.cards_position : 50,
     cards_layout: String(settings.cards_layout || 'list'),
     cards_show_image: settings.cards_show_image !== false,
@@ -5629,6 +5656,7 @@ function publicSettings() {
     cards_badge: String(settings.cards_badge || ''),
     cards_password_set: !!(settings.cards_password && String(settings.cards_password).length),
     textimg_title: String(settings.textimg_title || 'نص وصور'),
+    textimg_items: parseSectionItems(settings.textimg_items),
     textimg_position: Number.isInteger(settings.textimg_position) ? settings.textimg_position : 51,
     textimg_layout: String(settings.textimg_layout || 'list'),
     textimg_ref: String(settings.textimg_ref || ''),
@@ -9363,6 +9391,127 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     return '<label style="display:flex;gap:8px;align-items:center;margin:8px 0 0"><input type="checkbox" style="width:auto" id="' + id + '"' + (on ? ' checked' : '') + '> ' + esc(label) + '</label>';
   }
   function sfIT(h){ return '<div class="item">' + h + '</div>'; }
+
+  // ===== 4.369: محرر عناصر الأقسام — إضافة/تعديل/حذف/ترتيب، وبيتحفظ في <prefix>_items =====
+  var ITEM_FIELDS = {
+    web: [['title', 'العنوان', 80], ['url', 'الرابط', 400], ['image', 'صورة أو رمز (رابط)', 400], ['text', 'وصف قصير', 400]],
+    cards: [['title', 'العنوان', 80], ['image', 'رابط الصورة', 400], ['url', 'الرابط', 400], ['text', 'الوصف', 400]],
+    textimg: [['title', 'العنوان', 80], ['text', 'النص', 400], ['image', 'رابط الصورة', 400], ['url', 'الرابط', 400]]
+  };
+  var ITEM_LABEL = { web: 'عناصر قسم الويب (روابط)', cards: 'عناصر البطاقات', textimg: 'عناصر نص وصور' };
+  var ITEM_STATE = {};
+  function itemLoad(prefix) {
+    if (ITEM_STATE[prefix]) return ITEM_STATE[prefix];
+    var v = (state.data && state.data.settings) ? state.data.settings[prefix + '_items'] : null;
+    var arr = [];
+    if (Array.isArray(v)) arr = v;
+    else if (typeof v === 'string' && v) { try { arr = JSON.parse(v) || []; } catch (e) { arr = []; } }
+    if (!Array.isArray(arr)) arr = [];
+    ITEM_STATE[prefix] = arr.map(function (x, i) {
+      x = x || {};
+      return { id: String(x.id || ('it' + (i + 1))), on: x.on !== false,
+        title: String(x.title || ''), text: String(x.text || ''), image: String(x.image || ''), url: String(x.url || '') };
+    });
+    return ITEM_STATE[prefix];
+  }
+  function itemMove(prefix, i, d) {
+    var a = itemLoad(prefix); var j = i + d;
+    if (j < 0 || j >= a.length) return;
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+    itemsPaint(prefix);
+  }
+  function itemsPaint(prefix) {
+    var card = $('tab-' + prefix);
+    if (!card) return;
+    var list = card.querySelector('.items-list');
+    if (!list) return;
+    var arr = itemLoad(prefix);
+    var fields = ITEM_FIELDS[prefix] || [];
+    if (!arr.length) { list.innerHTML = '<p class="hint">مفيش عناصر لسه — اضغط «إضافة عنصر».</p>'; return; }
+    var h = '';
+    for (var i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      h += '<div class="item" data-i="' + i + '" style="margin-top:8px">';
+      h += '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">';
+      h += '<b>' + (i + 1) + '</b>';
+      h += '<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" data-f="on" style="width:auto"' + (it.on ? ' checked' : '') + '> ظاهر</label>';
+      h += '<button class="small" data-a="up"' + (i === 0 ? ' disabled' : '') + '>▲</button>';
+      h += '<button class="small" data-a="down"' + (i === arr.length - 1 ? ' disabled' : '') + '>▼</button>';
+      h += '<button class="small" data-a="del">حذف</button>';
+      h += '</div>';
+      for (var f = 0; f < fields.length; f++) {
+        var k = fields[f][0];
+        h += '<div class="m" style="margin-top:6px">' + esc(fields[f][1]) + '</div>';
+        h += '<input data-f="' + k + '" type="text" maxlength="' + fields[f][2] + '" value="' + esc(String(it[k] || '')) + '">';
+      }
+      h += '</div>';
+    }
+    list.innerHTML = h;
+    var rows = list.querySelectorAll('[data-i]');
+    for (var r = 0; r < rows.length; r++) {
+      (function (row, idx) {
+        var ins = row.querySelectorAll('[data-f]');
+        for (var q = 0; q < ins.length; q++) {
+          (function (el) {
+            var f = el.getAttribute('data-f');
+            var ev = el.type === 'checkbox' ? 'change' : 'input';
+            el.addEventListener(ev, function () {
+              var a = itemLoad(prefix);
+              a[idx][f] = el.type === 'checkbox' ? el.checked : el.value;
+            });
+          })(ins[q]);
+        }
+        var bs = row.querySelectorAll('[data-a]');
+        for (var b = 0; b < bs.length; b++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              var act = btn.getAttribute('data-a');
+              var a = itemLoad(prefix);
+              if (act === 'up') itemMove(prefix, idx, -1);
+              else if (act === 'down') itemMove(prefix, idx, 1);
+              else if (act === 'del') { a.splice(idx, 1); itemsPaint(prefix); }
+            });
+          })(bs[b]);
+        }
+      })(rows[r], r);
+    }
+  }
+  function itemsMount(prefix) {
+    var card = $('tab-' + prefix);
+    if (!card || !ITEM_FIELDS[prefix]) return;
+    if (!card.querySelector('.items-list')) {
+      var host = document.createElement('div');
+      var t = document.createElement('p');
+      t.className = 'hint';
+      t.style.cssText = 'font-weight:700;color:var(--text);margin-top:22px';
+      t.textContent = ITEM_LABEL[prefix] || 'عناصر القسم';
+      host.appendChild(t);
+      var list = document.createElement('div');
+      list.className = 'items-list';
+      host.appendChild(list);
+      var bar = document.createElement('div');
+      bar.style.cssText = 'margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap';
+      var add = document.createElement('button');
+      add.className = 'small';
+      add.textContent = '+ إضافة عنصر';
+      add.addEventListener('click', function () {
+        var a = itemLoad(prefix);
+        a.push({ id: 'it' + (Date.now() % 1000000), on: true, title: '', text: '', image: '', url: '' });
+        itemsPaint(prefix);
+      });
+      bar.appendChild(add);
+      var note = document.createElement('span');
+      note.className = 'm';
+      note.textContent = 'الترتيب بيتحفظ زي ما هو، والحذف بيتحفظ بعد «حفظ الإعدادات».';
+      bar.appendChild(note);
+      host.appendChild(bar);
+      card.appendChild(host);
+    }
+    itemsPaint(prefix);
+  }
+  function itemsBody(body, prefix) {
+    body[prefix + '_items'] = JSON.stringify(itemLoad(prefix));
+  }
   function sfHD(t){ return '<p class="hint" style="font-weight:700;color:var(--text);margin-top:22px">' + esc(t) + '</p>'; }
   function sfTA(id, label, v, mx){
     return '<div style="margin-top:8px"><div class="m">' + esc(label) + '</div><textarea id="' + id + '" class="code" maxlength="' + (mx || 4000) + '" spellcheck="false">' + esc(String(v === undefined || v === null ? '' : v)) + '</textarea></div>';
@@ -9401,6 +9550,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     for (i = 0; i < WB_INT.length; i++) { el = $('wb-' + WB_INT[i].replace('web_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[WB_INT[i]] = nv; } }
     var pw = $('wb-password'); var pc = $('wb-password-clear');
     if (pw) { if (pc && pc.checked) body.web_password = ''; else if (pw.value.trim()) body.web_password = pw.value.trim(); }
+    try { itemsBody(body, 'web'); } catch (e) { }
     appSetStatus('wb', 'بيحفظ…', false);
     api('/api/admin/settings', { method:'POST', body: body })
       .then(function(d){ state.data.settings = d.settings; appSetStatus('wb', 'اتحفظ', false); })
@@ -9735,6 +9885,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     for (i = 0; i < CD_INT.length; i++) { el = $('cd-' + CD_INT[i].replace('cards_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[CD_INT[i]] = nv; } }
     var pw = $('cd-password'); var pc = $('cd-password-clear');
     if (pw) { if (pc && pc.checked) body.cards_password = ''; else if (pw.value.trim()) body.cards_password = pw.value.trim(); }
+    try { itemsBody(body, 'cards'); } catch (e) { }
     appSetStatus('cd', 'بيحفظ…', false);
     api('/api/admin/settings', { method:'POST', body: body })
       .then(function(d){ state.data.settings = d.settings; appSetStatus('cd', 'اتحفظ', false); })
@@ -9765,6 +9916,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     for (i = 0; i < TI_INT.length; i++) { el = $('ti-' + TI_INT[i].replace('textimg_', '').replace(/_/g, '-')); if (el) { var nv = parseInt(el.value, 10); if (isFinite(nv)) body[TI_INT[i]] = nv; } }
     var pw = $('ti-password'); var pc = $('ti-password-clear');
     if (pw) { if (pc && pc.checked) body.textimg_password = ''; else if (pw.value.trim()) body.textimg_password = pw.value.trim(); }
+    try { itemsBody(body, 'textimg'); } catch (e) { }
     appSetStatus('ti', 'بيحفظ…', false);
     api('/api/admin/settings', { method:'POST', body: body })
       .then(function(d){ state.data.settings = d.settings; appSetStatus('ti', 'اتحفظ', false); })
@@ -11625,6 +11777,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     for (var ta = 0; ta < ALL_CARDS.length; ta++) show('tab-' + ALL_CARDS[ta], false);
     show('tab-' + k, true);
     cardEnter(k);
+    try { itemsMount(k); } catch (e) { }
     var nowEl = $('tabNow');
     if (nowEl) nowEl.textContent = 'إنت في: أقسام › ' + (label || k);
     var backBtn = $('typeBack');
@@ -14475,6 +14628,7 @@ const server = http.createServer(async (req, res) => {
           srch_position: { type: 'int', min: 1, max: 99 },
           srch_idle_minutes: { type: 'int', min: 1, max: 240 },
           srch_topic: { type: 'int', min: 1, max: 99 },
+          web_items: { type: 'string', max: 20000 },
           web_title: { type: 'string', max: 40 },
           web_position: { type: 'int', min: 1, max: 99 },
           web_mode: { type: 'enum', values: ['same', 'light', 'dark'] },
@@ -14728,6 +14882,7 @@ const server = http.createServer(async (req, res) => {
           rss_no_show_again: { type: 'bool' },
           rss_no_show_again_default: { type: 'bool' },
           rss_badge: { type: 'string', max: 300 },
+          cards_items: { type: 'string', max: 20000 },
           cards_title: { type: 'string', max: 40 },
           cards_position: { type: 'int', min: 1, max: 99 },
           cards_layout: { type: 'enum', values: ['list', 'grid'] },
@@ -14746,6 +14901,7 @@ const server = http.createServer(async (req, res) => {
           cards_no_show_again: { type: 'bool' },
           cards_no_show_again_default: { type: 'bool' },
           cards_badge: { type: 'string', max: 300 },
+          textimg_items: { type: 'string', max: 20000 },
           textimg_title: { type: 'string', max: 40 },
           textimg_position: { type: 'int', min: 1, max: 99 },
           textimg_layout: { type: 'enum', values: ['list', 'grid'] },
