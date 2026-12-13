@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.431';
+const SERVER_VER = '4.432';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -762,6 +762,8 @@ const DEFAULT_SETTINGS = {
   youtube_on: '',
   youtube_channels: '',
   tiktok_on: '',
+  feeds_on: '',
+  feeds_list: '',
   tiktok_links: '',
   aichat_on: '',
   aichat_limit_per_hour: '',
@@ -5763,6 +5765,8 @@ function publicSettings() {
     youtube_channels: String(settings.youtube_channels || ''),
     tiktok_on: String(settings.tiktok_on || ''),
     tiktok_links: String(settings.tiktok_links || ''),
+    feeds_on: String(settings.feeds_on || ''),
+    feeds_list: String(settings.feeds_list || ''),
     aichat_on: String(settings.aichat_on || ''),
     aichat_limit_per_hour: String(settings.aichat_limit_per_hour || ''),
     gemini_key: '',
@@ -6062,6 +6066,8 @@ function publicSettings() {
     youtube_channels: String(settings.youtube_channels || ''),
     tiktok_on: String(settings.tiktok_on || ''),
     tiktok_links: String(settings.tiktok_links || ''),
+    feeds_on: String(settings.feeds_on || ''),
+    feeds_list: String(settings.feeds_list || ''),
     aichat_on: String(settings.aichat_on || ''),
     aichat_limit_per_hour: String(settings.aichat_limit_per_hour || ''),
     gemini_key: '',
@@ -6986,6 +6992,73 @@ async function aiReply(message, history, engine) {
   aiCool.stats.lastMs = Date.now() - t0;
   aiCool.stats.lastAt = new Date().toISOString();
   return { reply: out.slice(0, 4000), ms: aiCool.stats.lastMs };
+}
+// ===== 4.432: خلاصات RSS/Atom — لينك واحد، والسيرفر بيجيب العناصر والصور =====
+const FEED_CACHE = new Map();
+function feedsOn() {
+  const v = String(settings.feeds_on || '').trim().toLowerCase();
+  return !(v === 'off' || v === '0' || v === 'false' || v === 'no');
+}
+function feedsList() {
+  try { const a = JSON.parse(String(settings.feeds_list || '[]')); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+}
+function feedPickImage(itemXml) {
+  const pats = [
+    /<media:content[^>]*url="([^"]+)"/i,
+    /<media:thumbnail[^>]*url="([^"]+)"/i,
+    /<enclosure[^>]*url="([^"]+)"[^>]*type="image/i,
+    /<enclosure[^>]*type="image[^"]*"[^>]*url="([^"]+)"/i,
+    /<img[^>]*src="([^"]+)"/i
+  ];
+  for (const p of pats) { const m = p.exec(itemXml); if (m && m[1]) return m[1].replace(/&amp;/g, '&'); }
+  return '';
+}
+function feedParse(xml, limit) {
+  const out = [];
+  const blocks = xml.split(/<item[\s>]/i).slice(1);
+  const entries = xml.split(/<entry[\s>]/i).slice(1);
+  const all = blocks.length ? blocks : entries;
+  for (const b of all.slice(0, limit || 20)) {
+    const t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(b);
+    const l = /<link[^>]*href="([^"]+)"/i.exec(b) || /<link[^>]*>([\s\S]*?)<\/link>/i.exec(b);
+    const d = /<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i.exec(b) || /<updated[^>]*>([\s\S]*?)<\/updated>/i.exec(b);
+    const title = t ? String(t[1]).replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, '').trim().slice(0, 200) : '';
+    if (!title) continue;
+    out.push({
+      title: title,
+      link: l ? String(l[1]).trim().slice(0, 500) : '',
+      image: feedPickImage(b),
+      published: d ? String(d[1]).trim().slice(0, 40) : ''
+    });
+  }
+  return out;
+}
+async function feedFetchXml(url) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => { try { ctl.abort(); } catch (e) { } }, 15000);
+  try {
+    const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TOPYOne/1.0)', 'Accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml, text/html' }, redirect: 'follow', signal: ctl.signal });
+    if (!r.ok) return null;
+    return await r.text();
+  } catch (e) { return null; } finally { clearTimeout(t); }
+}
+async function feedResolve(input) {
+  const raw = String(input || '').trim();
+  if (!raw) return null;
+  let u = raw;
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  let host = '';
+  try { host = new URL(u).hostname.toLowerCase(); } catch (e) { return null; }
+  const body = await feedFetchXml(u);
+  if (!body) return null;
+  if (/<rss|<feed|<channel/i.test(body.slice(0, 2000))) return { feedUrl: u, title: (feedParse(body, 1)[0] || {}).title || host, items: feedParse(body, 12) };
+  const m = /<link[^>]+type="application\/(rss|atom)\+xml"[^>]*href="([^"]+)"/i.exec(body) || /<link[^>]+href="([^"]+)"[^>]*type="application\/(rss|atom)\+xml"/i.exec(body);
+  let alt = '';
+  if (m) alt = m[2] && m[2].indexOf('http') === 0 ? m[2] : (m[1] && m[1].indexOf('http') === 0 ? m[1] : '');
+  if (!alt) alt = u.replace(/\/$/, '') + '/feed';
+  const body2 = alt === u ? null : await feedFetchXml(alt);
+  if (!body2 || !/<rss|<feed|<channel/i.test(body2.slice(0, 2000))) return null;
+  return { feedUrl: alt, title: host, items: feedParse(body2, 12) };
 }
 function youtubeOn() {
   const v = String(settings.youtube_on || '').trim().toLowerCase();
@@ -8322,6 +8395,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       <button data-tab="translate">الترجمة</button>
       <button data-tab="youtube">يوتيوب</button>
       <button data-tab="tiktok">تيك توك</button>
+      <button data-tab="feeds">الخلاصات</button>
       <div class="navGroup">المساعد</div>
       <button data-tab="ai">المساعد الذكي</button>
       <button data-tab="aisettings">إعدادات المساعد</button>
@@ -8614,6 +8688,35 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       </div>
       <pre id="ttPrev" style="margin-top:10px;white-space:pre-wrap;word-break:break-word;font-size:12px;direction:ltr;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px">—</pre>
     </div>
+
+    <div class="card hidden" id="tab-feeds">
+      <h2>الخلاصات</h2>
+      <p class="hint">الصق لينك موقع أو رابط RSS. السيرفر بيلاقي الخلاصة بنفسه وبيجيب العنوان والصورة لكل عنصر، والتحديث كل ١٠ دقايق تلقائي.</p>
+      <div class="item lpcard">
+        <div class="lprow"><div class="lpnamewrap"><div class="lpname">حالة الخلاصات في التطبيق</div><div class="lpid">feeds_on</div></div></div>
+        <div class="lprow lpc">
+          <select id="fdOn" style="flex:1 1 160px"><option value="">مفتوحة</option><option value="off">مقفولة</option></select>
+          <button class="small primary" id="fdSave" type="button">حفظ</button>
+          <span class="m" id="fdSt"></span>
+        </div>
+      </div>
+      <div class="item lpcard">
+        <div class="lprow"><div class="lpnamewrap"><div class="lpname">إضافة خلاصة</div><div class="lpid">رابط موقع أو RSS</div></div></div>
+        <div class="lprow lpc">
+          <input id="fdIn" type="text" placeholder="https://example.com أو https://example.com/feed" dir="ltr" style="flex:1 1 200px">
+          <button class="small primary" id="fdAdd" type="button">أضف</button>
+        </div>
+        <div id="fdErr" style="display:none;margin-top:8px;font-size:13px;font-weight:700;color:#a12b1f;background:#fff1f0;border:1px solid #f0a9a2;border-radius:8px;padding:8px 10px"></div>
+        <pre id="fdOut" style="margin-top:10px;white-space:pre-wrap;word-break:break-word;font-size:12px;direction:ltr;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px">—</pre>
+      </div>
+      <div class="item lpcard">
+        <div class="lprow"><div class="lpnamewrap"><div class="lpname">الخلاصات المضافة</div><div class="lpid">feeds_list</div></div></div>
+        <div id="fdList" style="margin-top:8px"></div>
+        <div class="lprow lpc"><button class="small" id="fdCheck" type="button">اعرض العناصر زي التطبيق</button><span class="m" id="fdCnt"></span></div>
+      </div>
+      <div id="fdItems" style="margin-top:10px"></div>
+    </div>
+
 
     <div class="card hidden" id="tab-ai">
       <style>
@@ -11471,6 +11574,87 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     var es = $('aiEngine'); if (es && !es.getAttribute('data-b')) { es.setAttribute('data-b', '1'); es.addEventListener('change', function () { aiEngineSet(es.value); }); }
     var inp = $('aiIn'); if (inp && !inp.getAttribute('data-b')) { inp.setAttribute('data-b', '1'); inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && aiTouch().enter) { e.preventDefault(); aiSend(); } }); }
   }
+  function fdArr() {
+    var s = (state.data && state.data.settings) || {};
+    try { var a = JSON.parse(String(s.feeds_list || '[]')); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function fdPaint() {
+    var s = (state.data && state.data.settings) || {};
+    var v = String(s.feeds_on || '');
+    var sel = $('fdOn');
+    if (sel) sel.value = (v === 'off' || v === '0' || v === 'false' || v === 'no') ? 'off' : '';
+    var box = $('fdList');
+    if (!box) return;
+    var arr = fdArr();
+    if (!arr.length) { box.innerHTML = '<p class="hint" style="margin:0">مفيش خلاصات لسه.</p>'; return; }
+    var h = '';
+    for (var i = 0; i < arr.length; i++) {
+      h += '<div class="lprow" style="justify-content:space-between;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px">';
+      h += '<div class="lpnamewrap" style="min-width:0"><div class="lpname" style="font-size:13px">' + esc(arr[i].title || arr[i].feedUrl) + '</div><div class="lpid">' + esc(arr[i].feedUrl) + '</div></div>';
+      h += '<button class="small" data-fddel="' + esc(arr[i].feedUrl) + '" type="button">حذف</button></div>';
+    }
+    box.innerHTML = h;
+    var ds = box.querySelectorAll('[data-fddel]');
+    for (var d = 0; d < ds.length; d++) (function (b) {
+      b.addEventListener('click', function () {
+        api('/api/admin/feeds/delete', { method: 'POST', body: { url: b.getAttribute('data-fddel') } }).then(function () {
+          state.data.settings.feeds_list = JSON.stringify(fdArr().filter(function (x) { return x.feedUrl !== b.getAttribute('data-fddel'); }));
+          fdPaint();
+        }).catch(function () { var e = $('fdErr'); if (e) { e.style.display = 'block'; e.textContent = 'مش قادر أحذف دلوقتي — جرّب تاني.'; } });
+      });
+    })(ds[d]);
+  }
+  function fdAdd() {
+    var inp = $('fdIn'), out = $('fdOut'), er = $('fdErr');
+    if (!inp) return;
+    var v = String(inp.value || '').trim();
+    if (!v) return;
+    if (er) er.style.display = 'none';
+    if (out) out.textContent = 'بيدوّر على الخلاصة…';
+    api('/api/admin/feeds/resolve', { method: 'POST', body: { url: v } }).then(function (r) {
+      if (out) out.textContent = JSON.stringify(r, null, 2).slice(0, 1500);
+      if (r && r.ok && r.feed) {
+        var arr = fdArr();
+        if (!arr.some(function (x) { return x.feedUrl === r.feed.feedUrl; })) arr.push({ feedUrl: r.feed.feedUrl, title: r.feed.title, addedAt: new Date().toISOString() });
+        state.data.settings.feeds_list = JSON.stringify(arr);
+        inp.value = '';
+        fdPaint();
+      } else if (er) {
+        er.style.display = 'block';
+        er.textContent = 'مش لاقي خلاصة على الرابط ده. جرّب رابط RSS مباشر.';
+      }
+    }).catch(function () { if (er) { er.style.display = 'block'; er.textContent = 'مش قادر أقرا الرابط دلوقتي — جرّب تاني.'; } });
+  }
+  function fdCheck() {
+    var box = $('fdItems'), cnt = $('fdCnt');
+    if (!box) return;
+    box.innerHTML = '<p class="hint">بيجيب العناصر…</p>';
+    api('/api/feeds', { method: 'GET' }).then(function (r) {
+      if (cnt) cnt.textContent = ((r && r.count) || 0) + ' عنصر';
+      var items = (r && r.items) || [];
+      if (!items.length) { box.innerHTML = '<p class="hint">مفيش عناصر لسه.</p>'; return; }
+      var h = '';
+      for (var i = 0; i < items.length && i < 12; i++) {
+        var it = items[i];
+        h += '<div class="lprow" style="gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:6px;align-items:flex-start">';
+        if (it.image) h += '<img src="' + esc(it.image) + '" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:8px;flex:0 0 auto">';
+        h += '<div class="lpnamewrap" style="min-width:0"><div class="lpname" style="font-size:13px">' + esc(it.title) + '</div><div class="lpid">' + esc(it.source || '') + '</div></div></div>';
+      }
+      box.innerHTML = h;
+    }).catch(function () { box.innerHTML = '<p class="hint">مش قادر أجيب العناصر دلوقتي — جرّب تاني.</p>'; });
+  }
+  function fdAttach() {
+    fdPaint();
+    var b1 = $('fdAdd'); if (b1 && !b1.getAttribute('data-b')) { b1.setAttribute('data-b', '1'); b1.addEventListener('click', fdAdd); }
+    var b2 = $('fdCheck'); if (b2 && !b2.getAttribute('data-b')) { b2.setAttribute('data-b', '1'); b2.addEventListener('click', fdCheck); }
+    var b3 = $('fdSave'); if (b3 && !b3.getAttribute('data-b')) { b3.setAttribute('data-b', '1'); b3.addEventListener('click', function () {
+      var sel = $('fdOn'); if (!sel) return;
+      api('/api/admin/settings', { method: 'POST', body: { feeds_on: String(sel.value || '') } }).then(function (d) {
+        if (d && d.settings) state.data.settings = d.settings;
+        var st = $('fdSt'); if (st) st.textContent = sel.value === 'off' ? 'اتقفلت' : 'مفتوحة';
+      }).catch(function () { var st = $('fdSt'); if (st) st.textContent = 'مش قادر أحفظ — جرّب تاني'; });
+    }); }
+  }
   function trPaint() {
     var s = (state.data && state.data.settings) || {};
     var v = String(s.translate_on || '');
@@ -14162,6 +14346,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     { k:'translate', label:'الترجمة', cards:['translate'] },
     { k:'youtube', label:'يوتيوب', cards:['youtube'] },
     { k:'tiktok', label:'تيك توك', cards:['tiktok'] },
+    { k:'feeds', label:'الخلاصات', cards:['feeds'] },
     { k:'ai', label:'المساعد الذكي', cards:['ai'] },
     { k:'aisettings', label:'إعدادات المساعد', cards:['aisettings'] },
     { k:'imagegen', label:'الصور بالذكاء الاصطناعي', cards:['imagegen'] },
@@ -14194,7 +14379,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
   var NOTBUILT = ['video', 'products', 'search', 'web', 'html', 'quiz', 'stickers', 'audio', 'player', 'social', 'chatroom', 'chatsfinder', 'submenu', 'rss', 'cards', 'textimg', 'offices', 'forum', 'game', 'latest', 'qr', 'lastvisited', 'twod', 'pdf', 'anon', 'plugin', 'aicreate', 'notifs'];
   var NOTBUILT_NOTE = 'قيد البناء — البيانات بتتحفظ ومش بتظهر.';
   var curTabKey = 'overview';
-  var ALL_CARDS = ['imagegen','youtube','tiktok','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review'];
+  var ALL_CARDS = ['imagegen','youtube','tiktok','feeds','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review'];
   var revOpen = null;
   var revData = null;
   function renderReview(){
@@ -14296,6 +14481,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     if (id === 'tiktok') { ttPaint(); ttAttach(); }
     if (id === 'notifs') { bcAttach(); }
     if (id === 'ai') { aiAttach(); }
+    if (id === 'feeds') { fdAttach(); }
     if (id === 'aisettings') { aiSetAttach(); }
     if (id === 'imagegen') { igPaint(); igAttach(); }
     if (id === 'chat') { loadChatMsgs(); loadChatUsers(); }
@@ -16350,6 +16536,31 @@ const server = http.createServer(async (req, res) => {
         return send(res, 502, { error: 'ai_unavailable', message: 'المزوّد مش بيرد دلوقتي' });
       }
     }
+    // 4.432: الخلاصات للتطبيق — الأحدث الأول، وكاش ١٠ دقايق
+    if (p === '/api/feeds' && req.method === 'GET') {
+      try {
+        if (!feedsOn()) return send(res, 200, { ok: true, on: false, count: 0, items: [] });
+        const list = feedsList();
+        const items = [];
+        for (const f of list) {
+          try {
+            const c = FEED_CACHE.get(f.feedUrl);
+            let parsed = null;
+            if (c && Date.now() - c.at < 600000) parsed = c.items;
+            else {
+              const xml = await feedFetchXml(f.feedUrl);
+              parsed = xml ? feedParse(xml, 20) : [];
+              FEED_CACHE.set(f.feedUrl, { at: Date.now(), items: parsed });
+            }
+            for (const it of (parsed || [])) items.push(Object.assign({ source: f.title || f.feedUrl }, it));
+          } catch (e) { }
+        }
+        items.sort((a, b) => String(b.published).localeCompare(String(a.published)));
+        return send(res, 200, { ok: true, on: true, count: items.length, feeds: list.length, items: items.slice(0, 100) });
+      } catch (e) {
+        return send(res, 200, { ok: true, on: false, count: 0, items: [], error: 'feeds_unavailable' });
+      }
+    }
     // 4.208: المنتجات للتطبيق — المتاح بس، مرتب
     if (p === '/api/products' && req.method === 'GET') {
       const listP = products.filter((x) => !x.deleted && x.available !== false).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
@@ -16990,6 +17201,32 @@ const server = http.createServer(async (req, res) => {
         const t = adminTokenOf(req, url);
         if (t) { delete adminSessions[t]; saveAdminSessions(); }
         return send(res, 200, { ok: true });
+      }
+      // 4.432: إضافة خلاصة — بنحل الرابط لـ feed حقيقي
+      if (p === '/api/admin/feeds/resolve' && req.method === 'POST') {
+        const bF = await readJsonBody(req);
+        if (!bF) return fail(res, 400, 'bad_json');
+        const inF = String(bF.url || '').trim();
+        if (!inF) return fail(res, 400, 'url_required');
+        let foundF = null;
+        try { foundF = await feedResolve(inF); } catch (e) { foundF = null; }
+        if (!foundF) return send(res, 200, { ok: false, error: 'feed_not_found', message: 'مش لاقي خلاصة على الرابط ده. جرّب رابط RSS مباشر.' });
+        const curF = feedsList();
+        if (curF.some((x) => x.feedUrl === foundF.feedUrl)) return send(res, 200, { ok: true, duplicate: true, feed: foundF, count: curF.length });
+        const nextF = curF.concat([{ feedUrl: foundF.feedUrl, title: foundF.title || foundF.feedUrl, addedAt: new Date().toISOString() }]).slice(-50);
+        await saveSettings(Object.assign({}, settings, { feeds_list: JSON.stringify(nextF) }));
+        return send(res, 200, { ok: true, feed: foundF, count: nextF.length, items: (foundF.items || []).slice(0, 6) });
+      }
+      if (p === '/api/admin/feeds/delete' && req.method === 'POST') {
+        const bFd = await readJsonBody(req);
+        if (!bFd) return fail(res, 400, 'bad_json');
+        const uFd = String(bFd.url || bFd.feedUrl || '').trim();
+        if (!uFd) return fail(res, 400, 'url_required');
+        const curFd = feedsList();
+        const nextFd = curFd.filter((x) => x.feedUrl !== uFd);
+        await saveSettings(Object.assign({}, settings, { feeds_list: JSON.stringify(nextFd) }));
+        FEED_CACHE.delete(uFd);
+        return send(res, 200, { ok: true, removed: curFd.length - nextFd.length, count: nextFd.length });
       }
       // 4.408: إضافة لينك تيك توك — الاسم والغلاف من oEmbed بدون أي مفتاح
       if (p === '/api/admin/tiktok/resolve' && req.method === 'POST') {
@@ -18223,6 +18460,8 @@ const server = http.createServer(async (req, res) => {
           youtube_on: { type: 'string', max: 10 },
           youtube_channels: { type: 'string', max: 8000 },
           tiktok_on: { type: 'string', max: 10 },
+          feeds_on: { type: 'string', max: 10 },
+          feeds_list: { type: 'string', max: 20000 },
           tiktok_links: { type: 'string', max: 60000 },
           aichat_on: { type: 'string', max: 10 },
           aichat_limit_per_hour: { type: 'int', min: 0, max: 200 },
