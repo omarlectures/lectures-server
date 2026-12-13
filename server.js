@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.438';
+const SERVER_VER = '4.439';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -772,6 +772,10 @@ const DEFAULT_SETTINGS = {
   gemini_model: '',
   gemini_image_model: '',
   img_engine: '',
+  archive_on: '',
+  archive_item: '',
+  archive_s3_access: '',
+  archive_s3_secret: '',
   xai_key: '',
   xai_model: '',
   imagegen_on: '',
@@ -5906,6 +5910,12 @@ function publicSettings() {
     gemini_model: String(settings.gemini_model || ''),
     gemini_image_model: String(settings.gemini_image_model || ''),
     img_engine: String(settings.img_engine || ''),
+    archive_on: String(settings.archive_on || ''),
+    archive_item: String(settings.archive_item || ''),
+    archive_s3_access: '',
+    archive_s3_access_set: String(settings.archive_s3_access || '') ? '1' : '',
+    archive_s3_secret: '',
+    archive_s3_secret_set: String(settings.archive_s3_secret || '') ? '1' : '',
     xai_key: '',
     xai_key_set: String(settings.xai_key || '') ? '1' : '',
     xai_model: String(settings.xai_model || ''),
@@ -6210,6 +6220,12 @@ function publicSettings() {
     gemini_model: String(settings.gemini_model || ''),
     gemini_image_model: String(settings.gemini_image_model || ''),
     img_engine: String(settings.img_engine || ''),
+    archive_on: String(settings.archive_on || ''),
+    archive_item: String(settings.archive_item || ''),
+    archive_s3_access: '',
+    archive_s3_access_set: String(settings.archive_s3_access || '') ? '1' : '',
+    archive_s3_secret: '',
+    archive_s3_secret_set: String(settings.archive_s3_secret || '') ? '1' : '',
     xai_key: '',
     xai_key_set: String(settings.xai_key || '') ? '1' : '',
     xai_model: String(settings.xai_model || ''),
@@ -6754,6 +6770,58 @@ async function imgGenerateWithFallback(prompt) {
   err.retryAfter = 45;
   err.tried = tried;
   throw err;
+}
+// ===== 4.439: تخزين الوسائط على archive.org — S3-like، مجاني، والتخزين الحالي احتياطي =====
+function archiveOn() {
+  const v = String(settings.archive_on || '').trim().toLowerCase();
+  return !(v === 'off' || v === '0' || v === 'false' || v === 'no');
+}
+function archiveCfg() {
+  const itemRaw = String(settings.archive_item || 'topyone-media').trim() || 'topyone-media';
+  return {
+    access: String(settings.archive_s3_access || '').trim(),
+    secret: String(settings.archive_s3_secret || '').trim(),
+    item: itemRaw.replace(/[^A-Za-z0-9._-]/g, '').slice(0, 100) || 'topyone-media'
+  };
+}
+function archiveReady() {
+  const c = archiveCfg();
+  return !!(c.access && c.secret && c.item);
+}
+function archiveKeySafe(key) {
+  return String(key || '').replace(/^\/+/, '').replace(/[^A-Za-z0-9._\-\/]/g, '_').slice(0, 300);
+}
+function archiveUrlOf(key) {
+  const c = archiveCfg();
+  return 'https://archive.org/download/' + encodeURIComponent(c.item) + '/' + archiveKeySafe(key);
+}
+async function archivePut(key, buf, mime) {
+  const c = archiveCfg();
+  if (!c.access || !c.secret) throw new Error('archive_not_configured');
+  const safeKey = archiveKeySafe(key);
+  const body = Buffer.isBuffer(buf) ? buf : Buffer.from(buf || '');
+  const r = await fetch('https://s3.us.archive.org/' + encodeURIComponent(c.item) + '/' + safeKey, {
+    method: 'PUT',
+    headers: {
+      'Authorization': 'LOW ' + c.access + ':' + c.secret,
+      'Content-Type': String(mime || 'application/octet-stream'),
+      'x-amz-auto-make-bucket': '1',
+      'x-archive-auto-make-bucket': '1',
+      'x-archive-meta-mediatype': 'data',
+      'x-archive-meta-collection': 'opensource',
+      'x-archive-meta-title': String(settings.appName || 'TOPY One') + ' media',
+      'x-archive-meta-creator': String(settings.appName || 'TOPY One')
+    },
+    body: body
+  });
+  let txt = '';
+  try { txt = await r.text(); } catch (e) { txt = ''; }
+  if (!r.ok) {
+    const err = new Error('archive_http_' + r.status);
+    err.detail = String(txt || '').slice(0, 400);
+    throw err;
+  }
+  return { ok: true, status: r.status, item: c.item, key: safeKey, url: archiveUrlOf(safeKey), bytes: body.length, reply: String(txt || '').slice(0, 300) };
 }
 // ===== 4.437: صور Gemini الأول (نفس مفتاح جيميناي)، وسلسلة pollinations احتياطي =====
 const GEMINI_IMG_CANDIDATES = ['gemini-3.5-flash-image', 'gemini-3-flash-image', 'gemini-2.5-flash-image', 'gemini-2.5-flash-image-preview', 'gemini-2.0-flash-preview-image-generation'];
@@ -8961,6 +9029,19 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
           <button class="small primary" id="igSave" type="button">حفظ</button>
           <span class="m" id="igSt"></span>
         </div>
+      </div>
+      <div class="item lpcard">
+        <div class="lprow"><div class="lpnamewrap"><div class="lpname">تخزين الوسائط على archive.org</div><div class="lpid">archive_on · archive_item · archive_s3_access · archive_s3_secret</div></div></div>
+        <div class="lprow lpc"><input id="iaItem" type="text" maxlength="100" placeholder="اسم العنصر على archive.org (مثال: topyone-media)" style="flex:1 1 220px"></div>
+        <div class="lprow lpc"><input id="iaAccess" type="password" maxlength="300" placeholder="S3 access key" autocomplete="off" style="flex:1 1 220px"></div>
+        <div class="lprow lpc"><input id="iaSecret" type="password" maxlength="300" placeholder="S3 secret key" autocomplete="off" style="flex:1 1 220px"></div>
+        <div class="lprow lpc">
+          <button class="small primary" id="iaSave" type="button">حفظ المفاتيح</button>
+          <button class="small" id="iaTest" type="button">جرّب رفع ملف صغير</button>
+          <span class="m" id="iaSt"></span>
+        </div>
+        <pre id="iaOut" style="margin-top:8px;white-space:pre-wrap;word-break:break-word;font-size:11.5px;direction:ltr;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:40px">—</pre>
+        <p class="hint" style="margin:6px 0 0">المفاتيح بتتخزن على السيرفر ومابتترجعش للوحة تاني (زي مفتاح جيميناي). التخزين الحالي بيفضل احتياطي.</p>
       </div>
       <div class="item lpcard">
         <div class="lprow"><div class="lpnamewrap"><div class="lpname">ترتيب مزوّد الصور</div><div class="lpid">img_engine</div></div></div>
@@ -11262,6 +11343,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     var sel = $('igOn'); if (sel) sel.value = (v === 'off' || v === '0' || v === 'false' || v === 'no') ? 'off' : '';
     var lim = $('igLimit'); if (lim) lim.value = String(Number(s.imagegen_limit_per_hour === undefined ? 3 : s.imagegen_limit_per_hour));
     var eg = $('igEngine'); if (eg) eg.value = (String(s.img_engine || '') === 'gemini') ? 'gemini' : '';
+    var ii = $('iaItem'); if (ii && !ii.value) ii.value = String(s.archive_item || '');
   }
   function igGo() {
     var p = $('igPrompt'), out = $('igOut'), img = $('igImg'), st = $('igGoSt');
@@ -11323,6 +11405,31 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     });
   }
   function igAttach() {
+    var bIA = $('iaSave'); if (bIA && !bIA.getAttribute('data-b')) { bIA.setAttribute('data-b', '1'); bIA.addEventListener('click', function () {
+      var it = $('iaItem'), ac = $('iaAccess'), se = $('iaSecret'), st = $('iaSt');
+      var body = {};
+      if (it && String(it.value || '').trim()) body.archive_item = String(it.value).trim();
+      if (ac && String(ac.value || '').trim()) body.archive_s3_access = String(ac.value).trim();
+      if (se && String(se.value || '').trim()) body.archive_s3_secret = String(se.value).trim();
+      if (!Object.keys(body).length) { if (st) st.textContent = 'اكتب حاجة الأول'; return; }
+      if (st) st.textContent = 'بيحفظ…';
+      api('/api/admin/settings', { method: 'POST', body: body }).then(function (d) {
+        if (d && d.settings) state.data.settings = d.settings;
+        if (ac) ac.value = ''; if (se) se.value = '';
+        if (st) st.textContent = 'اتحفظ';
+      }).catch(function () { if (st) st.textContent = 'فشل الحفظ'; });
+    }); }
+    var bIT = $('iaTest'); if (bIT && !bIT.getAttribute('data-b')) { bIT.setAttribute('data-b', '1'); bIT.addEventListener('click', function () {
+      var st = $('iaSt'), out = $('iaOut');
+      if (st) st.textContent = 'بيرفع…';
+      api('/api/admin/archive/test', { method: 'POST', body: {} }).then(function (r) {
+        if (out) out.textContent = JSON.stringify(r, null, 2);
+        if (st) st.textContent = (r && r.ok) ? 'تم الرفع' : 'فشل';
+      }).catch(function (e) {
+        if (out) out.textContent = 'فشل: ' + ((e && e.message) || 'unknown');
+        if (st) st.textContent = 'فشل';
+      });
+    }); }
     var bE = $('igSaveEngine'); if (bE && !bE.getAttribute('data-b')) { bE.setAttribute('data-b', '1'); bE.addEventListener('click', function () {
       var sel = $('igEngine'); if (!sel) return;
       var st = $('igEgSt'); if (st) st.textContent = 'بيحفظ…';
@@ -17618,6 +17725,19 @@ const server = http.createServer(async (req, res) => {
         if (!ownerOk) return fail(res, 401, 'unauthorized');
       }
       if (!(await adminConfirmOk(req, p, req.method))) return fail(res, 400, 'confirm_required');
+      // 4.439: اختبار رفع حقيقي على archive.org — ملف صغير ويرجّع رابطه
+      if (p === '/api/admin/archive/test' && req.method === 'POST') {
+        if (!archiveReady()) return send(res, 200, { ok: false, error: 'archive_not_configured' });
+        const stamp = new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 14);
+        const key = 'topy-test-' + stamp + '.txt';
+        const payload = Buffer.from('TOPY One archive.org test ' + new Date().toISOString() + '\n', 'utf8');
+        try {
+          const out = await archivePut(key, payload, 'text/plain; charset=utf-8');
+          return send(res, 200, { ok: true, item: out.item, key: out.key, url: out.url, bytes: out.bytes, status: out.status, reply: out.reply });
+        } catch (e) {
+          return send(res, 200, { ok: false, error: String((e && e.message) || e).slice(0, 120), detail: String((e && e.detail) || '').slice(0, 400) });
+        }
+      }
       // 4.437: قايمة موديلات الصور المتاحة على مفتاح جيميناي — طلب حقيقي مش تخمين
       if (p === '/api/admin/ai/image-models' && req.method === 'GET') {
         const keyIM = geminiKeyNow();
@@ -18959,6 +19079,10 @@ const server = http.createServer(async (req, res) => {
           gemini_model: { type: 'string', max: 60 },
           gemini_image_model: { type: 'string', max: 60 },
           img_engine: { type: 'string', max: 20 },
+          archive_on: { type: 'string', max: 10 },
+          archive_item: { type: 'string', max: 100 },
+          archive_s3_access: { type: 'string', max: 300 },
+          archive_s3_secret: { type: 'string', max: 300 },
           xai_key: { type: 'string', max: 300 },
           xai_model: { type: 'string', max: 60 },
           imagegen_on: { type: 'string', max: 10 },
