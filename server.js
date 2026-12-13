@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.400';
+const SERVER_VER = '4.401';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -761,6 +761,8 @@ const DEFAULT_SETTINGS = {
   translate_on: '',
   youtube_on: '',
   youtube_channels: '',
+  imagegen_on: '',
+  imagegen_limit_per_hour: 3,
   arrange_comments_hidden: '',
   arrange_saved_hidden: '',
   page_titles: '',
@@ -5751,6 +5753,8 @@ function publicSettings() {
     translate_on: String(settings.translate_on || ''),
     youtube_on: String(settings.youtube_on || ''),
     youtube_channels: String(settings.youtube_channels || ''),
+    imagegen_on: String(settings.imagegen_on || ''),
+    imagegen_limit_per_hour: imageGenLimit(),
     arrange_comments_hidden: String(settings.arrange_comments_hidden || ''),
     arrange_saved_hidden: String(settings.arrange_saved_hidden || ''),
     page_titles: String(settings.page_titles || ''),
@@ -6038,6 +6042,8 @@ function publicSettings() {
     translate_on: String(settings.translate_on || ''),
     youtube_on: String(settings.youtube_on || ''),
     youtube_channels: String(settings.youtube_channels || ''),
+    imagegen_on: String(settings.imagegen_on || ''),
+    imagegen_limit_per_hour: imageGenLimit(),
     arrange_comments_hidden: String(settings.arrange_comments_hidden || ''),
     arrange_saved_hidden: String(settings.arrange_saved_hidden || ''),
     page_titles: String(settings.page_titles || ''),
@@ -6497,6 +6503,103 @@ async function trTranslateSmart(text, wantTo) {
 // ===== 4.400: يوتيوب — RSS عام بدون مفتاح ولا خدمة مدفوعة =====
 const ytCache = new Map();
 const YT_TTL_MS = 10 * 60 * 1000;
+// ===== 4.401: توليد صور بالذكاء الاصطناعي — مزوّد مجاني بدون مفتاح + طابور وكاش وحد لكل مستخدم =====
+const IMG_CACHE = new Map();          // hash -> {id, at, prompt}
+const IMG_BYTES = new Map();          // id -> {buf, mime, at}
+const IMG_MAX = 60;                   // أقصى عدد صور محفوظة في الذاكرة (~3 ميجا)
+let imgBusy = false;
+let imgCoolUntil = 0;
+let imgQueueDepth = 0;
+const imgStats = { made: 0, cached: 0, busy: 0, failed: 0, lastMs: 0, lastAt: null };
+function imageGenOn() {
+  const v = String(settings.imagegen_on || '').trim().toLowerCase();
+  return !(v === 'off' || v === '0' || v === 'false' || v === 'no');
+}
+function imageGenLimit() {
+  const n = Number(settings.imagegen_limit_per_hour);
+  return (Number.isFinite(n) && n >= 0 && n <= 60) ? Math.floor(n) : 3;
+}
+function imgPrune() {
+  while (IMG_BYTES.size > IMG_MAX) {
+    const firstKey = IMG_BYTES.keys().next().value;
+    IMG_BYTES.delete(firstKey);
+  }
+  while (IMG_CACHE.size > IMG_MAX * 2) {
+    const firstKey = IMG_CACHE.keys().next().value;
+    IMG_CACHE.delete(firstKey);
+  }
+}
+async function imgProvider(prompt) {
+  const url = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(String(prompt).slice(0, 400)) + '?width=768&height=768&nologo=true&seed=' + Math.floor(Math.random() * 1000000);
+  const ctl = new AbortController();
+  const t = setTimeout(() => { try { ctl.abort(); } catch (e) { } }, 60000);
+  try {
+    const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TOPYOne/1.0)' }, signal: ctl.signal });
+    const ct = String(r.headers.get('content-type') || '');
+    if (r.status === 402 || r.status === 429) {
+      const ra = Number(r.headers.get('retry-after') || 0) || 40;
+      const err = new Error('busy');
+      err.retryAfter = ra;
+      throw err;
+    }
+    if (!r.ok) throw new Error('http_' + r.status);
+    if (ct.indexOf('image/') !== 0) throw new Error('not_image');
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (!buf.length || buf.length < 1000) throw new Error('empty_image');
+    return { buf: buf, mime: ct.split(';')[0] || 'image/jpeg' };
+  } finally { clearTimeout(t); }
+}
+async function imgGenerate(prompt) {
+  const key = crypto.createHash('sha1').update(String(prompt)).digest('hex');
+  const hit = IMG_CACHE.get(key);
+  if (hit && IMG_BYTES.has(hit.id)) { imgStats.cached++; return { id: hit.id, cached: true, ms: 0 }; }
+  const now = Date.now();
+  if (now < imgCoolUntil) {
+    imgStats.busy++;
+    const e = new Error('busy');
+    e.retryAfter = Math.ceil((imgCoolUntil - now) / 1000);
+    throw e;
+  }
+  if (imgQueueDepth >= 3) {
+    imgStats.busy++;
+    const e = new Error('busy');
+    e.retryAfter = 20;
+    throw e;
+  }
+  imgQueueDepth++;
+  try {
+    // طابور بسعة واحدة: لو فيه توليد شغال، بنستنى دورنا
+    let waited = 0;
+    while (imgBusy && waited < 25000) { await new Promise((r) => setTimeout(r, 400)); waited += 400; }
+    if (imgBusy) { imgStats.busy++; const e = new Error('busy'); e.retryAfter = 15; throw e; }
+    imgBusy = true;
+    const t0 = Date.now();
+    let out = null;
+    try {
+      out = await imgProvider(prompt);
+    } catch (e) {
+      if (e && e.message === 'busy') {
+        imgCoolUntil = Date.now() + (Number(e.retryAfter) || 40) * 1000;
+        imgStats.busy++;
+      } else {
+        imgStats.failed++;
+      }
+      throw e;
+    } finally {
+      imgBusy = false;
+    }
+    const id = 'img_' + crypto.randomBytes(9).toString('hex');
+    IMG_BYTES.set(id, { buf: out.buf, mime: out.mime, at: Date.now() });
+    IMG_CACHE.set(key, { id: id, at: Date.now(), prompt: String(prompt).slice(0, 200) });
+    imgPrune();
+    imgStats.made++;
+    imgStats.lastMs = Date.now() - t0;
+    imgStats.lastAt = new Date().toISOString();
+    return { id: id, cached: false, ms: imgStats.lastMs };
+  } finally {
+    imgQueueDepth = Math.max(0, imgQueueDepth - 1);
+  }
+}
 function youtubeOn() {
   const v = String(settings.youtube_on || '').trim().toLowerCase();
   return !(v === 'off' || v === '0' || v === 'false' || v === 'no');
@@ -7815,6 +7918,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       <button data-tab="chat">الدردشة</button>
       <button data-tab="translate">الترجمة</button>
       <button data-tab="youtube">يوتيوب</button>
+      <button data-tab="imagegen">الصور بالذكاء الاصطناعي</button>
       <div class="navGroup">المراقبة والأمان</div>
       <button data-tab="devices">الأجهزة</button>
       <button data-tab="crashes">الأعطال</button>
@@ -8003,6 +8107,36 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       </div>
       <div id="arrangeBox" class="aset"></div>
       <p class="hint" style="margin-top:18px;font-weight:700;color:var(--text)">التغيير بيبان في التطبيق أول ما يفتحه من جديد، مش وهو شغال.</p>
+    </div>
+
+    <div class="card hidden" id="tab-imagegen">
+      <h2>الصور بالذكاء الاصطناعي</h2>
+      <p class="hint">التوليد بمزوّد مجاني بدون مفتاح. السيرفر بيعمل طابور (توليد واحد في المرة)، وبيحفظ الصورة في الكاش فالتكرار مش بيرجع للمزوّد، وفيه حد لكل مستخدم في الساعة. لو المزوّد رد «مزحوم» التطبيق بياخد رسالة واضحة مش خطأ.</p>
+      <div class="item lpcard">
+        <div class="lprow"><div class="lpnamewrap"><div class="lpname">حالة التوليد في التطبيق</div><div class="lpid">imagegen_on</div></div></div>
+        <div class="lprow lpc">
+          <select id="igOn" style="flex:1 1 140px"><option value="">مفتوح</option><option value="off">مقفول</option></select>
+          <button class="small primary" id="igSave" type="button">حفظ</button>
+          <span class="m" id="igSt"></span>
+        </div>
+      </div>
+      <div class="item lpcard">
+        <div class="lprow"><div class="lpnamewrap"><div class="lpname">حد المستخدم في الساعة</div><div class="lpid">imagegen_limit_per_hour</div></div></div>
+        <div class="lprow lpc">
+          <input id="igLimit" type="number" min="0" max="60" value="3" style="flex:0 0 110px">
+          <button class="small primary" id="igSaveLimit" type="button">حفظ الحد</button>
+          <span class="m" id="igLSt"></span>
+        </div>
+        <p class="hint" style="margin:8px 0 0">صفر = بدون حد (مش منصوح بيه).</p>
+      </div>
+      <div class="item lpcard">
+        <div class="lprow"><div class="lpnamewrap"><div class="lpname">جرّب توليد صورة</div><div class="lpid">POST /api/admin/imagegen-test</div></div></div>
+        <div class="m" style="margin-top:8px">الوصف</div>
+        <textarea id="igPrompt" rows="2" maxlength="400" placeholder="قاعة مذاكرة هادية، إضاءة دافئة، فن رقمي">قاعة مذاكرة هادية، إضاءة دافئة، فن رقمي</textarea>
+        <div class="lprow lpc"><button class="small primary" id="igGo" type="button">أنشئ</button><span class="m" id="igGoSt"></span></div>
+        <img id="igImg" alt="" style="display:none;margin-top:10px;width:100%;border-radius:12px;border:1px solid var(--line)">
+        <pre id="igOut" style="margin-top:10px;white-space:pre-wrap;word-break:break-word;font-size:12px;direction:ltr;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px">—</pre>
+      </div>
     </div>
 
     <div class="card hidden" id="tab-youtube">
@@ -10077,6 +10211,50 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
   }
   // 4.394: قسم الترجمة
   // 4.400: يوتيوب
+  // 4.401: الصور بالذكاء الاصطناعي
+  function igPaint() {
+    var s = (state.data && state.data.settings) || {};
+    var v = String(s.imagegen_on || '');
+    var sel = $('igOn'); if (sel) sel.value = (v === 'off' || v === '0' || v === 'false' || v === 'no') ? 'off' : '';
+    var lim = $('igLimit'); if (lim) lim.value = String(Number(s.imagegen_limit_per_hour === undefined ? 3 : s.imagegen_limit_per_hour));
+  }
+  function igGo() {
+    var p = $('igPrompt'), out = $('igOut'), img = $('igImg'), st = $('igGoSt');
+    if (!p || !out) return;
+    var v = String(p.value || '').trim();
+    if (v.length < 3) { out.textContent = 'اكتب وصف أطول'; return; }
+    out.textContent = 'بيولّد… (ممكن ياخد لحد ١٥ ثانية)';
+    if (st) st.textContent = '';
+    api('/api/admin/imagegen-test', { method: 'POST', body: { prompt: v } }).then(function (r) {
+      out.textContent = JSON.stringify(r, null, 2);
+      if (img && r && r.url) { img.src = r.url + '?t=' + Date.now(); img.style.display = 'block'; }
+      if (st) st.textContent = r && r.cached ? 'من الكاش' : ('اتولدت في ' + Math.round((r.ms || 0) / 1000) + ' ثانية');
+    }).catch(function (e) {
+      out.textContent = 'فشل: ' + ((e && e.message) || 'unknown');
+      if (st) st.textContent = '';
+    });
+  }
+  function igAttach() {
+    var b1 = $('igSave'); if (b1 && !b1.getAttribute('data-b')) { b1.setAttribute('data-b', '1'); b1.addEventListener('click', function () {
+      var sel = $('igOn'); if (!sel) return;
+      appSetStatus('ig', 'بيحفظ…', false);
+      api('/api/admin/settings', { method: 'POST', body: { imagegen_on: String(sel.value || '') } }).then(function (d) {
+        if (d && d.settings) state.data.settings = d.settings;
+        appSetStatus('ig', sel.value === 'off' ? 'اتقفل' : 'مفتوح', false);
+      }).catch(function () { appSetStatus('ig', 'فشل الحفظ', false); });
+    }); }
+    var b2 = $('igSaveLimit'); if (b2 && !b2.getAttribute('data-b')) { b2.setAttribute('data-b', '1'); b2.addEventListener('click', function () {
+      var lim = $('igLimit'); if (!lim) return;
+      var n = Math.max(0, Math.min(60, Number(lim.value) || 0));
+      appSetStatus('igL', 'بيحفظ…', false);
+      api('/api/admin/settings', { method: 'POST', body: { imagegen_limit_per_hour: n } }).then(function (d) {
+        if (d && d.settings) state.data.settings = d.settings;
+        appSetStatus('igL', 'اتحفظ: ' + n + ' في الساعة', false);
+        igPaint();
+      }).catch(function () { appSetStatus('igL', 'فشل الحفظ', false); });
+    }); }
+    var b3 = $('igGo'); if (b3 && !b3.getAttribute('data-b')) { b3.setAttribute('data-b', '1'); b3.addEventListener('click', igGo); }
+  }
   function ytChannelsArr() {
     var s = (state.data && state.data.settings) || {};
     try { var a = JSON.parse(String(s.youtube_channels || '[]')); return Array.isArray(a) ? a : []; } catch (e) { return []; }
@@ -12844,6 +13022,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
   var TABS = [
     { k:'translate', label:'الترجمة', cards:['translate'] },
     { k:'youtube', label:'يوتيوب', cards:['youtube'] },
+    { k:'imagegen', label:'الصور بالذكاء الاصطناعي', cards:['imagegen'] },
     { k:'overview', label:'نظرة عامة', cards:['overview'] },
     { k:'identity', label:'الهوية', cards:['identity'] },
     { k:'behaviour', label:'السلوك', cards:['behaviour'] },
@@ -12873,7 +13052,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
   var NOTBUILT = ['video', 'products', 'search', 'web', 'html', 'quiz', 'stickers', 'audio', 'player', 'social', 'chatroom', 'chatsfinder', 'submenu', 'rss', 'cards', 'textimg', 'offices', 'forum', 'game', 'latest', 'qr', 'lastvisited', 'twod', 'pdf', 'anon', 'plugin', 'aicreate', 'notifs'];
   var NOTBUILT_NOTE = 'قيد البناء — البيانات بتتحفظ ومش بتظهر.';
   var curTabKey = 'overview';
-  var ALL_CARDS = ['youtube','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review'];
+  var ALL_CARDS = ['imagegen','youtube','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review'];
   var revOpen = null;
   var revData = null;
   function renderReview(){
@@ -12972,6 +13151,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     if (id === 'listsgrid') { ptPaint(); ptAttach(); }
     if (id === 'translate') { trPaint(); trAttach(); }
     if (id === 'youtube') { ytPaint(); ytAttach(); }
+    if (id === 'imagegen') { igPaint(); igAttach(); }
     if (id === 'chat') { loadChatMsgs(); loadChatUsers(); }
     if (id === 'video') renderVideo();
     if (id === 'products') { renderProdSettings(); loadProducts(); }
@@ -14760,6 +14940,7 @@ const server = http.createServer(async (req, res) => {
         // 4.288: هل مفتاح الترجمة متظبط على السيرفر، وآخر نتيجة فعلية
         aitr: { key: !!String(process.env.GEMINI_API_KEY || '').trim(), last: aiLast.ok, err: aiLast.err, at: aiLast.at },
         // 4.316: الترجمة — عدادات حقيقية (كاش/فوري/موديل) + آخر قياس فعلي من السيرفر
+        imagegen: { made: imgStats.made, cached: imgStats.cached, busy: imgStats.busy, failed: imgStats.failed, lastMs: imgStats.lastMs, lastAt: imgStats.lastAt, coolSec: Math.max(0, Math.ceil((imgCoolUntil - Date.now()) / 1000)), stored: IMG_BYTES.size },
         comments: { payloadErrors: commentStats.payloadErrors, lastId: commentStats.lastId, lastErr: commentStats.lastErr, lastAt: commentStats.lastAt },
         tr: { hits: trStats.hits, fast: trStats.fast, model: trStats.model, fastFail: trStats.fastFail, fastOff: !trFastOn(), fastWanted: trFastWanted(), fastCoolSec: Math.max(0, Math.round((trFastCoolUntil - Date.now()) / 1000)), cache: trCacheLoaded ? trCache.size : 0, lastMs: trStats.lastMs, lastEngine: trStats.lastEngine, lastAt: trStats.lastAt, probe: trProbe },
 
@@ -14933,6 +15114,14 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/api/settings' && req.method === 'GET') {
       return send(res, 200, { settings: publicSettings() });
+    }
+    // 4.401: تقديم الصورة المولّدة (بايتس من الذاكرة)
+    const mImg = /^\/api\/imagegen\/(img_[0-9a-f]{18})$/.exec(p);
+    if (mImg && req.method === 'GET') {
+      const rec = IMG_BYTES.get(mImg[1]);
+      if (!rec) return fail(res, 404, 'image_not_found');
+      res.writeHead(200, { 'Content-Type': rec.mime, 'Content-Length': rec.buf.length, 'Cache-Control': 'public, max-age=86400' });
+      return res.end(rec.buf);
     }
     // 4.400: يوتيوب للتطبيق — RSS عام + كاش ١٠ دقايق
     if (p === '/api/youtube' && req.method === 'GET') {
@@ -15554,6 +15743,21 @@ const server = http.createServer(async (req, res) => {
         if (!ownerOk) return fail(res, 401, 'unauthorized');
       }
       if (!(await adminConfirmOk(req, p, req.method))) return fail(res, 400, 'confirm_required');
+      // 4.401: تجربة توليد صورة من اللوحة
+      if (p === '/api/admin/imagegen-test' && req.method === 'POST') {
+        const bIT = await readJsonBody(req);
+        if (!bIT) return fail(res, 400, 'bad_json');
+        const prIT = String(bIT.prompt || '').trim().slice(0, 400);
+        if (prIT.length < 3) return fail(res, 400, 'prompt_required');
+        if (!imageGenOn()) return fail(res, 503, 'imagegen_off');
+        try {
+          const madeIT = await imgGenerate(prIT + ', high detail');
+          return send(res, 200, { ok: true, id: madeIT.id, url: '/api/imagegen/' + madeIT.id, prompt: prIT, cached: madeIT.cached, ms: madeIT.ms, stats: imgStats, coolSec: Math.max(0, Math.ceil((imgCoolUntil - Date.now()) / 1000)) });
+        } catch (e) {
+          if (e && e.message === 'busy') return send(res, 503, { error: 'imagegen_busy', retryAfterSec: Number(e.retryAfter) || 40 });
+          return fail(res, 502, 'imagegen_unavailable');
+        }
+      }
       // 4.400: تحويل هاندل/رابط قناة يوتيوب لكود قناة حقيقي
       if (p === '/api/admin/youtube/resolve' && req.method === 'POST') {
         const bYt = await readJsonBody(req);
@@ -16776,6 +16980,8 @@ const server = http.createServer(async (req, res) => {
           translate_on: { type: 'string', max: 10 },
           youtube_on: { type: 'string', max: 10 },
           youtube_channels: { type: 'string', max: 8000 },
+          imagegen_on: { type: 'string', max: 10 },
+          imagegen_limit_per_hour: { type: 'int', min: 0, max: 60 },
           arrange_comments_hidden: { type: 'string', max: 2000 },
           arrange_saved_hidden: { type: 'string', max: 2000 },
           page_titles: { type: 'string', max: 8000 },
@@ -20293,6 +20499,27 @@ const server = http.createServer(async (req, res) => {
       trStats.lastMs = trOut.ms; trStats.lastEngine = trOut.engine; trStats.lastAt = new Date().toISOString();
       trCachePut(trKey(textTr, String(toUsed).slice(0, 2)), { to: toUsed, src: trOut.src || '', text: trOut.text || '', same: false, model: trOut.model || trOut.engine || '', at: new Date().toISOString() });
       return send(res, 200, { ok: true, to: toUsed, src: trOut.src, srcName: aiLangName(trOut.src), same: false, text: trOut.text, model: trOut.model || trOut.engine, ms: trOut.ms, cache: false, engine: trOut.engine });
+    }
+    // 4.401: توليد صورة للتطبيق — طابور + كاش + حد لكل مستخدم
+    if (p === '/api/imagegen' && req.method === 'POST') {
+      if (!imageGenOn()) return fail(res, 503, 'imagegen_off');
+      const bImg = await readJsonBody(req);
+      if (!bImg) return fail(res, 400, 'bad_json');
+      const promptImg = String(bImg.prompt || '').trim().slice(0, 400);
+      if (promptImg.length < 3) return fail(res, 400, 'prompt_required');
+      const styleImg = String(bImg.style || '').trim().slice(0, 40);
+      const fullPrompt = styleImg ? (promptImg + ', ' + styleImg + ', high detail') : (promptImg + ', high detail');
+      const limImg = imageGenLimit();
+      if (limImg > 0 && !rateLimit('img:u:' + me.id, limImg, 3600000)) {
+        return send(res, 429, { error: 'imagegen_limit', limitPerHour: limImg, retryAfterSec: 600 });
+      }
+      try {
+        const made = await imgGenerate(fullPrompt);
+        return send(res, 200, { ok: true, id: made.id, url: '/api/imagegen/' + made.id, prompt: promptImg, style: styleImg, cached: made.cached, ms: made.ms });
+      } catch (e) {
+        if (e && e.message === 'busy') return send(res, 503, { error: 'imagegen_busy', retryAfterSec: Number(e.retryAfter) || 40 });
+        return fail(res, 502, 'imagegen_unavailable');
+      }
     }
     if (p === '/api/statuses' && req.method === 'POST') {
       const body = await readJsonBody(req);
