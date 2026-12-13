@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.422';
+const SERVER_VER = '4.423';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: 'SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMwAAAAAAAAAAAAAA//twwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAARAAAWCgAcHBwcHCoqKioqKjg4ODg4OEdHR0dHR1VVVVVVVWNjY2NjY3FxcXFxcYCAgICAgI6Ojo6OnJycnJycqqqqqqqquLi4uLi4x8fHx8fH1dXV1dXV4+Pj4+Pj8fHx8fHx//////8AAAAATGF2YzYyLjI4AAAAAAAAAAAAAAAAJAVYAAAAAAAAFgrYFjVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7cMQAAA+UgvAVzIAJ9ItiXzzwAE0zA4VMQicxKGwgDGIiQZsQhn4jGHzubgYBlYxnCcGfT+Z+XWnUWyZNGhoZPGiikepZoynfWcK5nkmOGYIJZsuOWgLwIqJiKkXYxBnDXGdtfct33/f9/3/jcORiMRiMSykpKSnp6enp6enp7djAAAAADDw8PDwAAAABGHh4AANAhFIrOR7LDQqBWo4YAoVrwmAwCmYU4S5kQpQmE6DUZrAoxjMAkGbdxEZ5YZ5gGAYGxaA0YUAFBnMjAGDkCu+YQ6GEEyOmL7ObPYv0ii3/6U113GYXgJb0BIDA53F0Bo8eIOqypBmUzN1kbSlSKV/eALbSiVx2tvs9li0AIQqLZestqglEQBUYD+BIGBJhkBglITEYT6B8GDsiSxjUItEcq6btmNz/+3LEFQISSKsC3fmAAk+z30H0DjlCnokJEGArgIhgUIF4YC6AImAcAFoHXACSgNNZLVUktVdFa6m11KetJ6kVX6KHU1bvqV61JzBEpBqZshteVa28xZXYQFOoqOnTg8djWnxJCoWYLtYfk0vYaSbkhZyXqSikKJNqRy9X5feVeYjpKABGBmCnIAAGzAAQAgwCEASMB6AXz+lFAgwToAZBQD0LAEKQTVnXp7l2tXFYyvqudvUelXMb8POyq8VUhTrpH6/rrSKeaYR4etpl+umywpyctN/l5vDlU1NF+4flh9RIiHXdDbVQ0je6QiyNTnU/Gi5pCWH9JG+w17wGj0HFD7e7GUmw0pezpxvrxgwLkuwqyu3JmAiAADMDrFLjAAQBowAIALMAgAFzAewGw/iVaNME3AHgMA8iQP/7cMQUA5MZzPoPoHHKKadfhf0JUQ8kC0KBJRM63Fz93xH0nDXWPVLbtXmLj38gKilVVyltXxVRNtNQG7Hdt93UMuUOKp602P+Ofvwpbpc2BlKdJ/fQrk0mZgkL7nOZqZ80GS9pJ0jbIqS1SOaoUMWWcLN2NWcn0U2uIuCjXAFqjlLycWdtF7tjsRTKMDmEdzAHgA8wA8ACMAZAHjARgOs9d5WOOxpM6cMMBQHM1kdDKrN8lLyMjKx2onG1JShWmyOgLZHd96O2x5ZAY+zOmr10OzDkJS7pfKcErnus1CVhLqXdiLSsyWswcncFouio4YKtAUx7z2W+KrHcw9ZLRmE5i1VE51tMm8FrXuTN0SF4VcqvaV/kJJglYnoYB+AJGASACpgFQCmYCuDKH2fs5J6M0ZEWmBhhe1n/+3LEFAPSCej6D+xqijinX0H9oVEUfn5bavZLZOl+Tjyloe7fkvHIyrYIXnw+mZb5Q8mOB206S5l8y4GpXPPXKGcbYMeIM/qbkGLdocRpN0vrQvl0+5HDXNeS622wr3LSkc9HK0v9yZfQZSLWyUgrTiFIdjelwHvewtrshfeV6eiqRRgnQmCYB8AGmARgCRgE4CgYCYDKnxoNix3E2Y6WAANL3Mhkk5Fr19OL+trvn+kuprjvle+G7rgLo8U/ddfVVMws0NMkbvPU//1tVx8Jv8pETE030ywvxQ1Nub1fivRYm9oK81twdqUDJu7bQM+tX2Qfpq96qeyOPFe7ZnGSQOc9WHbTMZOoMWGqAAAnLe87ZkS6TA9Q3owCsAAMASABzAFADcwCsEwOnhVtT58DFHQqCUpblH79m//7cMQXAhDdYv8P6KqCDyef2f0NUFxHPcux5yEqytRHuszHouucNNZWmmP2IVLq0MVvvquVyOOK90Qz9HfZUVbWeyDWVF3RGK3Sm1CarfW62pEJovFySMYxLRE4CCj2uY9poTE59dJ/EV44ytEYNkRVw1y1OsGMD8DUQMAqmAJgAhgCYBsYBECYnP4LMR3OJhTgWBqrPDEJyjvd0iciJyOR174V1JO7qU/h75eeXn1f3mnmN5ET//+RudhHZTmU81iL7fgr7hPk+bwpIVk5mDVkNFg2+JBiyxxdBJofPIUvD4pNjkERdgkShWikHYojKkRty+1ZkS1TBKw5oDAMxgCwAOYAoAgmAQgrh1orQ2arBGBEYhBlDWfROX0V/VlS+r+i3ZjW9+79KjO9eft8zuwIS1QCNuoW0V3/+3LEI4BPSKr8D+xKgeSUX5XflRAMqOGZ0BqcMYoWVpafDZ4QXZIyHc4yxToeuExJhCKMcIzQ0RThYAGA+OSgYAlBFRddqmugDXHuPZ1fxpdtYOGUwXAQwTD4wBYFbOkCahjAOgIECgEQiAB1FmwwACA4qqdlbI1bXM+9JqGnWqPqCI6URmf7IQ45AjF7BDXcdC0mNkVIS9kfeJADmkuLiJq1Oi8IoYVnb56OqipuciFEvPva4o+9Iw6qSYw05jz1agBAB3l+9I2KmmOdBgxGCgBmBwemAEgqxzXrWWYA6BABYAjGQAZVFqkBgcEH3d8mtGRqOutVexa6ZaoKu9/d+1+rGDbLciuZbQn1pFGBKs6UvVPpReBNOkyWQaPPHL/HpNT5FShiCBYTNeLcavYBCLHaeZ8vzinzTP/7cMQ8As4orPyu/KiBqKGfgd+VEDCRIYTBUADAsOgIConI6NcQUAfxkAgIAAVWZsb6AQNHaIuhPVv3/t+Z1EPRu9L6SImP2ydq9GlRaWe/3W1m6PlEPToUtZ1ig0tI9tz0gNXa9yF8MKWh5xAvIpM3Pe9oYt48tbXLmd6RrMNX9AHh2MGADMDBDFQXw5ut6TMAGAkCUApKgAQlOzx24vIL+7dey6NSxVpvITRLtoPq+h9TL6qjKKNqHjc/OL0bnAyMPvVPHhVsdLHnBIyDCn5EiBl3KtuaZtYSS1C1uEj3CW5ahrBYUqpYtY+cc820NP7hRyBWM1awkrDYBBcYDiAIQXU5E55UMArAjRAATDoASkozNwIpP3sk9Udi6rs72bX5+66Bt7qu7/nVEYaxrLrEJKvUEmzpx+//+3LEYAJOuKr6DvxIwcQVH1XflRgjQVceSWUHoCFbCGE1zFi7KHW2OMvS6eOThdDrAuAkTxl+eoILMG3vOzkXTUNic4GiDMHABMBhLMAGBpDmZYhUwFgCgAoBeKABiHNeDK4fkF//vZNEarcelzTOrqu1CiiuuxZ2k7u7ajCKrdiIfXXUXNtIExe0XY+qm1xUuZSGVKQecDDTwZqc6plLBsAC1w5YueYYZJLSpz45p9p+FzYFCiK395bljLzfX7GiAGBIKiYwAUELNf0WmDARwGEEACiCNeDpv4BAcc9KEUzP1tTtR/Sq+9fv+na75R33/1U+lu6/ah+/m2GL+TLAQoVOtoUgfWcFZkamYMmqJlqg/Va5ufT7s9/uQAA3oiq7ztiXtcNp5QWGYkAREGzACAN400dNROVOAv/7cMR/Ag78qvgO/EjBnKGf5c+VEI1Ixkb6Q3L7HTAzUOSKi4AUK3tldbtLVdcgv1YXbLocJ4u2eACntPFq/EBhA6zJJQUuuaL3nrwKE20KX7P/oA7sv7zOWM7MDKBbw4AsFgAIZAGDAEQNc0YxKyO3LMAMRvYA7cMAQXZ0po+btuur6qvOifjl0pZ02fXcgM4F0ckpUeS1tXS1C1OiFrLbiGh7ebUnoHf0KgAAKyvvM6SH0hDlv2AxbEgqMC8wDAE+NdzalzqHYxUdBAEj2wxrcPyy25ck6OcyqmimcUd3pOmpgxI/yEXch+pVtC9s7W1U45IPjEFxVaCOBWppcjWt7surGdhvZzlCAAHFQotJ49wp38R7OPcExQABoJFUUGAcgmJqejKsYF2A4mAMADQFAA0hGHs4hyX/+3LEoYJLuCsBLn9IAVmP4CX9FUj2OnZyvdndJVad7Fne4NHdTN3hvVtudaZTohhfs2nnU5DmNohnsdHVilK8/lWrgn0drN3IlSVy7WsyqRXJhQQGCUY0XLJYDawsMNDFip+mLssMFu7t7ExBTUUzLjEwMKqqqqqqqqqqqqrtiVv4l+YAQAOGFjiAxgQ4BqLAOoNAhzAzgvo7ifuZOJkwMdxnMKgsMEQVMBAGLJpjssh+olTeM+WuHpoWzIZ16aUnyWmb8YJ7p10obNLW3wMWOw3BPVbjZ5mrqSLleJM6XimnhrbirZKvjOTNmqoxLeVnPSjYeRC9a7SIvuFu+FjmLahlNcStXN2tGvEt6wNhVmYO6xv47hnYmTnADRYYmH6MynIqgJMZAAAAPrKmkk/z/Oo6ZgxBHl6Gzv/7cMTZgAvUKvsOf2gCFaufac+JGIeGAmDabqlFx1ToKAMTdyNxgAO2UiGd3ctGbK3Z5VRXc7Lrx7rEuvFUsExS73JDtRXQ5LVl1RpJj8rQ6pTrITtfYN3NxsjkZsZVzqRtrCCcwAoAsMK9DfjAiwFMIAaDAHQIEwRoMIOcr6czCzgTYwKMBpMBAALjAHQBcwAwAGMADAA0H10P3hPIZiFVUUxaqbHIVDyIYjoSogqqDC2RGq7mK6Op3S4TZVuzPrR+cxlLZskz+IrndUkuhQlN9pSqQql210Ig4kozummYhJ18NIZi84vm/J1Mjj95wIeRyw6ha2A8nW0Ha+RDAuSi1khkthJ3EL+hhhw0BBgBIBeYT0F8mA/ALBgFYAGYBUA4GCWhapwWmnwd6pCZWDAYjhWYQAkYHgP/+3LE8AAVHc7sD/UKiXEP4PXtCUyYCAAiouuHPWiMR1RllU6kO7PUuktSHMt1Goz039u6oNaNBOij2dHqZaKRzX5kprdBjq7SRrSOMdLqxEetCqUpENdqXoyoximLUqEdVsxrLersZ9XZdk1RTUIVpkOXuYyGu66p7xXbVjOFcOF1ACkIq7qSt2FKwIID1feMpkMwkAjEpDMDuB/DUWZC0wloDGMCHAOzAMgBQwBUAFAwAYW3VO1yX/lfhdIul03mZS8NyPLmf0R+WZX4bfbpDxqvP7/Jl0kL2Mp9nZ5HS1qL57JG/levlNTTpQMMPF3C8Eio595EWe43MBQyAkLEyLLj1yEtMBRL72IrMlHsqAlUha1XiDppGAEVnptyZWKxg8HmNiEYJGEKmjmRsBhZ4GeYFEAfGAhgC//7cMT/g9UyBOoPlHHCdD0dQf6VUZgDgAMYAaAAgYAATEa/GM7Mtbp2JZ0VCVZrI11S67BhGs6s5j3mRUYqOgqqdL6Pts7pexfl9ZEVZN6lyVTStHRdD3bTdDI5zkZ1qPcndyrd7MrVUj3dVxR7t5lrRC94bT11pebRQtUAABiRZbcxE24IIzAA4PG4AyybTBQcMnj0wVwIiM5Hg8TDUANQwMcBBMBSAGDAKQAkwBIAAMAFAAUJa7I3hnusi/SP5Ph2b97D77ehfP+nCh5nNswX3P/z/4d4tO0i8vhGkL7W4Xop/ekdnVnbenAa31pbzJf32O7n9I/nynSh4bQ2uHbabvfMus0nt2ugWqAlYlVrR90FVxADDBJlPlZ8z0tDBJFNIEgwiMLVMxEkdDFGQR8wTwBcMCNAJzD/+3LE7gIRuTruznxowkIz3aXPlRgSgBQwCsANMAUADAAABJDuxbKxLoqtyzTM66L3fGJa8Ee+9croldwFlCC56mK7/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -765,6 +765,8 @@ const DEFAULT_SETTINGS = {
   tiktok_links: '',
   aichat_on: '',
   aichat_limit_per_hour: '',
+  gemini_key: '',
+  gemini_model: '',
   imagegen_on: '',
   imagegen_limit_per_hour: 3,
   arrange_comments_hidden: '',
@@ -5761,6 +5763,9 @@ function publicSettings() {
     tiktok_links: String(settings.tiktok_links || ''),
     aichat_on: String(settings.aichat_on || ''),
     aichat_limit_per_hour: String(settings.aichat_limit_per_hour || ''),
+    gemini_key: '',
+    gemini_key_set: String(settings.gemini_key || '') ? '1' : '',
+    gemini_model: String(settings.gemini_model || ''),
     imagegen_on: String(settings.imagegen_on || ''),
     imagegen_limit_per_hour: imageGenLimit(),
     arrange_comments_hidden: String(settings.arrange_comments_hidden || ''),
@@ -6054,6 +6059,9 @@ function publicSettings() {
     tiktok_links: String(settings.tiktok_links || ''),
     aichat_on: String(settings.aichat_on || ''),
     aichat_limit_per_hour: String(settings.aichat_limit_per_hour || ''),
+    gemini_key: '',
+    gemini_key_set: String(settings.gemini_key || '') ? '1' : '',
+    gemini_model: String(settings.gemini_model || ''),
     imagegen_on: String(settings.imagegen_on || ''),
     imagegen_limit_per_hour: imageGenLimit(),
     arrange_comments_hidden: String(settings.arrange_comments_hidden || ''),
@@ -6730,7 +6738,48 @@ function aiPanelContext() {
     + 'أي مفتاح قيمته "off" معناه إن الميزة مقفولة في التطبيق. '
     + 'جاوب بالعربي المصري، باختصار وبخطوات عملية، ولو السؤال عن إعداد قول اسم المفتاح والقسم اللي فيه.';
 }
+async function aiGeminiReply(message, history) {
+  const key = String(settings.gemini_key || '').trim();
+  if (!key) return null;
+  const model = String(settings.gemini_model || '').trim() || 'gemini-2.5-flash';
+  const turns = Array.isArray(history) ? history.slice(-8) : [];
+  const contents = [];
+  for (const t of turns) {
+    const r = String((t && t.role) || '');
+    const c = String((t && t.content) || '').slice(0, 2000);
+    if (!c) continue;
+    contents.push({ role: r === 'assistant' ? 'model' : 'user', parts: [{ text: c }] });
+  }
+  contents.push({ role: 'user', parts: [{ text: String(message || '').slice(0, 4000) }] });
+  const bodyG = { systemInstruction: { parts: [{ text: aiPanelContext() }] }, contents: contents, generationConfig: { temperature: 0.6, maxOutputTokens: 1200 } };
+  const ctl = new AbortController();
+  const t0 = Date.now();
+  const timer = setTimeout(() => { try { ctl.abort(); } catch (e) { } }, 25000);
+  try {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify(bodyG),
+      signal: ctl.signal
+    });
+    if (!r.ok) return null;
+    const j = await r.json();
+    const cand = (j && j.candidates && j.candidates[0]) || null;
+    const parts = (cand && cand.content && cand.content.parts) || [];
+    let out = '';
+    for (const p of parts) if (p && p.text) out += p.text;
+    out = String(out).trim();
+    if (!out) return null;
+    aiCool.stats.gemini = (aiCool.stats.gemini || 0) + 1;
+    aiCool.stats.lastEngine = 'gemini:' + model;
+    return { reply: out.slice(0, 4000), ms: Date.now() - t0 };
+  } catch (e) {
+    return null;
+  } finally { clearTimeout(timer); }
+}
 async function aiReply(message, history) {
+  const g = await aiGeminiReply(message, history).catch(() => null);
+  if (g) return g;
   if (Date.now() < aiCool.until) {
     const e = new Error('busy');
     e.retryAfter = Math.max(1, Math.ceil((aiCool.until - Date.now()) / 1000));
@@ -8459,6 +8508,22 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
           <select id="aiFs" style="flex:1 1 160px"><option value="s">صغير</option><option value="m">عادي</option><option value="l">كبير</option></select>
           <span class="m" id="aiFsSt"></span>
         </div>
+      </div>
+      <div class="item lpcard">
+        <div class="lprow"><div class="lpnamewrap"><div class="lpname">محرّك Gemini</div><div class="lpid">gemini_key · اختياري</div></div></div>
+        <div class="lprow lpc">
+          <input id="aiGKey" type="password" placeholder="الصق مفتاح AI Studio هنا" dir="ltr" autocomplete="off" style="flex:1 1 200px">
+          <button class="small primary" id="aiGSave" type="button">حفظ</button>
+        </div>
+        <div class="lprow lpc">
+          <select id="aiGModel" style="flex:1 1 160px">
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          </select>
+          <span class="m" id="aiGSt"></span>
+        </div>
+        <p class="hint" style="margin:8px 0 0">لو المفتاح فاضي، المساعد بيرجع للمزوّد المجاني تلقائيًا. المفتاح بيتخزن على السيرفر ومش بيرجع للصفحة تاني.</p>
       </div>
       <div class="item lpcard">
         <div class="lprow"><div class="lpnamewrap"><div class="lpname">تفاعل اللمس</div><div class="lpid">touch interactions</div></div></div>
@@ -11119,6 +11184,29 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
   function aiSetAttach() {
     aiApplyLook();
     aiSetPaint();
+    var gk = $('aiGKey'), gm = $('aiGModel'), gst = $('aiGSt');
+    var sset = (state.data && state.data.settings) || {};
+    if (gm && !gm.getAttribute('data-b')) {
+      gm.setAttribute('data-b', '1');
+      gm.value = String(sset.gemini_model || 'gemini-2.5-flash');
+    }
+    if (gst) gst.textContent = String(sset.gemini_key_set) === '1' ? 'مفتاح محفوظ' : 'مفيش مفتاح — المزوّد المجاني';
+    if (gk && !gk.getAttribute('data-b')) {
+      gk.setAttribute('data-b', '1');
+      var saveG = function () {
+        var v = String(gk.value || '').trim();
+        var payload = { gemini_model: String((gm && gm.value) || 'gemini-2.5-flash') };
+        if (v) payload.gemini_key = v;
+        api('/api/admin/settings', { method: 'POST', body: payload }).then(function (d) {
+          if (d && d.settings) state.data.settings = d.settings;
+          var nowSet = v ? '1' : String((state.data.settings || {}).gemini_key_set || '');
+          if (gst) gst.textContent = nowSet === '1' ? 'مفتاح محفوظ' : 'مفيش مفتاح — المزوّد المجاني';
+          gk.value = '';
+        }).catch(function () { if (gst) gst.textContent = 'مش قادر أحفظ دلوقتي — جرّب تاني'; });
+      };
+      var gb = $('aiGSave'); if (gb) gb.addEventListener('click', saveG);
+      if (gm) gm.addEventListener('change', saveG);
+    }
     var tp = aiTouch();
     var map = [['aiSwEnter', 'enter'], ['aiSwScroll', 'scroll'], ['aiSwTime', 'time'], ['aiSwHaptic', 'haptic'], ['aiSwSave', 'save']];
     for (var i = 0; i < map.length; i++) (function (el, key) {
@@ -17897,6 +17985,8 @@ const server = http.createServer(async (req, res) => {
           tiktok_links: { type: 'string', max: 60000 },
           aichat_on: { type: 'string', max: 10 },
           aichat_limit_per_hour: { type: 'int', min: 0, max: 200 },
+          gemini_key: { type: 'string', max: 300 },
+          gemini_model: { type: 'string', max: 60 },
           imagegen_on: { type: 'string', max: 10 },
           imagegen_limit_per_hour: { type: 'int', min: 0, max: 60 },
           arrange_comments_hidden: { type: 'string', max: 2000 },
