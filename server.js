@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.474';
+const SERVER_VER = '4.475';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -5098,7 +5098,7 @@ const broadcastState = { lastAt: 0, lastTitle: '' };
 // المفاتيح اللي التطبيق الحالي بيقراها فعلاً — الباقي متخزّن ومش مستخدم، واللوحة لازم تقول ده
 // 4.366: المصدر الوحيد للحقيقة — ليستة المفاتيح اللي التطبيق بيقراها فعلاً (103)
 // + أسباب المفاتيح الميتة (61) + بادئات الأقسام اللي شاشتها مش مبنية (26 بادئة = 546 مفتاح)
-const APP_WIRED_KEYS = ["allow_screenshots", "appName", "app_bg_image_url", "app_bg_on", "app_description", "app_font", "app_language", "arrange_bottomnav_hidden", "arrange_chat_hidden", "arrange_chats_hidden", "arrange_comments_hidden", "arrange_followers_hidden", "arrange_home_hidden", "arrange_saved_hidden", "arrange_viewers_hidden", "arrange_chats_order", "arrange_composer_hidden", "arrange_composer_order", "arrange_menu_hidden", "arrange_menu_order", "arrange_post_hidden", "arrange_post_order", "arrange_profile_hidden", "arrange_profile_order", "arrange_statuses_hidden", "arrange_statuses_order", "arrange_tabs_hidden", "arrange_tabs_order", "banner", "block_rooted", "cards_items", "chat_sound_incoming", "chat_sound_incoming_url", "chat_sound_outgoing", "chat_sound_outgoing_url", "confirm_exit", "exit_message", "exit_notice_body", "exit_notice_mode", "feature_name", "inactivity_reminder_days", "keep_screen_on", "launch_message_allow_dont_show", "launch_message_body", "launch_message_dont_show_default", "launch_message_title", "lists", "lists_settings", "maxUploadBytes", "maxUploadMb", "nav_bg_color", "nav_compose_on", "nav_item_1_icon", "nav_item_1_label", "nav_item_1_on", "nav_item_1_target", "nav_item_1_url", "nav_item_2_icon", "nav_item_2_label", "nav_item_2_on", "nav_item_2_target", "nav_item_2_url", "nav_item_3_icon", "nav_item_3_label", "nav_item_3_on", "nav_item_3_target", "nav_item_3_url", "nav_item_4_icon", "nav_item_4_label", "nav_item_4_on", "nav_item_4_target", "nav_item_4_url", "nav_item_5_icon", "nav_item_5_label", "nav_item_5_on", "nav_item_5_target", "nav_item_5_url", "nav_title_color", "open_links_in_app", "rateEnabled", "ratePrompt", "show_notification_icon", "signup_ask_bio", "signup_ask_gender", "signup_require_photo", "splash_image_url", "splash_loader", "splash_seconds", "terms_ar", "terms_en", "textimg_items", "theme_bg", "theme_bg_2", "theme_divider", "theme_icon", "theme_indicator", "theme_indicator_style", "theme_menu_line", "theme_mode", "theme_tab_active", "theme_tab_inactive", "theme_topbar_icon", "top_item_1_icon", "top_item_1_on", "top_item_1_order", "top_item_1_target", "top_item_1_url", "top_item_2_icon", "top_item_2_on", "top_item_2_order", "top_item_2_target", "top_item_2_url", "top_item_3_icon", "top_item_3_on", "top_item_3_order", "top_item_3_target", "top_item_3_url", "top_item_4_icon", "top_item_4_on", "top_item_4_order", "top_item_4_target", "top_item_4_url", "top_logo_url", "web_items", "web_zoom"];
+const APP_WIRED_KEYS = ["aichat_stt", "aichat_stt_engine", "aichat_voice", "aichat_voice_lang", "aichat_voice_name", "allow_screenshots", "appName", "app_bg_image_url", "app_bg_on", "app_description", "app_font", "app_language", "arrange_bottomnav_hidden", "arrange_chat_hidden", "arrange_chats_hidden", "arrange_comments_hidden", "arrange_followers_hidden", "arrange_home_hidden", "arrange_saved_hidden", "arrange_viewers_hidden", "arrange_chats_order", "arrange_composer_hidden", "arrange_composer_order", "arrange_menu_hidden", "arrange_menu_order", "arrange_post_hidden", "arrange_post_order", "arrange_profile_hidden", "arrange_profile_order", "arrange_statuses_hidden", "arrange_statuses_order", "arrange_tabs_hidden", "arrange_tabs_order", "banner", "block_rooted", "cards_items", "chat_sound_incoming", "chat_sound_incoming_url", "chat_sound_outgoing", "chat_sound_outgoing_url", "confirm_exit", "exit_message", "exit_notice_body", "exit_notice_mode", "feature_name", "inactivity_reminder_days", "keep_screen_on", "launch_message_allow_dont_show", "launch_message_body", "launch_message_dont_show_default", "launch_message_title", "lists", "lists_settings", "maxUploadBytes", "maxUploadMb", "nav_bg_color", "nav_compose_on", "nav_item_1_icon", "nav_item_1_label", "nav_item_1_on", "nav_item_1_target", "nav_item_1_url", "nav_item_2_icon", "nav_item_2_label", "nav_item_2_on", "nav_item_2_target", "nav_item_2_url", "nav_item_3_icon", "nav_item_3_label", "nav_item_3_on", "nav_item_3_target", "nav_item_3_url", "nav_item_4_icon", "nav_item_4_label", "nav_item_4_on", "nav_item_4_target", "nav_item_4_url", "nav_item_5_icon", "nav_item_5_label", "nav_item_5_on", "nav_item_5_target", "nav_item_5_url", "nav_title_color", "open_links_in_app", "rateEnabled", "ratePrompt", "show_notification_icon", "signup_ask_bio", "signup_ask_gender", "signup_require_photo", "splash_image_url", "splash_loader", "splash_seconds", "terms_ar", "terms_en", "textimg_items", "theme_bg", "theme_bg_2", "theme_divider", "theme_icon", "theme_indicator", "theme_indicator_style", "theme_menu_line", "theme_mode", "theme_tab_active", "theme_tab_inactive", "theme_topbar_icon", "top_item_1_icon", "top_item_1_on", "top_item_1_order", "top_item_1_target", "top_item_1_url", "top_item_2_icon", "top_item_2_on", "top_item_2_order", "top_item_2_target", "top_item_2_url", "top_item_3_icon", "top_item_3_on", "top_item_3_order", "top_item_3_target", "top_item_3_url", "top_item_4_icon", "top_item_4_on", "top_item_4_order", "top_item_4_target", "top_item_4_url", "top_logo_url", "web_items", "web_zoom"];
 const APP_DEAD_REASONS = {"accentColor": "لون قديم — التطبيق مابيقراش المفتاح", "aicreate_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "aicreate_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "anon_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "anon_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "audio_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "audio_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "bannerOn": "سويتش البانر — التطبيق بيرسم البانر من النص ومابيقراش السويتش", "cards_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "cards_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "chatroom_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "chatroom_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "chatsfinder_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "chatsfinder_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "forum_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "forum_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "game_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "game_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "html_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "html_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "lastvisited_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "lastvisited_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "latest_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "latest_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "offices_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "offices_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "pdf_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "pdf_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "player_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "player_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "plugin_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "plugin_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "primaryColor": "لون قديم — التطبيق مابيقراش المفتاح", "privacyAr": "التطبيق بيقرا الخصوصية من /api/legal/privacy مش من المفتاح", "privacyEn": "التطبيق بيقرا الخصوصية من /api/legal/privacy مش من المفتاح", "products_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "products_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "qr_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "qr_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "quiz_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "quiz_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "rss_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "rss_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "social_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "social_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "srch_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "srch_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "stickers_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "stickers_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "submenu_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "submenu_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "textimg_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "textimg_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "twod_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "twod_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "web_position": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه", "web_show_in_list": "مفتاح قسم — بيتقرا في شاشة المراجعة اللي جوه التطبيق بس، مفيش كود بيبني قسم منه"};
 const APP_DEAD_PREFIXES = {"srch": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "web": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "html": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "quiz": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "stickers": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "audio": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "player": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "social": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "chatroom": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "chatsfinder": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "submenu": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "rss": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "cards": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "textimg": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "offices": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "forum": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "game": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "latest": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "qr": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "lastvisited": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "twod": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "pdf": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "anon": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "plugin": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "aicreate": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر", "products": "نوع قسم شاشته مش مبنية في التطبيق — البيانات بتتحفظ ومش بتظهر"};
 // 4.369: عناصر أقسام اللوحة — بتتخزن JSON نص وبتتنشر مصفوفة نضيفة في /api/settings
@@ -7721,6 +7721,82 @@ function aiSttEngine() {
 function aiVoiceLimit() {
   const n = parseInt(settings.aichat_voice_limit_per_hour, 10);
   return Number.isFinite(n) && n > 0 ? n : 20;
+}
+
+// ===== 4.475: حدود المساعد من التطبيق — لكل مستخدم، وفوقها سقف عام يحمي الطبقة المجانية =====
+const AI_APP_FILE_LIMIT = 20;
+const AI_APP_VOICE_LIMIT = 20;
+const AI_APP_GLOBAL_LIMIT = 60;
+function aiAppUserOk(uid, kind, max) {
+  return rateLimit('aiapp:' + String(kind || 'x') + ':u:' + String(uid || ''), max, 3600000);
+}
+// تفريغ تسجيل: الأولوية لموديل التفريغ، وبعده موديل عام — نفس اللي بيحصل في اللوحة بالظبط
+async function aiSttRun(audB64, mime, lang) {
+  const keyS = geminiKeyNow();
+  if (!keyS) return { ok: false, error: 'no_gemini_key' };
+  const codes = lang === 'en' ? ['en-US'] : ['ar-EG'];
+  const tries = [];
+  try {
+    const rS = await fetch(GEMINI_BASE + '/v1beta/interactions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': keyS },
+      body: JSON.stringify({ model: AI_STT_MODEL, input: [{ type: 'audio', data: audB64, mime_type: mime }], generation_config: { transcription_config: { language_codes: codes } } })
+    });
+    const tS = await rS.text();
+    let jS = null;
+    try { jS = JSON.parse(tS); } catch (e) { jS = null; }
+    const txtS = aiInteractionText(jS);
+    if (rS.ok && txtS) return { ok: true, text: txtS, model: AI_STT_MODEL };
+    tries.push({ model: AI_STT_MODEL, status: rS.status, error: (jS && jS.error && (jS.error.message || jS.error.status)) || String(tS).slice(0, 200) });
+  } catch (e) {
+    tries.push({ model: AI_STT_MODEL, error: String((e && e.message) || e).slice(0, 160) });
+  }
+  try {
+    const rF = await fetch(GEMINI_BASE + '/v1beta/models/' + encodeURIComponent(AI_STT_FALLBACK) + ':generateContent?key=' + encodeURIComponent(keyS), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'فرّغ الكلام اللي في التسجيل ده نص عادي بلغته. اكتب النص بس من غير أي شرح ولا علامات اقتباس.' }, { inlineData: { mimeType: mime, data: audB64 } }] }] })
+    });
+    const tF = await rF.text();
+    let jF = null;
+    try { jF = JSON.parse(tF); } catch (e) { jF = null; }
+    const pF = jF && jF.candidates && jF.candidates[0] && jF.candidates[0].content && jF.candidates[0].content.parts;
+    const txtF = Array.isArray(pF) ? pF.map((x) => String((x && x.text) || '')).join('').trim() : '';
+    if (rF.ok && txtF) return { ok: true, text: txtF, model: AI_STT_FALLBACK };
+    tries.push({ model: AI_STT_FALLBACK, status: rF.status, error: (jF && jF.error && (jF.error.message || jF.error.status)) || String(tF).slice(0, 200) });
+  } catch (e) {
+    tries.push({ model: AI_STT_FALLBACK, error: String((e && e.message) || e).slice(0, 160) });
+  }
+  return { ok: false, error: 'stt_unavailable', tries: tries };
+}
+// نطق: بيرجّع WAV جاهز بدل ما كل عميل يركّب الـheader بنفسه
+async function aiTtsRun(text, voice, lang) {
+  const keyT = geminiKeyNow();
+  if (!keyT) return { ok: false, error: 'no_gemini_key' };
+  const wantV = String(voice || '').trim();
+  const voiceT = AI_VOICES.indexOf(wantV) >= 0 ? wantV : aiVoiceName();
+  const langT = (lang === 'en' || lang === 'ar' || lang === 'ar-EG') ? lang : aiVoiceLang();
+  const lead = langT === 'en' ? 'Read this text exactly as written, in English: ' : 'اقرأ النص ده بالحرف من غير أي زيادة، بالمصري: ';
+  const tries = [];
+  for (const modelT of AI_TTS_MODELS) {
+    try {
+      const rT = await fetch(GEMINI_BASE + '/v1beta/models/' + encodeURIComponent(modelT) + ':generateContent?key=' + encodeURIComponent(keyT), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: lead + String(text || '').slice(0, 1200) }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceT } } } } })
+      });
+      const tT = await rT.text();
+      let jT = null;
+      try { jT = JSON.parse(tT); } catch (e) { jT = null; }
+      const pT = jT && jT.candidates && jT.candidates[0] && jT.candidates[0].content && jT.candidates[0].content.parts && jT.candidates[0].content.parts[0];
+      const inl = pT && pT.inlineData;
+      if (rT.ok && inl && inl.data) return { ok: true, wav: pcmToWav(inl.data, 24000), model: modelT, voice: voiceT, lang: langT };
+      tries.push({ model: modelT, status: rT.status, error: (jT && jT.error && (jT.error.message || jT.error.status)) || String(tT).slice(0, 160) });
+    } catch (e) {
+      tries.push({ model: modelT, error: String((e && e.message) || e).slice(0, 160) });
+    }
+  }
+  return { ok: false, error: 'tts_unavailable', voice: voiceT, lang: langT, tries: tries };
 }
 // بيحط راس WAV على البايتات اللي راجعة من الموديل عشان المتصفح يشغلها
 function pcmToWav(b64, rate) {
@@ -21716,6 +21792,139 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
+    // ===== 4.475: المساعد من التطبيق — بتوكن المستخدم، مش بباسورد اللوحة =====
+    // نفس قدرات اللوحة (شات، ملفات، تفريغ صوت، نطق) بحدود لكل مستخدم وسقف عام للطبقة المجانية
+    if (p === '/api/ai/chat' && req.method === 'POST') {
+      const bAc = await readJsonBody(req);
+      if (!bAc) return fail(res, 400, 'bad_json');
+      const msgAc = String(bAc.message || '').trim();
+      if (!msgAc) return fail(res, 400, 'message_required');
+      if (msgAc.length > 4000) return send(res, 400, { ok: false, error: 'message_too_long', max: 4000 });
+      if (!aiChatOn()) return send(res, 503, { ok: false, error: 'aichat_off', message: 'المساعد مقفول دلوقتي.' });
+      if (!aiChannelOn('app')) return send(res, 403, { ok: false, error: 'channel_off', channel: 'app' });
+      if (aiWantsImage(msgAc)) return send(res, 200, { ok: false, error: 'image_unsupported_in_app', message: 'توليد الصور من التطبيق لسه مش مبني. استخدمه من اللوحة.' });
+      const limAc = aiChatLimit();
+      if (!aiAppUserOk(me.id, 'chat', limAc)) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'user', limit: limAc, windowSec: 3600, retryAfterSec: 60 });
+      if (aiHourlyUsed('app:chat') >= AI_APP_GLOBAL_LIMIT) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'global', limit: AI_APP_GLOBAL_LIMIT, windowSec: 3600, retryAfterSec: 300 });
+      const fIdsAc = Array.isArray(bAc.files) ? bAc.files.slice(0, AI_FILES_PER_MSG) : [];
+      aiFileSweep();
+      const fOkAc = [];
+      for (const fidAc of fIdsAc) {
+        const recAc = AI_FILES.get(String(fidAc || ''));
+        if (recAc && (!recAc.owner || String(recAc.owner) === String(me.id))) fOkAc.push(recAc);
+      }
+      if (fIdsAc.length && !fOkAc.length) return send(res, 200, { ok: false, error: 'file_expired', message: 'الملف اتشال من الذاكرة (١٥ دقيقة). ارفعه تاني.' });
+      let msgModelAc = msgAc;
+      const filesBinAc = [];
+      if (fOkAc.length) {
+        const namesBinAc = fOkAc.filter((r) => !r.text).map((r) => r.name);
+        let filesTextAc = '';
+        for (const recAc of fOkAc) {
+          if (recAc.text) filesTextAc += '\n\n=== ملف مرفق: ' + recAc.name + ' (' + recAc.kind + ' · ' + recAc.size + ' بايت) ===\n' + recAc.text;
+          else filesBinAc.push({ name: recAc.name, mime: recAc.mime, b64: recAc.b64 });
+        }
+        if (filesTextAc) msgModelAc = msgAc + '\n\n' + filesTextAc;
+      }
+      const codeAc = aiWantsCode(msgAc);
+      AI_CODE_MODE = codeAc;
+      const hintAc = codeAc ? 'وضع كتابة الكود: اكتب كود كامل قابل للتشغيل باللغة اللي طلبها. ابدأ بسطر واحد فيه اسم الملف واللغة، وبعدها الكود كله جوه بلوك ```اللغة.' : '';
+      try {
+        aiHourlyHit('app:chat');
+        aiHourlyHit('app');
+        const engineAc = fOkAc.length ? 'gemini' : aiEngineNow();
+        const rAc = await aiReply(msgModelAc, bAc.history, engineAc, hintAc, filesBinAc);
+        AI_CODE_MODE = false;
+        return send(res, 200, {
+          ok: true, reply: rAc.reply, engine: rAc.engine || 'free', model: rAc.model || '', ms: rAc.ms,
+          limit: limAc, code: codeAc,
+          files: fOkAc.map((r) => ({ name: r.name, size: r.size, kind: r.kind, chars: (r.text || '').length }))
+        });
+      } catch (e) {
+        AI_CODE_MODE = false;
+        if (e && e.message === 'busy') return send(res, 429, { ok: false, error: 'busy', message: 'المزوّد المجاني مشغول دلوقتي', retryAfterSec: Number(e.retryAfter) || 45 });
+        return send(res, 502, { ok: false, error: 'ai_unavailable', message: 'المزوّد مش بيرد دلوقتي' });
+      }
+    }
+    // ملف للمحادثة: نفس حدود اللوحة بالظبط — ٦ ميجا للملف، ٣ ملفات في الرسالة، ١٥ دقيقة في الذاكرة، ومفيش تخزين على القرص
+    if (p === '/api/ai/file' && req.method === 'POST') {
+      if (!aiAppUserOk(me.id, 'file', AI_APP_FILE_LIMIT)) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'user', limit: AI_APP_FILE_LIMIT, windowSec: 3600, retryAfterSec: 60 });
+      let rawAcf = null;
+      try { rawAcf = await readBody(req, 9 * 1024 * 1024); } catch (e) { return send(res, 413, { ok: false, error: 'file_too_big', message: 'الملف أكبر من ٦ ميجا. قسّمه أو صغّره وجرّب تاني.' }); }
+      let bAcf = null;
+      try { bAcf = JSON.parse(rawAcf.toString('utf8')); } catch (e) { bAcf = null; }
+      if (!bAcf) return fail(res, 400, 'bad_json');
+      const nameAcf = String(bAcf.name || 'file').slice(0, 160);
+      const mimeAcf = String(bAcf.mime || '').slice(0, 100);
+      const dataAcf = String(bAcf.data || '');
+      if (!dataAcf) return send(res, 400, { ok: false, error: 'file_empty', message: 'الملف فاضي.' });
+      const bufAcf = Buffer.from(dataAcf, 'base64');
+      if (!bufAcf.length) return send(res, 400, { ok: false, error: 'file_empty', message: 'الملف فاضي.' });
+      if (bufAcf.length > AI_FILE_MAX_BYTES) return send(res, 413, { ok: false, error: 'file_too_big', size: bufAcf.length, max: AI_FILE_MAX_BYTES, message: 'الملف ' + Math.round(bufAcf.length / 1048576 * 10) / 10 + ' ميجا، والحد ٦ ميجا.' });
+      const kindAcf = aiFileKindOf(nameAcf, mimeAcf);
+      if (kindAcf === 'unsupported') return send(res, 200, { ok: false, error: 'file_type_unsupported', message: 'النوع ده مش مقروء عندي. بيقبل: صور، PDF، نص، CSV، كود، وWord/Excel/PowerPoint الجديدة (docx/xlsx/pptx).' });
+      if (kindAcf === 'old_office') return send(res, 200, { ok: false, error: 'file_type_old', message: 'ملفات Office القديمة (doc/xls/ppt) مش بتتقري. احفظها docx/xlsx/pptx أو PDF وجرّب تاني.' });
+      let textAcf = '';
+      if (aiFileReadable(kindAcf)) {
+        try { textAcf = aiFileExtract(kindAcf, bufAcf, nameAcf); } catch (e) { textAcf = ''; }
+        if (!textAcf || textAcf.replace(/\s+/g, '').length < 2) {
+          return send(res, 200, { ok: false, error: 'no_text_layer', name: nameAcf, kind: kindAcf, message: 'الملف مفتوح بس مفيش جواه نص أقراه. حوّله PDF بنص، أو ابعت صورة منه.' });
+        }
+        if (textAcf.length > AI_FILE_TEXT_CAP) textAcf = textAcf.slice(0, AI_FILE_TEXT_CAP) + '\n… (اتقص لأن الملف طويل)';
+      }
+      aiFileSweep();
+      if (AI_FILES.size >= 12) { const firstAcf = AI_FILES.keys().next().value; if (firstAcf) AI_FILES.delete(firstAcf); }
+      const idAcf = aiFileNewId();
+      AI_FILES.set(idAcf, { id: idAcf, owner: me.id, name: nameAcf, mime: mimeAcf, size: bufAcf.length, kind: kindAcf, text: textAcf, b64: aiFileReadable(kindAcf) ? '' : bufAcf.toString('base64'), at: Date.now() });
+      return send(res, 200, {
+        ok: true, id: idAcf, name: nameAcf, mime: mimeAcf, size: bufAcf.length, kind: kindAcf,
+        chars: textAcf.length, preview: textAcf ? textAcf.slice(0, 400) : '',
+        ttlSec: Math.round(AI_FILE_TTL_MS / 1000),
+        note: kindAcf === 'image' ? 'صورة — هتتبعت للموديل يشوفها' : (kindAcf === 'pdf' ? 'PDF — هيتقرا كصفحات' : 'نص اتقرا هنا')
+      });
+    }
+    // تفريغ تسجيل: base64 في JSON (مش multipart) — نفس مدخلات اللوحة
+    if (p === '/api/ai/stt' && req.method === 'POST') {
+      const bAs = await readJsonBody(req);
+      if (!bAs) return fail(res, 400, 'bad_json');
+      const audAs = String(bAs.audio || '').trim();
+      if (!audAs || audAs.length < 200) return fail(res, 400, 'audio_required');
+      if (audAs.length > 1400000) return send(res, 413, { ok: false, error: 'audio_too_big', bytes: audAs.length, max: 1400000 });
+      if (!aiSttOn()) return send(res, 503, { ok: false, error: 'stt_off' });
+      if (!aiChannelOn('app')) return send(res, 403, { ok: false, error: 'channel_off', channel: 'app' });
+      if (!aiAppUserOk(me.id, 'stt', AI_APP_VOICE_LIMIT)) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'user', limit: AI_APP_VOICE_LIMIT, windowSec: 3600, retryAfterSec: 60 });
+      if (aiHourlyUsed('app:voice') >= AI_APP_GLOBAL_LIMIT) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'global', limit: AI_APP_GLOBAL_LIMIT, windowSec: 3600, retryAfterSec: 300 });
+      const mimeAs = String(bAs.mime || 'audio/wav').slice(0, 60);
+      const langAs = String(bAs.lang || aiVoiceLang());
+      const outAs = await aiSttRun(audAs, mimeAs, langAs);
+      if (!outAs.ok) return send(res, 200, Object.assign({ ok: false, lang: langAs }, outAs));
+      aiHourlyHit('app:voice');
+      aiHourlyHit('app');
+      return send(res, 200, { ok: true, text: outAs.text, model: outAs.model, lang: langAs });
+    }
+    // نطق: بيرجّع audio/wav خام، والهيدرز بتقول الموديل والصوت واللغة
+    if (p === '/api/ai/tts' && req.method === 'POST') {
+      const bAt = await readJsonBody(req);
+      if (!bAt) return fail(res, 400, 'bad_json');
+      const txtAt = String(bAt.text || '').trim().slice(0, 1200);
+      if (!txtAt) return fail(res, 400, 'text_required');
+      if (!aiVoiceOn()) return send(res, 503, { ok: false, error: 'voice_off' });
+      if (!aiChannelOn('app')) return send(res, 403, { ok: false, error: 'channel_off', channel: 'app' });
+      if (!aiAppUserOk(me.id, 'tts', AI_APP_VOICE_LIMIT)) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'user', limit: AI_APP_VOICE_LIMIT, windowSec: 3600, retryAfterSec: 60 });
+      if (aiHourlyUsed('app:voice') >= AI_APP_GLOBAL_LIMIT) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'global', limit: AI_APP_GLOBAL_LIMIT, windowSec: 3600, retryAfterSec: 300 });
+      const outAt = await aiTtsRun(txtAt, String(bAt.voice || ''), String(bAt.lang || aiVoiceLang()));
+      if (!outAt.ok) return send(res, 200, outAt);
+      aiHourlyHit('app:voice');
+      aiHourlyHit('app');
+      res.writeHead(200, {
+        'Content-Type': 'audio/wav',
+        'Content-Length': String(outAt.wav.length),
+        'Cache-Control': 'no-store',
+        'X-TTS-Model': outAt.model,
+        'X-TTS-Voice': outAt.voice,
+        'X-TTS-Lang': outAt.lang
+      });
+      return res.end(outAt.wav);
+    }
     // 4.180: طريق النجدة لكلمة سر اللوحة — صاحب التطبيق بس، من توكن حسابه في التطبيق
     // لو الكلمة اتنسيت، مفيش طريقة تانية: /api/admin/setup بيرفض لو الكلمة متعينة،
     // و/api/admin/password محتاج جلسة لوحة أصلًا.
