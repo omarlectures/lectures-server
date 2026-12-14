@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.476';
+const SERVER_VER = '4.477';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -5391,6 +5391,16 @@ function ksTicketNew() {
   APK_TICKETS.set(token, t);
   return t;
 }
+// 4.477: تذكرة قراءة لمرة واحدة — الـCI بياخد مفتاح التوقيع من غير باسورد أدمن، والقراءة مرة واحدة وبس
+const KS_READ_TTL_MS = 20 * 60 * 1000;
+const KS_READ_MAX_TRIES = 5;
+function ksReadTicketNew() {
+  apkTicketSweep();
+  const token = crypto.randomBytes(24).toString('hex');
+  const t = { token: token, kind: 'keystore-read', at: Date.now(), expiresAt: Date.now() + KS_READ_TTL_MS, tries: 0, used: false };
+  APK_TICKETS.set(token, t);
+  return t;
+}
 function ksBundleMeta(buf) {
   try {
     const j = JSON.parse(buf.toString('utf8'));
@@ -7736,6 +7746,49 @@ const AI_APP_VOICE_LIMIT = 20;
 const AI_APP_GLOBAL_LIMIT = 60;
 function aiAppUserOk(uid, kind, max) {
   return rateLimit('aiapp:' + String(kind || 'x') + ':u:' + String(uid || ''), max, 3600000);
+}
+
+// 4.477: عدّاد نداءات المساعد من التطبيق — أرقام بس، ولا معرّف ولا عنوان
+const aiAppStats = { chat: 0, file: 0, stt: 0, tts: 0, ok: 0, last: null };
+function aiAppTrack(res, route) {
+  aiAppStats[route] = (aiAppStats[route] || 0) + 1;
+  try {
+    res.on('finish', function () {
+      const st = res.statusCode || 0;
+      if (st >= 200 && st < 300) aiAppStats.ok += 1;
+      aiAppStats.last = { route: route, status: st, at: new Date().toISOString() };
+    });
+  } catch (e) { }
+}
+// 4.477: قراءة الملف في مكان واحد — مسار التطبيق والفحص الذاتي بيستخدموا نفس الكود بالظبط
+function aiFileIngest(name, mime, dataB64, ownerId) {
+  const nameF = String(name || 'file').slice(0, 160);
+  const mimeF = String(mime || '').slice(0, 100);
+  const dataF = String(dataB64 || '');
+  if (!dataF) return { status: 400, body: { ok: false, error: 'file_empty', message: 'الملف فاضي.' } };
+  let bufF = null;
+  try { bufF = Buffer.from(dataF, 'base64'); } catch (e) { bufF = null; }
+  if (!bufF || !bufF.length) return { status: 400, body: { ok: false, error: 'file_empty', message: 'الملف فاضي.' } };
+  if (bufF.length > AI_FILE_MAX_BYTES) return { status: 413, body: { ok: false, error: 'file_too_big', size: bufF.length, max: AI_FILE_MAX_BYTES, message: 'الملف ' + Math.round(bufF.length / 1048576 * 10) / 10 + ' ميجا، والحد ٦ ميجا.' } };
+  const kindF = aiFileKindOf(nameF, mimeF);
+  if (kindF === 'unsupported') return { status: 200, body: { ok: false, error: 'file_type_unsupported', message: 'النوع ده مش مقروء عندي. بيقبل: صور، PDF، نص، CSV، كود، وWord/Excel/PowerPoint الجديدة (docx/xlsx/pptx).' } };
+  if (kindF === 'old_office') return { status: 200, body: { ok: false, error: 'file_type_old', message: 'ملفات Office القديمة (doc/xls/ppt) مش بتتقري. احفظها docx/xlsx/pptx أو PDF وجرّب تاني.' } };
+  let textF = '';
+  if (aiFileReadable(kindF)) {
+    try { textF = aiFileExtract(kindF, bufF, nameF); } catch (e) { textF = ''; }
+    if (!textF || textF.replace(/\s+/g, '').length < 2) return { status: 200, body: { ok: false, error: 'no_text_layer', name: nameF, kind: kindF, message: 'الملف مفتوح بس مفيش جواه نص أقراه. حوّله PDF بنص، أو ابعت صورة منه.' } };
+    if (textF.length > AI_FILE_TEXT_CAP) textF = textF.slice(0, AI_FILE_TEXT_CAP) + '\n… (اتقص لأن الملف طويل)';
+  }
+  aiFileSweep();
+  if (AI_FILES.size >= 12) { const firstF = AI_FILES.keys().next().value; if (firstF) AI_FILES.delete(firstF); }
+  const idF = aiFileNewId();
+  AI_FILES.set(idF, { id: idF, owner: ownerId || null, name: nameF, mime: mimeF, size: bufF.length, kind: kindF, text: textF, b64: aiFileReadable(kindF) ? '' : bufF.toString('base64'), at: Date.now() });
+  return { status: 200, body: {
+    ok: true, id: idF, name: nameF, mime: mimeF, size: bufF.length, kind: kindF,
+    chars: textF.length, preview: textF ? textF.slice(0, 400) : '',
+    ttlSec: Math.round(AI_FILE_TTL_MS / 1000),
+    note: kindF === 'image' ? 'صورة — هتتبعت للموديل يشوفها' : (kindF === 'pdf' ? 'PDF — هيتقرا كصفحات' : 'نص اتقرا هنا')
+  } };
 }
 // تفريغ تسجيل: الأولوية لموديل التفريغ، وبعده موديل عام — نفس اللي بيحصل في اللوحة بالظبط
 async function aiSttRun(audB64, mime, lang) {
@@ -18265,7 +18318,7 @@ const server = http.createServer(async (req, res) => {
       }
       // 4.124: /api/health بقى للتشغيل بس — العدادات والإعدادات اتشالت ورا /api/admin/stats
       return send(res, 200, {
-        ok: true, ver: SERVER_VER, maxUploadMb: MAX_UPLOAD_MB,
+        ok: true, ver: SERVER_VER, maxUploadMb: MAX_UPLOAD_MB, aiApp: aiAppStats,
         uptimeSec: Math.round(process.uptime()),
         bootAt: new Date(Date.now() - Math.round(process.uptime() * 1000)).toISOString(),
         b2: B2_ON ? 'on' : 'off', b2selftest: B2_ON ? b2State.selfTest : 'off',
@@ -18382,6 +18435,54 @@ const server = http.createServer(async (req, res) => {
         'Cache-Control': 'public, max-age=300'
       });
       return res.end(sBuf);
+    }
+    // 4.477: قراءة حزمة مفتاح التوقيع بتذكرة لمرة واحدة — من غير باسورد أدمن، والقراءة بتحرق التذكرة
+    const mKsR = /^\/api\/app\/keystore-read\/([a-f0-9]{48})$/.exec(p);
+    if (mKsR && (req.method === 'GET' || req.method === 'POST')) {
+      apkTicketSweep();
+      const tkR = APK_TICKETS.get(mKsR[1]);
+      if (!tkR || tkR.kind !== 'keystore-read') return send(res, 404, { ok: false, error: 'ticket_not_found', message: 'اللينك ده مش موجود أو استخدم قبل كده أو انتهت صلاحيته.' });
+      if (tkR.used) return send(res, 409, { ok: false, error: 'ticket_used' });
+      if (Date.now() > tkR.expiresAt) { APK_TICKETS.delete(mKsR[1]); return send(res, 410, { ok: false, error: 'ticket_expired' }); }
+      if (tkR.tries >= KS_READ_MAX_TRIES) { APK_TICKETS.delete(mKsR[1]); return send(res, 429, { ok: false, error: 'ticket_locked' }); }
+      tkR.tries += 1;
+      if (!B2_ON) return send(res, 503, { ok: false, error: 'storage_not_configured' });
+      let rR = null;
+      try { rR = await b2SignedFetch('GET', KS_B2_KEY, null, null); } catch (e) { rR = null; }
+      if (!rR || !rR.ok) return send(res, 502, { ok: false, error: 'b2_failed', status: (rR && rR.status) || 0 });
+      const bufR = Buffer.from(await rR.arrayBuffer());
+      // القراءة مرة واحدة: التذكرة بتتحرق قبل ما الجسم يتبعت، فمفيش قراءة تانية حتى لو طلبين جايين مع بعض
+      tkR.used = true;
+      APK_TICKETS.delete(mKsR[1]);
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'Content-Length': String(bufR.length),
+        'Cache-Control': 'no-store, no-cache, must-revalidate, private',
+        'Content-Disposition': 'attachment; filename="topy-release-bundle.json"',
+        'X-Bundle-Bytes': String(bufR.length),
+        'X-Bundle-Sha256': crypto.createHash('sha256').update(bufR).digest('hex')
+      });
+      return res.end(bufR);
+    }
+    // 4.477: إصدار تذكرة قراءة في خطوة واحدة — بمفتاح الـCI (اللي معاه أصلًا) أو بجلسة الأدمن
+    if (p === '/api/app/keystore-ticket' && req.method === 'POST') {
+      if (!rateLimit('ksticket:' + clientIp(req), 5, 60000)) return send(res, 429, { ok: false, error: 'rate_limited', retryAfterSec: 60 });
+      const ciKeyK = String(settings.ci_log_key || '').trim();
+      const ciGivenK = String(req.headers['x-ci-key'] || '').trim();
+      const byCi = !!(ciKeyK && ciGivenK && ciGivenK === ciKeyK);
+      if (!byCi && !adminAuthed(req, url)) return fail(res, 401, 'unauthorized');
+      const tkNew = ksReadTicketNew();
+      const protoR = String(req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
+      const hostR = String(req.headers['x-forwarded-host'] || req.headers.host || 'lectures-server.onrender.com').split(',')[0].trim();
+      return send(res, 200, {
+        ok: true,
+        url: protoR + '://' + hostR + '/api/app/keystore-read/' + tkNew.token,
+        method: 'GET',
+        expiresAt: new Date(tkNew.expiresAt).toISOString(),
+        ttlMinutes: 20,
+        singleUse: true,
+        by: byCi ? 'ci' : 'admin'
+      });
     }
     // 4.474: استقبال حزمة مفتاح التوقيع بتذكرة لمرة واحدة
     const mKs = /^\/api\/app\/keystore-upload\/([a-f0-9]{48})$/.exec(p);
@@ -19562,6 +19663,50 @@ const server = http.createServer(async (req, res) => {
         }
       }
       // 4.437: قايمة موديلات الصور المتاحة على مفتاح جيميناي — طلب حقيقي مش تخمين
+      // 4.477: فحص ذاتي للمساعد — بيشغّل نفس الدوال اللي مسارات التطبيق بتستخدمها، من غير أي حساب مستخدم
+      if (p === '/api/admin/ai/app-selftest' && req.method === 'POST') {
+        if (!rateLimit('aiselftest', 2, 60000)) return send(res, 429, { ok: false, error: 'rate_limited', retryAfterSec: 60 });
+        const bSt = await readJsonBody(req);
+        const out = { ok: true, ver: SERVER_VER, at: new Date().toISOString() };
+        try {
+          const t0 = Date.now();
+          const rC = await aiReply('اكتب جملة واحدة قصيرة بالمصري عن الجو النهاردة', [], aiEngineNow(), '');
+          out.chat = { ok: !!rC, engine: (rC && rC.engine) || '', model: (rC && rC.model) || '', ms: Date.now() - t0, reply: String((rC && rC.reply) || '').slice(0, 400), chars: String((rC && rC.reply) || '').length };
+        } catch (e) { out.chat = { ok: false, error: String((e && e.message) || e).slice(0, 120) }; }
+        let wavSt = null;
+        try {
+          const rT = await aiTtsRun('اختبار صوت المساعد من السيرفر.', '', 'ar-EG');
+          if (rT.ok) { wavSt = rT.wav; out.tts = { ok: true, model: rT.model, voice: rT.voice, lang: rT.lang, bytes: rT.wav.length, isWav: rT.wav.slice(0, 4).toString('ascii') === 'RIFF' }; }
+          else out.tts = { ok: false, error: rT.error, tries: rT.tries };
+        } catch (e) { out.tts = { ok: false, error: String((e && e.message) || e).slice(0, 120) }; }
+        try {
+          if (!wavSt) out.stt = { ok: false, error: 'no_audio_from_tts' };
+          else {
+            const rS = await aiSttRun(wavSt.toString('base64'), 'audio/wav', 'ar-EG');
+            out.stt = rS.ok ? { ok: true, model: rS.model, text: String(rS.text || '').slice(0, 300), chars: String(rS.text || '').length } : { ok: false, error: rS.error, tries: rS.tries };
+          }
+        } catch (e) { out.stt = { ok: false, error: String((e && e.message) || e).slice(0, 120) }; }
+        try {
+          const fIn = (bSt && bSt.file) || { name: 'sample.txt', mime: 'text/plain', data: Buffer.from('اختبار قراءة ملف نصي عربي من السيرفر.\nسطر تاني.', 'utf8').toString('base64') };
+          const ing = aiFileIngest(fIn.name, fIn.mime, fIn.data, null);
+          out.file = Object.assign({ status: ing.status }, ing.body);
+        } catch (e) { out.file = { ok: false, error: String((e && e.message) || e).slice(0, 120) }; }
+        try {
+          const ownSt = users.find((u) => isAppOwner(u)) || null;
+          if (!ownSt) out.notif = { ok: false, error: 'no_owner' };
+          else {
+            const kSt = 'selftest|' + Date.now();
+            addNotif(ownSt.id, { type: 'broadcast', title: 'اختبار صف إشعار', text: 'صف اختبار اتكتب واتقرا واتمسح — لو شفته في شاشتك قول لي.', keyOverride: kSt });
+            const listSt = notifListOf(ownSt.id);
+            const iSt = listSt.findIndex((n) => n && String(n.key || '') === kSt);
+            const rowSt = iSt >= 0 ? notifPayload(listSt[iSt], ownSt) : null;
+            let removed = false;
+            if (iSt >= 0) { listSt.splice(iSt, 1); saveNotifs(); removed = true; }
+            out.notif = { ok: !!rowSt, row: rowSt ? { id: rowSt.id, type: rowSt.type, title: rowSt.title, text: rowSt.text, textChars: String(rowSt.text || '').length, read: rowSt.read } : null, removed: removed, leftInList: notifListOf(ownSt.id).length };
+          }
+        } catch (e) { out.notif = { ok: false, error: String((e && e.message) || e).slice(0, 120) }; }
+        return send(res, 200, out);
+      }
       if (p === '/api/admin/ai/image-models' && req.method === 'GET') {
         const keyIM = geminiKeyNow();
         if (!keyIM) return send(res, 200, { ok: false, error: 'no_gemini_key' });
@@ -21775,7 +21920,7 @@ const server = http.createServer(async (req, res) => {
     if (!me && adminAuthed(req, url) && req.method === 'POST' && (p === '/api/rooms' || p === '/api/upload')) {
       me = users.find((u) => isAppOwner(u)) || users[0] || null;
     }
-    if (!me) return fail(res, 401, 'unauthorized');
+    if (!me) { if (p.indexOf('/api/ai/') === 0) aiAppTrack(res, 'unauth'); return fail(res, 401, 'unauthorized'); }
     // 4.173: الحساب الموقوف بيتقفل فورًا على أي طلب، والجلسة بتتمسح
     if (userSuspended(me)) {
       const tokS = tokenOf(req, url);
@@ -21802,6 +21947,7 @@ const server = http.createServer(async (req, res) => {
     // ===== 4.475: المساعد من التطبيق — بتوكن المستخدم، مش بباسورد اللوحة =====
     // نفس قدرات اللوحة (شات، ملفات، تفريغ صوت، نطق) بحدود لكل مستخدم وسقف عام للطبقة المجانية
     if (p === '/api/ai/chat' && req.method === 'POST') {
+      aiAppTrack(res, 'chat');
       const bAc = await readJsonBody(req);
       if (!bAc) return fail(res, 400, 'bad_json');
       const msgAc = String(bAc.message || '').trim();
@@ -21854,43 +22000,19 @@ const server = http.createServer(async (req, res) => {
     }
     // ملف للمحادثة: نفس حدود اللوحة بالظبط — ٦ ميجا للملف، ٣ ملفات في الرسالة، ١٥ دقيقة في الذاكرة، ومفيش تخزين على القرص
     if (p === '/api/ai/file' && req.method === 'POST') {
+      aiAppTrack(res, 'file');
       if (!aiAppUserOk(me.id, 'file', AI_APP_FILE_LIMIT)) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'user', limit: AI_APP_FILE_LIMIT, windowSec: 3600, retryAfterSec: 60 });
       let rawAcf = null;
       try { rawAcf = await readBody(req, 9 * 1024 * 1024); } catch (e) { return send(res, 413, { ok: false, error: 'file_too_big', message: 'الملف أكبر من ٦ ميجا. قسّمه أو صغّره وجرّب تاني.' }); }
       let bAcf = null;
       try { bAcf = JSON.parse(rawAcf.toString('utf8')); } catch (e) { bAcf = null; }
       if (!bAcf) return fail(res, 400, 'bad_json');
-      const nameAcf = String(bAcf.name || 'file').slice(0, 160);
-      const mimeAcf = String(bAcf.mime || '').slice(0, 100);
-      const dataAcf = String(bAcf.data || '');
-      if (!dataAcf) return send(res, 400, { ok: false, error: 'file_empty', message: 'الملف فاضي.' });
-      const bufAcf = Buffer.from(dataAcf, 'base64');
-      if (!bufAcf.length) return send(res, 400, { ok: false, error: 'file_empty', message: 'الملف فاضي.' });
-      if (bufAcf.length > AI_FILE_MAX_BYTES) return send(res, 413, { ok: false, error: 'file_too_big', size: bufAcf.length, max: AI_FILE_MAX_BYTES, message: 'الملف ' + Math.round(bufAcf.length / 1048576 * 10) / 10 + ' ميجا، والحد ٦ ميجا.' });
-      const kindAcf = aiFileKindOf(nameAcf, mimeAcf);
-      if (kindAcf === 'unsupported') return send(res, 200, { ok: false, error: 'file_type_unsupported', message: 'النوع ده مش مقروء عندي. بيقبل: صور، PDF، نص، CSV، كود، وWord/Excel/PowerPoint الجديدة (docx/xlsx/pptx).' });
-      if (kindAcf === 'old_office') return send(res, 200, { ok: false, error: 'file_type_old', message: 'ملفات Office القديمة (doc/xls/ppt) مش بتتقري. احفظها docx/xlsx/pptx أو PDF وجرّب تاني.' });
-      let textAcf = '';
-      if (aiFileReadable(kindAcf)) {
-        try { textAcf = aiFileExtract(kindAcf, bufAcf, nameAcf); } catch (e) { textAcf = ''; }
-        if (!textAcf || textAcf.replace(/\s+/g, '').length < 2) {
-          return send(res, 200, { ok: false, error: 'no_text_layer', name: nameAcf, kind: kindAcf, message: 'الملف مفتوح بس مفيش جواه نص أقراه. حوّله PDF بنص، أو ابعت صورة منه.' });
-        }
-        if (textAcf.length > AI_FILE_TEXT_CAP) textAcf = textAcf.slice(0, AI_FILE_TEXT_CAP) + '\n… (اتقص لأن الملف طويل)';
-      }
-      aiFileSweep();
-      if (AI_FILES.size >= 12) { const firstAcf = AI_FILES.keys().next().value; if (firstAcf) AI_FILES.delete(firstAcf); }
-      const idAcf = aiFileNewId();
-      AI_FILES.set(idAcf, { id: idAcf, owner: me.id, name: nameAcf, mime: mimeAcf, size: bufAcf.length, kind: kindAcf, text: textAcf, b64: aiFileReadable(kindAcf) ? '' : bufAcf.toString('base64'), at: Date.now() });
-      return send(res, 200, {
-        ok: true, id: idAcf, name: nameAcf, mime: mimeAcf, size: bufAcf.length, kind: kindAcf,
-        chars: textAcf.length, preview: textAcf ? textAcf.slice(0, 400) : '',
-        ttlSec: Math.round(AI_FILE_TTL_MS / 1000),
-        note: kindAcf === 'image' ? 'صورة — هتتبعت للموديل يشوفها' : (kindAcf === 'pdf' ? 'PDF — هيتقرا كصفحات' : 'نص اتقرا هنا')
-      });
+      const ingAcf = aiFileIngest(nameAcf, mimeAcf, dataAcf, me.id);
+      return send(res, ingAcf.status, ingAcf.body);
     }
     // تفريغ تسجيل: base64 في JSON (مش multipart) — نفس مدخلات اللوحة
     if (p === '/api/ai/stt' && req.method === 'POST') {
+      aiAppTrack(res, 'stt');
       const bAs = await readJsonBody(req);
       if (!bAs) return fail(res, 400, 'bad_json');
       const audAs = String(bAs.audio || '').trim();
@@ -21910,6 +22032,7 @@ const server = http.createServer(async (req, res) => {
     }
     // نطق: بيرجّع audio/wav خام، والهيدرز بتقول الموديل والصوت واللغة
     if (p === '/api/ai/tts' && req.method === 'POST') {
+      aiAppTrack(res, 'tts');
       const bAt = await readJsonBody(req);
       if (!bAt) return fail(res, 400, 'bad_json');
       const txtAt = String(bAt.text || '').trim().slice(0, 1200);
