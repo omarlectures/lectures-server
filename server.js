@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.549';
+const SERVER_VER = '4.550';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: 'SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMwAAAAAAAAAAAAAA//twwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAARAAAWCgAcHBwcHCoqKioqKjg4ODg4OEdHR0dHR1VVVVVVVWNjY2NjY3FxcXFxcYCAgICAgI6Ojo6OnJycnJycqqqqqqqquLi4uLi4x8fHx8fH1dXV1dXV4+Pj4+Pj8fHx8fHx//////8AAAAATGF2YzYyLjI4AAAAAAAAAAAAAAAAJAVYAAAAAAAAFgrYFjVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7cMQAAA+UgvAVzIAJ9ItiXzzwAE0zA4VMQicxKGwgDGIiQZsQhn4jGHzubgYBlYxnCcGfT+Z+XWnUWyZNGhoZPGiikepZoynfWcK5nkmOGYIJZsuOWgLwIqJiKkXYxBnDXGdtfct33/f9/3/jcORiMRiMSykpKSnp6enp6enp7djAAAAADDw8PDwAAAABGHh4AANAhFIrOR7LDQqBWo4YAoVrwmAwCmYU4S5kQpQmE6DUZrAoxjMAkGbdxEZ5YZ5gGAYGxaA0YUAFBnMjAGDkCu+YQ6GEEyOmL7ObPYv0ii3/6U113GYXgJb0BIDA53F0Bo8eIOqypBmUzN1kbSlSKV/eALbSiVx2tvs9li0AIQqLZestqglEQBUYD+BIGBJhkBglITEYT6B8GDsiSxjUItEcq6btmNz/+3LEFQISSKsC3fmAAk+z30H0DjlCnokJEGArgIhgUIF4YC6AImAcAFoHXACSgNNZLVUktVdFa6m11KetJ6kVX6KHU1bvqV61JzBEpBqZshteVa28xZXYQFOoqOnTg8djWnxJCoWYLtYfk0vYaSbkhZyXqSikKJNqRy9X5feVeYjpKABGBmCnIAAGzAAQAgwCEASMB6AXz+lFAgwToAZBQD0LAEKQTVnXp7l2tXFYyvqudvUelXMb8POyq8VUhTrpH6/rrSKeaYR4etpl+umywpyctN/l5vDlU1NF+4flh9RIiHXdDbVQ0je6QiyNTnU/Gi5pCWH9JG+w17wGj0HFD7e7GUmw0pezpxvrxgwLkuwqyu3JmAiAADMDrFLjAAQBowAIALMAgAFzAewGw/iVaNME3AHgMA8iQP/7cMQUA5MZzPoPoHHKKadfhf0JUQ8kC0KBJRM63Fz93xH0nDXWPVLbtXmLj38gKilVVyltXxVRNtNQG7Hdt93UMuUOKp602P+Ofvwpbpc2BlKdJ/fQrk0mZgkL7nOZqZ80GS9pJ0jbIqS1SOaoUMWWcLN2NWcn0U2uIuCjXAFqjlLycWdtF7tjsRTKMDmEdzAHgA8wA8ACMAZAHjARgOs9d5WOOxpM6cMMBQHM1kdDKrN8lLyMjKx2onG1JShWmyOgLZHd96O2x5ZAY+zOmr10OzDkJS7pfKcErnus1CVhLqXdiLSsyWswcncFouio4YKtAUx7z2W+KrHcw9ZLRmE5i1VE51tMm8FrXuTN0SF4VcqvaV/kJJglYnoYB+AJGASACpgFQCmYCuDKH2fs5J6M0ZEWmBhhe1n/+3LEFAPSCej6D+xqijinX0H9oVEUfn5bavZLZOl+Tjyloe7fkvHIyrYIXnw+mZb5Q8mOB206S5l8y4GpXPPXKGcbYMeIM/qbkGLdocRpN0vrQvl0+5HDXNeS622wr3LSkc9HK0v9yZfQZSLWyUgrTiFIdjelwHvewtrshfeV6eiqRRgnQmCYB8AGmARgCRgE4CgYCYDKnxoNix3E2Y6WAANL3Mhkk5Fr19OL+trvn+kuprjvle+G7rgLo8U/ddfVVMws0NMkbvPU//1tVx8Jv8pETE030ywvxQ1Nub1fivRYm9oK81twdqUDJu7bQM+tX2Qfpq96qeyOPFe7ZnGSQOc9WHbTMZOoMWGqAAAnLe87ZkS6TA9Q3owCsAAMASABzAFADcwCsEwOnhVtT58DFHQqCUpblH79m//7cMQXAhDdYv8P6KqCDyef2f0NUFxHPcux5yEqytRHuszHouucNNZWmmP2IVLq0MVvvquVyOOK90Qz9HfZUVbWeyDWVF3RGK3Sm1CarfW62pEJovFySMYxLRE4CCj2uY9poTE59dJ/EV44ytEYNkRVw1y1OsGMD8DUQMAqmAJgAhgCYBsYBECYnP4LMR3OJhTgWBqrPDEJyjvd0iciJyOR174V1JO7qU/h75eeXn1f3mnmN5ET//+RudhHZTmU81iL7fgr7hPk+bwpIVk5mDVkNFg2+JBiyxxdBJofPIUvD4pNjkERdgkShWikHYojKkRty+1ZkS1TBKw5oDAMxgCwAOYAoAgmAQgrh1orQ2arBGBEYhBlDWfROX0V/VlS+r+i3ZjW9+79KjO9eft8zuwIS1QCNuoW0V3/+3LEI4BPSKr8D+xKgeSUX5XflRAMqOGZ0BqcMYoWVpafDZ4QXZIyHc4yxToeuExJhCKMcIzQ0RThYAGA+OSgYAlBFRddqmugDXHuPZ1fxpdtYOGUwXAQwTD4wBYFbOkCahjAOgIECgEQiAB1FmwwACA4qqdlbI1bXM+9JqGnWqPqCI6URmf7IQ45AjF7BDXcdC0mNkVIS9kfeJADmkuLiJq1Oi8IoYVnb56OqipuciFEvPva4o+9Iw6qSYw05jz1agBAB3l+9I2KmmOdBgxGCgBmBwemAEgqxzXrWWYA6BABYAjGQAZVFqkBgcEH3d8mtGRqOutVexa6ZaoKu9/d+1+rGDbLciuZbQn1pFGBKs6UvVPpReBNOkyWQaPPHL/HpNT5FShiCBYTNeLcavYBCLHaeZ8vzinzTP/7cMQ8As4orPyu/KiBqKGfgd+VEDCRIYTBUADAsOgIConI6NcQUAfxkAgIAAVWZsb6AQNHaIuhPVv3/t+Z1EPRu9L6SImP2ydq9GlRaWe/3W1m6PlEPToUtZ1ig0tI9tz0gNXa9yF8MKWh5xAvIpM3Pe9oYt48tbXLmd6RrMNX9AHh2MGADMDBDFQXw5ut6TMAGAkCUApKgAQlOzx24vIL+7dey6NSxVpvITRLtoPq+h9TL6qjKKNqHjc/OL0bnAyMPvVPHhVsdLHnBIyDCn5EiBl3KtuaZtYSS1C1uEj3CW5ahrBYUqpYtY+cc820NP7hRyBWM1awkrDYBBcYDiAIQXU5E55UMArAjRAATDoASkozNwIpP3sk9Udi6rs72bX5+66Bt7qu7/nVEYaxrLrEJKvUEmzpx+//+3LEYAJOuKr6DvxIwcQVH1XflRgjQVceSWUHoCFbCGE1zFi7KHW2OMvS6eOThdDrAuAkTxl+eoILMG3vOzkXTUNic4GiDMHABMBhLMAGBpDmZYhUwFgCgAoBeKABiHNeDK4fkF//vZNEarcelzTOrqu1CiiuuxZ2k7u7ajCKrdiIfXXUXNtIExe0XY+qm1xUuZSGVKQecDDTwZqc6plLBsAC1w5YueYYZJLSpz45p9p+FzYFCiK395bljLzfX7GiAGBIKiYwAUELNf0WmDARwGEEACiCNeDpv4BAcc9KEUzP1tTtR/Sq+9fv+na75R33/1U+lu6/ah+/m2GL+TLAQoVOtoUgfWcFZkamYMmqJlqg/Va5ufT7s9/uQAA3oiq7ztiXtcNp5QWGYkAREGzACAN400dNROVOAv/7cMR/Ag78qvgO/EjBnKGf5c+VEI1Ixkb6Q3L7HTAzUOSKi4AUK3tldbtLVdcgv1YXbLocJ4u2eACntPFq/EBhA6zJJQUuuaL3nrwKE20KX7P/oA7sv7zOWM7MDKBbw4AsFgAIZAGDAEQNc0YxKyO3LMAMRvYA7cMAQXZ0po+btuur6qvOifjl0pZ02fXcgM4F0ckpUeS1tXS1C1OiFrLbiGh7ebUnoHf0KgAAKyvvM6SH0hDlv2AxbEgqMC8wDAE+NdzalzqHYxUdBAEj2wxrcPyy25ck6OcyqmimcUd3pOmpgxI/yEXch+pVtC9s7W1U45IPjEFxVaCOBWppcjWt7surGdhvZzlCAAHFQotJ49wp38R7OPcExQABoJFUUGAcgmJqejKsYF2A4mAMADQFAA0hGHs4hyX/+3LEoYJLuCsBLn9IAVmP4CX9FUj2OnZyvdndJVad7Fne4NHdTN3hvVtudaZTohhfs2nnU5DmNohnsdHVilK8/lWrgn0drN3IlSVy7WsyqRXJhQQGCUY0XLJYDawsMNDFip+mLssMFu7t7ExBTUUzLjEwMKqqqqqqqqqqqqrtiVv4l+YAQAOGFjiAxgQ4BqLAOoNAhzAzgvo7ifuZOJkwMdxnMKgsMEQVMBAGLJpjssh+olTeM+WuHpoWzIZ16aUnyWmb8YJ7p10obNLW3wMWOw3BPVbjZ5mrqSLleJM6XimnhrbirZKvjOTNmqoxLeVnPSjYeRC9a7SIvuFu+FjmLahlNcStXN2tGvEt6wNhVmYO6xv47hnYmTnADRYYmH6MynIqgJMZAAAAPrKmkk/z/Oo6ZgxBHl6Gzv/7cMTZgAvUKvsOf2gCFaufac+JGIeGAmDabqlFx1ToKAMTdyNxgAO2UiGd3ctGbK3Z5VRXc7Lrx7rEuvFUsExS73JDtRXQ5LVl1RpJj8rQ6pTrITtfYN3NxsjkZsZVzqRtrCCcwAoAsMK9DfjAiwFMIAaDAHQIEwRoMIOcr6czCzgTYwKMBpMBAALjAHQBcwAwAGMADAA0H10P3hPIZiFVUUxaqbHIVDyIYjoSogqqDC2RGq7mK6Op3S4TZVuzPrR+cxlLZskz+IrndUkuhQlN9pSqQql210Ig4kozummYhJ18NIZi84vm/J1Mjj95wIeRyw6ha2A8nW0Ha+RDAuSi1khkthJ3EL+hhhw0BBgBIBeYT0F8mA/ALBgFYAGYBUA4GCWhapwWmnwd6pCZWDAYjhWYQAkYHgP/+3LE8AAVHc7sD/UKiXEP4PXtCUyYCAAiouuHPWiMR1RllU6kO7PUuktSHMt1Goz039u6oNaNBOij2dHqZaKRzX5kprdBjq7SRrSOMdLqxEetCqUpENdqXoyoximLUqEdVsxrLersZ9XZdk1RTUIVpkOXuYyGu66p7xXbVjOFcOF1ACkIq7qSt2FKwIID1feMpkMwkAjEpDMDuB/DUWZC0wloDGMCHAOzAMgBQwBUAFAwAYW3VO1yX/lfhdIul03mZS8NyPLmf0R+WZX4bfbpDxqvP7/Jl0kL2Mp9nZ5HS1qL57JG/levlNTTpQMMPF3C8Eio595EWe43MBQyAkLEyLLj1yEtMBRL72IrMlHsqAlUha1XiDppGAEVnptyZWKxg8HmNiEYJGEKmjmRsBhZ4GeYFEAfGAhgC//7cMT/g9UyBOoPlHHCdD0dQf6VUZgDgAMYAaAAgYAATEa/GM7Mtbp2JZ0VCVZrI11S67BhGs6s5j3mRUYqOgqqdL6Pts7pexfl9ZEVZN6lyVTStHRdD3bTdDI5zkZ1qPcndyrd7MrVUj3dVxR7t5lrRC94bT11pebRQtUAABiRZbcxE24IIzAA4PG4AyybTBQcMnj0wVwIiM5Hg8TDUANQwMcBBMBSAGDAKQAkwBIAAMAFAAUJa7I3hnusi/SP5Ph2b97D77ehfP+nCh5nNswX3P/z/4d4tO0i8vhGkL7W4Xop/ekdnVnbenAa31pbzJf32O7n9I/nynSh4bQ2uHbabvfMus0nt2ugWqAlYlVrR90FVxADDBJlPlZ8z0tDBJFNIEgwiMLVMxEkdDFGQR8wTwBcMCNAJzD/+3LE7gIRuTruznxowkIz3aXPlRgSgBQwCsANMAUADAAABJDuxbKxLoqtyzTM66L3fGJa8Ee+9croldwFlCC56mK7/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -17848,6 +17848,418 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
 
 function adminPage() { return ADMIN_HTML; }
 
+// ===== 4.550: لوحة التطبيقات /apps — قايمة تطبيقات حقيقية، السويتش والنسخ والحذف بيتحفظوا =====
+const APPS_KEY = 'apps_registry';
+const APPS_HTML = `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة التطبيقات</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f3f6f6;--card:#fff;--ink:#14272b;--muted:#5b7074;--line:#d5e0e1;--brand:#0b6b73;--brand-ink:#fff;--danger:#b3261e;--ok:#1b7a43;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a1c;--card:#16272a;--ink:#e7f1f2;--muted:#9bb3b6;--line:#2a4246;--brand:#3fb6c0;--brand-ink:#06292d;--danger:#ff8a80;--ok:#6fd49a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a1c;--card:#16272a;--ink:#e7f1f2;--muted:#9bb3b6;--line:#2a4246;--brand:#3fb6c0;--brand-ink:#06292d;--danger:#ff8a80;--ok:#6fd49a;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.6}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:1.2rem}
+.hdr{display:flex;gap:8px;align-items:center}
+main{max-width:820px;margin:0 auto;padding:20px 16px 48px}
+#banner{display:none;margin-bottom:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:.92rem}
+#banner.show{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+a{color:var(--brand)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.head h2{margin:0;font-size:1.15rem}
+.legend{margin:0 0 12px;color:var(--muted);font-size:.85rem}
+.list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.item{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.ico{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:700;background:var(--brand);color:var(--brand-ink)}
+.name{font-weight:600;overflow-wrap:anywhere;background:none;border:0;padding:0;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.name:hover{text-decoration:underline}
+.pkg{color:var(--muted);font-size:.8rem;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+button{font:inherit;cursor:pointer}
+.sw{position:relative;width:46px;height:26px;border-radius:13px;border:1px solid var(--line);background:var(--line);padding:0}
+.sw::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
+.sw[aria-checked="true"]{background:var(--ok);border-color:var(--ok)}
+.sw[aria-checked="true"]::after{inset-inline-start:22px}
+.ib{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink)}
+.ib.del{color:var(--danger)}
+[aria-disabled="true"]{opacity:.5}
+.primary{padding:9px 16px;border:0;border-radius:10px;background:var(--brand);color:var(--brand-ink);font-weight:700}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);max-width:360px;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+#toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:420px;margin-inline:auto;padding:12px 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:.92rem;display:none;text-align:center;z-index:9}
+#toast.show{display:block}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+[hidden]{display:none!important}
+#newForm{display:grid;gap:10px;margin:0 0 14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#newForm input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit}
+#newForm .row{display:flex;gap:10px}
+#newForm .hint{color:var(--muted);font-size:.85rem}
+.rename{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit}
+@media (max-width:520px){.item{grid-template-columns:44px 1fr}.acts{grid-column:1/-1;justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>لوحة التطبيقات</h1>
+  <div class="hdr">
+    <button class="ib" id="theme" type="button" aria-label="الوضع الداكن"></button>
+    <a class="ib" id="session" href="/admin">لوحة التحكم</a>
+  </div>
+</header>
+<main>
+  <div id="banner" role="status">
+    <span>أنت داخل كضيف: العرض فقط، ومش هتقدر تعدّل أو تحذف.</span>
+    <a href="/admin">سجّل دخول من لوحة التحكم</a>
+  </div>
+  <div class="head">
+    <h2>تطبيقاتك</h2>
+    <button class="primary" id="create" type="button">تطبيق جديد</button>
+  </div>
+  <p class="legend">السويتش بيشغّل خدمة بدون إعلانات. دوس على اسم التطبيق تغيّره.</p>
+  <form id="newForm" hidden>
+    <input id="nName" maxlength="60" placeholder="اسم التطبيق" required>
+    <input id="nPkg" maxlength="120" dir="ltr" placeholder="اسم الحزمة، مثال: com.example.app" required>
+    <div class="row">
+      <button class="primary" type="submit">إضافة</button>
+      <button class="ib" id="nCancel" type="button">إلغاء</button>
+    </div>
+    <div class="hint">الحزمة مش هتتكرر: لو موجودة بالفعل، الإضافة هترفض.</div>
+  </form>
+  <ul class="list" id="list" aria-label="التطبيقات"></ul>
+  <div class="empty" id="empty" hidden>لسه معندكش تطبيقات. دوس «تطبيق جديد» وابدأ.</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <p id="dlgTitle" style="margin:0"></p>
+  <div class="row">
+    <button class="ib" id="dlgCancel" type="button">إلغاء</button>
+    <button class="primary" id="dlgOk" type="button">تأكيد</button>
+  </div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var TOKEN_KEY = 'topyAdminToken';
+  var $ = function (id) { return document.getElementById(id); };
+  var apps = [];
+  var GUEST = true;
+
+  function token() { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+  function headers(extra) {
+    var h = { 'Accept': 'application/json' };
+    var t = token();
+    if (t) h['Authorization'] = 'Bearer ' + t;
+    if (extra) for (var k in extra) h[k] = extra[k];
+    return h;
+  }
+  var toastTimer;
+  function toast(t) {
+    var el = $('toast'); el.textContent = t; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3500);
+  }
+  function guardGuest() {
+    if (!GUEST) return false;
+    toast('وضع الضيف للعرض فقط. سجّل دخول علشان تعدّل.');
+    return true;
+  }
+  function api(path, method, body) {
+    var opt = { method: method || 'GET', headers: headers(body ? { 'Content-Type': 'application/json' } : null), credentials: 'same-origin' };
+    if (body) opt.body = JSON.stringify(body);
+    return fetch('/api/apps' + path, opt).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) { var e = new Error(j.error || 'server_error'); e.status = r.status; e.data = j; throw e; }
+        return j;
+      });
+    });
+  }
+  function confirmDialog(text) {
+    return new Promise(function (resolve) {
+      var d = $('dlg'); $('dlgTitle').textContent = text;
+      function done(v) { d.close(); $('dlgOk').onclick = $('dlgCancel').onclick = null; resolve(v); }
+      $('dlgOk').onclick = function () { done(true); };
+      $('dlgCancel').onclick = function () { done(false); };
+      d.addEventListener('cancel', function () { resolve(false); }, { once: true });
+      d.showModal();
+    });
+  }
+  function errText(e) {
+    if (e.status === 401) return 'الجلسة انتهت. سجّل دخول من لوحة التحكم.';
+    if (e.message === 'duplicate_pkg') return 'الحزمة دي موجودة بالفعل عند تطبيق تاني.';
+    if (e.message === 'bad_pkg') return 'اسم الحزمة مش صح. مثال: com.example.app';
+    if (e.message === 'bad_name') return 'اكتب اسم التطبيق.';
+    if (e.message === 'not_found') return 'التطبيق مش موجود — حدّث الصفحة.';
+    if (e.message === 'confirm_required') return 'محتاج تأكيد الحذف.';
+    return 'حصلت مشكلة في الخادم. جرّب تاني.';
+  }
+
+  function iconOf(name) { var c = String(name || '').trim().charAt(0); return c ? c.toUpperCase() : '?'; }
+
+  function render() {
+    var ul = $('list'); ul.textContent = '';
+    $('empty').hidden = apps.length > 0;
+    ul.hidden = apps.length === 0;
+    apps.forEach(function (a) {
+      var li = document.createElement('li'); li.className = 'item';
+
+      var ico = document.createElement('div'); ico.className = 'ico'; ico.textContent = iconOf(a.name); ico.setAttribute('aria-hidden', 'true');
+
+      var info = document.createElement('div');
+      var nm = document.createElement('button'); nm.type = 'button'; nm.className = 'name'; nm.textContent = a.name;
+      nm.title = 'غيّر الاسم';
+      nm.onclick = function () { startRename(a, info, nm); };
+      if (GUEST) nm.setAttribute('aria-disabled', 'true');
+      var pk = document.createElement('div'); pk.className = 'pkg'; pk.textContent = a.pkg;
+      info.appendChild(nm); info.appendChild(pk);
+
+      var acts = document.createElement('div'); acts.className = 'acts';
+      var sw = document.createElement('button'); sw.type = 'button'; sw.className = 'sw'; sw.setAttribute('role', 'switch');
+      sw.setAttribute('aria-checked', String(a.adfree)); sw.setAttribute('aria-label', 'خدمة بدون إعلانات لتطبيق ' + a.name);
+      var cp = document.createElement('button'); cp.type = 'button'; cp.className = 'ib'; cp.textContent = 'نسخ';
+      var dl = document.createElement('button'); dl.type = 'button'; dl.className = 'ib del'; dl.textContent = 'حذف';
+      if (GUEST) [sw, cp, dl].forEach(function (b) { b.setAttribute('aria-disabled', 'true'); });
+      sw.onclick = function () { toggleAdfree(a); };
+      cp.onclick = function () { copyApp(a); };
+      dl.onclick = function () { delApp(a); };
+      acts.appendChild(sw); acts.appendChild(cp); acts.appendChild(dl);
+
+      li.appendChild(ico); li.appendChild(info); li.appendChild(acts);
+      ul.appendChild(li);
+    });
+  }
+
+  function startRename(a, info, nm) {
+    if (guardGuest()) return;
+    var inp = document.createElement('input');
+    inp.className = 'rename'; inp.value = a.name; inp.maxLength = 60;
+    info.replaceChild(inp, nm);
+    inp.focus(); inp.select();
+    var done = false;
+    function cancel() { if (done) return; done = true; info.replaceChild(nm, inp); }
+    function save() {
+      if (done) return;
+      var v = inp.value.trim();
+      if (!v || v === a.name) { cancel(); return; }
+      done = true;
+      api('/' + encodeURIComponent(a.id), 'PATCH', { name: v }).then(function (d) {
+        a.name = d.app ? d.app.name : v; render(); toast('اتحفظ الاسم.');
+      }).catch(function (e) { done = false; toast(errText(e)); });
+    }
+    inp.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); save(); }
+      else if (ev.key === 'Escape') { ev.preventDefault(); cancel(); }
+    });
+    inp.addEventListener('blur', function () { setTimeout(function () { if (!done) cancel(); }, 120); });
+  }
+
+  function toggleAdfree(a) {
+    if (guardGuest()) return;
+    var next = !a.adfree;
+    var go = function () {
+      api('/' + encodeURIComponent(a.id) + '/adfree', 'POST', { on: next }).then(function (d) {
+        a.adfree = d.app ? d.app.adfree === true : next; render(); toast(a.adfree ? 'اتفعّلت خدمة بدون إعلانات.' : 'اتوقفت خدمة بدون إعلانات.');
+      }).catch(function (e) { toast(errText(e)); });
+    };
+    if (!next) {
+      confirmDialog('هتوقف خدمة «بدون إعلانات» للتطبيق. متأكد؟').then(function (ok) { if (ok) go(); });
+      return;
+    }
+    go();
+  }
+  function copyApp(a) {
+    if (guardGuest()) return;
+    confirmDialog('هيتعمل نسخة من «' + a.name + '». متأكد؟').then(function (ok) {
+      if (!ok) return;
+      api('/' + encodeURIComponent(a.id) + '/copy', 'POST', {}).then(function (d) {
+        if (d.app) apps.push(d.app);
+        render(); toast('اتعملت النسخة: ' + (d.app ? d.app.pkg : ''));
+      }).catch(function (e) { toast(errText(e)); });
+    });
+  }
+  function delApp(a) {
+    if (guardGuest()) return;
+    confirmDialog('«' + a.name + '» هيتحذف. متأكد؟').then(function (ok) {
+      if (!ok) return;
+      api('/' + encodeURIComponent(a.id), 'DELETE', { confirm: true }).then(function () {
+        apps = apps.filter(function (x) { return x.id !== a.id; }); render(); toast('اتحذف التطبيق.');
+      }).catch(function (e) { toast(errText(e)); });
+    });
+  }
+
+  $('create').onclick = function () {
+    if (guardGuest()) return;
+    var f = $('newForm');
+    f.hidden = !f.hidden;
+    if (!f.hidden) { $('nName').focus(); }
+  };
+  $('nCancel').onclick = function () { $('newForm').hidden = true; $('nName').value = ''; $('nPkg').value = ''; };
+  $('newForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (guardGuest()) return;
+    var name = $('nName').value.trim();
+    var pkg = $('nPkg').value.trim();
+    if (!name) { toast('اكتب اسم التطبيق.'); return; }
+    if (!pkg) { toast('اكتب اسم الحزمة.'); return; }
+    var dupe = apps.some(function (x) { return String(x.pkg).toLowerCase() === pkg.toLowerCase(); });
+    if (dupe) { toast('الحزمة دي موجودة بالفعل عند تطبيق تاني.'); return; }
+    api('', 'POST', { name: name, pkg: pkg }).then(function (d) {
+      if (d.app) apps.push(d.app);
+      $('nName').value = ''; $('nPkg').value = ''; $('newForm').hidden = true;
+      render(); toast('اتضاف التطبيق.');
+    }).catch(function (e) { toast(errText(e)); });
+  });
+
+  function paintTheme() {
+    var d = document.documentElement.getAttribute('data-theme');
+    var b = $('theme');
+    var dark = d ? d === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var moon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>';
+    var sun = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>';
+    b.innerHTML = dark ? sun : moon;
+    b.setAttribute('aria-label', dark ? 'الوضع الفاتح' : 'الوضع الداكن');
+  }
+  $('theme').onclick = function () {
+    var cur = document.documentElement.getAttribute('data-theme');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('apps_theme', next); } catch (e) { }
+    paintTheme();
+  };
+  try {
+    var saved = localStorage.getItem('apps_theme');
+    if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+  } catch (e) { }
+  paintTheme();
+
+  function load() {
+    return api('').then(function (d) {
+      apps = Array.isArray(d.apps) ? d.apps : [];
+      GUEST = d.guest === true;
+      $('banner').classList.toggle('show', GUEST);
+      $('create').hidden = GUEST;
+      $('session').textContent = GUEST ? 'دخول' : 'لوحة التحكم';
+      if (GUEST) $('newForm').hidden = true;
+      render();
+    }).catch(function (e) {
+      GUEST = true;
+      $('banner').classList.add('show');
+      $('create').hidden = true;
+      apps = []; render();
+      toast(errText(e));
+    });
+  }
+  load();
+})();
+</script>
+</body>
+</html>
+`;
+function appsNormPkg(v){ return String(v || '').trim().toLowerCase(); }
+function appsRead(){
+  let arr = [];
+  try {
+    const raw = settings[APPS_KEY];
+    arr = Array.isArray(raw) ? raw : JSON.parse(String(raw || '[]'));
+  } catch (e) { arr = []; }
+  if (!Array.isArray(arr)) arr = [];
+  const seen = new Set();
+  const out = [];
+  for (const a of arr) {
+    if (!a || typeof a !== 'object') continue;
+    const pkg = String(a.pkg || '').trim();
+    const k = appsNormPkg(pkg);
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    out.push({ id: String(a.id || ''), name: String(a.name || ''), pkg, adfree: a.adfree === true, createdAt: a.createdAt || null });
+  }
+  return out;
+}
+async function appsWrite(list){
+  const next = Object.assign({}, settings);
+  next[APPS_KEY] = JSON.stringify(list);
+  await saveSettings(next);
+}
+function appsUniquePkg(list, base){
+  const taken = new Set(list.map(a => appsNormPkg(a.pkg)));
+  let cand = base + '.copy';
+  let n = 1;
+  while (taken.has(cand)) { n += 1; cand = base + '.copy' + n; }
+  return cand;
+}
+function appsUniqueName(list, base){
+  const taken = new Set(list.map(a => String(a.name || '')));
+  let cand = base + ' (نسخة)';
+  let n = 1;
+  while (taken.has(cand)) { n += 1; cand = base + ' (نسخة ' + n + ')'; }
+  return cand;
+}
+async function appsApi(req, res, url, p){
+  const authed = adminAuthed(req, url);
+  const rest = p.split('/').filter(Boolean).slice(2);
+  if (req.method === 'GET' && rest.length === 0) {
+    return send(res, 200, { ok: true, apps: appsRead(), guest: !authed });
+  }
+  if (!authed) return fail(res, 401, 'unauthorized');
+  if (req.method === 'POST' && rest.length === 0) {
+    const body = await readJsonBody(req).catch(() => ({}));
+    const name = String((body && body.name) || '').trim().slice(0, 60);
+    const pkg = String((body && body.pkg) || '').trim().slice(0, 120);
+    if (!name) return fail(res, 400, 'bad_name');
+    if (!/^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z0-9_]+)+$/.test(pkg)) return fail(res, 400, 'bad_pkg');
+    const list = appsRead();
+    if (list.some(a => appsNormPkg(a.pkg) === appsNormPkg(pkg))) return fail(res, 409, 'duplicate_pkg');
+    const app = { id: newId(), name, pkg, adfree: false, createdAt: new Date().toISOString() };
+    list.push(app);
+    await appsWrite(list);
+    return send(res, 200, { ok: true, app });
+  }
+  const id = rest[0] || '';
+  const list = appsRead();
+  const idx = list.findIndex(a => String(a.id) === String(id));
+  if (!id || idx < 0) return fail(res, 404, 'not_found');
+  const cur = list[idx];
+  if (rest.length === 1 && req.method === 'PATCH') {
+    const body = await readJsonBody(req).catch(() => ({}));
+    const name = String((body && body.name) || '').trim().slice(0, 60);
+    if (!name) return fail(res, 400, 'bad_name');
+    cur.name = name;
+    list[idx] = cur;
+    await appsWrite(list);
+    return send(res, 200, { ok: true, app: cur });
+  }
+  if (rest.length === 2 && rest[1] === 'adfree' && req.method === 'POST') {
+    const body = await readJsonBody(req).catch(() => ({}));
+    cur.adfree = !!(body && body.on);
+    list[idx] = cur;
+    await appsWrite(list);
+    return send(res, 200, { ok: true, app: cur });
+  }
+  if (rest.length === 2 && rest[1] === 'copy' && req.method === 'POST') {
+    const app = { id: newId(), name: appsUniqueName(list, cur.name), pkg: appsUniquePkg(list, cur.pkg), adfree: false, createdAt: new Date().toISOString() };
+    list.push(app);
+    await appsWrite(list);
+    return send(res, 200, { ok: true, app });
+  }
+  if (rest.length === 1 && req.method === 'DELETE') {
+    const body = await readJsonBody(req).catch(() => ({}));
+    if (!(body && body.confirm === true)) return fail(res, 400, 'confirm_required');
+    list.splice(idx, 1);
+    await appsWrite(list);
+    return send(res, 200, { ok: true });
+  }
+  return fail(res, 404, 'not_found');
+}
+
+
 function escHtml(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -20214,6 +20626,13 @@ const server = http.createServer(async (req, res) => {
     // ===== لوحة التحكم =====
     if ((p === '/admin' || p === '/admin/') && req.method === 'GET') {
       return send(res, 200, adminPage(), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    }
+    // 4.550: لوحة التطبيقات — صفحة مستقلة، مش بتلمس /admin
+    if ((p === '/apps' || p === '/apps/') && req.method === 'GET') {
+      return send(res, 200, APPS_HTML, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    }
+    if (p === '/api/apps' || p.indexOf('/api/apps/') === 0) {
+      return appsApi(req, res, url, p);
     }
     // 4.118: من غير توكن مش بنقول غير needsSetup — مفيش داعي نعلن تفاصيل السيرفر
     if (p === '/api/admin/state') {
