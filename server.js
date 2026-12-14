@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.560';
+const SERVER_VER = '4.561';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -8633,13 +8633,26 @@ async function aiReply(message, history, engine, extra, files) {
 const AI_GEMINI_BASE = String(process.env.AI_GEMINI_BASE || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/, '');
 const AI_T0 = () => Date.now();
 const AI_SWITCHES = [
-  ['youtube_on', 'قسم يوتيوب'],
-  ['tiktok_on', 'قسم تيك توك'],
-  ['translate_on', 'زرار الترجمة'],
-  ['imagegen_on', 'توليد الصور'],
-  ['aichat_on', 'المساعد في التطبيق'],
-  ['feeds_on', 'الخلاصات']
+  ['youtube_on', 'قسم يوتيوب', /(يوتيوب|youtube)/i, 'يوتيوب'],
+  ['tiktok_on', 'قسم تيك توك', /(تيك\s*توك|tiktok)/i, 'تيك توك'],
+  ['translate_on', 'زرار الترجمة', /(ترجمة|translate)/i, 'الترجمة'],
+  ['imagegen_on', 'توليد الصور', /(توليد\s*الصور|صور بالذكاء|imagegen)/i, 'الصور بالذكاء الاصطناعي'],
+  ['aichat_on', 'المساعد في التطبيق', /(المساعد|aichat)/i, 'إعدادات المساعد'],
+  ['feeds_on', 'الخلاصات', /(الخلاصات|feeds)/i, 'الخلاصات']
 ];
+// الميزات اللي شغالة على السيرفر ولسه مالهاش شاشة في بناء التطبيق — عشان الجواب يوجّه للسبب الصح
+const AI_NO_APP_SCREEN = { youtube_on: 1, tiktok_on: 1, imagegen_on: 1, aichat_on: 1 };
+// كل مفاتيح الميزات في السيرفر بتتقري بنفس القاعدة: فاضي أو 1/on/true/yes/open = شغال،
+// و off/0/false/no بس هي اللي بتقفل. الدالة دي هي نفس قاعدة youtubeOn/tiktokOn/... بالحرف.
+function aiSwitchWord(msg) {
+  const m = String(msg || '');
+  for (const sw of AI_SWITCHES) if (sw[2] && sw[2].test(m)) return sw;
+  return null;
+}
+function aiRaw(v) {
+  const t = String(v === undefined || v === null ? '' : v).trim();
+  return t ? '«' + t + '»' : '«فاضي»';
+}
 const AI_SCREEN_AR = {
   home: 'الرئيسية', chats: 'المحادثات', chat: 'المحادثة', statuses: 'اليوميات',
   menu: 'قائمة الملف', profile_menu: 'قائمة الملف', profile: 'الملف الشخصي',
@@ -8727,7 +8740,8 @@ function aiLiveState(message) {
   const L = [];
   L.push('=== حالة اللوحة دلوقتي (' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC — دي الحقيقة، ولو التعارضت مع أي كلام تحت، دي اللي تتبعها) ===');
   L.push('إصدار السيرفر: ' + SERVER_VER + '.');
-  if (pick.sw) L.push('مفاتيح الميزات: ' + AI_SWITCHES.map((x) => x[1] + ' [' + x[0] + '] = ' + (aiOnOff(settings[x[0]]) ? 'شغال' : 'مقفول')).join(' · ') + '.');
+  if (pick.sw) L.push('مفاتيح الميزات (القيمة الخام ومعناها — الفاضي معناه شغال، و off/0/false/no بس هي اللي بتقفل): ' +
+    AI_SWITCHES.map((x) => x[0] + ' = ' + aiRaw(settings[x[0]]) + ' يعني ' + (aiOnOff(settings[x[0]]) ? 'شغال' : 'مقفول')).join(' · ') + '.');
   const lists = aiListsNow();
   const act = String(settings.lists_settings || '').trim();
   if (pick.list) {
@@ -9128,20 +9142,63 @@ async function aiQuickCommand(msg, authHeader) {
   // 4) قفل/تشغيل حاجة
   if (offRe.test(m) || onRe.test(m)) {
     const on = onRe.test(m) && !offRe.test(m);
-    for (const sw of AI_SWITCHES) {
-      const words = sw[1].replace('قسم ', '');
-      if (m.indexOf(words) >= 0 || m.indexOf(sw[0]) >= 0) return await aiDoAction({ name: 'toggle_feature', args: { key: sw[0], on: on } }, authHeader);
-    }
+    const swHit = aiSwitchWord(m);
+    if (swHit) return await aiDoAction({ name: 'toggle_feature', args: { key: swHit[0], on: on } }, authHeader);
     for (const sec of AI_SECTION_WORDS) {
       if (sec[1].test(m)) return await aiToggleSection(sec[0], on, authHeader);
     }
   }
   return null;
 }
-// أسئلة الأرقام المباشرة بتتجاوب من الحالة نفسها في أجزاء من الثانية — مش محتاجة موديل
+function aiSectionState(sectionKey) {
+  for (let i = 1; i <= 5; i++) {
+    if (String(settings['nav_item_' + i + '_target'] || '') === sectionKey && String(settings['nav_item_' + i + '_label'] || '').trim()) {
+      return { kind: 'nav', i: i, on: !!settings['nav_item_' + i + '_on'] };
+    }
+  }
+  const act = String(settings.lists_settings || '').trim();
+  const L = act ? aiFindList(aiListsNow(), act) : null;
+  if (L && Array.isArray(L.items)) {
+    const t = L.items.filter((x) => String(x.target || '') === sectionKey)[0];
+    if (t) return { kind: 'tile', list: String(L.title || L.id), on: !t.hidden };
+  }
+  return null;
+}
+// «إزاي أشغّل X؟» سؤال عن الحالة، مش أمر — الجواب من قيمة المفتاح نفسها
+function aiHowSwitch(msg) {
+  const m = String(msg || '');
+  const asks = /(إزاي|ازاي|كيف)/.test(m) && /(شغّل|شغل|أشغل|اشغل|فعّل|فعل|أفعل|افعل|أقفل|اقفل|أوقف|اوقف|أخفي|اخفي|يشتغل|تشتغل|يتقفل|أظهر|اظهر)/.test(m);
+  if (!asks) return null;
+  const sw = aiSwitchWord(m);
+  if (!sw) {
+    for (const sec of AI_SECTION_WORDS) {
+      if (!sec[1].test(m)) continue;
+      const st = aiSectionState(sec[0]);
+      const wantOn2 = /(شغّل|شغل|أشغل|اشغل|فعّل|فعل|يشتغل|تشتغل|أظهر|اظهر)/.test(m);
+      if (!st) return 'مفيش زرار ولا مربع للقسم «' + sec[2] + '» في اللوحة دلوقتي، فمفيش حاجة أشغّلها أو أقفلها من هنا.';
+      if (st.kind === 'nav') return sec[2] + ' في الشريط السفلي (nav_item_' + st.i + '_on = ' + (st.on ? 'مفتوح' : 'مقفول') + '). ' + (wantOn2 && st.on ? 'يعني ظاهرة أصلًا.' : (wantOn2 ? 'عايز أشغّلها؟ قولّي «شغّل ' + sec[2] + '».' : (st.on ? 'عايز تقفلها؟ قولّي «اقفل ' + sec[2] + '».' : 'مقفولة أصلًا.')));
+      return sec[2] + ' مربع في قائمة «' + String(st.list) + '» وحالته ' + (st.on ? 'ظاهر' : 'مخفي') + '. ' + (wantOn2 && st.on ? 'يعني ظاهرة أصلًا.' : (wantOn2 ? 'عايز أرجّعه؟ قولّي «شغّل ' + sec[2] + '».' : (st.on ? 'عايز أخبّيه؟ قولّي «اقفل ' + sec[2] + '».' : 'مخفي أصلًا.')));
+    }
+    return null;
+  }
+  const on = aiOnOff(settings[sw[0]]);
+  const raw = aiRaw(settings[sw[0]]);
+  const wantOn = /(شغّل|شغل|أشغل|اشغل|فعّل|فعل|أفعل|افعل|يشتغل|تشتغل|أظهر|اظهر)/.test(m);
+  const head = sw[1] + ' — ' + sw[0] + ' = ' + raw + ' يعني ' + (on ? 'شغال' : 'مقفول') + '. ';
+  if (wantOn && on) {
+    if (AI_NO_APP_SCREEN[sw[0]]) return head + 'يعني شغّال أصلًا، ومفيش خطوة تعملها عشان تشغّله. لو مش ظاهر في التطبيق فالسبب مش المفتاح: الشاشة نفسها لسه مش موجودة في بناء التطبيق — المفتاح بيأثر على أي نسخة بتقرا القسم ده.';
+    return head + 'يعني شغّال أصلًا، مفيش حاجة تشغّلها. لو مش باين في التطبيق، اقفل التطبيق وافتحه تاني عشان يقرا الإعداد من جديد.';
+  }
+  if (wantOn && !on) return head + 'عشان تشغّله: افتح قسم «' + (sw[3] || 'الميزات') + '» في اللوحة وافتح المفتاح، أو قولّي «شغّل ' + (sw[3] || sw[1]) + '» وأنا أفتحه وأقولك النتيجة من السيرفر.';
+  if (!wantOn && !on) return head + 'يعني مقفول أصلًا، مفيش حاجة تقفلها.';
+  return head + 'عايز تقفله؟ قولّي «اقفل ' + (sw[3] || sw[1]) + '» وأنا أنفّذها وأقولك النتيجة.';
+}
+// أسئلة الأرقام المباشرة بتتجاوب من الحالة نفسها في أجزاء من ثانية — مش محتاجة موديل
 function aiFactAnswer(msg) {
   const m = String(msg || '').trim();
   if (!m || m.length > 90) return null;
+  const howS = aiHowSwitch(m);
+  if (howS) return howS;
   const num = (n) => String(Number(n) || 0);
   if (/(كام|كم|عدد)\s*(مستخدم|مستخدمين|يوزر|حساب)/.test(m) && !/منشور|غرف|بوست/.test(m)) {
     return 'عندك ' + num(users.length) + ' مستخدم' + (users.length === 1 ? '' : 'ين') + ' دلوقتي.';
