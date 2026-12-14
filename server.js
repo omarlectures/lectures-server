@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.553';
+const SERVER_VER = '4.559';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: 'SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMwAAAAAAAAAAAAAA//twwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAARAAAWCgAcHBwcHCoqKioqKjg4ODg4OEdHR0dHR1VVVVVVVWNjY2NjY3FxcXFxcYCAgICAgI6Ojo6OnJycnJycqqqqqqqquLi4uLi4x8fHx8fH1dXV1dXV4+Pj4+Pj8fHx8fHx//////8AAAAATGF2YzYyLjI4AAAAAAAAAAAAAAAAJAVYAAAAAAAAFgrYFjVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7cMQAAA+UgvAVzIAJ9ItiXzzwAE0zA4VMQicxKGwgDGIiQZsQhn4jGHzubgYBlYxnCcGfT+Z+XWnUWyZNGhoZPGiikepZoynfWcK5nkmOGYIJZsuOWgLwIqJiKkXYxBnDXGdtfct33/f9/3/jcORiMRiMSykpKSnp6enp6enp7djAAAAADDw8PDwAAAABGHh4AANAhFIrOR7LDQqBWo4YAoVrwmAwCmYU4S5kQpQmE6DUZrAoxjMAkGbdxEZ5YZ5gGAYGxaA0YUAFBnMjAGDkCu+YQ6GEEyOmL7ObPYv0ii3/6U113GYXgJb0BIDA53F0Bo8eIOqypBmUzN1kbSlSKV/eALbSiVx2tvs9li0AIQqLZestqglEQBUYD+BIGBJhkBglITEYT6B8GDsiSxjUItEcq6btmNz/+3LEFQISSKsC3fmAAk+z30H0DjlCnokJEGArgIhgUIF4YC6AImAcAFoHXACSgNNZLVUktVdFa6m11KetJ6kVX6KHU1bvqV61JzBEpBqZshteVa28xZXYQFOoqOnTg8djWnxJCoWYLtYfk0vYaSbkhZyXqSikKJNqRy9X5feVeYjpKABGBmCnIAAGzAAQAgwCEASMB6AXz+lFAgwToAZBQD0LAEKQTVnXp7l2tXFYyvqudvUelXMb8POyq8VUhTrpH6/rrSKeaYR4etpl+umywpyctN/l5vDlU1NF+4flh9RIiHXdDbVQ0je6QiyNTnU/Gi5pCWH9JG+w17wGj0HFD7e7GUmw0pezpxvrxgwLkuwqyu3JmAiAADMDrFLjAAQBowAIALMAgAFzAewGw/iVaNME3AHgMA8iQP/7cMQUA5MZzPoPoHHKKadfhf0JUQ8kC0KBJRM63Fz93xH0nDXWPVLbtXmLj38gKilVVyltXxVRNtNQG7Hdt93UMuUOKp602P+Ofvwpbpc2BlKdJ/fQrk0mZgkL7nOZqZ80GS9pJ0jbIqS1SOaoUMWWcLN2NWcn0U2uIuCjXAFqjlLycWdtF7tjsRTKMDmEdzAHgA8wA8ACMAZAHjARgOs9d5WOOxpM6cMMBQHM1kdDKrN8lLyMjKx2onG1JShWmyOgLZHd96O2x5ZAY+zOmr10OzDkJS7pfKcErnus1CVhLqXdiLSsyWswcncFouio4YKtAUx7z2W+KrHcw9ZLRmE5i1VE51tMm8FrXuTN0SF4VcqvaV/kJJglYnoYB+AJGASACpgFQCmYCuDKH2fs5J6M0ZEWmBhhe1n/+3LEFAPSCej6D+xqijinX0H9oVEUfn5bavZLZOl+Tjyloe7fkvHIyrYIXnw+mZb5Q8mOB206S5l8y4GpXPPXKGcbYMeIM/qbkGLdocRpN0vrQvl0+5HDXNeS622wr3LSkc9HK0v9yZfQZSLWyUgrTiFIdjelwHvewtrshfeV6eiqRRgnQmCYB8AGmARgCRgE4CgYCYDKnxoNix3E2Y6WAANL3Mhkk5Fr19OL+trvn+kuprjvle+G7rgLo8U/ddfVVMws0NMkbvPU//1tVx8Jv8pETE030ywvxQ1Nub1fivRYm9oK81twdqUDJu7bQM+tX2Qfpq96qeyOPFe7ZnGSQOc9WHbTMZOoMWGqAAAnLe87ZkS6TA9Q3owCsAAMASABzAFADcwCsEwOnhVtT58DFHQqCUpblH79m//7cMQXAhDdYv8P6KqCDyef2f0NUFxHPcux5yEqytRHuszHouucNNZWmmP2IVLq0MVvvquVyOOK90Qz9HfZUVbWeyDWVF3RGK3Sm1CarfW62pEJovFySMYxLRE4CCj2uY9poTE59dJ/EV44ytEYNkRVw1y1OsGMD8DUQMAqmAJgAhgCYBsYBECYnP4LMR3OJhTgWBqrPDEJyjvd0iciJyOR174V1JO7qU/h75eeXn1f3mnmN5ET//+RudhHZTmU81iL7fgr7hPk+bwpIVk5mDVkNFg2+JBiyxxdBJofPIUvD4pNjkERdgkShWikHYojKkRty+1ZkS1TBKw5oDAMxgCwAOYAoAgmAQgrh1orQ2arBGBEYhBlDWfROX0V/VlS+r+i3ZjW9+79KjO9eft8zuwIS1QCNuoW0V3/+3LEI4BPSKr8D+xKgeSUX5XflRAMqOGZ0BqcMYoWVpafDZ4QXZIyHc4yxToeuExJhCKMcIzQ0RThYAGA+OSgYAlBFRddqmugDXHuPZ1fxpdtYOGUwXAQwTD4wBYFbOkCahjAOgIECgEQiAB1FmwwACA4qqdlbI1bXM+9JqGnWqPqCI6URmf7IQ45AjF7BDXcdC0mNkVIS9kfeJADmkuLiJq1Oi8IoYVnb56OqipuciFEvPva4o+9Iw6qSYw05jz1agBAB3l+9I2KmmOdBgxGCgBmBwemAEgqxzXrWWYA6BABYAjGQAZVFqkBgcEH3d8mtGRqOutVexa6ZaoKu9/d+1+rGDbLciuZbQn1pFGBKs6UvVPpReBNOkyWQaPPHL/HpNT5FShiCBYTNeLcavYBCLHaeZ8vzinzTP/7cMQ8As4orPyu/KiBqKGfgd+VEDCRIYTBUADAsOgIConI6NcQUAfxkAgIAAVWZsb6AQNHaIuhPVv3/t+Z1EPRu9L6SImP2ydq9GlRaWe/3W1m6PlEPToUtZ1ig0tI9tz0gNXa9yF8MKWh5xAvIpM3Pe9oYt48tbXLmd6RrMNX9AHh2MGADMDBDFQXw5ut6TMAGAkCUApKgAQlOzx24vIL+7dey6NSxVpvITRLtoPq+h9TL6qjKKNqHjc/OL0bnAyMPvVPHhVsdLHnBIyDCn5EiBl3KtuaZtYSS1C1uEj3CW5ahrBYUqpYtY+cc820NP7hRyBWM1awkrDYBBcYDiAIQXU5E55UMArAjRAATDoASkozNwIpP3sk9Udi6rs72bX5+66Bt7qu7/nVEYaxrLrEJKvUEmzpx+//+3LEYAJOuKr6DvxIwcQVH1XflRgjQVceSWUHoCFbCGE1zFi7KHW2OMvS6eOThdDrAuAkTxl+eoILMG3vOzkXTUNic4GiDMHABMBhLMAGBpDmZYhUwFgCgAoBeKABiHNeDK4fkF//vZNEarcelzTOrqu1CiiuuxZ2k7u7ajCKrdiIfXXUXNtIExe0XY+qm1xUuZSGVKQecDDTwZqc6plLBsAC1w5YueYYZJLSpz45p9p+FzYFCiK395bljLzfX7GiAGBIKiYwAUELNf0WmDARwGEEACiCNeDpv4BAcc9KEUzP1tTtR/Sq+9fv+na75R33/1U+lu6/ah+/m2GL+TLAQoVOtoUgfWcFZkamYMmqJlqg/Va5ufT7s9/uQAA3oiq7ztiXtcNp5QWGYkAREGzACAN400dNROVOAv/7cMR/Ag78qvgO/EjBnKGf5c+VEI1Ixkb6Q3L7HTAzUOSKi4AUK3tldbtLVdcgv1YXbLocJ4u2eACntPFq/EBhA6zJJQUuuaL3nrwKE20KX7P/oA7sv7zOWM7MDKBbw4AsFgAIZAGDAEQNc0YxKyO3LMAMRvYA7cMAQXZ0po+btuur6qvOifjl0pZ02fXcgM4F0ckpUeS1tXS1C1OiFrLbiGh7ebUnoHf0KgAAKyvvM6SH0hDlv2AxbEgqMC8wDAE+NdzalzqHYxUdBAEj2wxrcPyy25ck6OcyqmimcUd3pOmpgxI/yEXch+pVtC9s7W1U45IPjEFxVaCOBWppcjWt7surGdhvZzlCAAHFQotJ49wp38R7OPcExQABoJFUUGAcgmJqejKsYF2A4mAMADQFAA0hGHs4hyX/+3LEoYJLuCsBLn9IAVmP4CX9FUj2OnZyvdndJVad7Fne4NHdTN3hvVtudaZTohhfs2nnU5DmNohnsdHVilK8/lWrgn0drN3IlSVy7WsyqRXJhQQGCUY0XLJYDawsMNDFip+mLssMFu7t7ExBTUUzLjEwMKqqqqqqqqqqqqrtiVv4l+YAQAOGFjiAxgQ4BqLAOoNAhzAzgvo7ifuZOJkwMdxnMKgsMEQVMBAGLJpjssh+olTeM+WuHpoWzIZ16aUnyWmb8YJ7p10obNLW3wMWOw3BPVbjZ5mrqSLleJM6XimnhrbirZKvjOTNmqoxLeVnPSjYeRC9a7SIvuFu+FjmLahlNcStXN2tGvEt6wNhVmYO6xv47hnYmTnADRYYmH6MynIqgJMZAAAAPrKmkk/z/Oo6ZgxBHl6Gzv/7cMTZgAvUKvsOf2gCFaufac+JGIeGAmDabqlFx1ToKAMTdyNxgAO2UiGd3ctGbK3Z5VRXc7Lrx7rEuvFUsExS73JDtRXQ5LVl1RpJj8rQ6pTrITtfYN3NxsjkZsZVzqRtrCCcwAoAsMK9DfjAiwFMIAaDAHQIEwRoMIOcr6czCzgTYwKMBpMBAALjAHQBcwAwAGMADAA0H10P3hPIZiFVUUxaqbHIVDyIYjoSogqqDC2RGq7mK6Op3S4TZVuzPrR+cxlLZskz+IrndUkuhQlN9pSqQql210Ig4kozummYhJ18NIZi84vm/J1Mjj95wIeRyw6ha2A8nW0Ha+RDAuSi1khkthJ3EL+hhhw0BBgBIBeYT0F8mA/ALBgFYAGYBUA4GCWhapwWmnwd6pCZWDAYjhWYQAkYHgP/+3LE8AAVHc7sD/UKiXEP4PXtCUyYCAAiouuHPWiMR1RllU6kO7PUuktSHMt1Goz039u6oNaNBOij2dHqZaKRzX5kprdBjq7SRrSOMdLqxEetCqUpENdqXoyoximLUqEdVsxrLersZ9XZdk1RTUIVpkOXuYyGu66p7xXbVjOFcOF1ACkIq7qSt2FKwIID1feMpkMwkAjEpDMDuB/DUWZC0wloDGMCHAOzAMgBQwBUAFAwAYW3VO1yX/lfhdIul03mZS8NyPLmf0R+WZX4bfbpDxqvP7/Jl0kL2Mp9nZ5HS1qL57JG/levlNTTpQMMPF3C8Eio595EWe43MBQyAkLEyLLj1yEtMBRL72IrMlHsqAlUha1XiDppGAEVnptyZWKxg8HmNiEYJGEKmjmRsBhZ4GeYFEAfGAhgC//7cMT/g9UyBOoPlHHCdD0dQf6VUZgDgAMYAaAAgYAATEa/GM7Mtbp2JZ0VCVZrI11S67BhGs6s5j3mRUYqOgqqdL6Pts7pexfl9ZEVZN6lyVTStHRdD3bTdDI5zkZ1qPcndyrd7MrVUj3dVxR7t5lrRC94bT11pebRQtUAABiRZbcxE24IIzAA4PG4AyybTBQcMnj0wVwIiM5Hg8TDUANQwMcBBMBSAGDAKQAkwBIAAMAFAAUJa7I3hnusi/SP5Ph2b97D77ehfP+nCh5nNswX3P/z/4d4tO0i8vhGkL7W4Xop/ekdnVnbenAa31pbzJf32O7n9I/nynSh4bQ2uHbabvfMus0nt2ugWqAlYlVrR90FVxADDBJlPlZ8z0tDBJFNIEgwiMLVMxEkdDFGQR8wTwBcMCNAJzD/+3LE7gIRuTruznxowkIz3aXPlRgSgBQwCsANMAUADAAABJDuxbKxLoqtyzTM66L3fGJa8Ee+9croldwFlCC56mK7/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -1121,7 +1121,10 @@ const ADMIN_ACTION_LABELS = [
   [/^\/api\/admin\/verify-requests\/[^/]+$/, 'قرار طلب توثيق'],
   [/^\/api\/admin\/member$/, 'تعديل عضو غرفة'],
   [/^\/api\/admin\/room\/create$/, 'إنشاء غرفة'],
-  [/^\/api\/admin\/room$/, 'تعديل أو حذف غرفة']
+  [/^\/api\/admin\/room$/, 'تعديل أو حذف غرفة'],
+  [/^\/api\/admin\/flags\/[^/]+\/delete$/, 'حذف ميزة'],
+  [/^\/api\/admin\/flags\/[^/]+$/, 'تعديل ميزة'],
+  [/^\/api\/admin\/flags$/, 'ميزة جديدة']
 ];
 function adminActionLabel(p) {
   for (let i = 0; i < ADMIN_ACTION_LABELS.length; i++) if (ADMIN_ACTION_LABELS[i][0].test(String(p || ''))) return ADMIN_ACTION_LABELS[i][1];
@@ -5815,17 +5818,20 @@ function appListHtml(kind) {
     + '.ct{font-size:15px;font-weight:800;line-height:1.6;margin:0 0 8px}'
     + '.cm{font-size:12px;color:' + muted + '}'
     + '.empty{font-size:15px;color:' + muted + ';padding:30px 8px;text-align:center;border-top:1px solid ' + hair + '}';
+  // 4.556: رسائل صريحة بدل إطار فاضي: يوتيوب = «مش قادر أجيب الفيديوهات دلوقتي»، تيك توك لما القايمة فاضية = «مفيش روابط متضافة لسه»
+  const failMsgL = 'مش قادر أجيب الفيديوهات دلوقتي';
+  const emptyMsgL = isYt ? failMsgL : 'مفيش روابط متضافة لسه';
   const js = '(function(){var box=document.getElementById("list"),st=document.getElementById("st");'
-    + 'function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}'
+    + 'function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c];});}'
     + 'function line(t){var d=document.createElement("div");d.className="empty";d.textContent=t;box.appendChild(d);}'
     + 'fetch("' + apiUrl + '",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){'
     + 'box.innerHTML="";if(!d||d.on===false||d.on===undefined&&!(d.videos||[]).length){line("القسم ده مقفول دلوقتي.");return;}'
-    + 'var v=(d.videos||[]);if(!v.length){line("مفيش حاجة هنا دلوقتي.");return;}'
+    + 'var v=(d.videos||[]);if(!v.length){line(' + JSON.stringify(emptyMsgL) + ');return;}'
     + 'for(var i=0;i<v.length;i++){var it=v[i];var a=document.createElement("a");a.className="card";a.href=String(it.url||it.embed||"#");a.target="_blank";a.rel="noopener noreferrer";'
-    + 'var h="";if(it.thumb||it.cover)h+="<img class=\"thumb\" loading=\"lazy\" alt=\"\" src=\""+esc(it.thumb||it.cover)+"\">";'
-    + 'h+="<div class=\"cb\"><div class=\"ct\">"+esc(it.title||"بدون عنوان")+"</div><div class=\"cm\">"+esc(it.channel||it.author||"")+"</div></div>";'
+    + 'var h="";if(it.thumb||it.cover)h+="<img class=\\"thumb\\" loading=\\"lazy\\" alt=\\"\\" src=\\""+esc(it.thumb||it.cover)+"\\">";'
+    + 'h+="<div class=\\"cb\\"><div class=\\"ct\\">"+esc(it.title||"بدون عنوان")+"</div><div class=\\"cm\\">"+esc(it.channel||it.author||"")+"</div></div>";'
     + 'a.innerHTML=h;box.appendChild(a);}st.textContent=v.length+" عنصر";'
-    + '}).catch(function(){box.innerHTML="";line("مش قادر أجيب القسم ده دلوقتي.");});})();';
+    + '}).catch(function(){box.innerHTML="";line(' + JSON.stringify(failMsgL) + ');});})();';
   return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
     + '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
     + '<meta name="theme-color" content="' + B.bg + '">'
@@ -6049,7 +6055,7 @@ function appVideosHtml() {
 // مفيهاش مربعات بتتشال هي كمان، لأن التطبيق بيعتبرها "مفيش قائمة" ويرجع لشاشته.
 const LIST_TARGETS = ['feed', 'search', 'statuses', 'chats', 'profile', 'radio', 'tasbih', 'settings', 'external', 'theme', 'page'];
 // 4.277: أسماء الأيقونات اللي التطبيق بيرسمها فعلاً — أي اسم برّا القايمة بيتشال بدل ما يتخزن ويطلع مربع فاضي
-const LIST_ICONS = ['feed','chat','status','search','person','people','bell','bell_off','bookmark','heart','heart_outline','star','globe','gallery','photo','camera','video','mic','call','clock','hash','folder','doc','gear','flag','archive','download','link','moon','sun','radio','reels','plus','send','more','lock','tasbih'];
+const LIST_ICONS = ['admin', 'archive', 'arrow_up', 'audio', 'back', 'ball', 'bell', 'bell_off', 'block', 'bookmark', 'cake', 'call', 'camera', 'camera_flip', 'chat', 'check', 'chevron', 'clock', 'close', 'comment', 'compass', 'contact', 'copy', 'delete', 'doc', 'download', 'dua', 'edit', 'error', 'event', 'eye', 'eye_off', 'face', 'feed', 'file', 'flag', 'folder', 'food', 'forward', 'friday', 'friends', 'gallery', 'gear', 'globe', 'groups', 'hand', 'hash', 'heart', 'heart_outline', 'heart_tag', 'hide', 'home', 'info', 'key', 'lang', 'link', 'list', 'live', 'locked', 'log', 'logout', 'market', 'menu', 'mic', 'mic_off', 'mood', 'moon', 'more', 'page', 'pause', 'paw', 'people', 'person', 'photo', 'pin', 'pin_tag', 'place', 'plane', 'play', 'plus', 'poll', 'private', 'public', 'qr', 'quote', 'radio', 'reels', 'reply', 'repost', 'save', 'saved', 'search', 'send', 'server', 'share', 'shield', 'sound_wave', 'speaker', 'speaker_off', 'star', 'status', 'steps', 'stop', 'success', 'sun', 'tag', 'tasbih', 'text', 'verified', 'video', 'video_off', 'warning', 'work', 'wrench'];
 const LIST_PAGES = ['account', 'security', 'privacy', 'appearance', 'look', 'language', 'notify', 'sound', 'chats', 'radio', 'duas', 'friday', 'agecalc', 'compass', 'steps', 'startuplog', 'tasbih', 'logout'];
 function listIdsOf(raw) {
   let arr = [];
@@ -6076,6 +6082,7 @@ function cleanListsString(raw) {
       if (!t || typeof t !== 'object') continue;
       const title = String(t.title || '').trim().slice(0, 60);
       const target = String(t.target || '').trim().toLowerCase();
+      // 4.555: المربع من غير اسم بيترمي — واللوحة بتمنع الحفظ قبل كده وتقول للمستخدم يسميه
       if (!title || LIST_TARGETS.indexOf(target) < 0) continue;
       let url = String(t.url || '').trim().slice(0, 300);
       if (target === 'external' && !/^https?:\/\//i.test(url)) continue;
@@ -6083,19 +6090,27 @@ function cleanListsString(raw) {
       if (target !== 'external' && target !== 'page') url = '';
       const image = String(t.image || '').trim().slice(0, 300);
       const subtitle = String(t.subtitle || '').trim().slice(0, 60);
-      // 4.277: الأيقونة بعد الصورة في الترتيب — صورة، وبعدين أيقونة، وبعدين أول حرف من العنوان
       const iconRaw = String(t.icon || '').trim().toLowerCase();
       const icon = LIST_ICONS.indexOf(iconRaw) >= 0 ? iconRaw : '';
-      items.push({ title: title, target: target, url: url, image: image, subtitle: subtitle, icon: icon });
+      // 4.555: «خبّي المربع» — بيتحفظ مع القائمة والتطبيق بيعرض اللي ظاهر بس
+      const hidden = t.hidden === true;
+      items.push({ title: title, target: target, url: url, image: image, subtitle: subtitle, icon: icon, hidden: hidden });
       if (items.length >= 24) break;
     }
-    if (!items.length) continue;
-    const one = { id: id, title: String(L.title || '').trim().slice(0, 60), cols: Math.max(2, Math.min(Number(L.cols) || 3, 5)), items: items };
+    // 4.555: القائمة الفاضية بتتحفظ زي ما هي — عشان يقدر يسمّي القائمة الأول وبعدين يضيف مربعاتها.
+    // قبل كده كانت بتترمي في السكوت، فاللي يعمل قائمة جديدة يحفظها يلاقيها اختفت.
+    const one = {
+      id: id,
+      title: String(L.title || '').trim().slice(0, 60),
+      cols: Math.max(2, Math.min(Number(L.cols) || 3, 5)),
+      layout: String(L.layout || '') === 'rows' ? 'rows' : 'grid',
+      items: items
+    };
     if (out.some((x) => x.id === id)) continue;
     out.push(one);
     if (out.length >= 8) break;
   }
-  return out.length ? JSON.stringify(out) : '';
+  return JSON.stringify(out);
 }
 // 4.362: اللوحة كانت بتسمي صف لوحة المعلومات "dashboard" والتطبيق بيعرفه "insights".
 // بنترجمه وقت القراءة والكتابة عشان ترتيب عمر المحفوظ يفضل زي ما اختاره.
@@ -7001,6 +7016,95 @@ function appStorageBytes() {
 // ===== 4.363: عدّاد بيانات حقيقي — الخروج من كل مصدر، والداخل من الرفع، وتنبيه عند ٧٠٪ =====
 const NETSTATS_KEY = 'netstats';
 let netStats = { day: '', out: { supabase: 0, b2: 0, local: 0 }, up: 0, files: 0, savedAt: 0 };
+
+// ===== 4.554: إجمالي كل يوم محفوظ — الشهر لحد النهاردة بدل «النهاردة × 30» =====
+const NETDAYS_KEY = 'net_days_v1';
+const NETDAYS_MAX = 70;
+let netDays = {};
+function netDaysLoad() {
+  try {
+    const v = cache.get(NETDAYS_KEY);
+    netDays = (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+  } catch (e) { netDays = {}; }
+}
+function netDaysSave() {
+  try { cache.set(NETDAYS_KEY, netDays); scheduleSave(NETDAYS_KEY, netDays); } catch (e) { }
+}
+function netDayBump(day, kind, n) {
+  if (!netDays[day] || typeof netDays[day] !== 'object') netDays[day] = { supabase: 0, b2: 0, local: 0 };
+  const row = netDays[day];
+  row[kind] = (Number(row[kind]) || 0) + n;
+  const keys = Object.keys(netDays).sort();
+  while (keys.length > NETDAYS_MAX) { const k = keys.shift(); delete netDays[k]; }
+  netDaysSave();
+}
+// أول تشغيل بعد التحديث: بنسجّل اللي العدّاد شايفه النهاردة عشان الشهر ما يطلعش ناقص
+function netSeedToday() {
+  const day = netDayNow();
+  const row = (netDays[day] && typeof netDays[day] === 'object') ? netDays[day] : { supabase: 0, b2: 0, local: 0 };
+  row.supabase = Math.max(Number(row.supabase) || 0, Number(netStats.out.supabase) || 0);
+  row.b2 = Math.max(Number(row.b2) || 0, Number(netStats.out.b2) || 0);
+  row.local = Math.max(Number(row.local) || 0, Number(netStats.out.local) || 0);
+  netDays[day] = row;
+  netDaysSave();
+}
+function netMonthToDate() {
+  const prefix = new Date().toISOString().slice(0, 7);
+  const out = { supabase: 0, b2: 0, local: 0, days: 0, month: prefix };
+  const keys = Object.keys(netDays).sort();
+  for (const k of keys) {
+    if (String(k).indexOf(prefix) !== 0) continue;
+    const row = netDays[k] || {};
+    const a = Number(row.supabase) || 0, b = Number(row.b2) || 0, c = Number(row.local) || 0;
+    out.supabase += a; out.b2 += b; out.local += c;
+    if (a || b || c) out.days += 1;
+  }
+  return out;
+}
+function renderBwBytes() {
+  const env = Number(process.env.RENDER_BANDWIDTH_MB || 0);
+  const st = Number(settings.render_bw_mb || 0);
+  const mb = env > 0 ? env : st;
+  return mb > 0 ? mb * 1024 * 1024 : 0;
+}
+// كل مصدر لوحده وحصته الحقيقية. pct = null يعني مفيش حصة معروفة (بنقولها، ما بنخمّنش)
+function egressLines(mtd) {
+  const days = Math.max(1, Number((mtd || {}).days) || 1);
+  const m = mtd || { supabase: 0, b2: 0, local: 0 };
+  const lines = [];
+  lines.push({
+    key: 'egress_supabase',
+    label: 'خروج Supabase Storage',
+    used: m.supabase,
+    limit: SUPABASE_FREE.egressBytes,
+    pct: pctOf(m.supabase, SUPABASE_FREE.egressBytes),
+    hint: 'من أول الشهر لحد النهاردة (UTC) — الحصة المجانية ٥ جيجا في الشهر'
+  });
+  const b2Stored = (B2_ON && b2State.usage) ? (Number(b2State.usage.bytes) || 0) : 0;
+  const b2Limit = b2Stored > 0 ? (b2Stored * 3 * days) : 0;
+  lines.push({
+    key: 'egress_b2',
+    label: 'تنزيلات B2',
+    used: m.b2,
+    limit: b2Limit,
+    pct: b2Limit > 0 ? pctOf(m.b2, b2Limit) : null,
+    hint: b2Stored > 0
+      ? ('من أول الشهر لحد النهاردة (UTC) — التنزيل المجاني في B2 ٣ أضعاف المخزّن: ' + mbRound(b2Stored) + ' ميجا × ٣ × ' + days + ' يوم')
+      : 'مفيش ملفات على B2، فمفيش حصة تنزيل تتحسب'
+  });
+  const rl = renderBwBytes();
+  lines.push({
+    key: 'egress_local',
+    label: 'ملفات من ديسك السيرفر (باندويدث ريندر)',
+    used: m.local,
+    limit: rl,
+    pct: rl > 0 ? pctOf(m.local, rl) : null,
+    hint: rl > 0
+      ? 'من أول الشهر لحد النهاردة (UTC) — الحصة من إعداد render_bw_mb'
+      : 'من أول الشهر لحد النهاردة (UTC) — حصة ريندر مش معروفة للوحة، فالرقم ده قياس مش نسبة'
+  });
+  return lines;
+}
 function netDayNow() { return new Date().toISOString().slice(0, 10); }
 function netResetDay() { netStats.day = netDayNow(); netStats.out = { supabase: 0, b2: 0, local: 0 }; netStats.up = 0; netStats.files = 0; }
 function netInit() {
@@ -7022,6 +7126,8 @@ function netInit() {
     netResetDay();
   }
   if (netStats.day !== netDayNow()) netResetDay();
+  netDaysLoad();
+  netSeedToday();
 }
 function netSave(force) {
   const now = Date.now();
@@ -7034,7 +7140,7 @@ function netAdd(kind, bytes) {
   if (!n) return;
   if (netStats.day !== netDayNow()) netResetDay();
   if (kind === 'up') netStats.up += n;
-  else if (netStats.out[kind] !== undefined) { netStats.out[kind] += n; netStats.files += 1; }
+  else if (netStats.out[kind] !== undefined) { netStats.out[kind] += n; netStats.files += 1; netDayBump(netDayNow(), kind, n); }
   else return;
   netSave(false);
 }
@@ -7092,13 +7198,18 @@ function storageAlertsNow() {
     const b2Pct = pctOf(b2Used, b2LimitBytes);
     if (b2Pct >= 70) out.push({ key: 'b2', label: 'Backblaze B2', pct: b2Pct, usedMb: mbRound(b2Used), limitMb: B2_FREE_MB, hint: 'الخطة المجانية ١٠ جيجا' });
   }
+  if (B2_ON && b2Read.ok === false) out.push({ key: 'b2_read', label: 'قراءة B2 فاشلة', pct: 100, usedMb: 0, limitMb: 0, hint: 'GET على B2 رجّع ' + (b2Read.status || 'خطأ شبكة') + (b2Read.code ? (' (' + b2Read.code + ')') : '') + ' — التنزيلات من B2 واقفة لحد ما تتصلّح' });
   const kvb = kvBytesNow();
   const dbPct = pctOf(kvb, SUPABASE_FREE.dbBytes);
   if (dbPct >= 70) out.push({ key: 'db', label: 'قاعدة البيانات', pct: dbPct, usedMb: mbRound(kvb), limitMb: Math.round(SUPABASE_FREE.dbBytes / (1024 * 1024)), hint: 'الخطة المجانية ٥٠٠ ميجا' });
-  const outBytes = netStats.out.supabase + netStats.out.b2 + netStats.out.local;
-  const proj = outBytes * 30;
-  const egPct = pctOf(proj, SUPABASE_FREE.egressBytes);
-  if (egPct >= 70) out.push({ key: 'egress', label: 'باندويدث (تقدير شهري)', pct: egPct, usedMb: mbRound(proj), limitMb: Math.round(SUPABASE_FREE.egressBytes / (1024 * 1024)), hint: 'تقدير من بايتات النهاردة × ٣٠ — الخطة المجانية ٥ جيجا' });
+  // 4.554: مفيش «النهاردة × 30» — إجمالي الشهر لحد النهاردة، وكل مصدر على حصته
+  const egMtd = netMonthToDate();
+  const egList = egressLines(egMtd);
+  for (const ln of egList) {
+    if (ln.pct !== null && ln.pct >= 70) {
+      out.push({ key: ln.key, label: ln.label, pct: ln.pct, usedMb: mbRound(ln.used), limitMb: Math.round(ln.limit / (1024 * 1024)), hint: ln.hint });
+    }
+  }
   return out;
 }
 
@@ -8280,7 +8391,7 @@ function aiPanelContextBase(message) {
   const base = 'أنت مساعد ذكي لتطبيق TOPY One ولمالكه. جاوب بالعربي المصري، باختصار وبخطوات عملية. لو المعلومة مش في اللي تحت، قول إنك مش متأكد بدل ما تخترع.';
   const keys = Object.keys(DEFAULT_SETTINGS).length;
   if (aud === 'panel') {
-    return base + '\n\nالجمهور: مالك التطبيق بيستخدم لوحة التحكم.\n' + AI_PANEL_KB + '\n\n' + panelKb() + '\nعدد مفاتيح الإعدادات: ' + keys + '.';
+    return base + '\n\nالجمهور: مالك التطبيق بيستخدم لوحة التحكم.\n' + AI_PANEL_KB + '\n\n' + panelKb() + '\n\n' + aiLiveState() + '\nعدد مفاتيح الإعدادات: ' + keys + '.';
   }
   return base + '\n\nالجمهور: مستخدم عادي على الموبايل.\n' + AI_APP_KB;
 }
@@ -8517,6 +8628,476 @@ async function aiReply(message, history, engine, extra, files) {
   aiCool.stats.lastAt = new Date().toISOString();
   // 4.478: المحرك المجاني بيسمّي نفسه — الحقل الفاضي كان بيبان كأنه باج في شاشة المساعد
   return { reply: aiClip(out), ms: aiCool.stats.lastMs, engine: 'free', model: 'openai' };
+}
+// ===== 4.559: المساعد بقى شايف حالة اللوحة الحقيقية، وبيقدر ينفّذ أوامر بنفس مسار اللوحة =====
+const AI_SWITCHES = [
+  ['youtube_on', 'قسم يوتيوب'],
+  ['tiktok_on', 'قسم تيك توك'],
+  ['translate_on', 'زرار الترجمة'],
+  ['imagegen_on', 'توليد الصور'],
+  ['aichat_on', 'المساعد في التطبيق'],
+  ['feeds_on', 'الخلاصات']
+];
+const AI_SCREEN_AR = {
+  home: 'الرئيسية', chats: 'المحادثات', chat: 'المحادثة', statuses: 'اليوميات',
+  menu: 'قائمة الملف', profile_menu: 'قائمة الملف', profile: 'الملف الشخصي',
+  comments: 'التعليقات', saved: 'المحفوظات', settings: 'الإعدادات',
+  followers: 'المتابعون', viewers: 'المشاهدون', composer: 'سطر الكتابة',
+  tabs: 'تابات الفيد', post: 'كارت المنشور', bottomnav: 'الشريط السفلي'
+};
+function aiOnOff(v) {
+  const s = String(v === undefined || v === null ? '' : v).trim().toLowerCase();
+  return !(s === 'off' || s === '0' || s === 'false' || s === 'no');
+}
+function aiBytesAr(n) {
+  const b = Number(n) || 0;
+  if (b >= 1024 * 1024 * 1024) return (Math.round(b / 1024 / 1024 / 1024 * 10) / 10) + ' جيجا';
+  if (b >= 1024 * 1024) return Math.round(b / 1024 / 1024) + ' ميجا';
+  if (b >= 1024) return Math.round(b / 1024) + ' كيلو';
+  return b + ' بايت';
+}
+function aiListsNow() {
+  try {
+    const a = JSON.parse(String(settings.lists || '') || '[]');
+    return Array.isArray(a) ? a : [];
+  } catch (e) { return []; }
+}
+function aiFindList(lists, ref) {
+  const r = String(ref === undefined || ref === null ? '' : ref).trim().toLowerCase();
+  if (!r) return null;
+  const arr = Array.isArray(lists) ? lists : [];
+  for (const l of arr) if (String(l.id || '').toLowerCase() === r) return l;
+  for (const l of arr) if (String(l.title || '').trim().toLowerCase() === r) return l;
+  for (const l of arr) if (String(l.title || '').toLowerCase().indexOf(r) >= 0) return l;
+  return null;
+}
+// كتالوج أجزاء الشاشات بيتقري من SCREENS_MAP اللي جوه صفحة اللوحة نفسها — مش مكتوب بالإيد
+let AI_PARTS_CACHE = null;
+function aiScreenParts() {
+  if (AI_PARTS_CACHE) return AI_PARTS_CACHE;
+  const out = {};
+  try {
+    const html = adminPage();
+    const at = html.indexOf('var SCREENS_MAP = ');
+    if (at < 0) return out;
+    const start = html.indexOf('{', at);
+    let depth = 0, end = -1, inStr = false, escNow = false;
+    for (let i = start; i < html.length; i++) {
+      const ch = html.charAt(i);
+      if (inStr) {
+        if (escNow) escNow = false;
+        else if (ch === String.fromCharCode(92)) escNow = true;
+        else if (ch === '"') inStr = false;
+        continue;
+      }
+      if (ch === '"') { inStr = true; continue; }
+      if (ch === '{') depth++;
+      else if (ch === '}') { depth--; if (depth === 0) { end = i; break; } }
+    }
+    if (end < 0) return out;
+    const map = JSON.parse(html.slice(start, end + 1));
+    for (const k of Object.keys(map)) {
+      const parts = (map[k] && map[k].parts) || [];
+      out[k] = parts.map((x) => String((x && x.id) || '')).filter(Boolean);
+      if (map[k] && map[k].menu && Array.isArray(map[k].menu.parts)) {
+        out['menu'] = map[k].menu.parts.map((x) => String((x && x.id) || '')).filter(Boolean);
+      }
+    }
+    AI_PARTS_CACHE = out;
+  } catch (e) { return out; }
+  return out;
+}
+function aiLiveState() {
+  const L = [];
+  L.push('=== حالة اللوحة دلوقتي (اتقريت لحظة السؤال — دي الحقيقة، ولو التعارضت مع أي كلام قديم تحت، دي اللي تتبعها) ===');
+  L.push('إصدار السيرفر: ' + SERVER_VER + '.');
+  L.push('مفاتيح الميزات: ' + AI_SWITCHES.map((x) => x[1] + ' [' + x[0] + '] = ' + (aiOnOff(settings[x[0]]) ? 'شغال' : 'مقفول')).join(' · ') + '.');
+  const lists = aiListsNow();
+  const act = String(settings.lists_settings || '').trim();
+  if (!lists.length) {
+    L.push('قوائم «شبكة الإعدادات»: مفيش ولا قائمة — القسم فاضي، والتطبيق على شاشته العادية.');
+  } else {
+    L.push('قوائم «شبكة الإعدادات» (' + lists.length + ') — النشطة: ' + (act ? act : 'بدون، يعني التطبيق على شاشته العادية') + ':');
+    for (const l of lists) {
+      const items = Array.isArray(l.items) ? l.items : [];
+      const tiles = items.map((t) => String(t.title || '?') + '→' + String(t.target || '') + (t.icon ? '/' + t.icon : '') + (t.hidden ? '(مخفي)' : '')).join('، ');
+      L.push('- ' + String(l.id || '') + ' «' + String(l.title || 'بدون اسم') + '» · ' + items.length + ' مربع' + (tiles ? ': ' + tiles : ' (فاضية)'));
+    }
+  }
+  const hid = [];
+  for (const k of Object.keys(AI_SCREEN_AR)) {
+    const raw = String(settings['arrange_' + k + '_hidden'] || '').trim();
+    if (raw) hid.push((AI_SCREEN_AR[k] || k) + ' (' + k + '): ' + raw);
+  }
+  L.push(hid.length ? ('أجزاء مخفية في التطبيق: ' + hid.join(' · ') + '.') : 'مفيش جزء مخفي في أي شاشة.');
+  try {
+    const mtd = netMonthToDate();
+    const b2Stored = (B2_ON && b2State && b2State.usage) ? (Number(b2State.usage.bytes) || 0) : 0;
+    L.push('التخزين: أقصى حجم ملف مرفوع ' + (Number(settings.maxUploadMb) || 50) + ' ميجا · بيانات شهر ' + mtd.month + ' (UTC): خروج Supabase ' + aiBytesAr(mtd.supabase) + ' · تنزيلات B2 ' + aiBytesAr(mtd.b2) + ' · محلي ' + aiBytesAr(mtd.local) + '.');
+    L.push('B2: ' + (B2_ON ? 'مفتوح' : 'مقفول') + (b2Stored ? (' · المخزّن ' + aiBytesAr(b2Stored)) : '') + '.');
+    L.push('أرقام: المستخدمون ' + users.length + ' · المنشورات ' + posts.length + ' · الغرف ' + rooms.length + ' · اليوميات ' + statuses.length + '.');
+    const bad = [];
+    if (B2_ON && String(b2State.selfTest || '') && String(b2State.selfTest) !== 'ok') bad.push('اختبار قراءة B2: ' + String(b2State.selfTest));
+    if (B2_ON && Number(b2State.failed) > 0) bad.push('رفع B2 فشل ' + Number(b2State.failed) + ' مرة');
+    if (Number(saveFailures) > 0) bad.push('فشل حفظ ' + Number(saveFailures));
+    if (archiveState && archiveState.failed) bad.push('أرشيف فشل ' + Number(archiveState.failed));
+    if (aiLast && aiLast.err) bad.push('آخر خطأ في الموديل: ' + String(aiLast.err).slice(0, 80));
+    L.push(bad.length ? ('أعطال مسجّلة دلوقتي: ' + bad.join(' · ') + '.') : 'مفيش عطل مسجّل دلوقتي في العدادات (B2/الحفظ/الأرشيف/الموديل).');
+  } catch (e) { }
+  return L.join('\n');
+}
+function aiPanelCtxFull(message) {
+  // اللوحة دايماً جمهورها المالك: الحالة الحقيقية الأول، بعدها المعرفة الثابتة
+  const keysN = Object.keys(DEFAULT_SETTINGS).length;
+  const baseN = 'أنت مساعد لوحة تحكم TOPY One، وبتتكلم مع مالك التطبيق نفسه. جاوب بالعربي المصري، باختصار وبخطوات عملية. أي سؤال عن التطبيق أو الميزات أو الأرقام: الجواب من «حالة اللوحة» اللي تحت، وهي الأحدث والأصح. لو المعلومة مش موجودة فيها قول إنك مش متأكد بدل ما تخترع.';
+  return baseN + '\n\n' + aiLiveState() + '\n\n' + AI_PANEL_KB + '\n\n' + panelKb() + '\nعدد مفاتيح الإعدادات: ' + keysN + '.';
+}
+// الأدوات اللي الموديل بينادي عليها — كلها بتنفّذ من مسار /api/admin/settings نفسه
+const AI_TOOL_DECLS = [
+  {
+    name: 'toggle_feature',
+    description: 'يقفل أو يشغّل ميزة في التطبيق بمفتاحها.',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        key: { type: 'STRING', description: 'youtube_on أو tiktok_on أو translate_on أو imagegen_on أو aichat_on أو feeds_on' },
+        on: { type: 'BOOLEAN', description: 'true = شغّل، false = اقفل' }
+      },
+      required: ['key', 'on']
+    }
+  },
+  {
+    name: 'create_list',
+    description: 'ينشئ قائمة مربعات جديدة في قسم «شبكة الإعدادات».',
+    parameters: {
+      type: 'OBJECT',
+      properties: { title: { type: 'STRING', description: 'اسم القائمة' } },
+      required: ['title']
+    }
+  },
+  {
+    name: 'add_tile',
+    description: 'يضيف مربع لقائمة موجودة في «شبكة الإعدادات».',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        list: { type: 'STRING', description: 'معرّف القائمة أو اسمها' },
+        title: { type: 'STRING', description: 'اسم المربع' },
+        target: { type: 'STRING', description: 'feed أو search أو statuses أو chats أو profile أو radio أو tasbih أو settings أو external أو theme أو page' },
+        icon: { type: 'STRING', description: 'اسم أيقونة من طقم اللوحة زي video أو chat أو folder أو play' },
+        subtitle: { type: 'STRING' },
+        url: { type: 'STRING', description: 'لازم لو target = external (رابط http) أو page' },
+        hidden: { type: 'BOOLEAN' }
+      },
+      required: ['list', 'title', 'target']
+    }
+  },
+  {
+    name: 'hide_part',
+    description: 'يخفي أو يرجّع جزء من شاشة في التطبيق (نفس مفاتيح arrange_*).',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        screen: { type: 'STRING', description: 'home أو chats أو chat أو profile أو menu أو settings أو followers أو viewers' },
+        part: { type: 'STRING', description: 'معرّف الجزء زي composer أو tabs أو post' },
+        hidden: { type: 'BOOLEAN', description: 'true = اخفيه، false = رجّعه' }
+      },
+      required: ['screen', 'part', 'hidden']
+    }
+  },
+  {
+    name: 'set_active_list',
+    description: 'يحدد القائمة اللي تظهر في التطبيق مكان شاشة الإعدادات. سيبها فاضية عشان ترجع الشاشة العادية.',
+    parameters: {
+      type: 'OBJECT',
+      properties: { list: { type: 'STRING', description: 'معرّف القائمة أو اسمها، أو فاضي = بدون' } },
+      required: ['list']
+    }
+  }
+];
+async function aiPatchSettings(patch, authHeader) {
+  const port = Number(PORT) || 3000;
+  const r = await fetch('http://127.0.0.1:' + port + '/api/admin/settings', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': String(authHeader || '') },
+    body: JSON.stringify(patch || {})
+  });
+  let j = {};
+  try { j = await r.json(); } catch (e) { j = {}; }
+  return { status: r.status, ok: r.ok, body: j || {} };
+}
+async function aiDoAction(call, authHeader) {
+  const name = String((call && call.name) || '');
+  const a = (call && call.args) || {};
+  try {
+    if (name === 'toggle_feature') {
+      const key = String(a.key || '').trim();
+      const hit = AI_SWITCHES.filter((x) => x[0] === key)[0];
+      if (!hit) return { ok: false, text: 'المفتاح «' + (key || 'فاضي') + '» مش من مفاتيح الميزات المعروفة.', route: 0 };
+      const val = a.on ? '' : 'off';
+      const res = await aiPatchSettings({ [key]: val }, authHeader);
+      const after = (res.body && res.body.settings) ? String(res.body.settings[key] || '') : '';
+      const ok = res.ok && aiOnOff(after) === !!a.on;
+      return {
+        ok: ok,
+        text: (ok ? ((a.on ? 'شغّلت ' : 'قفلت ') + hit[1]) : ('مش قادر أ' + (a.on ? 'شغّل ' : 'قفل ') + hit[1])) + ' — ' + key + ' على السيرفر دلوقتي: ' + (after ? after : 'فاضي (يعني شغال)') + '.',
+        route: res.status
+      };
+    }
+    if (name === 'create_list') {
+      const title = String(a.title || '').trim().slice(0, 60);
+      if (!title) return { ok: false, text: 'محتاج اسم للقائمة.', route: 0 };
+      const lists = aiListsNow();
+      let n = 1;
+      while (lists.some((l) => String(l.id || '') === 'list_' + n)) n++;
+      const id = 'list_' + n;
+      lists.push({ id: id, title: title, cols: 3, layout: 'grid', items: [] });
+      const res = await aiPatchSettings({ lists: JSON.stringify(lists) }, authHeader);
+      const after = aiListsNow();
+      const got = after.filter((l) => String(l.id || '') === id)[0];
+      return {
+        ok: !!(res.ok && got),
+        text: (res.ok && got) ? ('عملت قائمة «' + String(got.title || title) + '» بمعرّف ' + id + '، فاضية ٠ مربعات.') : 'مش قادر أعمل القائمة.',
+        route: res.status
+      };
+    }
+    if (name === 'add_tile') {
+      const lists = aiListsNow();
+      const L = aiFindList(lists, a.list);
+      if (!L) return { ok: false, text: 'مفيش قائمة اسمها أو معرّفها «' + String(a.list || '') + '».', route: 0 };
+      const title = String(a.title || '').trim().slice(0, 60);
+      const target = String(a.target || '').trim().toLowerCase();
+      if (!title) return { ok: false, text: 'المربع محتاج اسم.', route: 0 };
+      if (LIST_TARGETS.indexOf(target) < 0) return { ok: false, text: 'الهدف «' + target + '» مش من أهداف التطبيق (' + LIST_TARGETS.join('/') + ').', route: 0 };
+      let url = String(a.url || '').trim().slice(0, 300);
+      if (target === 'external' && !/^https?:\/\//i.test(url)) return { ok: false, text: 'المربع الخارجي محتاج رابط يبدأ بـ http.', route: 0 };
+      if (target === 'page' && LIST_PAGES.indexOf(url.toLowerCase()) < 0) return { ok: false, text: 'اسم الصفحة «' + url + '» مش من صفحات التطبيق (' + LIST_PAGES.join('/') + ').', route: 0 };
+      if (target !== 'external' && target !== 'page') url = '';
+      const iconRaw = String(a.icon || '').trim().toLowerCase();
+      const icon = LIST_ICONS.indexOf(iconRaw) >= 0 ? iconRaw : '';
+      const items = Array.isArray(L.items) ? L.items.slice() : [];
+      const before = items.length;
+      items.push({
+        title: title,
+        target: target,
+        url: url,
+        image: '',
+        subtitle: String(a.subtitle || '').trim().slice(0, 60),
+        icon: icon,
+        hidden: a.hidden === true
+      });
+      L.items = items;
+      const res = await aiPatchSettings({ lists: JSON.stringify(lists) }, authHeader);
+      const after = aiListsNow();
+      const L2 = after.filter((l) => String(l.id || '') === String(L.id || ''))[0];
+      const n2 = L2 && Array.isArray(L2.items) ? L2.items.length : 0;
+      return {
+        ok: !!(res.ok && n2 === before + 1),
+        text: (res.ok && n2 === before + 1)
+          ? ('ضفت مربع «' + title + '» في قائمة «' + String(L.title || L.id) + '»، بيروح على ' + target + (icon ? '، أيقونة ' + icon : '') + '. القائمة بقت ' + n2 + ' مربع.')
+          : ('مش قادر أضيف المربع في قائمة «' + String(L.title || L.id) + '».'),
+        route: res.status
+      };
+    }
+    if (name === 'hide_part') {
+      let k = String(a.screen || '').trim().toLowerCase();
+      if (!AI_SCREEN_AR[k]) {
+        const ar = Object.keys(AI_SCREEN_AR).filter((x) => AI_SCREEN_AR[x] === String(a.screen || '').trim())[0];
+        if (ar) k = ar;
+      }
+      if (!AI_SCREEN_AR[k]) return { ok: false, text: 'الشاشة «' + String(a.screen || '') + '» مش معروفة عندي.', route: 0 };
+      const part = String(a.part || '').trim().toLowerCase();
+      const parts = aiScreenParts()[k] || [];
+      if (parts.length && parts.indexOf(part) < 0) {
+        return { ok: false, text: 'الجزء «' + part + '» مش موجود في ' + AI_SCREEN_AR[k] + '. الموجود: ' + parts.slice(0, 12).join('/') + '.', route: 0 };
+      }
+      const key = 'arrange_' + k + '_hidden';
+      const cur = String(settings[key] || '').split(',').map((x) => x.trim()).filter(Boolean);
+      const next = a.hidden ? (cur.indexOf(part) >= 0 ? cur : cur.concat([part])) : cur.filter((x) => x !== part);
+      const res = await aiPatchSettings({ [key]: next.join(',') }, authHeader);
+      const afterRaw = (res.body && res.body.settings) ? String(res.body.settings[key] || '') : '';
+      const afterArr = afterRaw.split(',').map((x) => x.trim()).filter(Boolean);
+      const ok = res.ok && (a.hidden ? afterArr.indexOf(part) >= 0 : afterArr.indexOf(part) < 0);
+      return {
+        ok: ok,
+        text: (ok ? ((a.hidden ? 'خبّيت ' : 'رجّعت ') + part + ' في ' + AI_SCREEN_AR[k]) : ('مش قادر أ' + (a.hidden ? 'خبّي ' : 'رجّع ') + part + ' في ' + AI_SCREEN_AR[k])) + ' — ' + key + ' = «' + afterRaw + '».',
+        route: res.status
+      };
+    }
+    if (name === 'set_active_list') {
+      const ref = String(a.list || '').trim();
+      if (!ref || ref === 'بدون' || ref.toLowerCase() === 'none') {
+        const res0 = await aiPatchSettings({ lists_settings: '' }, authHeader);
+        const after0 = (res0.body && res0.body.settings) ? String(res0.body.settings.lists_settings || '') : '?';
+        return { ok: res0.ok && after0 === '', text: res0.ok && after0 === '' ? 'رجّعت التطبيق لشاشته العادية — lists_settings فاضي.' : 'مش قادر أرجّع الشاشة العادية.', route: res0.status };
+      }
+      const L = aiFindList(aiListsNow(), ref);
+      if (!L) return { ok: false, text: 'مفيش قائمة اسمها أو معرّفها «' + ref + '».', route: 0 };
+      const id = String(L.id || '');
+      const res = await aiPatchSettings({ lists_settings: id }, authHeader);
+      const after = (res.body && res.body.settings) ? String(res.body.settings.lists_settings || '') : '';
+      return {
+        ok: res.ok && after === id,
+        text: (res.ok && after === id) ? ('خليت «' + String(L.title || id) + '» هي اللي تظهر في التطبيق — lists_settings = ' + id + '.') : ('مش قادر أخلي «' + String(L.title || id) + '» هي النشطة.'),
+        route: res.status
+      };
+    }
+    return { ok: false, text: 'الأمر «' + name + '» مش من أوامري.', route: 0 };
+  } catch (e) {
+    return { ok: false, text: 'التنفيذ فشل: ' + String((e && e.message) || e), route: 0 };
+  }
+}
+// جولة واحدة على Gemini بستريم — بترجّع النص اللي اتكتب + أي نداءات أدوات
+async function aiStreamTurn(key, message, history, ctx, withTools, onText) {
+  const primary = String(settings.gemini_model || '').trim() || 'gemini-3.5-flash';
+  const chain = [];
+  for (const m of [primary, 'gemini-3.5-flash-lite']) if (m && chain.indexOf(m) < 0) chain.push(m);
+  const contents = [];
+  for (const t of (Array.isArray(history) ? history : [])) {
+    const r = String((t && t.role) || '');
+    const c = String((t && t.content) || '').slice(0, 2000);
+    if (!c) continue;
+    contents.push({ role: r === 'assistant' ? 'model' : 'user', parts: [{ text: c }] });
+  }
+  contents.push({ role: 'user', parts: [{ text: String(message || '').slice(0, 4000) }] });
+  const body = {
+    systemInstruction: { parts: [{ text: String(ctx || '') }] },
+    contents: contents,
+    generationConfig: { temperature: 0.5, maxOutputTokens: 1400 }
+  };
+  if (withTools) {
+    body.tools = [{ functionDeclarations: AI_TOOL_DECLS }];
+    body.toolConfig = { functionCallingConfig: { mode: 'AUTO' } };
+  }
+  for (const model of chain) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => { try { ctl.abort(); } catch (e) { } }, 45000);
+    let sent = 0;
+    try {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':streamGenerateContent?alt=sse', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify(body),
+        signal: ctl.signal
+      });
+      if (!r.ok || !r.body) continue;
+      const reader = r.body.getReader();
+      const dec = new TextDecoder();
+      let buf = '', text = '', calls = [];
+      while (true) {
+        const chunk = await reader.read();
+        if (chunk.done) break;
+        buf += dec.decode(chunk.value, { stream: true });
+        let idx;
+        while ((idx = buf.indexOf('\n')) >= 0) {
+          const line = buf.slice(0, idx).trim();
+          buf = buf.slice(idx + 1);
+          if (line.indexOf('data:') !== 0) continue;
+          const pay = line.slice(5).trim();
+          if (!pay || pay === '[DONE]') continue;
+          let j = null;
+          try { j = JSON.parse(pay); } catch (e) { continue; }
+          const cand = (j && j.candidates && j.candidates[0]) || null;
+          const parts = (cand && cand.content && cand.content.parts) || [];
+          for (const pt of parts) {
+            if (pt && typeof pt.text === 'string' && pt.text) {
+              text += pt.text;
+              sent += pt.text.length;
+              try { onText(pt.text); } catch (e) { }
+            }
+            if (pt && pt.functionCall && pt.functionCall.name) calls.push({ name: String(pt.functionCall.name), args: pt.functionCall.args || {} });
+          }
+        }
+      }
+      if (!text && !calls.length) continue;
+      aiCool.stats.gemini = (aiCool.stats.gemini || 0) + 1;
+      aiCool.stats.lastEngine = 'gemini:' + model;
+      return { ok: true, text: text, calls: calls, model: model, sent: sent };
+    } catch (e) {
+      if (sent > 0) return { ok: true, text: '', calls: [], model: model, sent: sent, cut: true };
+      continue;
+    } finally { clearTimeout(timer); }
+  }
+  return { ok: false, text: '', calls: [], model: '', sent: 0 };
+}
+// أوامر صريحة بتتنفذ من غير موديل — عشان تشتغل مع أي مزوّد، والموديل بيفضل للأسئلة المفتوحة
+const AI_SECTION_WORDS = [
+  ['tasbih', /(السبحة|سبحة|tasbih)/i, 'السبحة'],
+  ['radio', /(الراديو|راديو|radio)/i, 'الراديو'],
+  ['feed', /(الرئيسية|الخلاصة|الفيد)/i, 'الرئيسية'],
+  ['chats', /(الدردشة|المحادثات)/i, 'المحادثات'],
+  ['statuses', /(اليوميات|الحالات)/i, 'اليوميات'],
+  ['profile', /(الملف الشخصي|البروفايل)/i, 'الملف الشخصي'],
+  ['search', /(البحث)/i, 'البحث']
+];
+async function aiToggleSection(sectionKey, on, authHeader) {
+  // 1) زرار في الشريط السفلي بيودّي على القسم ده
+  for (let i = 1; i <= 5; i++) {
+    if (String(settings['nav_item_' + i + '_target'] || '') === sectionKey && String(settings['nav_item_' + i + '_label'] || '').trim()) {
+      const resN = await aiPatchSettings({ ['nav_item_' + i + '_on']: !!on }, authHeader);
+      const afterN = (resN.body && resN.body.settings) ? !!resN.body.settings['nav_item_' + i + '_on'] : null;
+      if (resN.ok && afterN === !!on) {
+        return { ok: true, text: (on ? 'شغّلت ' : 'قفلت ') + 'زرار «' + String(settings['nav_item_' + i + '_label'] || sectionKey) + '» في الشريط السفلي (nav_item_' + i + '_on).', route: resN.status };
+      }
+    }
+  }
+  // 2) مربع في القائمة النشطة بيودّي عليه
+  const lists = aiListsNow();
+  const act = String(settings.lists_settings || '').trim();
+  const L = act ? aiFindList(lists, act) : null;
+  if (L && Array.isArray(L.items)) {
+    let hit = -1;
+    for (let i = 0; i < L.items.length; i++) if (String(L.items[i].target || '') === sectionKey) { hit = i; break; }
+    if (hit >= 0) {
+      L.items[hit].hidden = !on;
+      const resL = await aiPatchSettings({ lists: JSON.stringify(lists) }, authHeader);
+      const afterL = aiListsNow().filter((x) => String(x.id || '') === String(L.id || ''))[0];
+      const it = afterL && Array.isArray(afterL.items) ? afterL.items[hit] : null;
+      if (resL.ok && it && (!!it.hidden !== !!on)) {
+        return { ok: true, text: (on ? 'رجّعت ' : 'خبّيت ') + 'مربع «' + String(it.title || sectionKey) + '» في قائمة «' + String(L.title || L.id) + '» (hidden=' + (it.hidden ? 'true' : 'false') + ').', route: resL.status };
+      }
+    }
+  }
+  return { ok: false, text: 'مفيش زرار ولا مربع بيودّي على ' + sectionKey + ' في اللوحة دلوقتي، فمفيش حاجة أقفلها.', route: 0 };
+}
+async function aiQuickCommand(msg, authHeader) {
+  const m = String(msg || '').trim();
+  if (!m || m.length > 160) return null;
+  // سؤال «إزاي/ليه/إيه» مش أمر — يروح للموديل يشرح، وماحدش يتنفّذ من غير ما يطلب
+  if (/(إزاي|ازاي|كيف|ليه|ليش|فين|إيه|ايه|هل|يعني|اشرح|شرح|معلومة|بتعمل إيه)/.test(m)) return null;
+  const offRe = /(اقفل|قفل|أوقف|اوقف|عطّل|عطل|بطّل|اخفي|خبّي|خبي)/;
+  const onRe = /(شغّل|شغل|فعّل|فعل|رجّع|رجع|اظهر|أظهر)/;
+  // 1) قائمة جديدة
+  const mk = /(?:ضيف|أضف|اضف|اعمل|أنشئ|انشئ|سوّي|سوي)\s*(?:لي\s*)?(?:قائمة|قايمة|list)\s*(?:اسمها|اسمه|باسم|اسم)?\s*[«"']?([^«»"']{1,60})[»"']?/.exec(m);
+  if (mk) {
+    const title = String(mk[1] || '').replace(/\s+في\s+.*$/, '').trim();
+    if (title) return await aiDoAction({ name: 'create_list', args: { title: title } }, authHeader);
+  }
+  // 2) القائمة النشطة
+  const act = /(?:خلي|خلّي|اجعل|حدد)\s*(?:قائمة|قايمة)\s*[«"']?([^«»"']{1,60})[»"']?\s*(?:هي\s*)?(?:الظاهرة|النشطة|اللي\s*تظهر)/.exec(m);
+  if (act) return await aiDoAction({ name: 'set_active_list', args: { list: String(act[1] || '').trim() } }, authHeader);
+  // 3) مربع جديد
+  const tile = /(?:ضيف|أضف|اضف)\s*مربع\s*[«"']?([^«»"']{1,60})[»"']?/.exec(m);
+  if (tile && /قائمة|قايمة/.test(m)) {
+    const tl = /(?:في|لـ|لقائمة)\s*(?:قائمة|قايمة)\s*[«"']?([^«»"']{1,60})[»"']?/.exec(m);
+    const tg = /(?:يودّي|يروح|يفتح|على|إلى)\s*(?:على\s*)?(feed|search|statuses|chats|profile|radio|tasbih|settings|theme)/i.exec(m);
+    return await aiDoAction({
+      name: 'add_tile',
+      args: { list: tl ? String(tl[1] || '').trim() : '', title: String(tile[1] || '').trim(), target: tg ? String(tg[1]).toLowerCase() : 'feed' }
+    }, authHeader);
+  }
+  // 4) قفل/تشغيل حاجة
+  if (offRe.test(m) || onRe.test(m)) {
+    const on = onRe.test(m) && !offRe.test(m);
+    for (const sw of AI_SWITCHES) {
+      const words = sw[1].replace('قسم ', '');
+      if (m.indexOf(words) >= 0 || m.indexOf(sw[0]) >= 0) return await aiDoAction({ name: 'toggle_feature', args: { key: sw[0], on: on } }, authHeader);
+    }
+    for (const sec of AI_SECTION_WORDS) {
+      if (sec[1].test(m)) return await aiToggleSection(sec[0], on, authHeader);
+    }
+  }
+  return null;
 }
 // ===== 4.437: سحب الخلاصات لوحده كل ربع ساعة — عشان العنصر الجديد يوصل من غير ما حد يفتح التطبيق =====
 let feedSweepTimer = null;
@@ -9006,7 +9587,7 @@ function s3CfgOf(name) {
 }
 function s3CfgReady(cfg) { return !!(cfg && cfg.endpoint && cfg.bucket && cfg.keyId && cfg.appKey); }
 function activeMediaCfg() { return s3CfgOf(String(settings.storage_provider || 'b2')); }
-function s3SignedFetch(cfg, method, key, body, contentType, query) {
+function s3SignedFetch(cfg, method, key, body, contentType, query, extraHeaders) {
   const now = new Date();
   const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, '');
   const dateStamp = amzDate.slice(0, 8);
@@ -9030,6 +9611,8 @@ function s3SignedFetch(cfg, method, key, body, contentType, query) {
   const sendHeaders = {};
   Object.keys(signHeaders).forEach(function (h) { if (h !== 'host') sendHeaders[h] = signHeaders[h]; });
   sendHeaders.authorization = 'AWS4-HMAC-SHA256 Credential=' + cfg.keyId + '/' + scope + ', SignedHeaders=' + signedHeaders + ', Signature=' + signature;
+  // 4.555: هيدرز غير موقّعة (Range) — قبل كده كانت بتتمرّر مكان content-type فكانت بتضيع، وB2 كان بيبعت الملف كله مع كل طلب Range
+  if (extraHeaders && typeof extraHeaders === 'object') Object.keys(extraHeaders).forEach(function (h) { if (extraHeaders[h]) sendHeaders[h] = String(extraHeaders[h]); });
   const ctrl = new AbortController();
   const timer = setTimeout(function () { ctrl.abort(); }, 20000);
   const url = endpoint + canonUri + (canonQuery ? '?' + canonQuery : '');
@@ -9042,7 +9625,7 @@ function remoteFetch(provider, method, key, body, contentType, query) {
   if (!s3CfgReady(cfg)) return Promise.reject(new Error('storage_provider_not_configured'));
   return s3SignedFetch(cfg, method, key, body, contentType, query);
 }
-function b2SignedFetch(method, key, body, contentType, query) {
+function b2SignedFetch(method, key, body, contentType, query, extraHeaders) {
   const now = new Date();
   const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, '');
   const dateStamp = amzDate.slice(0, 8);
@@ -9065,6 +9648,7 @@ function b2SignedFetch(method, key, body, contentType, query) {
   const sendHeaders = {};
   Object.keys(signHeaders).forEach(function (h) { if (h !== 'host') sendHeaders[h] = signHeaders[h]; });
   sendHeaders.authorization = 'AWS4-HMAC-SHA256 Credential=' + B2_KEY_ID + '/' + scope + ', SignedHeaders=' + signedHeaders + ', Signature=' + signature;
+  if (extraHeaders && typeof extraHeaders === 'object') Object.keys(extraHeaders).forEach(function (h) { if (extraHeaders[h]) sendHeaders[h] = String(extraHeaders[h]); });
   const ctrl = new AbortController();
   const timer = setTimeout(function () { ctrl.abort(); }, 20000);
   const url = B2_ENDPOINT + canonUri + (canonQuery ? '?' + canonQuery : '');
@@ -9169,6 +9753,7 @@ async function b2SelfTest() {
     const get = await b2SignedFetch('GET', key, null, null);
     let gotLen = 0;
     if (get.ok) { try { gotLen = Buffer.from(await get.arrayBuffer()).length; } catch (e3) { gotLen = 0; } }
+    else { await b2NoteReadFail(get, 'selftest'); }
     const del = await b2SignedFetch('DELETE', key, null, null);
     b2State.selfTest = (get.ok && gotLen === body.length && del.ok) ? 'ok' : ('bad_' + (del.ok ? 'read' : 'delete'));
     if (b2State.selfTest === 'ok') b2State.lastError = '';
@@ -9178,6 +9763,97 @@ async function b2SelfTest() {
     b2State.lastError = String((e && e.message) || e);
     console.log('B2 selftest error: ' + b2State.lastError + ' region=' + B2_REGION + ' bucket=' + B2_BUCKET);
   }
+}
+// ===== 4.555: قراءة B2 بتتقاس فعلاً، وكود الخطأ بيتسجّل =====
+const b2Read = { ok: null, status: 0, code: '', at: '', okAt: '', lastFail: null };
+const B2_PROBE_KEY = '_health/read-probe.txt';
+function b2ErrCode(txt) { const m = /<Code>([^<]{1,64})<\/Code>/.exec(String(txt || '')); return m ? m[1] : ''; }
+async function b2NoteReadFail(r, where, err) {
+  let status = 0, code = '';
+  try {
+    if (r) {
+      status = Number(r.status) || 0;
+      try { code = b2ErrCode((await r.text()).slice(0, 600)); } catch (e) { }
+    } else { code = err ? 'fetch_error' : 'no_response'; }
+  } catch (e) { }
+  b2Read.lastFail = { where: String(where || ''), status: status, code: code, at: new Date().toISOString() };
+  console.log('B2 read failed: where=' + where + ' status=' + status + ' code=' + (code || '-'));
+}
+async function b2ReadProbe() {
+  if (!B2_ON) return;
+  const at = new Date().toISOString();
+  try {
+    let r = await b2SignedFetch('GET', B2_PROBE_KEY, null, null);
+    if (r.status === 404) {
+      try { await r.text(); } catch (e) { }
+      const put = await b2SignedFetch('PUT', B2_PROBE_KEY, Buffer.from('topy-one read probe'), 'text/plain');
+      try { await put.text(); } catch (e) { }
+      if (put.ok) r = await b2SignedFetch('GET', B2_PROBE_KEY, null, null);
+    }
+    if (r.ok) {
+      try { await r.arrayBuffer(); } catch (e) { }
+      b2Read.ok = true; b2Read.status = r.status; b2Read.code = ''; b2Read.okAt = at;
+    } else {
+      let code = '';
+      try { code = b2ErrCode((await r.text()).slice(0, 600)); } catch (e) { }
+      b2Read.ok = false; b2Read.status = Number(r.status) || 0; b2Read.code = code;
+      console.log('B2 read probe failed: status=' + b2Read.status + ' code=' + (code || '-'));
+    }
+  } catch (e) {
+    b2Read.ok = false; b2Read.status = 0; b2Read.code = 'fetch_error';
+  }
+  b2Read.at = at;
+}
+
+// ===== 4.555: نسخة احتياطية من آخر APK على Supabase Storage =====
+const APK_FALLBACK_KEY = 'apk/current.apk';
+async function apkFallbackPut(buf, sha) {
+  if (!SB_ON || !buf || !buf.length) return null;
+  try {
+    const up = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + APK_FALLBACK_KEY, {
+      method: 'POST',
+      headers: sbHeaders({ 'Content-Type': 'application/vnd.android.package-archive', 'x-upsert': 'true' }),
+      body: buf
+    });
+    if (!up.ok) {
+      let t = '';
+      try { t = (await up.text()).slice(0, 160); } catch (e) { }
+      console.log('APK fallback put failed: ' + up.status + ' ' + t);
+      return null;
+    }
+    return { key: APK_FALLBACK_KEY, size: buf.length, sha256: String(sha), at: new Date().toISOString() };
+  } catch (e) {
+    console.log('APK fallback put error: ' + String((e && e.message) || e).slice(0, 120));
+    return null;
+  }
+}
+function apkFallbackReady(L) {
+  const fb = L && L.fallback;
+  return !!(fb && fb.key && String(fb.sha256 || '') === String(L.sha256 || '') && Number(fb.size) === Number(L.size));
+}
+let apkFallbackBusy = false;
+let apkFallbackTriedAt = 0;
+// لو الإصدار الحالي منشور قبل 4.555 (مفيش نسخة احتياطية)، بننسخه من B2 مرة لما القراءة تشتغل
+async function apkFallbackEnsure() {
+  if (apkFallbackBusy || !SB_ON || !B2_ON || b2Read.ok !== true) return;
+  const L = settings.appLatest;
+  if (!L || !L.key || !L.sha256 || apkFallbackReady(L)) return;
+  if (Date.now() - apkFallbackTriedAt < 55 * 60 * 1000) return;
+  apkFallbackBusy = true; apkFallbackTriedAt = Date.now();
+  try {
+    const r = await b2SignedFetch('GET', String(L.key), null, null);
+    if (!r.ok) { await b2NoteReadFail(r, 'apk-sync'); return; }
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (b2Sha256(buf) !== String(L.sha256) || buf.length !== Number(L.size)) { console.log('APK fallback sync: hash mismatch, skipped'); return; }
+    const fb = await apkFallbackPut(buf, L.sha256);
+    if (!fb) return;
+    const cur = settings.appLatest;
+    if (!cur || Number(cur.versionCode) !== Number(L.versionCode)) return;
+    await saveSettings(Object.assign({}, settings, { appLatest: Object.assign({}, cur, { fallback: fb }) }));
+    console.log('APK fallback synced: vc=' + L.versionCode + ' size=' + fb.size);
+  } catch (e) {
+    console.log('APK fallback sync error: ' + String((e && e.message) || e).slice(0, 120));
+  } finally { apkFallbackBusy = false; }
 }
 async function b2Usage(force) {
   if (!B2_ON) return null;
@@ -9226,8 +9902,9 @@ async function serveFromB2(req, res, meta) {
     const totalB = Number(meta.size) || 0;
     const reqRangeB = String(req.headers.range || '');
     // 4.358: الـRange بيتبعت لـB2 نفسه، والرد بيتنقل ستريم — مفيش تحميل كامل في الذاكرة
-    const r = await s3SignedFetch(provCfg, 'GET', provKey, null, reqRangeB ? { Range: reqRangeB } : null);
-    if (!r.ok) return false;
+    const r = await s3SignedFetch(provCfg, 'GET', provKey, null, null, '', reqRangeB ? { Range: reqRangeB } : null);
+    if (!r.ok) { await b2NoteReadFail(r, 'file'); return false; }
+    try { res.__b2In = Number(r.headers.get('content-length')) || 0; } catch (e) { }
     const base = {
       'Content-Type': safeServeMime(meta.mime),
       'X-Content-Type-Options': 'nosniff',
@@ -9653,7 +10330,8 @@ const ADMIN_CONFIRM_RULES = [
   ['POST', /^\/api\/admin\/devices\/revoke-others$/],
   ['POST', /^\/api\/admin\/push\/broadcast$/],
   ['DELETE', /^\/api\/admin\/app\/publish$/],
-  ['POST', /^\/api\/admin\/verify-requests\/[^/]+$/]
+  ['POST', /^\/api\/admin\/verify-requests\/[^/]+$/],
+  ['POST', /^\/api\/admin\/flags\/[^/]+\/delete$/]
 ];
 function adminNeedsConfirm(p, method) {
   const m = String(method || '').toUpperCase();
@@ -10133,10 +10811,216 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
 @media (max-width:700px){#tab-apps .ap-app-layout{grid-template-columns:1fr}#tab-apps .ap-st b{font-size:1.5rem}}
 @media (max-width:520px){#tab-apps .ap-rows .ap-card{grid-template-columns:48px 1fr}#tab-apps .ap-rows .ap-acts{grid-column:1/-1;padding-top:10px;border-top:2px solid var(--soft)}}
 @media (prefers-reduced-motion:reduce){#tab-apps *{transition:none!important}}</style>
+<style id="ui-quiet">
+  /* 4.558: تمريرة بصرية — سطح هادي. خطوط أرفع، مساحة أوسع، لون تمييز واحد، سلّم أحجام واضح.
+     التركيب زي ما هو: نفس الأقسام، نفس الأزرار، نفس الأماكن. ده ستايل بس. */
+  :root{
+    --bg:#f5f6f8; --panel:#ffffff; --panel2:#f1f2f5; --line:#e6e8ec;
+    --text:#15171b; --muted:#697180; --primary:#2f6fed; --accent:#2f6fed; --danger:#b93a2b;
+    --q-elev:0 1px 2px rgba(16,24,40,.06);
+    --q-soft:rgba(47,111,237,.10);
+    --q-ring:0 0 0 3px rgba(47,111,237,.20);
+  }
+  html[data-theme="dark"]{
+    --bg:#0f1116; --panel:#171a21; --panel2:#1e222b; --line:#282d38;
+    --text:#e7e9ee; --muted:#98a0ad; --primary:#6f9bf5; --accent:#6f9bf5; --danger:#ef7a6d;
+    --q-elev:0 1px 2px rgba(0,0,0,.35);
+    --q-soft:rgba(111,155,245,.15);
+    --q-ring:0 0 0 3px rgba(111,155,245,.24);
+  }
+
+  /* ---------- الخط والمقاس ---------- */
+  html,body{background:var(--bg)}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.7;color:var(--text)}
+  .wrap{max-width:880px;padding:22px 18px 72px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:2px}
+  ::selection{background:var(--q-soft)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* ---------- الهيدر ---------- */
+  header.top{background:var(--panel);border-bottom:1px solid var(--line);padding:12px 18px;gap:10px;box-shadow:none}
+  .logo{width:34px;height:34px;border-radius:11px;background:var(--accent);font-size:16px;font-weight:700}
+  .brand{font-size:15px;font-weight:700}
+  .brand small{font-size:11.5px;color:var(--muted);margin-top:1px}
+
+  /* ---------- الكروت: مساحة بدل حدود ---------- */
+  .card,#panel .card{background:var(--panel);border:0;border-radius:14px;padding:20px;margin:14px 0;box-shadow:var(--q-elev)}
+  h1{font-size:19px;font-weight:700;margin:0 0 2px;line-height:1.45}
+  h2{font-size:14px;font-weight:700;color:var(--text);border:0;padding:0;margin:0 0 12px;line-height:1.5}
+  h3{font-size:14px;font-weight:700;margin:0 0 8px}
+  p.hint{font-size:12.5px;color:var(--muted);margin:4px 0 14px;line-height:1.65}
+  label{font-size:12.5px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+  .m,.hint{color:var(--muted)}
+  pre,code{background:var(--panel2);border:0;border-radius:10px}
+  pre{padding:12px;font-size:12.5px;line-height:1.6;overflow:auto;margin:10px 0}
+
+  /* ---------- الحقول ---------- */
+  input[type=text],input[type=password],input[type=color],input[type=number],input[type=search],textarea,select{
+    background:var(--panel2);border:1px solid transparent;border-radius:10px;padding:10px 12px;
+    font-family:inherit;font-size:15px;color:var(--text);outline:none;transition:background .12s,box-shadow .12s
+  }
+  input[type=text]:focus,input[type=password]:focus,input[type=number]:focus,input[type=search]:focus,textarea:focus,select:focus{
+    background:var(--panel);box-shadow:var(--q-ring);border-color:transparent
+  }
+  input[type=color]{height:44px;padding:4px}
+  input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
+  .pwwrap input{padding-left:44px}
+
+  /* ---------- الأزرار: كنترول من غير زينة ---------- */
+  button{background:var(--panel2);color:var(--text);border:1px solid transparent;border-radius:10px;
+    padding:10px 16px;font-family:inherit;font-size:14px;font-weight:600;min-height:42px;cursor:pointer;
+    transition:background .12s,filter .12s}
+  button:hover{filter:brightness(.97)}
+  html[data-theme="dark"] button:hover{filter:brightness(1.12)}
+  button.primary{background:var(--accent);color:#fff;border:0;font-weight:600}
+  button.primary:hover{filter:brightness(1.06)}
+  button.danger{background:rgba(185,58,43,.10);color:var(--danger);border:0;font-weight:600}
+  button.danger:hover{background:rgba(185,58,43,.17);filter:none}
+  button.small{padding:7px 12px;font-size:13px;min-height:36px;border-radius:9px}
+  button.small.primary{background:var(--accent);color:#fff}
+  html[data-theme="dark"] button.small{background:var(--panel2);color:var(--text);border-color:transparent}
+  html[data-theme="dark"] button.small.primary{background:var(--accent);color:#0f1116}
+
+  /* ---------- التابات ---------- */
+  .tabs{gap:6px;padding:2px 0 10px}
+  .tabs button{background:transparent;color:var(--muted);border:0;border-radius:999px;
+    padding:8px 14px;font-size:13.5px;font-weight:600;min-height:38px}
+  .tabs button:hover{background:var(--panel2);color:var(--text);filter:none}
+  .tabs button.on{background:var(--panel2);color:var(--text);border:0;font-weight:700}
+
+  /* ---------- السايدبار ---------- */
+  @media (min-width:901px){#panel{grid-template-columns:206px minmax(0,1fr);gap:24px}}
+  #panel > .tabs#navFlat{padding:0 0 10px;background:transparent}
+  #panel > .tabs#navFlat button{text-align:right;width:100%;margin-bottom:1px;border:0;border-radius:9px;
+    background:transparent;color:var(--muted);padding:9px 10px;font-size:13.5px;font-weight:600;min-height:40px}
+  #panel > .tabs#navFlat button:hover{background:var(--panel2);color:var(--text)}
+  #panel > .tabs#navFlat button.on,#navFlat button.on{background:var(--q-soft);color:var(--accent);
+    outline:0;font-weight:700;border:0}
+  html[data-theme="dark"] #panel > .tabs#navFlat button{background:transparent;color:var(--muted);border-bottom-color:transparent}
+  html[data-theme="dark"] #panel > .tabs#navFlat button:hover{background:var(--panel2);color:var(--text)}
+  html[data-theme="dark"] #panel > .tabs#navFlat button.on{background:var(--q-soft);color:var(--accent);border-bottom-color:transparent}
+  #navFlat .navGroup{margin-top:18px;padding:6px 10px 4px;border-top:0;color:var(--muted);font-size:11.5px;font-weight:700;opacity:.8}
+  #navFlat .navGroup:hover{color:var(--text);opacity:1}
+  #navFlat .navCaret{color:var(--muted)}
+  #navOverlay{background:rgba(15,17,22,.42)}
+
+  /* ---------- عناصر متكررة ---------- */
+  .item{background:var(--panel2);border:0;border-radius:12px;padding:12px 14px}
+  .msg{background:var(--panel2);border:0;border-radius:12px;padding:10px 14px}
+  .msg .who{color:var(--muted);font-size:11.5px;font-weight:600}
+  .pill{background:transparent;border:1px solid var(--line);color:var(--muted);font-size:11.5px;padding:3px 10px}
+  .swatch{border:0;border-radius:10px}
+  .note{background:var(--q-soft);border:0;color:var(--text);border-radius:10px;padding:12px 14px}
+  .err{background:rgba(185,58,43,.09);border:0;color:#a12b22;border-radius:10px;padding:12px 14px}
+  .ok{background:rgba(30,142,78,.10);border:0;color:#1e6b3a;border-radius:10px;padding:12px 14px}
+  html[data-theme="dark"] .ok{background:rgba(95,208,143,.12);color:#8fe0a2}
+  html[data-theme="dark"] .err{background:rgba(239,122,109,.12);color:#ffb4ae}
+  .nbNote{background:rgba(224,168,0,.12);border:0;color:var(--text);border-radius:10px;padding:10px 12px;font-weight:600;font-size:12.5px}
+  iframe.preview{border:0;border-radius:10px}
+
+  /* ---------- كروت الصفوف (شبكة الإعدادات) ---------- */
+  .lpcard{background:var(--panel2);border:0;border-radius:12px;padding:12px 14px}
+  .lpcard.lpchild{background:var(--panel);border-right:2px solid var(--q-soft)}
+  .lpcard.lpstatic{background:transparent;border-right:2px solid var(--line);opacity:1}
+  html[data-theme="dark"] .lpcard{background:var(--panel2);border-color:transparent}
+  html[data-theme="dark"] .lpcard.lpchild{background:var(--panel);border-right-color:var(--q-soft)}
+  html[data-theme="dark"] .lpcard.lpstatic{background:transparent;border-right-color:var(--line)}
+  .lpnum{color:var(--muted);font-weight:700}
+  .lpname{font-size:13.5px;font-weight:700}
+  .lpid{color:var(--muted);font-size:10.5px}
+  .lpchk{background:var(--panel);border:1px solid transparent;border-radius:9px}
+  html[data-theme="dark"] .lpchk{background:var(--panel);border-color:transparent;color:var(--text)}
+  .lpdrag{background:transparent;border:1px solid transparent;border-radius:9px;color:var(--muted)}
+  html[data-theme="dark"] .lpdrag{background:transparent;border-color:transparent;color:var(--muted)}
+  .lpb{border-radius:999px;padding:1px 8px;font-size:10.5px;border-color:transparent}
+  .lpblue{background:var(--q-soft);color:var(--accent);border-color:transparent}
+  .lpyellow{background:rgba(224,168,0,.14);color:#7a5b00;border-color:transparent}
+  .lpgray{background:transparent;color:var(--muted);border-color:var(--line)}
+  .lpwarn{background:rgba(185,58,43,.09);color:#a12b22;border:0;border-radius:9px}
+  /* القائمة النشطة كانت بإطار أزرق 2px جاي من الكود نفسه — بقى تظليل هادي */
+  #tab-listsgrid .item[style*="border:2px solid var(--accent)"]{border:0 !important;background:var(--q-soft) !important}
+  html[data-theme="dark"] .lpblue{background:var(--q-soft);color:var(--accent);border-color:transparent}
+  html[data-theme="dark"] .lpyellow{background:rgba(224,168,0,.16);color:#f0d98a;border-color:transparent}
+  html[data-theme="dark"] .lpgray{background:transparent;color:var(--muted);border-color:var(--line)}
+  html[data-theme="dark"] .lpwarn{background:rgba(239,122,109,.13);color:#ffb4ae;border-color:transparent}
+
+  /* ---------- مربعات الأقسام ---------- */
+  .secTile{background:var(--panel2);border:0;border-radius:12px;padding:14px 8px 12px}
+  .secTile:hover{background:var(--panel);box-shadow:var(--q-elev);border-color:transparent}
+  .secTile .dot{background:var(--accent)}
+  .secTile .nm{font-size:11.5px;font-weight:600;color:var(--text)}
+
+  /* ---------- معاينة الشاشة ---------- */
+  .scrprev{border:0;border-radius:14px;background:var(--panel2);padding:10px}
+  .pvtile{background:var(--panel);border:0;border-radius:10px}
+  .pvico,.pvletter{background:var(--q-soft);color:var(--accent)}
+  .pvdot{background:var(--line)}
+  .scrprev .pvtop{border-bottom:1px solid var(--line)}
+  .scrprev .pvbot{border-top:1px solid var(--line)}
+  html[data-theme="dark"] .scrprev{background:var(--panel2)}
+  html[data-theme="dark"] .pvtile{background:var(--panel);border-color:transparent}
+  html[data-theme="dark"] .pvico,html[data-theme="dark"] .pvletter{background:var(--q-soft);color:var(--accent)}
+
+  /* ---------- الوضع الليلي: نفس التوكنز بدل الألوان المكتوبة بالإيد ---------- */
+  html[data-theme="dark"] body{background:var(--bg);color:var(--text)}
+  html[data-theme="dark"] header.top{background:var(--panel);border-bottom-color:var(--line)}
+  html[data-theme="dark"] .card{background:var(--panel);border-color:transparent}
+  html[data-theme="dark"] .item{background:var(--panel2);border-color:transparent}
+  html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:var(--panel2);color:var(--text);border-color:transparent}
+  html[data-theme="dark"] .hint,html[data-theme="dark"] .m{color:var(--muted)}
+  html[data-theme="dark"] pre,html[data-theme="dark"] code{background:var(--panel2);color:var(--text)}
+  html[data-theme="dark"] #iconPicker > div,html[data-theme="dark"] #lpSheet > div{background:var(--panel);color:var(--text)}
+  html[data-theme="dark"] #iconPicker .ipick{background:var(--panel2) !important;color:var(--text) !important;border-color:transparent !important}
+
+  /* ---------- تبويب التطبيقات: نفس المتغيرات، بدون ظلال مصمتة ولا حدود تقيلة ---------- */
+  #tab-apps{--card:#ffffff;--bg:#f5f6f8;--ink:#15171b;--muted:#697180;
+    --soft:#f1f2f5;--brand:#2f6fed;--bi:#ffffff;--edge:transparent;--ok:#1e8e4e;--danger:#b93a2b}
+  html[data-theme="dark"] #tab-apps{--card:#171a21;--bg:#0f1116;--ink:#e7e9ee;--muted:#98a0ad;
+    --soft:#1e222b;--brand:#6f9bf5;--bi:#0f1116;--edge:transparent;--ok:#5fd08f;--danger:#ef7a6d;color-scheme:dark}
+  #tab-apps :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  #tab-apps .ap-k,#tab-apps .ap-primary,#tab-apps .ap-ghost,#tab-apps .ap-ib,#tab-apps .ap-tb,#tab-apps .ap-chip,#tab-apps .ap-hb{
+    border:0;border-radius:9px;box-shadow:none;transition:background .12s,filter .12s;font-weight:600}
+  #tab-apps .ap-k:active,#tab-apps .ap-primary:active,#tab-apps .ap-ghost:active,#tab-apps .ap-ib:active,#tab-apps .ap-tb:active,#tab-apps .ap-chip:active,#tab-apps .ap-hb:active,#tab-apps [aria-pressed=true]{
+    transform:none;box-shadow:none}
+  #tab-apps .ap-hb{background:var(--soft);padding:6px 12px;font-size:.86rem}
+  #tab-apps #banner{background:var(--soft);border-radius:10px;font-size:.88rem}
+  #tab-apps .ap-stats{gap:10px}
+  #tab-apps .ap-st,#tab-apps .ap-st.ap-g,#tab-apps .ap-st.ap-d,#tab-apps .ap-st.ap-p{
+    background:var(--card);color:var(--ink);box-shadow:var(--q-elev);border-radius:12px;padding:14px 16px}
+  #tab-apps .ap-st b{font-size:1.55rem;font-weight:700;line-height:1.25}
+  #tab-apps .ap-st span{font-size:.82rem;color:var(--muted)}
+  #tab-apps .ap-bar input[type=search],#tab-apps .ap-bar select{box-shadow:none;border-radius:10px;background:var(--soft)}
+  #tab-apps .ap-chip,#tab-apps .ap-tb,#tab-apps .ap-ghost,#tab-apps .ap-ib{background:var(--soft);padding:7px 14px}
+  #tab-apps .ap-chip[aria-pressed=true],#tab-apps .ap-tb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  #tab-apps .ap-primary{background:var(--brand);color:var(--bi);padding:10px 18px}
+  #tab-apps .ap-grid{gap:12px}
+  #tab-apps .ap-card{background:var(--card);box-shadow:var(--q-elev);border-radius:12px;padding:14px 16px;transform:none}
+  #tab-apps .ap-card.ap-sel{outline:2px solid var(--brand);outline-offset:-1px}
+  #tab-apps .ap-ico{background:var(--soft);color:var(--brand);transform:none;box-shadow:none;border-radius:10px;font-weight:700}
+  #tab-apps .ap-sel .ap-ico{background:var(--brand);color:var(--bi)}
+  #tab-apps .ap-acts{border-top:1px solid var(--line)}
+  #tab-apps .ap-name{font-weight:700}
+  #tab-apps .ap-sw{outline:0;background:var(--line)}
+  #tab-apps .ap-sw::after{background:var(--card)}
+  #tab-apps .ap-sw[aria-checked=true]{background:var(--brand);outline:0}
+  #tab-apps .ap-sw[aria-checked=true]::after{background:#fff}
+  #tab-apps .ap-empty,#tab-apps .ap-none{background:var(--card);border-radius:12px}
+  #tab-apps #bulk{background:var(--ink);color:var(--bg);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  #tab-apps dialog{border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.22)}
+  #tab-apps .ap-box,#tab-apps .ap-panel,#tab-apps .ap-qa,#tab-apps .ap-side{background:var(--card);box-shadow:var(--q-elev);border-radius:12px}
+  #tab-apps .ap-log li{border-bottom:1px solid var(--line)}
+  #tab-apps .ap-panel input{background:var(--soft);border-radius:10px}
+  #tab-apps #toast{background:var(--ink);color:var(--bg);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  #tab-apps #pq{border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+  #tab-apps #pl li{border-radius:9px}
+  @media (max-width:520px){#tab-apps .ap-rows .ap-acts{border-top:1px solid var(--line)}}
+</style>
     <div class="tabs" id="navFlat">
       <div class="navGroup">معلومات عامة</div>
       <button data-tab="overview" class="on">نظرة عامة</button>
       <button data-tab="apps">التطبيقات</button>
+      <button data-tab="flags">الميزات</button>
       <button data-tab="identity">الهوية</button>
       <button data-tab="behaviour">السلوك</button>
       <button data-tab="screens">الشاشات</button>
@@ -10173,13 +11057,14 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       <button data-tab="audit">سجل العمليات</button>
       <button data-tab="statuses">اليوميات</button>
       <button data-tab="notifs">الإشعارات</button>
-      <button data-tab="notifs">الإشعارات</button>
       <div class="navGroup">المراجعة</div>
       <button data-tab="review">مراجعة التطبيق</button>
     </div>
     <select id="navSel" aria-label="أقسام اللوحة">
       <optgroup label="معلومات عامة">
         <option value="overview">نظرة عامة</option>
+        <option value="apps">التطبيقات</option>
+        <option value="flags">الميزات</option>
         <option value="identity">الهوية</option>
         <option value="behaviour">السلوك</option>
         <option value="screens">الشاشات</option>
@@ -10224,6 +11109,76 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       <div style="margin-top:16px" id="dashStorage"></div>
       <div style="margin-top:12px" id="dashB2"></div>
       <div style="margin-top:16px;border-top:1px solid #1b2a3a;padding-top:14px" id="dashLive"></div>
+    </div>
+    <div class="card hidden" id="tab-flags">
+      <h2>الميزات</h2>
+      <p class="hint">كل ميزة بتنزل في الكود مقفولة، ومن هنا بتفتحها لمين وامتى. التطبيق بيسأل <span style="direction:ltr;font-family:ui-monospace,Menlo,monospace">/api/flags</span> مرة واحدة أول ما يفتح وبياخد قراره. مفتاح الإيقاف بيلغي كل حاجة في نفس اللحظة من غير نسخة جديدة.</p>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">الـ endpoint شغال على السيرفر دلوقتي، بس التطبيق الحالي لسه مش بينادي عليه. المفاتيح دي هتتحكم في التطبيق أول ما النسخة اللي بتقرا /api/flags تنزل.</p>
+      <div id="ffEmpty" class="hint">لسه مفيش ميزات. القايمة بتبدأ فاضية، وأول ميزة تضيفها هنا هي اللي التطبيق هيشوفها.</div>
+      <div id="ffList" style="margin-top:6px"></div>
+      <div style="margin-top:12px"><button class="primary" id="ffNew" type="button">ميزة جديدة</button></div>
+      <div id="ffForm" class="hidden" style="margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px">
+        <b id="ffFormTitle" style="font-size:15px">ميزة جديدة</b>
+        <div id="ffErr" class="hint" style="display:none;color:var(--danger);font-weight:800;margin-top:8px"></div>
+        <label>اسم الميزة</label>
+        <input id="ffName" type="text" maxlength="60" placeholder="مثال: التغذية الجديدة في الرئيسية">
+        <label>اسم المفتاح (اللي التطبيق بيسأل عليه)</label>
+        <input id="ffKey" type="text" maxlength="60" placeholder="new_home_feed" style="direction:ltr;font-family:ui-monospace,Menlo,monospace">
+        <label>مين يشوفها</label>
+        <select id="ffType">
+          <option value="all">كل الناس</option>
+          <option value="pct">نسبة من الأجهزة</option>
+          <option value="country">بلاد محددة</option>
+          <option value="account">حسابات محددة</option>
+          <option value="version">مدى إصدار</option>
+        </select>
+        <div id="ffgPct">
+          <label>النسبة %</label>
+          <input id="ffPct" type="number" min="0" max="100" value="0">
+        </div>
+        <div id="ffgCountry" style="display:none">
+          <label>البلاد (كودين لكل بلد، مفصولين بفاصلة)</label>
+          <input id="ffCountries" type="text" placeholder="EG, SA" style="direction:ltr">
+        </div>
+        <div id="ffgAccount" style="display:none">
+          <label>الحسابات (id أو اسم المستخدم، مفصولين بفاصلة)</label>
+          <input id="ffAccounts" type="text" placeholder="user_id_1, user_id_2" style="direction:ltr">
+        </div>
+        <div id="ffgVersion" style="display:none">
+          <div class="row">
+            <div><label>من نسخة</label><input id="ffVerMin" type="text" placeholder="4.2.0" style="direction:ltr"></div>
+            <div><label>لحد نسخة (فاضية = مفتوح)</label><input id="ffVerMax" type="text" placeholder="" style="direction:ltr"></div>
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:14px"><input id="ffOn" type="checkbox" style="width:auto"> تبدأ شغالة على طول</label>
+        <p class="hint" style="margin-top:2px">سيبها مقفولة لحد ما تكون جاهز، وبعدها افتحها من القايمة.</p>
+        <label style="margin-top:14px">جدول التوسيع</label>
+        <p class="hint" style="margin-top:0">ضيف مراحل: بعد كام ساعة توصل لنسبة كام. النسبة اللي فوق بتشتغل لحد أول مرحلة.</p>
+        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+          <div><label>بعد (ساعة)</label><input id="ffWidenHrs" type="number" min="0" step="1" value="6" style="width:100px"></div>
+          <div><label>نسبة %</label><input id="ffWidenPct" type="number" min="0" max="100" step="5" value="10" style="width:100px"></div>
+          <button type="button" class="small" id="ffWidenAdd">ضيف مرحلة</button>
+        </div>
+        <div id="ffWidenList" style="margin-top:10px"></div>
+        <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+          <button class="primary" id="ffSave" type="button">إضافة الميزة</button>
+          <button class="small" id="ffCancel" type="button">إلغاء</button>
+        </div>
+      </div>
+      <div style="margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px">
+        <b style="font-size:14px">مين هيشوفها دلوقتي؟</b>
+        <p class="hint">جرّب نفس المدخلات اللي التطبيق بيبعتها وشوف القرار قبل ما تشغّل أي حاجة.</p>
+        <div class="row">
+          <div><label>الجهاز</label><input id="ffPDevice" type="text" placeholder="device id" style="direction:ltr"></div>
+          <div><label>النسخة</label><input id="ffPVer" type="text" placeholder="4.2.0" style="direction:ltr"></div>
+        </div>
+        <div class="row">
+          <div><label>البلد</label><input id="ffPCountry" type="text" placeholder="EG" style="direction:ltr"></div>
+          <div><label>الحساب</label><input id="ffPAccount" type="text" placeholder="user id" style="direction:ltr"></div>
+        </div>
+        <button class="small" id="ffPrev" type="button" style="margin-top:10px">جرّب</button>
+        <div id="ffPrevOut" style="margin-top:10px"></div>
+      </div>
     </div>
     <div class="card hidden" id="tab-apps">
       <h2>التطبيقات</h2>
@@ -10599,6 +11554,10 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
         #aiLog .aibub-user{align-self:flex-start;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
         #aiLog .aibub-bot{align-self:flex-end;background:#fff;border:1px solid var(--line);color:var(--text);border-bottom-left-radius:4px}
         #aiLog .aibub img{display:block;width:100%;height:auto;border-radius:10px;margin-top:6px}
+        #aiLog .aiTxt{white-space:pre-wrap;word-break:break-word}
+        #aiLog .aiActs{margin-top:8px;padding-top:6px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px;font-size:11.5px;line-height:1.55;color:var(--muted)}
+        #aiLog .aiAfail{color:#b42318}
+        html[data-theme="dark"] #aiLog .aiAfail{color:#ffb4ae}
         #aiLog .aibub .aidl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;text-decoration:none;font-size:12px;font-weight:700;color:inherit;background:rgba(0,0,0,.04)}
         #aiChips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
         #aiChips button{white-space:nowrap;font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--text);max-width:200px;overflow:hidden;text-overflow:ellipsis}
@@ -11318,6 +12277,8 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       state.data = d; setMode(); renderBrand(); renderBanner(); renderPrivacy(); renderRooms(); renderMsgRooms(); loadDashboard(); markUnwired(); markKeys(); renderStorageProvider();
       try { scrPaint(); var ssv = $('scr-save'); if (ssv && !ssv.getAttribute('data-b')) { ssv.setAttribute('data-b','1'); ssv.addEventListener('click', scrSave); } } catch (e) { }
       try { arrangePaint(); var asv = $('arrange-save'); if (asv && !asv.getAttribute('data-b')) { asv.setAttribute('data-b','1'); asv.addEventListener('click', arrangeSave); } } catch (e) { }
+      // 4.555: قسم شبكة الإعدادات كان بيرسم قبل وصول الإعدادات، فيفضل فاضي بعد الريفريش
+      try { LS_DRAFT = null; renderListsGrid(); } catch (e) { }
     }).catch(function(e){
       if (e.status === 401) { localStorage.removeItem(TOKEN_KEY); token=''; show('panel', false); show('authScreen', true); err('الجلسة انتهت، دخل تاني.'); }
       else err(e.message);
@@ -11987,112 +12948,219 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
   }
   var LS_DRAFT = null;
   function lsParse(raw){ var s=String(raw||'').trim(); if(!s) return []; try{ var a=JSON.parse(s); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
-  function lsDraft(){ if(!LS_DRAFT){ LS_DRAFT = lsParse((state.data.settings||{}).lists); } return LS_DRAFT; }
+  function lsDraft(){ if(!LS_DRAFT){ var stL=(state.data&&state.data.settings)||null; if(!stL||!Object.keys(stL).length) return []; LS_DRAFT = lsParse(stL.lists); } return LS_DRAFT; }
   function lsSel(list, cur){ var h=''; for(var i=0;i<list.length;i++) h+='<option value="'+esc(list[i])+'"'+(list[i]===cur?' selected':'')+'>'+esc(list[i])+'</option>'; return h; }
-  function renderListsGrid(){
-    var box=$('lsBox'); if(!box) return;
-    var d=lsDraft(); var s=state.data.settings||{}; var active=String(s.lists_settings||'');
-    var h='';
-    h+='<div class="item"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">';
-    h+='<div style="flex:1 1 200px"><div class="m">القائمة اللي تظهر في التطبيق</div><select id="lsActive"><option value="">بدون — الشاشة العادية</option>';
-    for(var i=0;i<d.length;i++){
-      var lbl=String(d[i].title||'').trim()||String(d[i].id||'');
-      h+='<option value="'+esc(String(d[i].id||''))+'"'+(String(d[i].id||'')===active?' selected':'')+'>'+esc(lbl)+'</option>';
+  var LS_ACTIVE = null;
+  function lsTargetLabel(t) {
+    var m = { feed: 'الرئيسية (الخلاصة)', search: 'البحث', statuses: 'اليوميات', chats: 'الدردشة', profile: 'الملف الشخصي', radio: 'الراديو', tasbih: 'السبحة', settings: 'الإعدادات', external: 'رابط خارجي', theme: 'المظهر', page: 'صفحة جوه التطبيق' };
+    return m[String(t || '')] || String(t || '');
+  }
+  function lsCount(n) {
+    var k = Number(n) || 0;
+    if (k === 0) return 'مفيش مربعات';
+    if (k === 1) return 'مربع واحد';
+    if (k === 2) return 'مربعين';
+    if (k <= 10) return k + ' مربعات';
+    return k + ' مربع';
+  }
+  function lsTargetSel(cur) {
+    var vals = ['feed', 'search', 'statuses', 'chats', 'profile', 'radio', 'tasbih', 'settings', 'external', 'theme', 'page'];
+    var h = '';
+    for (var i = 0; i < vals.length; i++) h += '<option value="' + vals[i] + '"' + (String(cur || '') === vals[i] ? ' selected' : '') + '>' + esc(lsTargetLabel(vals[i])) + '</option>';
+    return h;
+  }
+  function lsIconSvg(name) {
+    try { return iconSvg(String(name || 'feed'), 20); } catch (e) { return ''; }
+  }
+  function renderListsGrid() {
+    var box = $('lsBox'); if (!box) return;
+    // 4.555: القسم كان بيرسم قبل ما الإعدادات توصل، فيفضل فاضي بعد الريفريش
+    if (!state.data || !state.data.settings) {
+      box.innerHTML = '<p class="hint">بيتحمّل…</p>';
+      setTimeout(function () { try { renderListsGrid(); } catch (e) { } }, 300);
+      return;
     }
-    h+='</select></div>';
-    h+='<button class="small primary" data-lssave="1" type="button">حفظ</button><span class="m" id="st-ls"></span></div>';
-    h+='<p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">لما تختار قائمة، التطبيق بيعرض المربعات دي بدل شاشته العادية — مش فوقها.</p>';
-    h+='<div style="margin-top:10px"><button class="small" data-lsaddlist="1" type="button">أضف قائمة</button></div>';
-    if(!d.length) h+='<p class="hint">مفيش قوائم لسه.</p>';
-    for(var li=0; li<d.length; li++){
-      var L=d[li]||{}; var items=Array.isArray(L.items)?L.items:[];
-      h+='<div class="item" style="margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px">';
-      h+='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">';
-      h+='<div style="flex:1 1 140px"><div class="m">المعرّف</div><input data-ls="'+li+'" data-f="id" maxlength="40" value="'+esc(String(L.id||''))+'"></div>';
-      h+='<div style="flex:1 1 160px"><div class="m">العنوان (اختياري)</div><input data-ls="'+li+'" data-f="title" maxlength="60" value="'+esc(String(L.title||''))+'"></div>';
-      h+='<div style="flex:0 0 90px"><div class="m">أعمدة</div><input data-ls="'+li+'" data-f="cols" type="number" min="2" max="5" value="'+String(Number(L.cols)||3)+'"></div>';
-      h+='<div style="flex:0 0 120px"><div class="m">الشكل</div><select data-ls="'+li+'" data-f="layout"><option value="grid"'+(String(L.layout||'grid')==='grid'?' selected':'')+'>بلاطات</option><option value="rows"'+(String(L.layout||'')==='rows'?' selected':'')+'>صفوف</option></select></div>';
-      h+='<button class="small danger" data-lsdellist="'+li+'" type="button">احذف القائمة</button></div>';
-      for(var ii=0; ii<items.length; ii++){
-        var t=items[ii]||{};
-        h+='<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;margin-top:8px">';
-        h+='<span class="lsdnd" data-ls="'+li+'" data-li="'+ii+'" title="اسحب لإعادة الترتيب" style="cursor:grab;user-select:none;touch-action:none;font-size:17px;color:#666;padding:2px 4px">⠿</span>';
-        h+='<div style="flex:1 1 110px"><div class="m">المربع</div><input data-ls="'+li+'" data-li="'+ii+'" data-f="title" maxlength="60" value="'+esc(String(t.title||''))+'"></div>';
-        h+='<div style="flex:0 0 120px"><div class="m">الهدف</div><select data-ls="'+li+'" data-li="'+ii+'" data-f="target">'+lsSel(LS_TARGETS,String(t.target||'feed'))+'</select></div>';
-        h+='<div style="flex:1 1 120px"><div class="m">url أو صفحة</div><input data-ls="'+li+'" data-li="'+ii+'" data-f="url" maxlength="300" value="'+esc(String(t.url||''))+'"></div>';
-        h+='<div style="flex:0 0 110px"><div class="m">صورة</div><input data-ls="'+li+'" data-li="'+ii+'" data-f="image" maxlength="300" value="'+esc(String(t.image||''))+'"></div>';
-        h+='<div style="flex:0 0 132px"><div class="m">أيقونة</div><button class="small" data-lsicon="'+li+'" data-li="'+ii+'" type="button" style="display:flex;align-items:center;gap:6px;width:100%;justify-content:center">'+(t.icon?lsGlyph(t.icon)+'<span style="font-size:11px">'+esc(lsIconAr(t.icon))+'</span>':'<span style="font-size:11px">اختار أيقونة</span>')+'</button></div>';
-        h+='<div style="flex:0 0 110px"><div class="m">سطر تاني</div><input data-ls="'+li+'" data-li="'+ii+'" data-f="subtitle" maxlength="60" value="'+esc(String(t.subtitle||''))+'"></div>';
-        h+='<button class="small danger" data-lsdeltile="'+li+'" data-li="'+ii+'" type="button">×</button></div>';
+    var d = lsDraft(); var s = state.data.settings || {};
+    var active = (LS_ACTIVE !== null) ? String(LS_ACTIVE) : String(s.lists_settings || '');
+    var h = '';
+    // الاختيار: أي قائمة تظهر في التطبيق
+    h += '<div class="item"><div class="m" style="font-weight:800;font-size:14px">القائمة اللي تظهر في التطبيق</div>';
+    h += '<p class="hint" style="margin-top:4px">اختار قائمة، أو «بدون» عشان التطبيق يرجع لشاشته العادية.</p>';
+    h += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:8px">';
+    h += '<div style="flex:1 1 220px"><select id="lsActive"><option value="">بدون — الشاشة العادية</option>';
+    for (var i = 0; i < d.length; i++) {
+      var lbl = String(d[i].title || '').trim() || ('قائمة ' + (i + 1));
+      var cnt = (d[i].items || []).length;
+      h += '<option value="' + esc(String(d[i].id || '')) + '"' + (String(d[i].id || '') === active ? ' selected' : '') + '>' + esc(lbl) + ' — ' + esc(lsCount(cnt)) + '</option>';
+    }
+    h += '</select></div>';
+    h += '<button class="small primary" data-lssave="1" type="button">حفظ</button><span class="m" id="st-ls"></span></div>';
+    h += '<p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">لما تختار قائمة، التطبيق بيعرض المربعات دي بدل شاشته العادية — مش فوقها.</p></div>';
+
+    // زر إضافة قائمة
+    h += '<div style="margin-top:12px"><button class="small primary" data-lsaddlist="1" type="button">أضف قائمة</button></div>';
+    if (!d.length) {
+      h += '<div class="item" style="margin-top:12px"><div class="m" style="font-weight:800">مفيش قوائم لسه.</div>';
+      h += '<p class="hint" style="margin-top:4px">اضغط «أضف قائمة»، اكتب اسمها، وبعدها ضيف المربعات اللي عايزها تظهر مكان شاشة الإعدادات. مفيش أي حاجة مزروعة.</p></div>';
+    }
+
+    for (var li = 0; li < d.length; li++) {
+      var L = d[li] || {}; var items = Array.isArray(L.items) ? L.items : [];
+      var isActive = String(L.id || '') === active;
+      h += '<div class="item" style="margin-top:12px' + (isActive ? ';border:2px solid var(--accent)' : '') + '">';
+      h += '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">';
+      h += '<div style="flex:1 1 200px"><div class="m">اسم القائمة</div><input data-ls="' + li + '" data-f="title" maxlength="60" placeholder="مثال: قائمة المحاضرات" value="' + esc(String(L.title || '')) + '"></div>';
+      h += '<div style="flex:0 0 auto;display:flex;gap:6px;flex-wrap:wrap">';
+      h += '<button class="small' + (isActive ? ' primary' : '') + '" data-lsactivelist="' + li + '" type="button">' + (isActive ? 'ظاهرة في التطبيق' : 'خليها هي الظاهرة') + '</button>';
+      h += '<button class="small danger" data-lsdellist="' + li + '" type="button">احذف القائمة</button>';
+      h += '</div></div>';
+      h += '<div class="m" style="margin-top:6px;font-size:11.5px">' + esc(lsCount(items.length)) + ' · المعرّف <span style="direction:ltr;font-family:ui-monospace,Menlo,monospace">' + esc(String(L.id || '')) + '</span></div>';
+
+      if (!items.length) h += '<p class="hint" style="margin-top:8px">القائمة فاضية. ضيف أول مربع.</p>';
+      for (var ii = 0; ii < items.length; ii++) {
+        var t = items[ii] || {};
+        var hid = t.hidden === true;
+        h += '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)' + (hid ? ';opacity:.55' : '') + '">';
+        h += '<div style="flex:0 0 auto"><div class="m">الأيقونة</div><button class="small" data-lsicon="' + li + '" data-li="' + ii + '" type="button" title="اختار أيقونة" style="display:flex;align-items:center;justify-content:center;width:46px;height:40px">' + lsIconSvg(t.icon || 'feed') + '</button></div>';
+        h += '<div style="flex:1 1 160px"><div class="m">اسم المربع</div><input data-ls="' + li + '" data-li="' + ii + '" data-f="title" maxlength="60" placeholder="مثال: المحاضرات" value="' + esc(String(t.title || '')) + '"></div>';
+        h += '<div style="flex:1 1 150px"><div class="m">يروح فين</div><select data-ls="' + li + '" data-li="' + ii + '" data-f="target">' + lsTargetSel(String(t.target || 'feed')) + '</select></div>';
+        if (String(t.target || '') === 'external') {
+          h += '<div style="flex:1 1 200px"><div class="m">الرابط</div><input data-ls="' + li + '" data-li="' + ii + '" data-f="url" maxlength="300" placeholder="https://" value="' + esc(String(t.url || '')) + '" style="direction:ltr"></div>';
+        }
+        if (String(t.target || '') === 'page') {
+          h += '<div style="flex:1 1 160px"><div class="m">الصفحة</div><input data-ls="' + li + '" data-li="' + ii + '" data-f="url" maxlength="40" placeholder="account" value="' + esc(String(t.url || '')) + '" style="direction:ltr"></div>';
+        }
+        h += '<div style="flex:0 0 auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center">';
+        h += '<button class="small" data-lsup="' + li + '" data-li="' + ii + '" type="button" title="لفوق"' + (ii === 0 ? ' disabled' : '') + '>' + psChev('up') + '</button>';
+        h += '<button class="small" data-lsdown="' + li + '" data-li="' + ii + '" type="button" title="لتحت"' + (ii === items.length - 1 ? ' disabled' : '') + '>' + psChev('down') + '</button>';
+        h += '<button class="small" data-lshide="' + li + '" data-li="' + ii + '" type="button">' + (hid ? 'رجّعه ظاهر' : 'خبّيه') + '</button>';
+        h += '<button class="small danger" data-lsdeltile="' + li + '" data-li="' + ii + '" type="button" title="احذف المربع">×</button>';
+        h += '</div></div>';
       }
-      h+='<div style="margin-top:8px"><button class="small" data-lsaddtile="'+li+'" type="button">أضف مربع</button></div></div>';
+      h += '<div style="margin-top:12px"><button class="small" data-lsaddtile="' + li + '" type="button">أضف مربع</button></div>';
+      h += '</div>';
     }
-    box.innerHTML=h;
-    // 4.382: سحب المربعات بالصباع/الماوس
-    var hdls=box.querySelectorAll('.lsdnd');
-    for(var hh=0; hh<hdls.length; hh++){
-      (function(hEl){
-        hEl.addEventListener('pointerdown', function(ev){
-          ev.preventDefault();
-          var d=lsDraft();
-          var li=Number(hEl.getAttribute('data-ls'));
-          var cur=Number(hEl.getAttribute('data-li'));
-          var L=d[li]; if(!L||!Array.isArray(L.items)) return;
-          function onMove(e){
-            var el=document.elementFromPoint(e.clientX,e.clientY);
-            var h2=el&&el.closest?el.closest('.lsdnd'):null;
-            if(!h2||Number(h2.getAttribute('data-ls'))!==li) return;
-            var to=Number(h2.getAttribute('data-li'));
-            if(isNaN(to)||to===cur) return;
-            var mv=L.items.splice(cur,1)[0]; L.items.splice(to,0,mv); cur=to;
-            renderListsGrid();
-          }
-          function onUp(){ document.removeEventListener('pointermove',onMove); document.removeEventListener('pointerup',onUp); renderListsGrid(); }
-          document.addEventListener('pointermove',onMove);
-          document.addEventListener('pointerup',onUp);
-        });
-      })(hdls[hh]);
-    }
-    var els=box.querySelectorAll('input[data-ls],select[data-ls]');
-    for(var q=0;q<els.length;q++){ els[q].addEventListener('input',lsField); els[q].addEventListener('change',lsField); }
-    var btns=box.querySelectorAll('button[data-lssave],button[data-lsaddlist],button[data-lsaddtile],button[data-lsdellist],button[data-lsdeltile],button[data-lsicon]');
-    for(var w=0;w<btns.length;w++) btns[w].addEventListener('click',lsButton);
-    var stEl=$('st-ls');
-    if(stEl && LS_STATUS){ stEl.textContent=LS_STATUS.text; stEl.style.color=LS_STATUS.err?'var(--bad,#e05561)':''; }
+    h += '<div style="margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="primary" data-lssave="1" type="button">حفظ التغييرات</button><span class="m" id="st-ls2"></span></div>';
+    box.innerHTML = h;
+    var actSel = $('lsActive');
+    if (actSel) actSel.addEventListener('change', function () { LS_ACTIVE = String(actSel.value || ''); });
+    var els = box.querySelectorAll('input[data-ls],select[data-ls]');
+    for (var q = 0; q < els.length; q++) { els[q].addEventListener('input', lsField); els[q].addEventListener('change', lsField); }
+    var btns = box.querySelectorAll('button[data-lssave],button[data-lsaddlist],button[data-lsaddtile],button[data-lsdellist],button[data-lsdeltile],button[data-lsicon],button[data-lsactivelist],button[data-lsup],button[data-lsdown],button[data-lshide]');
+    for (var w = 0; w < btns.length; w++) btns[w].addEventListener('click', lsButton);
+    var stEl = $('st-ls');
+    if (stEl && LS_STATUS) { stEl.textContent = LS_STATUS.text; stEl.style.color = LS_STATUS.err ? 'var(--bad,#e05561)' : ''; }
+    var stEl2 = $('st-ls2');
+    if (stEl2 && LS_STATUS) { stEl2.textContent = LS_STATUS.text; stEl2.style.color = LS_STATUS.err ? 'var(--bad,#e05561)' : ''; }
   }
-  function lsField(ev){
-    var el=ev.currentTarget; var d=lsDraft();
-    var li=Number(el.getAttribute('data-ls')); var f=el.getAttribute('data-f');
-    var L=d[li]; if(!L) return;
-    var liAttr=el.getAttribute('data-li');
-    if(liAttr===null){ L[f]= el.value; return; }
-    var t=(L.items||[])[Number(liAttr)]; if(!t) return;
-    t[f]= el.value;
+  function lsField(ev) {
+    var el = ev.currentTarget; var d = lsDraft();
+    var li = Number(el.getAttribute('data-ls')); var f = el.getAttribute('data-f');
+    var L = d[li]; if (!L) return;
+    var liAttr = el.getAttribute('data-li');
+    if (liAttr === null) { L[f] = el.value; if (f === 'title') lsSyncActiveLabel(); return; }
+    var t = (L.items || [])[Number(liAttr)]; if (!t) return;
+    t[f] = el.value;
+    if (f === 'target') renderListsGrid();
   }
-  function lsButton(ev){
-    var b=ev.currentTarget; var d=lsDraft();
-    if(b.hasAttribute('data-lsicon')){ lsPickOpen(Number(b.getAttribute('data-lsicon')), Number(b.getAttribute('data-li'))); return; }
-    if(b.hasAttribute('data-lssave')){ lsSave(); return; }
-    if(b.hasAttribute('data-lsaddlist')){ d.push({ id:'list_'+(d.length+1), title:'', cols:3, items:[] }); renderListsGrid(); return; }
-    if(b.hasAttribute('data-lsaddtile')){
-      var li=Number(b.getAttribute('data-lsaddtile')); if(!d[li]) return;
-      if(!Array.isArray(d[li].items)) d[li].items=[];
-      d[li].items.push({ title:'', target:'feed', url:'', image:'', subtitle:'' });
-      renderListsGrid(); return;
+  function lsSyncActiveLabel() {
+    var sel = $('lsActive'); if (!sel) return;
+    var d = lsDraft();
+    for (var i = 0; i < sel.options.length; i++) {
+      var o = sel.options[i];
+      if (!o.value) continue;
+      for (var j = 0; j < d.length; j++) {
+        if (String(d[j].id || '') === o.value) {
+          var lbl = String(d[j].title || '').trim() || ('قائمة ' + (j + 1));
+          o.textContent = lbl + ' — ' + lsCount((d[j].items || []).length);
+        }
+      }
     }
-    if(b.hasAttribute('data-lsdellist')){ var ld=Number(b.getAttribute('data-lsdellist')); d.splice(ld,1); renderListsGrid(); return; }
-    if(b.hasAttribute('data-lsdeltile')){
-      var lt=Number(b.getAttribute('data-lsdeltile')); var it=Number(b.getAttribute('data-li'));
-      if(d[lt]&&Array.isArray(d[lt].items)) d[lt].items.splice(it,1);
+  }
+  function lsButton(ev) {
+    var b = ev.currentTarget; var d = lsDraft();
+    if (b.hasAttribute('data-lsicon')) { lsPickOpen(Number(b.getAttribute('data-lsicon')), Number(b.getAttribute('data-li'))); return; }
+    if (b.hasAttribute('data-lssave')) { lsSave(); return; }
+    if (b.hasAttribute('data-lsaddlist')) {
+      var n = d.length + 1;
+      var taken = d.map(function (x) { return String(x.id || ''); });
+      while (taken.indexOf('list_' + n) >= 0) n++;
+      d.push({ id: 'list_' + n, title: '', cols: 3, layout: 'grid', items: [] });
+      LS_STATUS = null;
+      renderListsGrid();
+      var nb = document.querySelector('[data-ls="' + (d.length - 1) + '"][data-f="title"]');
+      if (nb && nb.focus) nb.focus();
+      return;
+    }
+    if (b.hasAttribute('data-lsaddtile')) {
+      var li = Number(b.getAttribute('data-lsaddtile')); if (!d[li]) return;
+      if (!Array.isArray(d[li].items)) d[li].items = [];
+      if (d[li].items.length >= 24) { LS_STATUS = { text: 'أقصى عدد مربعات في القائمة ٢٤', err: true }; renderListsGrid(); return; }
+      d[li].items.push({ title: '', target: 'feed', url: '', image: '', subtitle: '', icon: 'feed', hidden: false });
+      LS_STATUS = null;
+      renderListsGrid();
+      return;
+    }
+    if (b.hasAttribute('data-lsactivelist')) {
+      var la = Number(b.getAttribute('data-lsactivelist')); if (!d[la]) return;
+      LS_ACTIVE = String(d[la].id || '');
+      LS_STATUS = { text: 'مختارة — دوس «حفظ» عشان تتثبت للتطبيق', err: false };
+      renderListsGrid();
+      return;
+    }
+    if (b.hasAttribute('data-lsup') || b.hasAttribute('data-lsdown')) {
+      var lu = Number(b.getAttribute('data-lsup') !== null ? b.getAttribute('data-lsup') : b.getAttribute('data-lsdown'));
+      var iu = Number(b.getAttribute('data-li'));
+      var dir = b.hasAttribute('data-lsup') ? -1 : 1;
+      var arr = (d[lu] && d[lu].items) || [];
+      var k = iu + dir;
+      if (k < 0 || k >= arr.length) return;
+      var tmp = arr[iu]; arr[iu] = arr[k]; arr[k] = tmp;
+      LS_STATUS = null;
+      renderListsGrid();
+      return;
+    }
+    if (b.hasAttribute('data-lshide')) {
+      var lh = Number(b.getAttribute('data-lshide')); var ih = Number(b.getAttribute('data-li'));
+      var it = (d[lh] && d[lh].items || [])[ih]; if (!it) return;
+      it.hidden = it.hidden !== true;
+      LS_STATUS = null;
+      renderListsGrid();
+      return;
+    }
+    if (b.hasAttribute('data-lsdellist')) {
+      var ld = Number(b.getAttribute('data-lsdellist'));
+      var gone = d[ld] ? String(d[ld].id || '') : '';
+      d.splice(ld, 1);
+      if (LS_ACTIVE !== null && LS_ACTIVE === gone) LS_ACTIVE = '';
+      LS_STATUS = null;
+      renderListsGrid();
+      return;
+    }
+    if (b.hasAttribute('data-lsdeltile')) {
+      var lt = Number(b.getAttribute('data-lsdeltile')); var it2 = Number(b.getAttribute('data-li'));
+      if (d[lt] && Array.isArray(d[lt].items)) d[lt].items.splice(it2, 1);
+      LS_STATUS = null;
       renderListsGrid(); return;
     }
   }
   function lsSave(){
-    var d=lsDraft(); var sel=$('lsActive'); var active=sel?String(sel.value||''):'';
+    var d=lsDraft(); var sel=$('lsActive'); var active=(LS_ACTIVE!==null)?String(LS_ACTIVE):(sel?String(sel.value||''):'');
+    // 4.555: مفيش حفظ ومربع من غير اسم — بدل ما يختفي في السكوت
+    for(var ci=0; ci<d.length; ci++){
+      var its=(d[ci]&&d[ci].items)||[];
+      for(var cj=0; cj<its.length; cj++){
+        if(!String(its[cj].title||'').trim()){
+          LS_STATUS={text:'المربع رقم '+(cj+1)+' في «'+(String(d[ci].title||'').trim()||('قائمة '+(ci+1)))+'» من غير اسم — اكتب اسمه أو احذفه',err:true};
+          renderListsGrid();
+          return;
+        }
+      }
+    }
     LS_STATUS = null;
     appSetStatus('ls','بيتحفظ…',false);
     api('/api/admin/settings',{method:'POST',body:{lists:JSON.stringify(d),lists_settings:active}}).then(function(res){
-      state.data.settings=res.settings; LS_DRAFT=null;
+      state.data.settings=res.settings; LS_DRAFT=null; LS_ACTIVE=null;
       // 4.277: رسالة الحفظ كانت بتتمسح فوراً لأن إعادة الرسم بتعمل span فاضي — بقت بتتعاد بعد الرسم
       LS_STATUS={text:'اتحفظ — التطبيق بيقراه أول ما يفتح',err:false};
       renderListsGrid();
@@ -13042,6 +14110,237 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     }
     render();
   }
+  // ===== 4.554: تبويب «الميزات» — مفاتيح الميزات، القايمة بتبدأ فاضية =====
+  var FF = { flags: [], widen: [], editing: null, bound: false };
+  function ffTime(iso) {
+    var t = Date.parse(String(iso || ''));
+    if (!isFinite(t)) return '';
+    var d = new Date(t);
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    var today = new Date();
+    var same = d.getFullYear() === today.getFullYear() && d.getMonth() === today.getMonth() && d.getDate() === today.getDate();
+    var hm = two(d.getHours()) + ':' + two(d.getMinutes());
+    if (same) return hm;
+    return two(d.getDate()) + '/' + two(d.getMonth() + 1) + ' ' + hm;
+  }
+  function ffSw(on, id, act) {
+    var bg = on ? 'var(--accent)' : '#9aa3b2';
+    return '<button type="button" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" data-ff="' + act + '" data-id="' + esc(id) + '" style="width:52px;height:30px;border-radius:15px;border:0;position:relative;cursor:pointer;background:' + bg + ';flex:0 0 auto"><i style="position:absolute;top:3px;' + (on ? 'right:3px' : 'left:3px') + ';width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></i></button>';
+  }
+  function ffTypeLabel(t) {
+    if (t === 'pct') return 'نسبة من الأجهزة';
+    if (t === 'country') return 'بلاد محددة';
+    if (t === 'account') return 'حسابات محددة';
+    if (t === 'version') return 'مدى إصدار';
+    return 'كل الناس';
+  }
+  function ffPaint() {
+    var list = FF.flags || [];
+    var empty = $('ffEmpty'), box = $('ffList');
+    if (empty) empty.style.display = list.length ? 'none' : 'block';
+    if (!box) return;
+    if (!list.length) { box.innerHTML = ''; return; }
+    var h = '';
+    for (var i = 0; i < list.length; i++) {
+      var f = list[i];
+      var stateTxt = f.kill ? 'متوقفة بمفتاح الإيقاف' : (f.on ? 'شغالة' : 'مقفولة');
+      var stateCol = f.kill ? 'var(--danger)' : (f.on ? 'var(--accent)' : 'var(--muted)');
+      h += '<div style="border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px">';
+      h += '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">';
+      h += '<div style="flex:1;min-width:180px"><div style="font-size:15px;font-weight:800">' + esc(f.name) + '</div>';
+      h += '<div style="display:flex;align-items:center;gap:6px;margin-top:4px"><span style="direction:ltr;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:1px 6px">' + esc(f.key) + '</span>';
+      h += '<button type="button" class="small" data-ff="copy" data-key="' + esc(f.key) + '" style="padding:2px 8px;font-size:11px">انسخ</button></div></div>';
+      h += '<div style="display:flex;align-items:center;gap:8px">';
+      h += '<span style="font-size:12px;font-weight:800;color:' + stateCol + '">' + stateTxt + '</span>';
+      h += ffSw(f.on === true, f.id, 'toggle');
+      h += '</div></div>';
+      h += '<div class="m" style="margin-top:8px;font-size:12px">التارجت: ' + esc(f.targetText) + (f.pctNow !== null && f.pctNow !== undefined ? ' · النسبة الفعلية دلوقتي ' + f.pctNow + '%' : '') + '</div>';
+      if (f.widen && f.widen.length) {
+        var w = [];
+        for (var k = 0; k < f.widen.length; k++) w.push(ffTime(f.widen[k].at) + ' ← ' + f.widen[k].pct + '%');
+        h += '<div class="m" style="margin-top:3px;font-size:12px">جدول التوسيع: ' + esc(w.join(' · ')) + '</div>';
+      }
+      h += '<div class="m" style="margin-top:3px;font-size:11.5px;color:var(--muted)">آخر تغيير: ' + esc(ffTime(f.updatedAt) || 'لسه') + ' · ' + esc(f.updatedBy || '') + (f.history && f.history[0] ? ' · ' + esc(f.history[0].what || '') : '') + '</div>';
+      h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">';
+      h += '<button type="button" class="small" data-ff="edit" data-id="' + esc(f.id) + '">تعديل</button>';
+      h += '<button type="button" class="small" data-ff="kill" data-id="' + esc(f.id) + '" style="color:var(--danger);border-color:var(--danger)">' + (f.kill ? 'إرجاع المفتاح' : 'إيقاف فوري') + '</button>';
+      h += '<button type="button" class="small" data-ff="delete" data-id="' + esc(f.id) + '" style="color:var(--danger)">حذف</button>';
+      h += '</div></div>';
+    }
+    box.innerHTML = h;
+  }
+  function ffAttach() {
+    if (FF.bound) { ffLoad(); return; }
+    FF.bound = true;
+    var nb = $('ffNew'); if (nb) nb.addEventListener('click', function () { ffFormOpen(null); });
+    var sv = $('ffSave'); if (sv) sv.addEventListener('click', ffSave);
+    var cx = $('ffCancel'); if (cx) cx.addEventListener('click', ffFormClose);
+    var ty = $('ffType'); if (ty) ty.addEventListener('change', ffTypePaint);
+    var wa = $('ffWidenAdd'); if (wa) wa.addEventListener('click', ffWidenAdd);
+    var pv = $('ffPrev'); if (pv) pv.addEventListener('click', ffPreview);
+    var nm = $('ffName'); if (nm) nm.addEventListener('input', function () { var kk = $('ffKey'); if (!kk || kk.getAttribute('data-touched')) return; var slug = ffKeyify(nm.value); if (slug) kk.value = slug; });
+    var kk2 = $('ffKey'); if (kk2) kk2.addEventListener('input', function () { kk2.setAttribute('data-touched', '1'); });
+    var box = $('ffList');
+    if (box) box.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-ff]') : null;
+      if (!b) return;
+      var act = b.getAttribute('data-ff');
+      var id = b.getAttribute('data-id');
+      if (act === 'copy') { lpCopy(b.getAttribute('data-key')); return; }
+      if (act === 'toggle') { ffToggle(id); return; }
+      if (act === 'kill') { ffKill(id); return; }
+      if (act === 'delete') { ffDelete(id); return; }
+      if (act === 'edit') { ffFormOpen(ffFind(id)); return; }
+    });
+    ffLoad();
+  }
+  function ffFind(id) {
+    for (var i = 0; i < FF.flags.length; i++) if (FF.flags[i].id === id) return FF.flags[i];
+    return null;
+  }
+  function ffKeyify(v) {
+    return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+/, '').replace(/_+$/, '').slice(0, 60);
+  }
+  function ffLoad() {
+    var box = $('ffList');
+    if (box && !FF.flags.length) box.innerHTML = '<p class="hint">بيحمّل…</p>';
+    api('/api/admin/flags').then(function (d) {
+      FF.flags = d.flags || [];
+      ffPaint();
+    }).catch(function (e) {
+      if (box) box.innerHTML = '<p class="hint" style="color:var(--danger)">' + esc(appErrText(e)) + '</p>';
+    });
+  }
+  function ffTypePaint() {
+    var t = $('ffType') ? $('ffType').value : 'all';
+    var map = { ffgPct: 'pct', ffgCountry: 'country', ffgAccount: 'account', ffgVersion: 'version' };
+    for (var id in map) { var el = $(id); if (el) el.style.display = (map[id] === t) ? 'block' : 'none'; }
+  }
+  function ffFormOpen(flag) {
+    FF.editing = flag ? flag.id : null;
+    FF.widen = flag && flag.widen ? flag.widen.slice() : [];
+    var f = $('ffForm'); if (!f) return;
+    f.classList.remove('hidden');
+    $('ffName').value = flag ? flag.name : '';
+    var kEl = $('ffKey');
+    kEl.value = flag ? flag.key : '';
+    if (flag) kEl.setAttribute('data-touched', '1'); else kEl.removeAttribute('data-touched');
+    kEl.disabled = !!flag;
+    var t = flag ? (flag.target || {}) : {};
+    $('ffType').value = t.type || 'all';
+    $('ffPct').value = (t.pct === undefined || t.pct === null) ? 0 : t.pct;
+    $('ffCountries').value = (t.countries || []).join(', ');
+    $('ffAccounts').value = (t.accounts || []).join(', ');
+    $('ffVerMin').value = t.verMin || '';
+    $('ffVerMax').value = t.verMax || '';
+    var onEl = $('ffOn');
+    if (onEl) onEl.checked = flag ? (flag.on === true) : false;
+    $('ffFormTitle').textContent = flag ? ('تعديل: ' + flag.name) : 'ميزة جديدة';
+    $('ffSave').textContent = flag ? 'حفظ التعديل' : 'إضافة الميزة';
+    ffTypePaint();
+    ffWidenPaint();
+    f.scrollIntoView({ block: 'nearest' });
+  }
+  function ffFormClose() {
+    var f = $('ffForm'); if (f) f.classList.add('hidden');
+    FF.editing = null; FF.widen = [];
+  }
+  function ffWidenPaint() {
+    var box = $('ffWidenList'); if (!box) return;
+    if (!FF.widen.length) { box.innerHTML = '<span class="hint" style="font-size:12px">مفيش مراحل. من غير جدول، النسبة اللي فوق هي اللي شغالة على طول.</span>'; return; }
+    var h = '';
+    for (var i = 0; i < FF.widen.length; i++) {
+      h += '<span style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;margin:0 0 6px 6px">' + esc(ffTime(FF.widen[i].at)) + ' ← ' + FF.widen[i].pct + '%<button type="button" data-ffw="' + i + '" style="border:0;background:transparent;color:var(--danger);cursor:pointer;font-size:14px;line-height:1">×</button></span>';
+    }
+    box.innerHTML = h;
+    var bs = box.querySelectorAll('[data-ffw]');
+    for (var j = 0; j < bs.length; j++) {
+      (function (b) {
+        b.addEventListener('click', function () { FF.widen.splice(Number(b.getAttribute('data-ffw')), 1); ffWidenPaint(); });
+      })(bs[j]);
+    }
+  }
+  function ffWidenAdd() {
+    var hrs = Number($('ffWidenHrs') ? $('ffWidenHrs').value : 0);
+    var pct = Number($('ffWidenPct') ? $('ffWidenPct').value : 0);
+    if (!isFinite(hrs) || hrs < 0) hrs = 0;
+    if (!isFinite(pct)) pct = 0;
+    pct = Math.max(0, Math.min(100, Math.round(pct)));
+    FF.widen.push({ at: new Date(Date.now() + hrs * 3600 * 1000).toISOString(), pct: pct });
+    FF.widen.sort(function (a, b) { return Date.parse(a.at) - Date.parse(b.at); });
+    ffWidenPaint();
+  }
+  function ffBody() {
+    var eBox = $('ffErr'); if (eBox) { eBox.style.display = 'none'; eBox.textContent = ''; }
+    var name = String($('ffName').value || '').trim();
+    if (!name) { ffFormErr('اكتب اسم الميزة', 'ffName'); return null; }
+    var key = ffKeyify($('ffKey').value);
+    if (!key) { ffFormErr('اكتب اسم المفتاح بالإنجليزي (حروف صغيرة وأرقام و _) — مثال: new_home_feed', 'ffKey'); return null; }
+    var type = $('ffType').value;
+    var target = { type: type, pct: Number($('ffPct').value) || 0, countries: $('ffCountries').value, accounts: $('ffAccounts').value, verMin: $('ffVerMin').value, verMax: $('ffVerMax').value };
+    var onEl = $('ffOn');
+    return { name: name, key: key, target: target, widen: FF.widen, on: !!(onEl && onEl.checked) };
+  }
+  function ffFormErr(msg, focusId) {
+    var eBox = $('ffErr');
+    if (eBox) { eBox.style.display = 'block'; eBox.textContent = msg; }
+    var f = focusId ? $(focusId) : null;
+    if (f && f.focus) f.focus();
+    err(msg);
+  }
+  function ffSave() {
+    var b = ffBody(); if (!b) return;
+    var done = function (d) {
+      FF.flags = FF.flags || [];
+      ok(FF.editing ? 'اتحفظ التعديل' : 'اتضافت الميزة');
+      ffFormClose();
+      ffLoad();
+    };
+    var bad = function (e) { ffFormErr(appErrText(e)); };
+    if (FF.editing) {
+      api('/api/admin/flags/' + encodeURIComponent(FF.editing), { method: 'POST', body: { name: b.name, target: b.target, widen: b.widen, on: b.on } }).then(done).catch(bad);
+    } else {
+      api('/api/admin/flags', { method: 'POST', body: b }).then(done).catch(bad);
+    }
+  }
+  function ffToggle(id) {
+    var f = ffFind(id); if (!f) return;
+    api('/api/admin/flags/' + encodeURIComponent(id), { method: 'POST', body: { on: !(f.on === true) } })
+      .then(function () { ok(f.on ? 'اتقفلت' : 'اتشغلت'); ffLoad(); })
+      .catch(function (e) { err(appErrText(e)); });
+  }
+  function ffKill(id) {
+    var f = ffFind(id); if (!f) return;
+    var next = !(f.kill === true);
+    if (next && !confirm('مفتاح الإيقاف هيخرج الميزة من كل الناس في نفس اللحظة. تكمل؟')) return;
+    api('/api/admin/flags/' + encodeURIComponent(id), { method: 'POST', body: { kill: next } })
+      .then(function () { ok(next ? 'اتوقفت فورًا' : 'المفتاح رجع'); ffLoad(); })
+      .catch(function (e) { err(appErrText(e)); });
+  }
+  function ffDelete(id) {
+    var f = ffFind(id); if (!f) return;
+    if (!confirm('حذف المفتاح «' + f.name + '» نهائي؟ التطبيق مش هيشوفه تاني.')) return;
+    api('/api/admin/flags/' + encodeURIComponent(id) + '/delete', { method: 'POST', body: { confirm: true } })
+      .then(function () { ok('اتحذف'); ffLoad(); })
+      .catch(function (e) { err(appErrText(e)); });
+  }
+  function ffPreview() {
+    var q = '?device=' + encodeURIComponent(String($('ffPDevice') ? $('ffPDevice').value : '')) +
+      '&ver=' + encodeURIComponent(String($('ffPVer') ? $('ffPVer').value : '')) +
+      '&country=' + encodeURIComponent(String($('ffPCountry') ? $('ffPCountry').value : '')) +
+      '&account=' + encodeURIComponent(String($('ffPAccount') ? $('ffPAccount').value : ''));
+    api('/api/admin/flags/preview' + q).then(function (d) {
+      var box = $('ffPrevOut'); if (!box) return;
+      var keys = Object.keys(d.flags || {});
+      if (!keys.length) { box.innerHTML = '<p class="hint">مفيش مفاتيح لسه.</p>'; return; }
+      var h = '';
+      for (var i = 0; i < keys.length; i++) {
+        var v = d.flags[keys[i]];
+        h += '<div style="display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0;font-size:12.5px"><span style="direction:ltr;font-family:ui-monospace,Menlo,monospace">' + esc(keys[i]) + '</span><b style="color:' + (v ? 'var(--accent)' : 'var(--muted)') + '">' + (v ? 'هيشوفها' : 'مش هيشوفها') + '</b></div>';
+      }
+      box.innerHTML = h;
+    }).catch(function (e) { var box2 = $('ffPrevOut'); if (box2) box2.innerHTML = '<p class="hint" style="color:var(--danger)">' + esc(appErrText(e)) + '</p>'; });
+  }
   function longPress(el, cb) {
     if (!el || el.getAttribute('data-lp')) return;
     el.setAttribute('data-lp', '1');
@@ -13657,7 +14956,21 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
         d.appendChild(p);
       }
     } else {
-      d.textContent = m.content || '';
+      var tx = document.createElement('div');
+      tx.className = 'aiTxt';
+      tx.textContent = m.content || '';
+      d.appendChild(tx);
+      if (m.actions && m.actions.length) {
+        var ac = document.createElement('div');
+        ac.className = 'aiActs';
+        for (var ai2 = 0; ai2 < m.actions.length; ai2++) {
+          var ad = document.createElement('div');
+          ad.className = 'aiA' + (m.actions[ai2].ok ? '' : ' aiAfail');
+          ad.textContent = (m.actions[ai2].ok ? '✓ ' : '✕ ') + String(m.actions[ai2].text || '');
+          ac.appendChild(ad);
+        }
+        d.appendChild(ac);
+      }
     }
     box.appendChild(d);
     box.scrollTop = box.scrollHeight;
@@ -13785,7 +15098,8 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     var attNow = aiAtt.slice();
     var attIds = attNow.map(function (f) { return f.id; });
     if (attNow.length) { aiPush({ role: 'user', content: attNow.map(function (f) { return 'ملف: ' + f.name + ' (' + aiFmtSize(f.size) + ' · ' + aiFileKindAr(f.kind) + ')'; }).join('\\n') }); }
-    api('/api/admin/ai/chat', { method: 'POST', body: { message: q, history: hist, engine: (c && c.engine) || aiEngine(), files: attIds, lastImage: !!(c && c.messages && c.messages.some(function (m) { return m.image; })) } }).then(function (r) {
+    var bodyReq = { message: q, history: hist, engine: (c && c.engine) || aiEngine(), files: attIds, lastImage: !!(c && c.messages && c.messages.some(function (m) { return m.image; })) };
+    var onOk = function (r) {
       aiPending = false; aiBusyUI(false);
       if (r && r.job) { imgJobPoll(String(r.job), q, typing, note); return; }
       if (r && r.image) {
@@ -13803,7 +15117,8 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       try { aiVoiceSpeak(reply); } catch (e) { }
       if (note) note.textContent = ((aiTouch().time && r && r.ms) ? (r.ms + 'ms') : '') + (r && r.engine ? (' · ' + (r.engine === 'gemini' ? ('Gemini' + (r.model ? ' · ' + r.model : '')) : (r.engine === 'grok' ? 'Grok' : 'مزوّد مجاني'))) : '');
       try { if (aiTouch().haptic && navigator.vibrate) navigator.vibrate(15); } catch (e) { }
-    }).catch(function (e) {
+    };
+    var onErr = function (e) {
       aiPending = false; aiBusyUI(false);
       if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
       var msg = (e && e.message) || 'unknown';
@@ -13814,7 +15129,93 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       aiRender();
       var ip = $('aiIn'); if (ip) ip.value = q;
       aiShowErr(isBusy, msg);
-    });
+    };
+    aiStreamRun(bodyReq, typing, note, q, onOk, onErr);
+  }
+  function aiStreamRun(bodyReq, typing, note, q, onOk, onErr) {
+    var got = '', acts = [], bubble = null, txtEl = null, actsEl = null, started = false, fellBack = false, streamErr = false;
+    function ensureBubble() {
+      if (bubble) return;
+      if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+      var box = $('aiLog');
+      if (!box) return;
+      bubble = document.createElement('div');
+      bubble.className = 'aibub aibub-bot';
+      txtEl = document.createElement('div');
+      txtEl.className = 'aiTxt';
+      actsEl = document.createElement('div');
+      actsEl.className = 'aiActs';
+      bubble.appendChild(txtEl);
+      bubble.appendChild(actsEl);
+      box.appendChild(bubble);
+      box.scrollTop = box.scrollHeight;
+    }
+    function paint() {
+      if (!bubble) return;
+      txtEl.textContent = got;
+      var box = $('aiLog');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+    function addAct(a) {
+      ensureBubble();
+      var d = document.createElement('div');
+      d.className = 'aiA' + (a.ok ? '' : ' aiAfail');
+      d.textContent = (a.ok ? '✓ ' : '✕ ') + String(a.text || '');
+      actsEl.appendChild(d);
+    }
+    function finish(ms, engine, model) {
+      if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+      if (bubble && bubble.parentNode) bubble.parentNode.removeChild(bubble);
+      aiPending = false; aiBusyUI(false);
+      aiAtt = []; aiFileRender();
+      aiPush({ role: 'assistant', content: got || 'مفيش رد', actions: acts.length ? acts : null });
+      aiRetryMsg = '';
+      try { aiVoiceSpeak(got); } catch (e) { }
+      if (note) note.textContent = (ms ? (ms + 'ms') : '') + (engine === 'gemini' ? (' · Gemini' + (model ? ' · ' + model : '')) : (engine ? (' · ' + (engine === 'free' ? 'مزوّد مجاني' : engine)) : ''));
+      try { if (aiTouch().haptic && navigator.vibrate) navigator.vibrate(15); } catch (e) { }
+    }
+    function fallback() {
+      if (fellBack) return;
+      fellBack = true;
+      if (bubble && bubble.parentNode) bubble.parentNode.removeChild(bubble);
+      bubble = null;
+      api('/api/admin/ai/chat', { method: 'POST', body: bodyReq }).then(onOk).catch(onErr);
+    }
+    var hd = { 'Content-Type': 'application/json' };
+    if (token) hd['Authorization'] = 'Bearer ' + token;
+    fetch('/api/admin/ai/chat-stream', { method: 'POST', headers: hd, body: JSON.stringify(bodyReq) }).then(function (r) {
+      var ct = String((r.headers && r.headers.get && r.headers.get('content-type')) || '');
+      if (!r.ok || ct.indexOf('text/event-stream') < 0 || !r.body || !r.body.getReader) { fallback(); return null; }
+      var reader = r.body.getReader(), dec = new TextDecoder(), buf = '', doneFlag = false, ms = 0, engine = '', model = '';
+      function pump() {
+        return reader.read().then(function (res) {
+          if (res.done) return;
+          buf += dec.decode(res.value, { stream: true });
+          var idx;
+          while ((idx = buf.indexOf(String.fromCharCode(10))) >= 0) {
+            var line = buf.slice(0, idx).trim();
+            buf = buf.slice(idx + 1);
+            if (line.indexOf('data:') !== 0) continue;
+            var pay = line.slice(5).trim();
+            if (!pay) continue;
+            var j = null;
+            try { j = JSON.parse(pay); } catch (e) { continue; }
+            if (j.ev === 'meta') { engine = j.engine || engine; model = j.model || model; }
+            else if (j.ev === 'action') { addAct(j); acts.push({ ok: !!j.ok, text: String(j.text || '') }); }
+            else if (j.ev === 'delta') { started = true; got += String(j.text || ''); ensureBubble(); paint(); }
+            else if (j.ev === 'done') { doneFlag = true; ms = Number(j.ms) || 0; if (j.engine) engine = j.engine; if (j.model) model = j.model; }
+            else if (j.ev === 'err') { streamErr = true; }
+          }
+          return pump();
+        });
+      }
+      return pump().then(function () {
+        if (fellBack) return;
+        if (streamErr && !got) { fallback(); return; }
+        if (!doneFlag && !got && !acts.length) { fallback(); return; }
+        finish(ms, engine, model);
+      });
+    }).catch(function () { fallback(); });
   }
   function aiMakeImage() {
     var inp = $('aiIn');
@@ -16851,7 +18252,19 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       }
       var net = st.net || {};
       var netHtml = '<div class="m" style="margin-top:6px">بيانات النهاردة (' + (net.day || '') + '): خروج ' + (net.outMb || 0) + ' ميجا · دخول ' + (net.upMb || 0) + ' ميجا · ' + (net.requests || 0) + ' ملف · قاعدة البيانات ' + Math.round((st.kvBytes || 0) / 1024) + ' كيلو · التحويل على B2 عند ' + (st.spillPct || 85) + '%</div>';
-      $('dashStorage').innerHTML = alHtml + '<div class="m">تخزين التطبيق: ' + st.usedMb + ' ميجا من ' + st.limitMb + ' (' + st.usedPct + '%) · ' + st.files + ' ملف · أقصى حجم للملف ' + st.maxUploadMb + ' ميجا</div>' + dashBar(st.usedPct) + netHtml;
+      var mn = net.month || null;
+      var monthHtml = '';
+      if (mn) {
+        var lns = net.lines || [];
+        monthHtml += '<div class="m" style="margin-top:10px;font-weight:800">من أول الشهر لحد النهاردة (UTC) — ' + (mn.days || 0) + ' يوم فيه خروج</div>';
+        for (var li = 0; li < lns.length; li++) {
+          var LN = lns[li] || {};
+          monthHtml += '<div class="m" style="margin-top:2px">' + esc(LN.label || '') + ': <b>' + (LN.usedMb || 0) + ' ميجا</b>';
+          if (LN.limitMb) monthHtml += ' من ' + LN.limitMb + ' (' + LN.pct + '%)';
+          monthHtml += ' — <span style="font-size:11.5px">' + esc(LN.hint || '') + '</span></div>';
+        }
+      }
+      $('dashStorage').innerHTML = alHtml + '<div class="m">تخزين التطبيق: ' + st.usedMb + ' ميجا من ' + st.limitMb + ' (' + st.usedPct + '%) · ' + st.files + ' ملف · أقصى حجم للملف ' + st.maxUploadMb + ' ميجا</div>' + dashBar(st.usedPct) + netHtml + monthHtml;
     }).catch(function(e){ $('dashStorage').innerHTML = ''; err(e.message); });
     api('/api/admin/storage/b2').then(function(d){
       var b = d.b2;
@@ -17286,6 +18699,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     { k:'storage', label:'التخزين', cards:['storage'] },
     { k:'overview', label:'نظرة عامة', cards:['overview'] },
     { k:'apps', label:'التطبيقات', cards:['apps'] },
+    { k:'flags', label:'الميزات', cards:['flags'] },
     { k:'identity', label:'الهوية', cards:['identity'] },
     { k:'behaviour', label:'السلوك', cards:['behaviour'] },
     { k:'screens', label:'الشاشات', cards:['screens'] },
@@ -17317,7 +18731,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
   var NOTBUILT = ['video', 'products', 'search', 'web', 'html', 'quiz', 'stickers', 'audio', 'player', 'social', 'chatroom', 'chatsfinder', 'submenu', 'rss', 'cards', 'textimg', 'offices', 'forum', 'game', 'latest', 'qr', 'lastvisited', 'twod', 'pdf', 'anon', 'plugin', 'aicreate', 'notifs'];
   var NOTBUILT_NOTE = 'قيد البناء — البيانات بتتحفظ ومش بتظهر.';
   var curTabKey = 'overview';
-  var ALL_CARDS = ['apps','verifyreq','storage','imagegen','youtube','tiktok','feeds','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review','audit','statuses'];
+  var ALL_CARDS = ['flags','apps','verifyreq','storage','imagegen','youtube','tiktok','feeds','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review','audit','statuses'];
   var revOpen = null;
   var revData = null;
   function renderReview(){
@@ -17481,6 +18895,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     if (id === 'texts') { refreshPolicy(); renderPrivacy(); renderTerms(); }
     if (id === 'screens') { renderBanner(); try { renderScreenPreview(); } catch (e) { } }
     if (id === 'apps') { try { apBoot(); } catch (e) { } }
+    if (id === 'flags') { try { ffAttach(); } catch (e) { } }
     if (id === 'lists') renderArrange();
     if (id === 'listsgrid') { ptPaint(); ptAttach(); }
     if (id === 'translate') { trPaint(); trAttach(); }
@@ -18824,6 +20239,279 @@ function appsCsv(rows){
   for (const a of rows) lines.push([q(a.name), q(a.pkg), a.adfree ? 1 : 0, a.pinned ? 1 : 0, q(a.createdAt || '')].join(','));
   return lines.join('\r\n') + '\r\n';
 }
+// ===== 4.554: مفاتيح الميزات — القايمة بتبدأ فاضية، ومفيش ولا مفتاح مزروع =====
+// الفكرة: الميزة بتنزل في الكود مقفولة، واللوحة بتفتحها لشريحة (الكل/نسبة/بلد/حساب/مدى إصدار)،
+// والتطبيق بيسأل endpoint واحد عند الفتح. مفتاح الإيقاف بيلغي كل حاجة في نفس اللحظة من غير نسخة جديدة.
+const FLAGS_KEY = 'feature_flags';
+const FLAGS_MAX = 200;
+const FLAGS_HISTORY_MAX = 20;
+const FLAGS_TARGET_TYPES = ['all', 'pct', 'country', 'account', 'version'];
+
+function flagsRaw() {
+  try {
+    const raw = settings[FLAGS_KEY];
+    const v = Array.isArray(raw) ? raw : JSON.parse(String(raw || '[]'));
+    return Array.isArray(v) ? v : [];
+  } catch (e) { return []; }
+}
+function flagsNormKey(v) {
+  return String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/^_+/, '').replace(/_+$/, '').slice(0, 60);
+}
+function flagsNumPct(v) {
+  const n = Math.round(Number(v));
+  if (!isFinite(n)) return 0;
+  return Math.max(0, Math.min(100, n));
+}
+function flagsWiden(list) {
+  const out = [];
+  if (!Array.isArray(list)) return out;
+  for (const w of list) {
+    if (!w || typeof w !== 'object') continue;
+    const t = Date.parse(String(w.at || ''));
+    if (!isFinite(t)) continue;
+    out.push({ at: new Date(t).toISOString(), pct: flagsNumPct(w.pct) });
+  }
+  out.sort(function (a, b) { return Date.parse(a.at) - Date.parse(b.at); });
+  return out.slice(0, 20);
+}
+function flagsTarget(raw) {
+  const t = (raw && typeof raw === 'object') ? raw : {};
+  const type = FLAGS_TARGET_TYPES.indexOf(String(t.type || '')) >= 0 ? String(t.type) : 'all';
+  const out = { type: type, pct: flagsNumPct(t.pct), countries: [], accounts: [], verMin: '', verMax: '' };
+  if (type === 'country') {
+    const list = Array.isArray(t.countries) ? t.countries : String(t.countries || '').split(',');
+    out.countries = list.map(function (x) { return String(x || '').trim().toUpperCase(); }).filter(function (x) { return /^[A-Z]{2}$/.test(x); }).slice(0, 60);
+  }
+  if (type === 'account') {
+    const list = Array.isArray(t.accounts) ? t.accounts : String(t.accounts || '').split(',');
+    out.accounts = list.map(function (x) { return String(x || '').trim(); }).filter(Boolean).slice(0, 200);
+  }
+  if (type === 'version') {
+    out.verMin = String(t.verMin || '').trim().slice(0, 24);
+    out.verMax = String(t.verMax || '').trim().slice(0, 24);
+  }
+  return out;
+}
+function flagsClean(f) {
+  const o = (f && typeof f === 'object') ? f : {};
+  return {
+    id: String(o.id || ''),
+    key: flagsNormKey(o.key),
+    name: String(o.name || '').slice(0, 60),
+    on: o.on === true,
+    kill: o.kill === true,
+    target: flagsTarget(o.target),
+    widen: flagsWiden(o.widen),
+    createdAt: o.createdAt || null,
+    createdBy: String(o.createdBy || ''),
+    updatedAt: o.updatedAt || null,
+    updatedBy: String(o.updatedBy || ''),
+    history: Array.isArray(o.history) ? o.history.slice(0, FLAGS_HISTORY_MAX) : []
+  };
+}
+function flagsRead() {
+  return flagsRaw().map(flagsClean).filter(function (f) { return f.id && f.key && f.name; });
+}
+async function flagsSave(list) {
+  const out = Object.assign({}, settings);
+  out[FLAGS_KEY] = JSON.stringify(list.slice(0, FLAGS_MAX));
+  await saveSettings(out);
+}
+function flagsTargetText(f) {
+  const t = (f && f.target) || {};
+  if (t.type === 'pct') return 'نسبة ' + flagsPctNow(f, Date.now()) + '% من الأجهزة';
+  if (t.type === 'country') return 'بلاد: ' + (t.countries.length ? t.countries.join(' · ') : 'مفيش بلد متحدد');
+  if (t.type === 'account') return 'حسابات: ' + (t.accounts.length ? t.accounts.join(' · ') : 'مفيش حساب متحدد');
+  if (t.type === 'version') {
+    if (t.verMin && t.verMax) return 'نسخة من ' + t.verMin + ' لـ ' + t.verMax;
+    if (t.verMin) return 'نسخة ' + t.verMin + ' وأحدث';
+    if (t.verMax) return 'نسخة لحد ' + t.verMax;
+    return 'مدى إصدار مفتوح';
+  }
+  return 'كل الناس';
+}
+function flagsPctNow(f, now) {
+  const t = (f && f.target) || {};
+  let pct = flagsNumPct(t.pct);
+  const w = Array.isArray(f && f.widen) ? f.widen : [];
+  for (const w1 of w) {
+    if (w1 && w1.at && Date.parse(w1.at) <= now) pct = flagsNumPct(w1.pct);
+  }
+  return pct;
+}
+// نفس الجهاز بياخد نفس القرار كل مرة — هاش ثابت على (المفتاح + الجهاز)
+function flagsBucket(flagKey, device) {
+  const s = String(flagKey || '') + '|' + String(device || '');
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return Math.abs(h) % 100;
+}
+function flagsVerParts(v) {
+  return String(v || '').trim().replace(/^v/i, '').split('.').map(function (x) { return parseInt(String(x).replace(/[^0-9]/g, ''), 10) || 0; });
+}
+function flagsVerCmp(a, b) {
+  const x = flagsVerParts(a), y = flagsVerParts(b);
+  const n = Math.max(x.length, y.length, 3);
+  for (let i = 0; i < n; i++) {
+    const p = x[i] || 0, q = y[i] || 0;
+    if (p > q) return 1;
+    if (p < q) return -1;
+  }
+  return 0;
+}
+function flagsCtxFrom(url) {
+  const q = (url && url.searchParams) ? url.searchParams : null;
+  const get = function (a, b) { return q ? String(q.get(a) || q.get(b) || '') : ''; };
+  return {
+    device: get('device', 'did').slice(0, 80),
+    ver: get('ver', 'version').slice(0, 24),
+    country: get('country', 'cc').slice(0, 8),
+    account: get('account', 'uid').slice(0, 80)
+  };
+}
+function flagsEvalOne(f, ctx, now) {
+  if (!f || f.on !== true || f.kill === true) return false;
+  const t = f.target || { type: 'all' };
+  if (t.type === 'all') return true;
+  if (t.type === 'pct') {
+    const pct = flagsPctNow(f, now);
+    if (pct <= 0) return false;
+    if (pct >= 100) return true;
+    if (!ctx.device) return false;
+    return flagsBucket(f.key, ctx.device) < pct;
+  }
+  if (t.type === 'country') {
+    if (!ctx.country) return false;
+    return (t.countries || []).indexOf(String(ctx.country).toUpperCase()) >= 0;
+  }
+  if (t.type === 'account') {
+    if (!ctx.account) return false;
+    return (t.accounts || []).indexOf(String(ctx.account)) >= 0;
+  }
+  if (t.type === 'version') {
+    if (!ctx.ver) return false;
+    if (t.verMin && flagsVerCmp(ctx.ver, t.verMin) < 0) return false;
+    if (t.verMax && flagsVerCmp(ctx.ver, t.verMax) > 0) return false;
+    return true;
+  }
+  return false;
+}
+function flagsEvalAll(ctx) {
+  const now = Date.now();
+  const out = {};
+  for (const f of flagsRead()) out[f.key] = flagsEvalOne(f, ctx, now);
+  return out;
+}
+function flagsActorOf(req) {
+  try { return String((req && req.headers && req.headers['x-ci-key']) ? 'ci' : 'اللوحة'); } catch (e) { return 'اللوحة'; }
+}
+function flagsIpOf(req) {
+  try { return String(clientIp(req) || '').slice(0, 40); } catch (e) { return ''; }
+}
+function flagsNote(f, req, what) {
+  f.updatedAt = new Date().toISOString();
+  f.updatedBy = flagsActorOf(req);
+  if (!Array.isArray(f.history)) f.history = [];
+  f.history.unshift({ at: f.updatedAt, by: f.updatedBy, ip: flagsIpOf(req), what: String(what || '').slice(0, 160) });
+  f.history = f.history.slice(0, FLAGS_HISTORY_MAX);
+}
+function flagsPublicRow(f) {
+  return {
+    id: f.id, key: f.key, name: f.name, on: f.on, kill: f.kill,
+    target: f.target, widen: f.widen,
+    targetText: flagsTargetText(f),
+    pctNow: f.target.type === 'pct' ? flagsPctNow(f, Date.now()) : null,
+    updatedAt: f.updatedAt, updatedBy: f.updatedBy,
+    history: f.history.slice(0, 5)
+  };
+}
+async function flagsApi(req, res, url, p) {
+  if (!adminAuthed(req, url)) return fail(res, 401, 'unauthorized');
+  const rest = p.split('/').filter(Boolean).slice(3);
+  const body = async function () { return readJsonBody(req).catch(function () { return {}; }); };
+
+  if (req.method === 'GET' && rest.length === 0) {
+    const list = flagsRead();
+    return send(res, 200, { ok: true, flags: list.map(flagsPublicRow), at: new Date().toISOString() });
+  }
+
+  if (req.method === 'GET' && rest.length === 1 && rest[0] === 'preview') {
+    const ctx = flagsCtxFrom(url);
+    return send(res, 200, { ok: true, ctx: ctx, flags: flagsEvalAll(ctx) });
+  }
+
+  if (req.method === 'POST' && rest.length === 0) {
+    const b = await body();
+    const name = String((b && b.name) || '').trim().slice(0, 60);
+    if (!name) return fail(res, 400, 'bad_name');
+    let key = flagsNormKey(b && b.key ? b.key : name);
+    if (!key) return fail(res, 400, 'bad_key');
+    if (!/^[a-z][a-z0-9_]{1,59}$/.test(key)) return fail(res, 400, 'bad_key');
+    const list = flagsRead();
+    if (list.some(function (f) { return f.key === key; })) return fail(res, 409, 'duplicate_key');
+    if (list.length >= FLAGS_MAX) return fail(res, 400, 'too_many');
+    const f = flagsClean({
+      id: 'ff_' + newId().replace(/-/g, '').slice(0, 16),
+      key: key, name: name, on: b.on === true, kill: false,
+      target: b.target, widen: b.widen,
+      createdAt: new Date().toISOString(), createdBy: flagsActorOf(req)
+    });
+    flagsNote(f, req, 'إنشاء المفتاح (مقفول)');
+    list.push(f);
+    await flagsSave(list);
+    return send(res, 200, { ok: true, flag: flagsPublicRow(f) });
+  }
+
+  if (req.method === 'POST' && rest.length === 1) {
+    const b = await body();
+    const list = flagsRead();
+    const f = list.filter(function (x) { return x.id === rest[0]; })[0];
+    if (!f) return fail(res, 404, 'not_found');
+    const what = [];
+    if (typeof b.name === 'string') {
+      const n = b.name.trim().slice(0, 60);
+      if (n && n !== f.name) { what.push('الاسم: ' + f.name + ' → ' + n); f.name = n; }
+    }
+    if (b.target !== undefined) {
+      const t = flagsTarget(b.target);
+      const before = JSON.stringify(f.target);
+      f.target = t;
+      if (JSON.stringify(t) !== before) what.push('التارجت: ' + flagsTargetText(f));
+    }
+    if (b.widen !== undefined) {
+      const w = flagsWiden(b.widen);
+      if (JSON.stringify(w) !== JSON.stringify(f.widen)) {
+        f.widen = w;
+        what.push(w.length ? ('جدول التوسيع: ' + w.length + ' مرحلة') : 'مسح جدول التوسيع');
+      }
+    }
+    if (b.on !== undefined) {
+      const on = b.on === true;
+      if (on !== f.on) { what.push(on ? 'تشغيل' : 'إيقاف'); f.on = on; }
+    }
+    if (b.kill !== undefined) {
+      const k = b.kill === true;
+      if (k !== f.kill) { what.push(k ? 'مفتاح الإيقاف اتفتح (كل الناس بره)' : 'مفتاح الإيقاف اتقفل'); f.kill = k; }
+    }
+    if (!what.length) return send(res, 200, { ok: true, flag: flagsPublicRow(f), unchanged: true });
+    flagsNote(f, req, what.join(' · '));
+    await flagsSave(list);
+    return send(res, 200, { ok: true, flag: flagsPublicRow(f) });
+  }
+
+  if (req.method === 'POST' && rest.length === 2 && rest[1] === 'delete') {
+    const bDel = await body();
+    if (!bDel || bDel.confirm !== true) return fail(res, 400, 'confirm_required');
+    const list = flagsRead();
+    const f = list.filter(function (x) { return x.id === rest[0]; })[0];
+    if (!f) return fail(res, 404, 'not_found');
+    await flagsSave(list.filter(function (x) { return x.id !== f.id; }));
+    return send(res, 200, { ok: true, deleted: f.id, key: f.key });
+  }
+
+  return fail(res, 404, 'not_found');
+}
+
 async function appsApi(req, res, url, p){
   const authed = adminAuthed(req, url);
   const rest = p.split('/').filter(Boolean).slice(2);
@@ -19323,10 +21011,33 @@ function parseRangeHeader(h, total) {
 
 // ===== 4.546: سجل طلبات الوسائط (آخر ٢٠٠ طلب) — للتشخيص بس، من غير أي IP أو معرّفات جهاز
 const REQ_LOG = [];
+// 4.554: بنعدّ القيم المختلفة لبارامتر الملف في اليوم من غير ما نخزّن القيمة نفسها —
+// هاش HMAC بمفتاح عشوائي بيموت مع العملية، ومفيش أي قيمة بتتكتب في السجل أو على الديسك.
+const FILE_PARAM_SALT = require('crypto').randomBytes(16);
+let FILE_PARAM_DAY = { day: '', seen: new Map() };
+function fileParamCount(day, id, kind, value) {
+  if (!kind || kind === 'none' || !value) return 0;
+  if (FILE_PARAM_DAY.day !== day) { FILE_PARAM_DAY.day = day; FILE_PARAM_DAY.seen = new Map(); }
+  if (FILE_PARAM_DAY.seen.size > 5000) FILE_PARAM_DAY.seen = new Map();
+  const key = String(id) + '|' + String(kind);
+  let set = FILE_PARAM_DAY.seen.get(key);
+  if (!set) { set = new Set(); FILE_PARAM_DAY.seen.set(key, set); }
+  let h = '';
+  try { h = require('crypto').createHmac('sha256', FILE_PARAM_SALT).update(String(value)).digest('hex').slice(0, 12); } catch (e) { h = 'x'; }
+  set.add(h);
+  return set.size;
+}
 const REQ_LOG_MAX = 200;
 const REQ_BYTES = new Map();
 function reqLogTrack(req, res, pathName, mediaId) {
   const t0 = Date.now();
+  // 4.554: أي صيغة رابط استُخدمت — ?s= (توقيع السيرفر) أو ?t= (توكن التطبيق) أو مفيش
+  let paramKind = 'none', paramVal = '';
+  try {
+    const qL = new URL(String(req.url || '/'), 'http://localhost');
+    if (qL.searchParams.get('s')) { paramKind = 's'; paramVal = qL.searchParams.get('s'); }
+    else if (qL.searchParams.get('t')) { paramKind = 't'; paramVal = qL.searchParams.get('t'); }
+  } catch (e) { }
   let firstByteAt = 0, bytesOut = 0, statusOut = 0;
   const wWrite = res.write.bind(res);
   res.write = function (chunk, enc) {
@@ -19352,6 +21063,12 @@ function reqLogTrack(req, res, pathName, mediaId) {
         id: mediaId ? String(mediaId) : null,
         status: statusOut || res.statusCode || 0,
         bytes: bytesOut,
+        // 4.556: اللي اتسحب فعلاً من B2 (content-length رد B2) — بيكشف لو الـRange بيوصل B2 ولا لأ
+        b2In: res.__b2In || 0,
+        // 4.554: صيغة الرابط + عدد القيم المختلفة النهاردة لنفس الملف (عدد بس، مفيش قيمة) + If-None-Match
+        param: paramKind,
+        paramValues: fileParamCount(netDayNow(), mediaId || pathName, paramKind, paramVal),
+        ifNoneMatch: !!req.headers['if-none-match'],
         ttfbMs: firstByteAt ? (firstByteAt - t0) : null,
         totalMs: Date.now() - t0,
         range: String(req.headers.range || '').slice(0, 40) || null,
@@ -20240,6 +21957,9 @@ const server = http.createServer(async (req, res) => {
         b2auth: B2_ON ? (b2State.authOk ? 'ok' : (b2State.authError ? 'failed' : 'pending')) : 'off',
         b2region: B2_ON ? B2_REGION : 'off',
         b2backed: B2_ON ? b2State.backed : 0, b2failed: B2_ON ? b2State.failed : 0,
+        // 4.555: قراءة B2 الفعلية (مش بس كتابة البوت): آخر كود HTTP وكود خطأ B2 من الرد
+        b2read: B2_ON ? { ok: b2Read.ok, status: b2Read.status, code: b2Read.code, at: b2Read.at || null, okAt: b2Read.okAt || null, lastFail: b2Read.lastFail } : 'off',
+        apkFallback: (function () { const Lf = settings.appLatest; return { ready: apkFallbackReady(Lf), versionCode: (Lf && Number(Lf.versionCode)) || null, size: (Lf && Lf.fallback && Number(Lf.fallback.size)) || 0, at: (Lf && Lf.fallback && Lf.fallback.at) || null }; })(),
         // 4.152: عدد حسابات الفحص اللي اتشالت في التنظيف اللي بيحصل مرة واحدة (من غير أي أسماء)
         tempCleanup: tempCleanupInfo ? { removed: Number(tempCleanupInfo.removed) || 0, at: tempCleanupInfo.at || null } : null,
         // 4.276: عدّاد فشل الحفظ — كان بيضيع في الكونسول، دلوقتي بيتشاف من بره
@@ -20263,7 +21983,12 @@ const server = http.createServer(async (req, res) => {
           outMb: mbRound(netStats.out.supabase + netStats.out.b2 + netStats.out.local),
           bySource: { supabase: netStats.out.supabase, b2: netStats.out.b2, local: netStats.out.local },
           upMb: mbRound(netStats.up),
-          requests: netStats.files
+          requests: netStats.files,
+          // 4.554: الشهر لحد النهاردة + سطر لكل مصدر بحصته
+          month: (function () { const m = netMonthToDate(); return { supabase: m.supabase, b2: m.b2, local: m.local, days: m.days, month: m.month }; })(),
+          lines: egressLines(netMonthToDate()).map(function (l) {
+            return { key: l.key, label: l.label, usedMb: mbRound(l.used), limitMb: l.limit ? Math.round(l.limit / (1024 * 1024)) : null, pct: l.pct, hint: l.hint };
+          })
         },
         kvBytes: kvBytesNow(),
         spillPct: B2_SPILL_PCT,
@@ -20478,6 +22203,7 @@ const server = http.createServer(async (req, res) => {
       const keyU = 'app/topy-one-' + tkU.versionCode + '.apk';
       const putU = await b2SignedFetch('PUT', keyU, bufU, 'application/vnd.android.package-archive');
       if (!putU || !putU.ok) return send(res, 502, { ok: false, error: 'b2_failed', status: (putU && putU.status) || 0 });
+      const fbU = await apkFallbackPut(bufU, shaU);
       const prevU = settings.appLatest ? Object.assign({}, settings.appLatest) : null;
       // 4.479: مفيش حقن نص في الملاحظات — الملاحظات بتحكي اللي في الإصدار بس، وتحذير المسح حقيقة خاصة بكل جهاز
       const notesU = tkU.notes;
@@ -20491,7 +22217,8 @@ const server = http.createServer(async (req, res) => {
           certSha256: certU,
           signerChanged: !!(prevU && String(prevU.certSha256 || '').toLowerCase() && String(prevU.certSha256).toLowerCase() !== String(certU).toLowerCase()),
           notes: notesU,
-          publishedAt: new Date().toISOString()
+          publishedAt: new Date().toISOString(),
+          fallback: fbU || null
         },
         appPrevious: prevU
       });
@@ -20541,9 +22268,22 @@ const server = http.createServer(async (req, res) => {
         return res.end();
       }
       let r = null;
-      try { r = await b2SignedFetch('GET', String(L.key), null, rangeHdr ? { Range: rangeHdr } : null); } catch (e) { r = null; }
-
-      if (!r || !(r.ok || r.status === 206)) return fail(res, (r && r.status === 404) ? 404 : 502, (r && r.status === 404) ? 'not_found' : 'download_failed');
+      let dlErr = null;
+      try { r = await b2SignedFetch('GET', String(L.key), null, null, '', rangeHdr ? { Range: rangeHdr } : null); } catch (e) { r = null; dlErr = e; }
+      let fromFallback = false;
+      if (!r || !(r.ok || r.status === 206)) {
+        const b2Status = r ? r.status : 0;
+        await b2NoteReadFail(r, 'apk', dlErr);
+        // 4.555: نسخة Supabase بنفس الـsha256 بتشتغل لو B2 فشل في القراءة
+        if (SB_ON && apkFallbackReady(L)) {
+          try {
+            const rf = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + L.fallback.key, { headers: sbHeaders(rangeHdr ? { Range: rangeHdr } : {}) });
+            if (rf.ok || rf.status === 206) { r = rf; fromFallback = true; baseH['X-Backup-Source'] = 'supabase'; try { netAdd('supabase', Number(rf.headers.get('content-length')) || 0); } catch (e) { } }
+          } catch (e) { }
+        }
+        if (!fromFallback) return fail(res, b2Status === 404 ? 404 : 503, b2Status === 404 ? 'not_found' : 'download_unavailable');
+      }
+      try { res.__b2In = fromFallback ? 0 : (Number(r.headers.get('content-length')) || 0); } catch (e) { }
       // بنمرر الملف من غير ما نحشره كله في الذاكرة — الرام على الخطة المجانية صغيرة
       if (prDl) {
         const hPart = Object.assign({}, baseH, {
@@ -20671,6 +22411,11 @@ const server = http.createServer(async (req, res) => {
       allV.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
       const pageV = allV.slice(offV, offV + limV);
       return send(res, 200, { ok: true, item: archiveCfg().item, total: allV.length, limit: limV, offset: offV, hasMore: (offV + pageV.length) < allV.length, videos: pageV });
+    }
+    // 4.554: endpoint واحد التطبيق بيسأله أول ما يفتح وبياخد مفاتيحه
+    if (p === '/api/flags' && req.method === 'GET') {
+      const fctx = flagsCtxFrom(url);
+      return send(res, 200, { ok: true, at: new Date().toISOString(), flags: flagsEvalAll(fctx) }, { 'Cache-Control': 'no-store' });
     }
     if (p === '/api/settings' && req.method === 'GET') {
       return send(res, 200, { settings: publicSettings() });
@@ -21199,7 +22944,17 @@ const server = http.createServer(async (req, res) => {
         }
         return send(res, 200, { ok: true, storage: {
           alerts: storageAlertsNow(),
-          net: { day: netStats.day, outMb: mbRound(netStats.out.supabase + netStats.out.b2 + netStats.out.local), bySource: netStats.out, upMb: mbRound(netStats.up), requests: netStats.files },
+          net: {
+            day: netStats.day,
+            outMb: mbRound(netStats.out.supabase + netStats.out.b2 + netStats.out.local),
+            bySource: netStats.out,
+            upMb: mbRound(netStats.up),
+            requests: netStats.files,
+            month: (function () { const m = netMonthToDate(); return { supabase: m.supabase, b2: m.b2, local: m.local, days: m.days, month: m.month }; })(),
+            lines: egressLines(netMonthToDate()).map(function (l) {
+              return { key: l.key, label: l.label, usedMb: mbRound(l.used), limitMb: l.limit ? Math.round(l.limit / (1024 * 1024)) : null, pct: l.pct, hint: l.hint };
+            })
+          },
           kvBytes: kvBytesNow(),
           spillPct: B2_SPILL_PCT,
           usedBytes: usedNow, usedMb: mbRound(usedNow),
@@ -21369,6 +23124,10 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/apps' || p.indexOf('/api/apps/') === 0) {
       return appsApi(req, res, url, p);
     }
+    // 4.554: مفاتيح الميزات — الإدارة من اللوحة (بتتحقق من التوكن جوه flagsApi)
+    if (p === '/api/admin/flags' || p.indexOf('/api/admin/flags/') === 0) {
+      return flagsApi(req, res, url, p);
+    }
     // 4.118: من غير توكن مش بنقول غير needsSetup — مفيش داعي نعلن تفاصيل السيرفر
     if (p === '/api/admin/state') {
       const stAuthed = adminAuthed(req, url);
@@ -21464,6 +23223,79 @@ const server = http.createServer(async (req, res) => {
         // 4.298: عدّاد أجهزة البث بيتقرا بنفس توكن صاحب التطبيق اللي بيبعت البث
         const ownerOk = !!(meAdmOwn && isAppOwner(meAdmOwn) && (p === '/api/admin/settings' || p === '/api/admin/push/broadcast' || p === '/api/admin/push/tokens'));
         if (!ownerOk) return fail(res, 401, 'unauthorized');
+      }
+      // 4.559: مساعد اللوحة — بيرد ستريم من حالة اللوحة الحقيقية، وبيقدر ينفّذ أوامر بنفس مسار الإعدادات
+      if (p === '/api/admin/ai/chat-stream' && req.method === 'POST') {
+        const bS = await readJsonBody(req);
+        if (!bS) return fail(res, 400, 'bad_json');
+        const msgS = String(bS.message || '').trim();
+        if (!msgS) return fail(res, 400, 'message_required');
+        if (!aiChatOn()) return fail(res, 503, 'aichat_off');
+        const limS = aiChatLimit();
+        if (aiHourlyUsed('panel') >= limS) return send(res, 429, { error: 'limit_reached', limit: limS, used: aiHourlyUsed('panel') });
+        aiHourlyHit('panel');
+        const tkS = tokenOf(req, url);
+        const authS = tkS ? ('Bearer ' + tkS) : '';
+        res.writeHead(200, {
+          'Content-Type': 'text/event-stream; charset=utf-8',
+          'Cache-Control': 'no-cache, no-transform',
+          'Connection': 'keep-alive',
+          'X-Accel-Buffering': 'no'
+        });
+        const sseS = (ev, data) => {
+          try { res.write('data: ' + JSON.stringify(Object.assign({ ev: ev }, data || {})) + '\n\n'); } catch (e) { }
+        };
+        const t0S = Date.now();
+        try {
+          const histS = Array.isArray(bS.history) ? bS.history.slice(-8) : [];
+          const actsS = [];
+          // الأوامر الصريحة بتتنفذ على طول — مش محتاجة موديل
+          const quickS = await aiQuickCommand(msgS, authS).catch(() => null);
+          if (quickS) {
+            actsS.push({ name: 'quick', ok: !!quickS.ok, text: quickS.text });
+            sseS('action', { name: 'quick', ok: !!quickS.ok, text: quickS.text });
+            sseS('delta', { text: quickS.text });
+            sseS('done', { ms: Date.now() - t0S, engine: 'panel-action', actions: actsS });
+            return res.end();
+          }
+          const keyS = geminiKeyNow();
+          const ctxS = aiPanelCtxFull(msgS);
+          if (!keyS) {
+            // مفيش مفتاح: المزوّد المجاني، وبندي له الحالة مختصرة عشان الرابط ما يطولش
+            let repS = '';
+            try {
+              const uF = 'https://text.pollinations.ai/' + encodeURIComponent(('المستخدم: ' + msgS + '\nالمساعد:').slice(-1200)) +
+                '?model=openai&system=' + encodeURIComponent(ctxS.slice(0, 1100));
+              const rF = await fetch(uF, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TOPYOne/1.0)' } });
+              if (rF.ok) repS = String(await rF.text()).trim();
+            } catch (e) { repS = ''; }
+            if (!repS) { sseS('err', { message: 'ai_unavailable' }); return res.end(); }
+            sseS('meta', { engine: 'free' });
+            sseS('delta', { text: repS });
+            sseS('done', { ms: Date.now() - t0S, engine: 'free', actions: [] });
+            return res.end();
+          }
+          const turn1 = await aiStreamTurn(keyS, msgS, histS, ctxS, true, (txt) => sseS('delta', { text: txt }));
+          if (!turn1.ok) { sseS('err', { message: 'ai_unavailable' }); return res.end(); }
+          sseS('meta', { engine: 'gemini', model: turn1.model });
+          if (turn1.calls && turn1.calls.length) {
+            for (const callS of turn1.calls) {
+              const rS = await aiDoAction(callS, authS);
+              actsS.push({ name: String(callS.name || ''), ok: !!rS.ok, text: rS.text, route: Number(rS.route) || 0 });
+              sseS('action', { name: String(callS.name || ''), ok: !!rS.ok, text: rS.text });
+            }
+            const sumS = actsS.map((a, i) => (i + 1) + ') ' + a.text).join('\n');
+            const ctx2S = ctxS + '\n\n=== نتايج التنفيذ اللي حصل للتو على السيرفر (دي الحقيقة الوحيدة) ===\n' + sumS +
+              '\n\nقواعد للرد ده: اذكر اللي اتنفذ بنفس الأسماء دي بالظبط، وماتقولش إنك عملت أي حاجة مش في القايمة. لو حاجة فشلت قول إنها فشلت وليه. وماتعيدش كتابة الحالة القديمة.';
+            const turn2 = await aiStreamTurn(keyS, msgS, histS, ctx2S, false, (txt) => sseS('delta', { text: txt }));
+            if (!turn2.ok) { sseS('err', { message: 'ai_unavailable' }); return res.end(); }
+          }
+          sseS('done', { ms: Date.now() - t0S, engine: 'gemini', model: turn1.model, actions: actsS });
+          return res.end();
+        } catch (e) {
+          try { sseS('err', { message: String((e && e.message) || 'ai_unavailable') }); } catch (e2) { }
+          return res.end();
+        }
       }
       if (!(await adminConfirmOk(req, p, req.method))) return fail(res, 400, 'confirm_required');
       // 4.464: صوت المساعد — النص بيتحول كلام حقيقي على الطبقة المجانية
@@ -22075,6 +23907,7 @@ const server = http.createServer(async (req, res) => {
         const key = 'app/topy-one-' + vc + '.apk';
         const put = await b2SignedFetch('PUT', key, buf, 'application/vnd.android.package-archive');
         if (!put.ok) return fail(res, 502, 'b2_failed');
+        const fbPub = await apkFallbackPut(buf, sha);
         // 4.471: الإصدار اللي قبله بيتحفظ عشان الرجوع في أي وقت (اتقري فوق قبل التنبيه)
         const next = Object.assign({}, settings, {
           appLatest: {
@@ -22086,7 +23919,8 @@ const server = http.createServer(async (req, res) => {
             certSha256: certSha,
             signerChanged: signerChangedPub,
             notes: notes,
-            publishedAt: new Date().toISOString()
+            publishedAt: new Date().toISOString(),
+            fallback: fbPub || null
           },
           appPrevious: prevRelease
         });
@@ -29454,9 +31288,10 @@ async function autoPublishTick() {
     const key = 'app/topy-one-' + best.vc + '.apk';
     const put = await b2SignedFetch('PUT', key, buf, 'application/vnd.android.package-archive');
     if (!put || !put.ok) { autoState.lastError = 'b2_failed'; return autoState; }
+    const fbA = await apkFallbackPut(buf, sha);
     const at = new Date().toISOString();
     const next = Object.assign({}, settings, {
-      appLatest: { versionCode: best.vc, versionName: best.vn, key: key, size: buf.length, sha256: sha, notes: 'تحديث', publishedAt: at, auto: true }
+      appLatest: { versionCode: best.vc, versionName: best.vn, key: key, size: buf.length, sha256: sha, notes: 'تحديث', publishedAt: at, auto: true, fallback: fbA || null }
     });
     await saveSettings(next);
     autoState.count += 1;
@@ -29526,7 +31361,7 @@ async function boot() {
     if (B2_ON) console.log('  النسخة الاحتياطية: B2 bucket=' + B2_BUCKET + ' region=' + B2_REGION);
     else console.log('  النسخة الاحتياطية: B2 مقفول');
     console.log('  للإيقاف: Ctrl + C');
-    if (B2_ON) setTimeout(function () { b2ResolveEndpoint().then(function () { return b2SelfTest(); }).catch(function () {}); }, 1500);
+    if (B2_ON) setTimeout(function () { b2ResolveEndpoint().then(function () { return b2SelfTest(); }).then(function () { return b2ReadProbe(); }).then(function () { return apkFallbackEnsure(); }).catch(function () {}); setInterval(function () { b2ReadProbe().then(function () { return apkFallbackEnsure(); }).catch(function () {}); }, 10 * 60 * 1000); }, 1500);
     console.log('');
   });
 }
