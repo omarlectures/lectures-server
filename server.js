@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.456';
+const SERVER_VER = '4.457';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -6210,6 +6210,7 @@ function publicSettings() {
     arrange_menu_order: String(settings.arrange_menu_order || ''),
     arrange_menu_hidden: String(settings.arrange_menu_hidden || ''),
     arrange_chat_hidden: String(settings.arrange_chat_hidden || ''),
+    arrange_bottomnav_hidden: String(settings.arrange_bottomnav_hidden || ''),
     translate_on: String(settings.translate_on || ''),
     youtube_on: String(settings.youtube_on || ''),
     youtube_channels: String(settings.youtube_channels || ''),
@@ -10404,7 +10405,10 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     ['محايد وبني', ['000000','333333','666666','999999','CCCCCC','FFFFFF','F5F5DC','FFFDD0','A52A2A','8B4513']]
   ];
   var BASE_STRIP = ['FF0000','FF8000','FFD700','00CC00','00FFFF','0066CC','0000FF','800080','FF00FF','FFFFFF','999999','000000'];
-  var FONT_CHOICES = [['default','افتراضي'],['amiri','أميري (عربي)'],['cairo','القاهرة (عربي)'],['tajawal','تجوال (عربي)'],['caviardreams','CaviarDreams.ttf'],['pacifico','Pacifico.ttf'],['sansation','Sansation-Regular.ttf'],['walkway','Walkway Bold.ttf'],['custom','مخصص (ملف مرفوع)']];
+  // 4.457: التطبيق بيقبل خمس قيم بس (فاضي/default/amiri/cairo/tajawal). الباقي لسه مقبول على السيرفر
+  // للتوافق مع القيم القديمة، بس مابيتعرضش كاختيار لأن ملفاته مش في التطبيق.
+  var FONT_CHOICES = [['','افتراضي (فاضي)'],['default','افتراضي'],['amiri','أميري (عربي)'],['cairo','القاهرة (عربي)'],['tajawal','تجوال (عربي)']];
+  var FONT_LEGACY = ['caviardreams','pacifico','sansation','walkway','custom'];
   var SOUND_CHOICES = [['default','صوت التطبيق'],['none','لا شيء'],['s1','نغمة ١'],['s2','نغمة ٢'],['s3','نغمة ٣'],['s4','نغمة ٤'],['custom','مخصص']];
   var NAV_ICONS = [['feed','المنشورات'],['chat','المحادثات'],['status','يومك'],['search','بحث'],['person','شخص'],['people','أشخاص'],['bell','جرس'],['bell_off','جرس مكتوم'],['bookmark','علامة'],['heart','قلب'],['heart_outline','قلب مفرّغ'],['star','نجمة'],['globe','كرة أرضية'],['gallery','ألبوم صور'],['photo','صورة'],['camera','كاميرا'],['video','فيديو'],['mic','ميكروفون'],['call','هاتف'],['clock','ساعة'],['hash','وسم'],['folder','مجلد'],['doc','ملف'],['gear','إعدادات'],['flag','علم'],['archive','أرشيف'],['download','تنزيل'],['link','رابط'],['moon','قمر'],['sun','شمس'],['radio','راديو'],['reels','ريلز'],['plus','زائد'],['send','إرسال'],['more','المزيد']];
   // 4.195: مفردات شاشات الترتيب. التطبيق بيملك القايمة دي، واللوحة بتعرضها وبتخزن نصين لكل شاشة بس.
@@ -10501,6 +10505,8 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     for (var i = 0; i < FONT_CHOICES.length; i++) {
       h += '<label style="display:flex;gap:8px;align-items:center;margin:0 0 6px"><input type="radio" name="rd-font" value="' + esc(FONT_CHOICES[i][0]) + '"' + (cur === FONT_CHOICES[i][0] ? ' checked' : '') + ' style="width:auto"> ' + esc(FONT_CHOICES[i][1]) + '</label>';
     }
+    if (FONT_LEGACY.indexOf(cur) >= 0) h += '<label style="display:flex;gap:8px;align-items:center;margin:0 0 6px;opacity:.55"><input type="radio" checked disabled style="width:auto"> ' + esc(cur) + ' — محفوظ حاليًا ومش بيتأثر في التطبيق</label>';
+    h += '<div class="m" style="margin:4px 0 8px">الخطوط المتاحة فعلًا: فاضي، افتراضي، أميري، القاهرة، تجوال.</div>';
     h += '<div id="fontBox" style="display:' + (cur === 'custom' ? 'block' : 'none') + ';margin:8px 0">';
     h += '<button type="button" class="small" data-afpick="1">اختيار ملف</button> <span class="m" id="fontName">' + (String(s.app_font_custom_url || '') ? 'خط مخصص مرفوع بالفعل' : 'لم يتم اختيار أي ملف') + '</span>';
     h += '<input id="fontFile" type="file" accept=".ttf,.otf" style="display:none">';
@@ -13013,14 +13019,30 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
   // الشريط السفلي: من nav_item_1..5_* + nav_item_N_on (جديد)
   // صندوق النشر والتابات وكارت المنشور: مفاتيح arrange_* الجديدة
   var TOP_ITEMS = 4, NAV_ITEMS = 5;
+  // 4.457: أسماء العناصر دي جاية من ملف وكيل البناء بالحرف — ممنوع أي اسم من عندنا.
   var ARRANGE_LISTS = [
-    { k: 'profile', label: 'الملف الشخصي', ids: [["followers", "المتابعون"], ["bio", "النبذة"], ["highlights", "الهايلايتس"], ["tags", "الوسوم"], ["buttons", "الأزرار"], ["tabs", "التابات"]] },
+    { k: 'profile', label: 'الملف الشخصي', ids: [
+      ["cover", "الغلاف والصورة"], ["head", "الرأس (الاسم والصورة)"], ["details", "كروت المعلومات"], ["content", "محتوى الملف"],
+      ["followers", "سطر المتابعين"], ["bio", "النبذة"], ["highlights", "الهايلايتس"], ["tags", "الوسوم"], ["buttons", "الأزرار"], ["tabs", "التابات"],
+      ["card_details", "كارت التفاصيل"], ["card_work", "كارت العمل"], ["card_education", "كارت التعليم"],
+      ["card_hobbies", "كارت الهوايات"], ["card_interests", "كارت الاهتمامات"], ["card_links", "كارت اللينكات"],
+      ["statuses", "الحالات"], ["followers_strip", "شريط المتابعين"], ["posts_grid", "شبكة المنشورات"], ["photos_grid", "شبكة الصور"]] },
+    { k: 'chats', label: 'المحادثات', ids: [["row_avatar", "صورة الصف"], ["row_body", "محتوى الصف"], ["row_join", "زرار الانضمام"], ["tab_rooms", "تاب الغرف"], ["tab_people", "تاب الأصدقاء"]] },
     { k: 'statuses', label: 'الحالات', ids: [["mine", "حالاتي"], ["add", "إضافة"], ["recent", "الأخيرة"], ["hidden", "المخفية"]] },
     { k: 'menu', label: 'قائمة الملف', ids: [["edit", "تعديل"], ["archive", "الأرشيف"], ["drafts", "المسودات"], ["highlights", "الهايلايتس"], ["insights", "الإحصائيات"], ["qr", "QR"], ["preview", "معاينة"], ["copy", "نسخ الرابط"], ["notify", "الإشعارات"]] },
-    { k: 'chats', label: 'المحادثات', ids: [["header", "العنوان"], ["settings", "الإعدادات"], ["tabs", "التابات"], ["new", "جديد"]] },
     { k: 'composer', label: 'صندوق النشر', ids: [["avatar", "الصورة الرمزية"], ["prompt", "اكتب منشور"], ["image", "أيقونة الصورة"]] },
-    { k: 'tabs', label: 'التابات', ids: [["latest", "الأحدث"], ["trending", "الرائج"], ["suggested", "مقترح"]] },
+    { k: 'tabs', label: 'تابات المنشورات', ids: [["latest", "الأحدث"], ["trending", "الرائج"], ["suggested", "مقترح"]] },
     { k: 'post', label: 'كارت المنشور', ids: [["avatar", "الصورة الرمزية"], ["name", "الاسم"], ["username", "@المستخدم"], ["time", "الوقت"], ["privacy", "الخصوصية"], ["menu", "قائمة النقاط"], ["views", "عدد المشاهدات"], ["like", "زر لايك"], ["comment", "زر تعليق"], ["share", "زر مشاركة"]] }
+  ];
+  // 4.457: مجموعات إخفاء بس — مفيش ترتيب ليها في التطبيق، فمابنكتبش لها _order خالص
+  var ARRANGE_HIDE = [
+    { k: 'home', label: 'الصفحة الرئيسية', ids: [["composer", "صندوق النشر"], ["tabs", "تابات (الأحدث/الرائج/مقترح)"], ["feed", "المنشورات"]] },
+    { k: 'bottomnav', label: 'الشريط السفلي', ids: [["bar", "الشريط نفسه"], ["all", "كل عناصره"]] },
+    { k: 'comments', label: 'التعليقات', ids: [["comments_title", "عنوان التعليقات"], ["comments_filter", "فلتر التعليقات"]] },
+    { k: 'followers', label: 'المتابعون', ids: [["followers_search", "بحث المتابعين"], ["followers_count", "عدد المتابعين"], ["followers_more", "زر المزيد"]] },
+    { k: 'viewers', label: 'المشاهدون', ids: [["viewers_reactions", "تفاعلات المشاهدين"]] },
+    { k: 'saved', label: 'المحفوظات', ids: [["saved_collections", "مجموعات المحفوظات"]] },
+    { k: 'chat', label: 'المحادثة', ids: [["avatar", "الصورة"], ["name", "الاسم"], ["presence", "حالة الاتصال"], ["menu", "القائمة"], ["call", "زر الاتصال"], ["video", "زر الفيديو"], ["composer_field", "خانة الكتابة"], ["composer_plus", "زر +"], ["composer_camera", "زر الكاميرا"], ["composer_emoji", "زر الإيموجي"], ["composer_mic", "زر المايك"], ["bubble_avatar", "صورة الرسالة"], ["bubble_sender", "اسم المرسل"], ["bubble_time", "وقت الرسالة"], ["bubble_reply", "الرد"], ["bubble_forward", "التحويل"], ["bubble_reaction", "التفاعل"]] }
   ];
   var NAV_SLOT_LABELS = { 1: 'منشورات', 2: 'بحث', 3: 'يومك', 4: 'محادثات', 5: 'حسابي' };
   var ARRANGE_STATE = null;
@@ -13039,6 +13061,13 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       }
       for (var d2 = 0; d2 < g.ids.length; d2++) if (!rows.some(function (r) { return r.id === g.ids[d2][0]; })) rows.push({ id: g.ids[d2][0], on: hidden.indexOf(g.ids[d2][0]) < 0, label: g.ids[d2][1] });
       ARRANGE_STATE.lists[g.k] = rows;
+    }
+    for (var hh = 0; hh < ARRANGE_HIDE.length; hh++) {
+      var gh = ARRANGE_HIDE[hh];
+      var hidH = arrSplit(s['arrange_' + gh.k + '_hidden']);
+      var rowsH = [];
+      for (var dh = 0; dh < gh.ids.length; dh++) rowsH.push({ id: gh.ids[dh][0], on: hidH.indexOf(gh.ids[dh][0]) < 0, label: gh.ids[dh][1] });
+      ARRANGE_STATE.lists[gh.k] = rowsH;
     }
     for (var t = 1; t <= TOP_ITEMS; t++) {
       ARRANGE_STATE.top.push({ n: t, on: s['top_item_' + t + '_on'] === true, order: Number(s['top_item_' + t + '_order'] || t), icon: String(s['top_item_' + t + '_icon'] || ''), target: String(s['top_item_' + t + '_target'] || ''), url: String(s['top_item_' + t + '_url'] || '') });
@@ -13079,6 +13108,18 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
         h += '<span>' + esc(it.label) + '</span><span class="m">' + esc(it.id) + '</span></div></div>';
       }
     }
+    // ٤) مجموعات إخفاء بس
+    for (var hg = 0; hg < ARRANGE_HIDE.length; hg++) {
+      var gH = ARRANGE_HIDE[hg];
+      var rowsG = st.lists[gH.k] || [];
+      h += '<p class="hint" style="font-weight:700;color:var(--text);margin-top:20px">' + esc(gH.label) + ' (arrange_' + gH.k + '_hidden — إخفاء بس)</p>';
+      for (var rg = 0; rg < rowsG.length; rg++) {
+        var itg = rowsG[rg];
+        h += '<div class="item" data-hg="' + gH.k + '|' + rg + '" style="margin-top:6px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">';
+        h += '<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" data-hf="on" style="width:auto"' + (itg.on ? ' checked' : '') + '> ظاهر</label>';
+        h += '<span>' + esc(itg.label) + '</span><span class="m">' + esc(itg.id) + '</span></div></div>';
+      }
+    }
     // ٣) الشريط السفلي — nav_item_1..5_* + الست فلاجات (nav_item_N_on و nav_compose_on)
     h += '<p class="hint" style="font-weight:700;color:var(--text);margin-top:20px">الشريط السفلي (nav_item_1..5)</p>';
     h += '<div class="item" data-g="compose" data-i="0" style="margin-top:6px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>+</b><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" data-f="on" style="width:auto"' + (st.composeOn ? ' checked' : '') + '> ظاهر</label><span>زر + (نص الشريط)</span><span class="m">nav_compose_on</span></div></div>';
@@ -13093,6 +13134,19 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       h += '<div class="m" style="margin-top:6px">الرابط</div><input data-f="url" type="text" maxlength="300" value="' + esc(nv.url) + '"></div>';
     }
     box.innerHTML = h;
+    var hEls = box.querySelectorAll('[data-hg]');
+    for (var hq = 0; hq < hEls.length; hq++) {
+      (function (rowH) {
+        var q2 = rowH.getAttribute('data-hg').split('|');
+        var cbH = rowH.querySelector('[data-hf]');
+        if (!cbH) return;
+        cbH.addEventListener('change', function () {
+          var sttH = arrangeLoad();
+          var obH = sttH.lists[q2[0]] && sttH.lists[q2[0]][Number(q2[1])];
+          if (obH) obH.on = cbH.checked;
+        });
+      })(hEls[hq]);
+    }
     // 4.385: ضغط مطول على صف → تعديله
     var lpArr = box.querySelectorAll('[data-g]');
     for (var la2 = 0; la2 < lpArr.length; la2++) {
@@ -13159,6 +13213,13 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       for (var r = 0; r < rows.length; r++) { order.push(rows[r].id); if (!rows[r].on) hidden.push(rows[r].id); }
       body['arrange_' + g.k + '_order'] = order.join(',');
       body['arrange_' + g.k + '_hidden'] = hidden.join(',');
+    }
+    for (var hs = 0; hs < ARRANGE_HIDE.length; hs++) {
+      var gS = ARRANGE_HIDE[hs];
+      var rowsS = st.lists[gS.k] || [];
+      var hiddenS = [];
+      for (var rs = 0; rs < rowsS.length; rs++) if (!rowsS[rs].on) hiddenS.push(rowsS[rs].id);
+      body['arrange_' + gS.k + '_hidden'] = hiddenS.join(',');
     }
     body['nav_compose_on'] = st.composeOn !== false;
     for (var v = 0; v < st.nav.length; v++) {
@@ -19649,6 +19710,7 @@ const server = http.createServer(async (req, res) => {
           arrange_profile_menu_hidden: { type: 'string', max: 400 },
           arrange_home_order: { type: 'string', max: 400 },
           arrange_home_hidden: { type: 'string', max: 400 },
+          arrange_bottomnav_hidden: { type: 'string', max: 400 },
           arrange_chat_hidden: { type: 'string', max: 3000 },
           translate_on: { type: 'string', max: 10 },
           youtube_on: { type: 'string', max: 10 },
