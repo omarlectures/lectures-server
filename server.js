@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.465';
+const SERVER_VER = '4.466';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -6870,6 +6870,7 @@ function turnStatus() {
 }
 // ===== 4.132: Gemini — المفتاح على السيرفر بس، ومفيش نص رسايل في أي لوج =====
 const GEMINI_MODEL = String(process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite');
+const zlib = require('zlib');
 const GEMINI_BASE = String(process.env.GEMINI_BASE || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
 function aiPrompt(task, text, lang) {
   const ar = String(lang).slice(0, 2) === 'ar';
@@ -7631,6 +7632,150 @@ function aiTtsSample(lang) {
   if (l === 'en') return 'Hi Omar, this is the assistant voice from your control panel. Everything is working.';
   return 'أهلاً يا عمر، ده صوت المساعد الذكي من لوحة التحكم. كل حاجة شغالة تمام.';
 }
+// 4.466: رفع ملفات للمساعد — نص بيتقري هنا، وصور وPDF بيروحوا للموديل، والمكتبات بتتفك من غير مكتبات خارجية
+const AI_FILE_MAX_BYTES = 6 * 1024 * 1024;
+const AI_FILES_PER_MSG = 3;
+const AI_FILE_TTL_MS = 15 * 60 * 1000;
+const AI_FILE_TEXT_CAP = 60000;
+const AI_FILES = new Map();
+function aiFileSweep() {
+  const now = Date.now();
+  for (const [k, v] of AI_FILES) if (!v || now - v.at > AI_FILE_TTL_MS) AI_FILES.delete(k);
+  return AI_FILES.size;
+}
+function aiFileNewId() { return 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function aiFileKindOf(name, mime) {
+  const nm = String(name || '').toLowerCase();
+  const mt = String(mime || '').toLowerCase();
+  const ext = (nm.match(/\.([a-z0-9]+)$/) || [])[1] || '';
+  if (mt.indexOf('image/') === 0 || ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'heic'].indexOf(ext) >= 0) return 'image';
+  if (mt === 'application/pdf' || ext === 'pdf') return 'pdf';
+  if (ext === 'docx') return 'docx';
+  if (ext === 'xlsx') return 'xlsx';
+  if (ext === 'pptx') return 'pptx';
+  if (['doc', 'xls', 'ppt', 'pages', 'numbers', 'key'].indexOf(ext) >= 0) return 'old_office';
+  if (mt.indexOf('text/') === 0) return 'text';
+  if (['txt', 'md', 'markdown', 'csv', 'tsv', 'json', 'xml', 'yml', 'yaml', 'html', 'htm', 'css', 'scss', 'js', 'mjs', 'cjs', 'ts', 'tsx', 'jsx', 'kt', 'kts', 'java', 'py', 'rb', 'go', 'rs', 'c', 'h', 'cpp', 'cs', 'php', 'swift', 'sql', 'sh', 'bat', 'gradle', 'properties', 'ini', 'log', 'srt', 'vtt', 'env'].indexOf(ext) >= 0) return 'text';
+  return 'unsupported';
+}
+// فاكك ZIP صغير: بيقرا الفهرس المركزي ويفك الضغط بالـzlib المدمجة
+function aiZipEntries(buf) {
+  const out = [];
+  try {
+    let eocd = -1;
+    for (let i = buf.length - 22; i >= 0 && i > buf.length - 66000; i--) {
+      if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) return out;
+    const count = buf.readUInt16LE(eocd + 10);
+    let off = buf.readUInt32LE(eocd + 16);
+    for (let k = 0; k < count; k++) {
+      if (off + 46 > buf.length || buf.readUInt32LE(off) !== 0x02014b50) break;
+      const method = buf.readUInt16LE(off + 10);
+      const csize = buf.readUInt32LE(off + 20);
+      const nameLen = buf.readUInt16LE(off + 28);
+      const extraLen = buf.readUInt16LE(off + 30);
+      const cmtLen = buf.readUInt16LE(off + 32);
+      const lho = buf.readUInt32LE(off + 42);
+      const name = buf.toString('utf8', off + 46, off + 46 + nameLen);
+      off = off + 46 + nameLen + extraLen + cmtLen;
+      if (!csize) continue;
+      if (lho + 30 > buf.length || buf.readUInt32LE(lho) !== 0x04034b50) continue;
+      const lnLen = buf.readUInt16LE(lho + 26);
+      const leLen = buf.readUInt16LE(lho + 28);
+      const start = lho + 30 + lnLen + leLen;
+      if (start + csize > buf.length) continue;
+      const raw = buf.slice(start, start + csize);
+      let data = null;
+      try { data = method === 0 ? raw : zlib.inflateRawSync(raw); } catch (e) { continue; }
+      out.push({ name, data });
+    }
+  } catch (e) { }
+  return out;
+}
+function aiXmlText(xml) {
+  return String(xml || '')
+    .replace(/<w:p[ >][\s\S]*?<\/w:p>/g, (m) => m + '\n')
+    .replace(/<\/(a:p|w:p|w:tr|a:tr)>/g, '\n')
+    .replace(/<w:tab[^>]*\/>/g, '\t')
+    .replace(/<w:br[^>]*\/>/g, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+function aiOfficeText(kind, buf) {
+  const ents = aiZipEntries(buf);
+  if (!ents.length) return '';
+  const find = (re) => ents.filter((e) => re.test(e.name));
+  if (kind === 'docx') {
+    const d = find(/^word\/document\.xml$/)[0];
+    return d ? aiXmlText(d.data.toString('utf8')) : '';
+  }
+  if (kind === 'xlsx') {
+    const shared = find(/^xl\/sharedStrings\.xml$/)[0];
+    const strs = [];
+    if (shared) {
+      const sx = shared.data.toString('utf8');
+      const re = /<si>([\s\S]*?)<\/si>/g;
+      let m;
+      while ((m = re.exec(sx))) {
+        const parts = m[1].match(/<t[^>]*>([\s\S]*?)<\/t>/g) || [];
+        strs.push(parts.map((p) => p.replace(/<[^>]+>/g, '')).join('').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'));
+      }
+    }
+    const sheets = find(/^xl\/worksheets\/sheet\d+\.xml$/).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 3);
+    const lines = [];
+    for (const sh of sheets) {
+      const sx = sh.data.toString('utf8');
+      const rowRe = /<row[^>]*>([\s\S]*?)<\/row>/g;
+      let rm;
+      while ((rm = rowRe.exec(sx))) {
+        const cells = [];
+        const cRe = /<c([^>]*)>([\s\S]*?)<\/c>/g;
+        let cm;
+        while ((cm = cRe.exec(rm[1]))) {
+          const attrs = cm[1] || '';
+          const inner = cm[2] || '';
+          const isStr = /t="s"/.test(attrs);
+          const inline = /t="(inlineStr|str)"/.test(attrs);
+          const v = (inner.match(/<v>([\s\S]*?)<\/v>/) || [])[1];
+          const isT = (inner.match(/<is>[\s\S]*?<t[^>]*>([\s\S]*?)<\/t>/) || [])[1];
+          if (isStr && v !== undefined) cells.push(String(strs[Number(v)] !== undefined ? strs[Number(v)] : ''));
+          else if (inline && isT !== undefined) cells.push(String(isT));
+          else if (v !== undefined) cells.push(String(v));
+        }
+        if (cells.length) lines.push(cells.join('\t'));
+      }
+      if (lines.length > 400) break;
+    }
+    return lines.join('\n').trim();
+  }
+  if (kind === 'pptx') {
+    const slides = find(/^ppt\/slides\/slide\d+\.xml$/).sort((a, b) => {
+      const na = Number((a.name.match(/(\d+)/) || [])[1] || 0);
+      const nb = Number((b.name.match(/(\d+)/) || [])[1] || 0);
+      return na - nb;
+    });
+    const out = [];
+    slides.forEach((s, i) => {
+      const t = aiXmlText(s.data.toString('utf8'));
+      if (t) out.push('— شريحة ' + (i + 1) + ' —\n' + t);
+    });
+    return out.join('\n\n').trim();
+  }
+  return '';
+}
+function aiFileReadable(kind) { return kind === 'text' || kind === 'docx' || kind === 'xlsx' || kind === 'pptx'; }
+function aiFileExtract(kind, buf, name) {
+  if (kind === 'text') {
+    let t = buf.toString('utf8');
+    if (t.indexOf('\u0000') >= 0) t = t.replace(/\u0000/g, '');
+    return t.trim();
+  }
+  return aiOfficeText(kind, buf);
+}
 // 4.463: قاعدة معرفة اللوحة بتتولد من اللوحة نفسها — مش مكتوبة بإيد، فمش بتتقادم
 let PANEL_KB_CACHE = null;
 function panelKb() {
@@ -7790,7 +7935,7 @@ async function aiTryAction(message) {
   }
   return null;
 }
-async function aiGeminiReply(message, history, extra) {
+async function aiGeminiReply(message, history, extra, files) {
   const key = String(settings.gemini_key || '').trim();
   if (!key) return null;
   const primary = String(settings.gemini_model || '').trim() || 'gemini-3.5-flash';
@@ -7806,7 +7951,15 @@ async function aiGeminiReply(message, history, extra) {
     if (!c) continue;
     contents.push({ role: r === 'assistant' ? 'model' : 'user', parts: [{ text: c }] });
   }
-  contents.push({ role: 'user', parts: [{ text: String(message || '').slice(0, 4000) }] });
+  const partsG = [{ text: String(message || '').slice(0, 4000) }];
+  // 4.466: الصور وPDF بتروح للموديل نفسه — مش نص مستخرج
+  const binG = Array.isArray(files) ? files : [];
+  for (const f of binG) {
+    if (!f || !f.b64) continue;
+    const mt = String(f.mime || '').toLowerCase() === 'application/pdf' || /\.pdf$/i.test(String(f.name || '')) ? 'application/pdf' : (String(f.mime || '').toLowerCase() || 'image/jpeg');
+    partsG.push({ inlineData: { mimeType: mt.indexOf('application/pdf') === 0 ? 'application/pdf' : mt, data: f.b64 } });
+  }
+  contents.push({ role: 'user', parts: partsG });
   const bodyG = { systemInstruction: { parts: [{ text: aiPanelContext(message, extra) }] }, contents: contents, generationConfig: { temperature: 0.6, maxOutputTokens: 1200 } };
   for (const model of chain) {
     const ctl = new AbortController();
@@ -7870,14 +8023,14 @@ async function aiGrokReply(message, history, extra) {
     return null;
   } finally { clearTimeout(timer); }
 }
-async function aiReply(message, history, engine, extra) {
+async function aiReply(message, history, engine, extra, files) {
   const want = String(engine || 'gemini').toLowerCase();
   if (want === 'grok') {
     const x = await aiGrokReply(message, history, extra).catch(() => null);
     if (x) return x;
   }
   if (want === 'gemini') {
-    const g = await aiGeminiReply(message, history, extra).catch(() => null);
+    const g = await aiGeminiReply(message, history, extra, files).catch(() => null);
     if (g) return Object.assign({ engine: 'gemini' }, g);
   }
   if (Date.now() < aiCool.until) {
@@ -9810,7 +9963,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
           <button class="small" id="aiChSave" type="button">حفظ القنوات</button></div>
         <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">الردود الصوتية</div><div class="lpid">aichat_voice · المساعد يقرأ رده بصوت</div></div><button class="small" id="aiVoiceBtn" type="button">…</button></div>
         <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">لغة الصوت</div><div class="lpid">aichat_voice_lang</div></div><select id="aiVoiceLang" style="flex:0 0 150px"><option value="ar-EG">عربي مصري</option><option value="ar">عربي فصيح</option><option value="en">إنجليزي</option></select></div>
-        <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">الصوت</div><div class="lpid">aichat_voice_name · أصوات جوجل المجانية</div></div><select id="aiVoiceName" style="flex:0 0 150px"><option value="Kore">Kore</option><option value="Puck">Puck</option><option value="Charon">Charon</option><option value="Fenrir">Fenrir</option><option value="Aoede">Aoede</option><option value="Leda">Leda</option><option value="Orus">Orus</option><option value="Zephyr">Zephyr</option><option value="Autonoe">Autonoe</option><option value="Enceladus">Enceladus</option><option value="Iapetus">Iapetus</option><option value="Umbriel">Umbriel</option><option value="Algieba">Algieba</option><option value="Despina">Despina</option><option value="Erinome">Erinome</option><option value="Algenib">Algenib</option><option value="Rasalgethi">Rasalgethi</option><option value="Laomedeia">Laomedeia</option><option value="Achernar">Achernar</option><option value="Alnilam">Alnilam</option><option value="Schedar">Schedar</option><option value="Gacrux">Gacrux</option><option value="Pulcherrima">Pulcherrima</option><option value="Achird">Achird</option><option value="Zubenelgenubi">Zubenelgenubi</option><option value="Vindemiatrix">Vindemiatrix</option><option value="Sadachbia">Sadachbia</option><option value="Sadaltager">Sadaltager</option><option value="Sulafat">Sulafat</option></select></div>
+        <div class="lprow" style="margin-top:10px;align-items:flex-start;flex-wrap:wrap"><div class="lpnamewrap"><div class="lpname">الصوت</div><div class="lpid">aichat_voice_name · ٢٩ صوت من جوجل — دوس على اللي يعجبك</div></div><div style="flex:1 1 100%;margin-top:6px"><input id="aiVoiceSearch" type="text" placeholder="دوّر على صوت… اكتب حرف أو اسم" autocomplete="off" style="width:100%"><div id="aiVoiceList" style="max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:6px;padding:4px"></div></div></div>
         <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">حد الصوت في الساعة</div><div class="lpid">aichat_voice_limit_per_hour · 0 = الافتراضي 20 · للكلام والسمع كل واحد لوحده</div></div><input id="aiVoiceLimitIn" type="number" min="0" max="200" style="flex:0 0 90px"><button class="small primary" id="aiVoiceLimitSave" type="button">حفظ</button></div>
         <div class="lprow" style="margin-top:10px;align-items:center;gap:8px;flex-wrap:wrap"><div class="lpnamewrap"><div class="lpname">اختبار الصوت</div><div class="lpid">POST /api/admin/ai/tts · بيشغّل جملة بجد</div></div><button class="small primary" id="aiVoiceTest" type="button">🔊 اسمعني</button><span class="m" id="st-aiVoice"></span></div>
         <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">إدخال بالصوت</div><div class="lpid">aichat_stt · مايك في الشات يكتب كلامك</div></div><button class="small" id="aiSttBtn" type="button">…</button></div>
@@ -9829,11 +9982,15 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       <div id="aiLog" style="height:50vh;min-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)"></div>
       <div id="aiErr" style="display:none;margin-top:8px;font-size:13px;font-weight:700;color:#a12b1f;background:#fff1f0;border:1px solid #f0a9a2;border-radius:8px;padding:8px 10px"></div>
       <div id="aiComposer" style="position:sticky;bottom:0;background:var(--panel);padding-top:8px;margin-top:8px">
+        <div class="m" id="aiFileHint" style="margin:2px 0 6px">بيقبل: صور · PDF · نص · CSV · كود · Word/Excel/PowerPoint — ٣ ملفات في الرسالة، ٦ ميجا للملف</div>
+        <input type="file" id="aiFileIn" multiple style="display:none" accept="image/*,.pdf,.txt,.md,.csv,.tsv,.json,.xml,.yml,.yaml,.html,.htm,.css,.js,.mjs,.ts,.tsx,.jsx,.kt,.kts,.java,.py,.rb,.go,.rs,.c,.h,.cpp,.cs,.php,.swift,.sql,.sh,.gradle,.properties,.ini,.log,.srt,.vtt,.docx,.xlsx,.pptx">
+        <div id="aiFiles" style="display:none;gap:6px;flex-wrap:wrap;margin-bottom:6px"></div>
         <div class="lprow" style="gap:8px">
           <input id="aiIn" type="text" placeholder="اكتب سؤالك… أو اطلب صورة" style="flex:1 1 160px">
           <button class="small primary" id="aiSend" type="button">ابعت</button>
           <button class="small" id="aiImgBtn" type="button">🎨 صورة</button>
           <button class="small" id="aiMic" type="button" title="اتكلم بدل ما تكتب">🎤</button>
+          <button class="small" id="aiFileBtn" type="button" title="اختر ملف">📎 اختر ملف</button>
         </div>
         <div class="lprow" style="margin-top:6px"><span class="m" id="aiNote"></span></div>
       </div>
@@ -12586,7 +12743,10 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     var typing = aiBubbleMsg({ role: 'assistant', content: 'يكتب…' });
     var note = $('aiNote');
     if (note) note.textContent = '';
-    api('/api/admin/ai/chat', { method: 'POST', body: { message: q, history: hist, engine: (c && c.engine) || aiEngine(), lastImage: !!(c && c.messages && c.messages.some(function (m) { return m.image; })) } }).then(function (r) {
+    var attNow = aiAtt.slice();
+    var attIds = attNow.map(function (f) { return f.id; });
+    if (attNow.length) { aiPush({ role: 'user', content: attNow.map(function (f) { return '📎 ' + f.name + ' (' + aiFmtSize(f.size) + ' · ' + aiFileKindAr(f.kind) + ')'; }).join('\n') }); }
+    api('/api/admin/ai/chat', { method: 'POST', body: { message: q, history: hist, engine: (c && c.engine) || aiEngine(), files: attIds, lastImage: !!(c && c.messages && c.messages.some(function (m) { return m.image; })) } }).then(function (r) {
       aiPending = false; aiBusyUI(false);
       if (r && r.job) { imgJobPoll(String(r.job), q, typing, note); return; }
       if (r && r.image) {
@@ -12597,6 +12757,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
         return;
       }
       var reply = String((r && r.reply) || '').trim() || 'مفيش رد';
+      aiAtt = []; aiFileRender();
       if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
       aiPush({ role: 'assistant', content: reply });
       aiRetryMsg = '';
@@ -12751,7 +12912,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     var von = ['off', '0', 'false', 'no'].indexOf(String(s.aichat_voice || '').trim().toLowerCase()) >= 0;
     var vb = $('aiVoiceBtn'); if (vb) { vb.textContent = von ? 'مقفول — اضغط للتشغيل' : 'شغال — اضغط للقفل'; vb.className = 'small ' + (von ? '' : 'primary'); }
     var vl = $('aiVoiceLang'); if (vl) vl.value = (s.aichat_voice_lang === 'ar' || s.aichat_voice_lang === 'en') ? s.aichat_voice_lang : 'ar-EG';
-    var vn = $('aiVoiceName'); if (vn && s.aichat_voice_name) vn.value = String(s.aichat_voice_name);
+    aiVoiceListPaint();
     var vli = $('aiVoiceLimitIn'); if (vli && !vli.value) vli.value = String(parseInt(s.aichat_voice_limit_per_hour, 10) || 20);
     var son = ['off', '0', 'false', 'no'].indexOf(String(s.aichat_stt || '').trim().toLowerCase()) >= 0;
     var sb = $('aiSttBtn'); if (sb) { sb.textContent = son ? 'مقفول — اضغط للتشغيل' : 'شغال — اضغط للقفل'; sb.className = 'small ' + (son ? '' : 'primary'); }
@@ -12886,6 +13047,75 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       aiRecTimer = setTimeout(function () { try { if (aiRec && aiRec.state === 'recording') aiRec.stop(); } catch (e) { } }, 15000);
     }).catch(function (e) { aiVoiceSet('المايك مرفوض: ' + String((e && e.name) || '?'), true); });
   }
+  var AI_VOICE_AR = { Kore: 'كوري', Puck: 'باك', Charon: 'كارون', Fenrir: 'فينرير', Aoede: 'أيودي', Leda: 'ليدا', Orus: 'أوروس', Zephyr: 'زيفير', Autonoe: 'أوتونوي', Enceladus: 'إنسيلادوس', Iapetus: 'إيابيتوس', Umbriel: 'أومبريل', Algieba: 'ألجيبا', Despina: 'ديبينا', Erinome: 'إرينومي', Algenib: 'ألجينيب', Rasalgethi: 'رأس الجاثي', Laomedeia: 'لاوميديا', Achernar: 'أشرنار', Alnilam: 'النيلم', Schedar: 'سادر', Gacrux: 'جاكروكس', Pulcherrima: 'بولشريما', Achird: 'أتشد', Zubenelgenubi: 'زوبين الجينوبي', Vindemiatrix: 'فينديمياتريكس', Sadachbia: 'ساداشبيا', Sadaltager: 'سادالتاجر', Sulafat: 'سولفات' };
+  function aiVoiceAr(v) { return AI_VOICE_AR[v] ? (AI_VOICE_AR[v] + ' — ' + v) : String(v || ''); }
+  function aiVoiceCur() {
+    var s = (state.data && state.data.settings) || {};
+    return AI_VOICE_AR[s.aichat_voice_name] ? s.aichat_voice_name : 'Kore';
+  }
+  function aiVoiceListPaint() {
+    var box = $('aiVoiceList');
+    if (!box) return;
+    var cur = aiVoiceCur();
+    var q = String(($('aiVoiceSearch') || {}).value || '').trim().toLowerCase();
+    var h = '';
+    for (var v in AI_VOICE_AR) {
+      var label = AI_VOICE_AR[v] + ' — ' + v;
+      if (q && label.toLowerCase().indexOf(q) < 0 && v.toLowerCase().indexOf(q) < 0) continue;
+      var on = (v === cur);
+      h += '<button class="small" type="button" data-voice="' + v + '" style="display:block;width:100%;text-align:right;margin:2px 0;' + (on ? 'background:var(--accent);color:#fff;border-color:var(--accent)' : '') + '">' + (on ? '✓ ' : '') + label + '</button>';
+    }
+    box.innerHTML = h || '<div class="m" style="padding:6px">مفيش صوت بالاسم ده</div>';
+    var bs = box.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].addEventListener('click', function (ev) {
+        var v = (ev.currentTarget || ev.target).getAttribute('data-voice');
+        if (v) aiCtlSave({ aichat_voice_name: v }, 'الصوت اتحفظ');
+      });
+    }
+  }
+  // 4.466: أي رقم معروف المدى بقى له − و+ بدل الكتابة بالإيد
+  function aiStepEnhance() {
+    var ins = document.querySelectorAll('input[type=number]');
+    for (var i = 0; i < ins.length; i++) {
+      var el = ins[i];
+      if (!el || el.getAttribute('data-step') === '1') continue;
+      el.setAttribute('data-step', '1');
+      var lo = el.getAttribute('min'), hi = el.getAttribute('max');
+      var st = Number(el.getAttribute('step')) || 1;
+      var wrap = document.createElement('span');
+      wrap.style.cssText = 'display:inline-flex;align-items:center;gap:4px';
+      var mk = function (sign, txt) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'small';
+        b.textContent = txt;
+        b.style.cssText = 'padding:0 9px;line-height:1.6';
+        b.addEventListener('click', function () {
+          var v = Number(el.value);
+          if (!isFinite(v)) v = 0;
+          v = v + sign * st;
+          if (lo !== null && lo !== '' && v < Number(lo)) v = Number(lo);
+          if (hi !== null && hi !== '' && v > Number(hi)) v = Number(hi);
+          el.value = String(v);
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        return b;
+      };
+      el.parentNode.insertBefore(wrap, el);
+      wrap.appendChild(mk(-1, '−'));
+      wrap.appendChild(el);
+      wrap.appendChild(mk(1, '+'));
+    }
+  }
+  function aiStepWatch() {
+    try { aiStepEnhance(); } catch (e) { }
+    try {
+      var mo = new MutationObserver(function () { try { aiStepEnhance(); } catch (e) { } });
+      mo.observe(document.body, { childList: true, subtree: true });
+    } catch (e) { }
+  }
   function aiCtlAttach() {
     aiCtlPaint();
     var ob = $('aiOnBtn');
@@ -12920,8 +13150,8 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     }); }
     var vlg = $('aiVoiceLang');
     if (vlg && !vlg.getAttribute('data-b')) { vlg.setAttribute('data-b', '1'); vlg.addEventListener('change', function () { aiCtlSave({ aichat_voice_lang: vlg.value }, 'لغة الصوت اتحفظت'); }); }
-    var vnm = $('aiVoiceName');
-    if (vnm && !vnm.getAttribute('data-b')) { vnm.setAttribute('data-b', '1'); vnm.addEventListener('change', function () { aiCtlSave({ aichat_voice_name: vnm.value }, 'الصوت اتحفظ'); }); }
+    var vse = $('aiVoiceSearch');
+    if (vse && !vse.getAttribute('data-b')) { vse.setAttribute('data-b', '1'); vse.addEventListener('input', function () { aiVoiceListPaint(); }); }
     var vls = $('aiVoiceLimitSave');
     if (vls && !vls.getAttribute('data-b')) { vls.setAttribute('data-b', '1'); vls.addEventListener('click', function () {
       var n3 = parseInt(($('aiVoiceLimitIn') || {}).value, 10); if (!isFinite(n3) || n3 < 0) n3 = 0; if (n3 > 200) n3 = 200;
@@ -12938,6 +13168,66 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     var sen = $('aiSttEngine');
     if (sen && !sen.getAttribute('data-b')) { sen.setAttribute('data-b', '1'); sen.addEventListener('change', function () { aiCtlSave({ aichat_stt_engine: sen.value }, 'محرك الكلام اتحفظ'); }); }
   }
+  var aiAtt = [];
+  function aiFmtSize(b) {
+    var n = Number(b) || 0;
+    if (n < 1024) return n + ' بايت';
+    if (n < 1048576) return (Math.round(n / 1024)) + ' كيلو';
+    return (Math.round(n / 104857.6) / 10) + ' ميجا';
+  }
+  function aiFileKindAr(k) {
+    return k === 'image' ? 'صورة' : (k === 'pdf' ? 'PDF' : (k === 'docx' ? 'Word' : (k === 'xlsx' ? 'Excel' : (k === 'pptx' ? 'PowerPoint' : 'نص'))));
+  }
+  function aiFileRender() {
+    var box = $('aiFiles');
+    if (!box) return;
+    if (!aiAtt.length) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    box.style.display = 'flex';
+    var h = '';
+    for (var i = 0; i < aiAtt.length; i++) {
+      var f = aiAtt[i];
+      h += '<span class="m" style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:12px;background:var(--panel2)">📎 ' + String(f.name).slice(0, 34) + ' · ' + aiFmtSize(f.size) + ' · ' + aiFileKindAr(f.kind) + (f.chars ? (' · ' + f.chars + ' حرف') : '') + ' <button class="small" type="button" data-i="' + i + '" style="padding:0 6px;line-height:1">✕</button></span>';
+    }
+    box.innerHTML = h;
+    var bs = box.querySelectorAll('button');
+    for (var j = 0; j < bs.length; j++) {
+      bs[j].addEventListener('click', function (ev) {
+        var idx = Number((ev.currentTarget || ev.target).getAttribute('data-i'));
+        if (!isNaN(idx)) { aiAtt.splice(idx, 1); aiFileRender(); }
+      });
+    }
+  }
+  function aiFileAdd(list) {
+    var arr = Array.prototype.slice.call(list || []);
+    if (!arr.length) return;
+    for (var i = 0; i < arr.length; i++) {
+      if (aiAtt.length >= 3) { aiVoiceSet('الحد ٣ ملفات في الرسالة', true); break; }
+      (function (file) {
+        if (file.size > 6 * 1024 * 1024) { aiVoiceSet('«' + file.name + '» أكبر من ٦ ميجا', true); return; }
+        aiVoiceSet('بيقرا «' + file.name + '»…');
+        var fr = new FileReader();
+        fr.onload = function () {
+          var b64 = String(fr.result || '').split(',')[1] || '';
+          var hd = { 'Content-Type': 'application/json' };
+          if (token) hd['Authorization'] = 'Bearer ' + token;
+          fetch('/api/admin/ai/file', { method: 'POST', headers: hd, body: JSON.stringify({ name: file.name, mime: file.type || '', data: b64 }) })
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+              if (j && j.ok) {
+                aiAtt.push({ id: j.id, name: j.name, size: j.size, kind: j.kind, chars: j.chars || 0 });
+                aiFileRender();
+                aiVoiceSet('اتقرا: ' + j.name + (j.chars ? (' · ' + j.chars + ' حرف') : '') + ' — ' + String(j.note || ''));
+              } else {
+                aiVoiceSet(String((j && j.message) || 'مش قادر أقرا الملف ده'), true);
+              }
+            })
+            .catch(function (e) { aiVoiceSet('الرفع فشل: ' + String((e && e.message) || '?'), true); });
+        };
+        fr.readAsDataURL(file);
+      })(arr[i]);
+    }
+  }
+  try { if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { setTimeout(aiStepWatch, 0); }); } else { setTimeout(aiStepWatch, 0); } } catch (e) { }
   function aiAttach() {
     aiCtlAttach();
     aiRender();
@@ -12947,6 +13237,10 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     var b4 = $('aiSetBtn'); if (b4 && !b4.getAttribute('data-b')) { b4.setAttribute('data-b', '1'); b4.addEventListener('click', function () { showTab('aisettings'); }); }
     var es = $('aiEngine'); if (es && !es.getAttribute('data-b')) { es.setAttribute('data-b', '1'); es.addEventListener('change', function () { aiEngineSet(es.value); }); }
     var mic = $('aiMic'); if (mic && !mic.getAttribute('data-b')) { mic.setAttribute('data-b', '1'); mic.addEventListener('click', function () { aiMicStart(); }); }
+    var fb = $('aiFileBtn');
+    if (fb && !fb.getAttribute('data-b')) { fb.setAttribute('data-b', '1'); fb.addEventListener('click', function () { var fi = $('aiFileIn'); if (fi) fi.click(); }); }
+    var fin = $('aiFileIn');
+    if (fin && !fin.getAttribute('data-b')) { fin.setAttribute('data-b', '1'); fin.addEventListener('change', function () { aiFileAdd(fin.files); fin.value = ''; }); }
     var inp = $('aiIn'); if (inp && !inp.getAttribute('data-b')) { inp.setAttribute('data-b', '1'); inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && aiTouch().enter) { e.preventDefault(); aiSend(); } }); }
   }
   function fdArr() {
@@ -18136,6 +18430,21 @@ const server = http.createServer(async (req, res) => {
       // 4.463: القناة والحد بالساعة — حقيقيين مش زينة
       const chAi = String(bAi.channel || 'panel').toLowerCase();
       if (!aiChannelOn(chAi)) return send(res, 403, { error: 'channel_off', channel: chAi, channels: aiChannelsList() });
+      // 4.466: الملفات المرفقة — نصها بيتحط في التعليمات، والصور وPDF بتروح للموديل
+      const filesIn = Array.isArray(bAi.files) ? bAi.files.slice(0, AI_FILES_PER_MSG) : [];
+      aiFileSweep();
+      const filesOk = [];
+      for (const fid of filesIn) {
+        const rec = AI_FILES.get(String(fid || ''));
+        if (rec) filesOk.push(rec);
+      }
+      if (filesIn.length && !filesOk.length) return send(res, 200, { ok: false, error: 'file_expired', message: 'الملف اتشال من الذاكرة (١٥ دقيقة). ارفعه تاني.' });
+      let filesHint = '';
+      const filesBin = [];
+      for (const rec of filesOk) {
+        if (rec.text) filesHint += '\n\n=== ملف مرفق: ' + rec.name + ' (' + rec.kind + ' · ' + rec.size + ' بايت) ===\n' + rec.text;
+        else filesBin.push({ name: rec.name, mime: rec.mime, b64: rec.b64 });
+      }
       const codeAi = aiWantsCode(msgAi);
       AI_CODE_MODE = codeAi;
       const bucketAi = chAi + (codeAi ? ':code' : '');
@@ -18156,9 +18465,13 @@ const server = http.createServer(async (req, res) => {
         const imgHint = hadImg ? 'ملاحظة مهمة: إنت ولّدت صورة فعلًا في المحادثة دي قبل شوية. فلو سأل «إنت بتعمل صور؟» أو «تقدر تولّد صورة؟» الجواب إنك بتعملها وبتبعتله الصورة. ممنوع تقول إن توليد الصور مش موجود أو مش مدعوم. اللي لسه مش مبني هو «شاشة» مستقلة اسمها توليد الصور جوه تطبيق الأندرويد، مش قدرتك إنت.' : '';
         const codeHint = codeAi ? 'وضع كتابة الكود: اكتب كود كامل قابل للتشغيل باللغة اللي طلبها. ابدأ بسطر واحد فيه اسم الملف واللغة (مثال: main.py — Python)، وبعدها الكود كله جوه بلوك ```اللغة. لو بيصلّح كود مبعوت، اشرح سبب الخطأ في سطرين وبعدين الكود المصلّح كامل. متختصرش الكود ومتكتبش «الباقي زي ما هو».' : '';
         const hintAll = [imgHint, codeHint].filter(Boolean).join('\n');
-        const resAi = await aiReply(msgAi, bAi.history, bAi.engine || aiEngineNow(), hintAll);
+        const engineAi = filesOk.length ? 'gemini' : (bAi.engine || aiEngineNow());
+        const resAi = await aiReply(msgAi, bAi.history, engineAi, hintAll, filesBin);
         AI_CODE_MODE = false;
-        return send(res, 200, { ok: true, reply: resAi.reply, ms: resAi.ms, engine: resAi.engine || 'free', model: resAi.model || '', limit: aiChatLimit(), stats: aiCool.stats });
+        return send(res, 200, {
+          ok: true, reply: resAi.reply, ms: resAi.ms, engine: resAi.engine || 'free', model: resAi.model || '', limit: aiChatLimit(), stats: aiCool.stats,
+          files: filesOk.map((r) => ({ name: r.name, size: r.size, kind: r.kind, chars: (r.text || '').length }))
+        });
       } catch (e) {
         if (e && e.message === 'busy') return send(res, 429, { error: 'busy', message: 'المزوّد المجاني مشغول دلوقتي', retryAfterSec: Number(e.retryAfter) || 45 });
         return send(res, 502, { error: 'ai_unavailable', message: 'المزوّد مش بيرد دلوقتي' });
@@ -18900,6 +19213,42 @@ const server = http.createServer(async (req, res) => {
           triesS.push({ model: AI_STT_FALLBACK, error: String((e && e.message) || e).slice(0, 160) });
         }
         return send(res, 200, { ok: false, error: 'stt_unavailable', lang: langS, tries: triesS });
+      }
+      // 4.466: رفع ملف للمساعد — بيتقرا هنا أو بيتبعت للموديل، ومبيتخزنش على القرص
+      if (p === '/api/admin/ai/file' && req.method === 'POST') {
+        let raw = null;
+        try { raw = await readBody(req, 9 * 1024 * 1024); } catch (e) { return send(res, 413, { ok: false, error: 'file_too_big', message: 'الملف أكبر من ٦ ميجا. قسّمه أو صغّره وجرّب تاني.' }); }
+        let bF = null;
+        try { bF = JSON.parse(raw.toString('utf8')); } catch (e) { bF = null; }
+        if (!bF) return fail(res, 400, 'bad_json');
+        const nameF = String(bF.name || 'file').slice(0, 160);
+        const mimeF = String(bF.mime || '').slice(0, 100);
+        const dataF = String(bF.data || '');
+        if (!dataF) return send(res, 400, { ok: false, error: 'file_empty', message: 'الملف فاضي.' });
+        const bufF = Buffer.from(dataF, 'base64');
+        if (!bufF.length) return send(res, 400, { ok: false, error: 'file_empty', message: 'الملف فاضي.' });
+        if (bufF.length > AI_FILE_MAX_BYTES) return send(res, 413, { ok: false, error: 'file_too_big', size: bufF.length, max: AI_FILE_MAX_BYTES, message: 'الملف ' + Math.round(bufF.length / 1048576 * 10) / 10 + ' ميجا، والحد ٦ ميجا.' });
+        const kindF = aiFileKindOf(nameF, mimeF);
+        if (kindF === 'unsupported') return send(res, 200, { ok: false, error: 'file_type_unsupported', message: 'النوع ده مش مقروء عندي. بيقبل: صور، PDF، نص، CSV، كود، وWord/Excel/PowerPoint الجديدة (docx/xlsx/pptx).' });
+        if (kindF === 'old_office') return send(res, 200, { ok: false, error: 'file_type_old', message: 'ملفات Office القديمة (doc/xls/ppt) مش بتتقري. احفظها docx/xlsx/pptx أو PDF وجرّب تاني.' });
+        let textF = '';
+        if (aiFileReadable(kindF)) {
+          try { textF = aiFileExtract(kindF, bufF, nameF); } catch (e) { textF = ''; }
+          if (!textF || textF.replace(/\s+/g, '').length < 2) {
+            return send(res, 200, { ok: false, error: 'no_text_layer', name: nameF, kind: kindF, message: 'الملف مفتوح بس مفيش جواه نص أقراه (' + (kindF === 'text' ? 'يمكن يكون فاضي' : 'يمكن يكون صور ممسوحة') + '). حوّله PDF بنص، أو ابعت صورة منه وأنا أقراها بالعين.' });
+          }
+          if (textF.length > AI_FILE_TEXT_CAP) textF = textF.slice(0, AI_FILE_TEXT_CAP) + '\n… (اتقص لأن الملف طويل)';
+        }
+        aiFileSweep();
+        if (AI_FILES.size >= 12) { const first = AI_FILES.keys().next().value; if (first) AI_FILES.delete(first); }
+        const idF = aiFileNewId();
+        AI_FILES.set(idF, { id: idF, name: nameF, mime: mimeF, size: bufF.length, kind: kindF, text: textF, b64: aiFileReadable(kindF) ? '' : bufF.toString('base64'), at: Date.now() });
+        return send(res, 200, {
+          ok: true, id: idF, name: nameF, mime: mimeF, size: bufF.length, kind: kindF,
+          chars: textF.length,
+          preview: textF ? textF.slice(0, 400) : '',
+          note: kindF === 'image' ? 'صورة — هتتبعت للموديل يشوفها' : (kindF === 'pdf' ? 'PDF — هيتقرا كصفحات' : 'نص اتقرا هنا')
+        });
       }
       // 4.439: اختبار رفع حقيقي على archive.org — ملف صغير ويرجّع رابطه
       if (p === '/api/admin/archive/test' && req.method === 'POST') {
