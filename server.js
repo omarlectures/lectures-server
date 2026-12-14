@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.548';
+const SERVER_VER = '4.549';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -6143,7 +6143,9 @@ function publicSettings() {
     // الألوان اللي بتوصل فعلاً هي مفاتيح theme_* (Design.kt:100-111).
     // 4.251: التخطيط — الترتيب والظهور في مفتاح واحد
     layout: layoutForApp(),
-    banner: settings.banner || '',
+    // 4.549: سويتش البانر بقى بيفرق — التطبيق بيرسم البانر من النص ومابيقراش السويتش،
+    // فبنبعت النص بس لما السويتش مفتوح، وبنسيب المفتاح نفسه زي ما هو للوحة.
+    banner: (settings.bannerOn === true) ? String(settings.banner || '') : '',
     // 4.258: مفاتيح الإصدار الجاي — بتوصل للتطبيق، ومفيش كنترول ليها في اللوحة لحد ما التطبيق يقراها
     launchMessage: String(settings.launchMessage || ''),
     exitMessage: String(settings.exitMessage || ''),
@@ -10212,7 +10214,9 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
         <input id="bannerOn" type="checkbox" style="width:auto"> إظهار البانر في التطبيق
       </label>
       <div style="margin-top:16px"><button class="primary" id="saveBanner">حفظ البانر</button></div>
-      <p class="hint" style="margin-top:22px">شاشة البداية وخلفية التطبيق هيتظبطوا هنا بعدين.</p>
+      <p class="hint" style="font-weight:700;color:var(--text);margin-top:26px">معاينة زي ما هتظهر في التطبيق</p>
+      <p class="hint">المعاينة تقريبية، وبتتحدّث وانت بتغيّر الخانات فوق قبل الحفظ. اللي بيتحفظ هو اللي بيوصل للتطبيق.</p>
+      <div id="screenPreview" style="margin-top:6px"></div>
     </div>
 
     <div class="card hidden" id="tab-texts">
@@ -11164,6 +11168,143 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     $('banner').value = s.banner || '';
     $('bannerOn').checked = !!s.bannerOn;
   }
+  // ===== 4.549: معاينة حيّة لشاشات التطبيق — بتترسم من القيم اللي في الخانات قبل الحفظ =====
+  function pvInput(id){
+    var el = $(id);
+    if (!el) return null;
+    if (el.type === 'checkbox') return !!el.checked;
+    return String(el.value || '');
+  }
+  function pvRadio(name, dflt){
+    var el = document.querySelector('input[name="rd-' + name + '"]:checked');
+    return el ? String(el.value || '') : dflt;
+  }
+  function pvAr(n){
+    var map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+    return String(n).replace(/[0-9]/g, function(d){ return map[+d]; });
+  }
+  var PV_CAP = 'font-size:12px;line-height:1.65;color:var(--text);margin-top:7px;overflow-wrap:anywhere';
+  function pvImgBox(url, w, h, emptyText){
+    if (!url) return '<div style="position:relative;width:' + w + ';height:' + h + ';display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:11px;line-height:1.6;text-align:center;padding:6px;box-sizing:border-box">' + esc(emptyText) + '</div>';
+    return '<div style="position:relative;width:' + w + ';height:' + h + '">'
+      + '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:11px;line-height:1.6;text-align:center;padding:6px;box-sizing:border-box">الصورة</div>'
+      + '<img src="' + esc(url) + '" alt="" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:10px">'
+      + '</div>';
+  }
+  function pvFrame(inner, caption){
+    return '<div style="flex:0 0 auto;width:152px">'
+      + '<div style="width:152px;height:264px;border-radius:18px;overflow:hidden;position:relative;border:1px solid var(--line);background:#000;box-shadow:0 4px 14px rgba(0,0,0,.10)">' + inner + '</div>'
+      + '<div style="' + PV_CAP + '">' + caption + '</div>'
+      + '</div>';
+  }
+  function pvCard(title, body, caption){
+    return '<div style="width:100%;box-sizing:border-box;margin-top:14px">'
+      + '<div class="t" style="margin-bottom:6px">' + title + '</div>'
+      + '<div style="border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:10px">' + body + '</div>'
+      + '<div style="' + PV_CAP + '">' + caption + '</div>'
+      + '</div>';
+  }
+  function renderScreenPreview(){
+    var box = $('screenPreview');
+    if (!box) return;
+    var card = $('tab-screens');
+    if (card && !card.getAttribute('data-pv')) {
+      card.setAttribute('data-pv', '1');
+      card.addEventListener('input', renderScreenPreview);
+      card.addEventListener('change', renderScreenPreview);
+    }
+    var s = (state.data && state.data.settings) || {};
+    var name = String(pvInput('appName') || s.appName || 'TOPY One');
+    var logo = String(s.appLogoUrl || '');
+    var accent = String(s.theme_tab_active || '#7B3DFF');
+    var base = String(s.theme_bg || '#000000');
+    var grad = 'linear-gradient(165deg,' + esc(base) + ' 0%,' + esc(accent) + ' 145%)';
+
+    // ١) شاشة البداية
+    var style = pvRadio('splash_loader', '');
+    var secs = parseInt(pvInput('in-splash_seconds'), 10);
+    if (!isFinite(secs)) secs = 0;
+    var spImg = String(pvInput('in-splash_image_url') || '');
+    var spIn = '<div style="position:absolute;inset:0;background:' + grad + ';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;text-align:center">';
+    if (style === 'none') {
+      spIn += '<div style="color:#fff;opacity:.8;font-size:11px">لون الهوية بس</div>';
+    } else if (style === 'image') {
+      spIn += pvImgBox(spImg, '88%', '74%', 'مفيش صورة — ارفع صورة شاشة البداية تحت');
+    } else if (style === 'image_text') {
+      spIn += pvImgBox(spImg, '84%', '56%', 'مفيش صورة');
+      spIn += '<div style="color:#fff;font-weight:800;font-size:13px">' + esc(name) + '</div>';
+    } else {
+      spIn += logo
+        ? '<img src="' + esc(logo) + '" alt="" style="width:68px;height:68px;border-radius:16px;object-fit:cover">'
+        : '<div style="width:68px;height:68px;border-radius:18px;background:#fff;color:' + esc(accent) + ';display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px">' + esc(name.slice(0, 1) || 'T') + '</div>';
+      spIn += '<div style="color:#fff;font-weight:800;font-size:13px">' + esc(name) + '</div>';
+    }
+    spIn += '</div>';
+    var splashCap = 'شاشة البداية<br>المدة: ' + (secs === 0 ? '٠٫٧ ثانية (الافتراضي)' : pvAr(secs) + ' ثانية');
+
+    // ٢) خلفية التطبيق
+    var bgOn = pvInput('in-app_bg_on') === true;
+    var bgUrl = String(pvInput('in-app_bg_image_url') || '');
+    var bgIn = '<div style="position:absolute;inset:0;background:' + grad + '">';
+    if (bgOn && bgUrl) bgIn += '<img src="' + esc(bgUrl) + '" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85">';
+    bgIn += '<div style="position:absolute;inset:0;padding:10px;display:flex;flex-direction:column;gap:8px">';
+    for (var bi = 0; bi < 4; bi++) bgIn += '<div style="height:44px;border-radius:11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.22)"></div>';
+    bgIn += '</div></div>';
+    var bgCap = !bgOn
+      ? 'خلفية التطبيق<br>مقفولة — التدرّج الحالي زي ما هو'
+      : (bgUrl ? 'خلفية التطبيق<br>مفعّلة وفيها صورة' : 'خلفية التطبيق<br>مفعّلة بس مفيش صورة');
+
+    // ٣) رسالة البداية
+    var lmT = String(pvInput('in-launch_message_title') || '');
+    var lmB = String(pvInput('in-launch_message_body') || '');
+    var lmAllow = pvInput('in-launch_message_allow_dont_show') !== false;
+    var lmDef = pvInput('in-launch_message_dont_show_default') === true;
+    var lmIn = '';
+    if (!lmT && !lmB) {
+      lmIn = '<div class="m">مفيش رسالة — التطبيق بيفتح على الشاشة الرئيسية مباشرة.</div>';
+    } else {
+      lmIn = '<div style="border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px">';
+      if (lmT) lmIn += '<div style="font-weight:800;font-size:14px;margin-bottom:6px">' + esc(lmT) + '</div>';
+      if (lmB) lmIn += '<div style="font-size:12.5px;color:var(--muted);line-height:1.7;white-space:pre-wrap">' + esc(lmB) + '</div>';
+      if (lmAllow) lmIn += '<label style="display:flex;gap:8px;align-items:center;margin:10px 0 0;font-size:12.5px"><input type="checkbox" style="width:auto"' + (lmDef ? ' checked' : '') + ' disabled> متظهرهاش تاني</label>';
+      lmIn += '</div>';
+    }
+    var lmCap = !lmT && !lmB ? 'مفيش رسالة' : (lmAllow ? (lmDef ? 'الخانة متعلمة من الأول' : 'الخانة فاضية في الأول') : 'من غير خانة «متظهرهاش تاني»');
+
+    // ٤) رسالة الخروج وإشعاره
+    var exMsg = String(pvInput('in-exit_message') || '');
+    var exMode = pvRadio('exit_notice_mode', 'off');
+    var exBody = String(pvInput('in-exit_notice_body') || '');
+    var exConfirm = pvInput('in-confirm_exit') === true;
+    var exIn = '';
+    exIn += '<div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">' + (exMsg ? 'رسالة الخروج: ' + esc(exMsg) : 'مفيش رسالة خروج') + '</div>';
+    if (exMode === 'default') exIn += '<div style="border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:9px;font-size:12.5px">نص جاهز من التطبيق</div>';
+    else if (exMode === 'custom') exIn += '<div style="border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:9px;font-size:12.5px;line-height:1.7;white-space:pre-wrap">' + (exBody ? esc(exBody) : '<span class="m">مفيش نص مخصص — الإشعار مش هيظهر</span>') + '</div>';
+    else exIn += '<div style="font-size:12.5px;color:var(--muted)">مفيش إشعار خروج</div>';
+    var exCap = exConfirm ? 'التطبيق بيسأل قبل ما يقفل' : 'بيقفل على طول من غير سؤال';
+
+    // ٥) شريط الإعلانات
+    var bTxt = String(pvInput('banner') || '');
+    var bOn = pvInput('bannerOn') === true;
+    var bIn = '';
+    if (bOn && bTxt) {
+      bIn += '<div style="border-radius:9px;background:' + esc(accent) + ';color:#fff;padding:9px 10px;font-size:12.5px;text-align:center">' + esc(bTxt) + '</div>';
+    } else if (bOn) {
+      bIn += '<div class="m">السويتش مفتوح بس مفيش نص — مش هيظهر حاجة.</div>';
+    } else {
+      bIn += '<div class="m">البانر مقفول — التطبيق مش هيستقبل النص.</div>';
+    }
+    var bCap = 'السويتش ده بيوقف نص البانر عن التطبيق';
+
+    box.setAttribute('style', 'margin-top:6px;direction:rtl;width:100%;box-sizing:border-box;overflow:hidden');
+    box.innerHTML = '<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;justify-content:center">'
+      + pvFrame(spIn, splashCap)
+      + pvFrame(bgIn, bgCap)
+      + '</div>'
+      + pvCard('رسالة البداية', lmIn, lmCap)
+      + pvCard('رسالة الخروج وإشعاره', exIn, exCap)
+      + pvCard('شريط الإعلانات', bIn, bCap);
+  }
   function renderPrivacy(){
     var s = state.data.settings;
     $('privacyAr').value = s.privacyAr || '';
@@ -11907,6 +12048,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       sx += splashImgRow(s);
       sx += appBgRows(s);
       sBox.innerHTML = sx;
+      try { renderScreenPreview(); } catch (e) { }
     }
     var cBox = $('barsColours');
     if (cBox) {
@@ -16840,7 +16982,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     if (id === 'appupdate') renderAppUpdate();
     if (id === 'listsgrid') renderListsGrid();
     if (id === 'texts') { refreshPolicy(); renderPrivacy(); renderTerms(); }
-    if (id === 'screens') renderBanner();
+    if (id === 'screens') { renderBanner(); try { renderScreenPreview(); } catch (e) { } }
     if (id === 'lists') renderArrange();
     if (id === 'listsgrid') { ptPaint(); ptAttach(); }
     if (id === 'translate') { trPaint(); trAttach(); }
