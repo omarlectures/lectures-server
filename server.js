@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.553';
+const SERVER_VER = '4.554';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -1121,7 +1121,10 @@ const ADMIN_ACTION_LABELS = [
   [/^\/api\/admin\/verify-requests\/[^/]+$/, 'قرار طلب توثيق'],
   [/^\/api\/admin\/member$/, 'تعديل عضو غرفة'],
   [/^\/api\/admin\/room\/create$/, 'إنشاء غرفة'],
-  [/^\/api\/admin\/room$/, 'تعديل أو حذف غرفة']
+  [/^\/api\/admin\/room$/, 'تعديل أو حذف غرفة'],
+  [/^\/api\/admin\/flags\/[^/]+\/delete$/, 'حذف ميزة'],
+  [/^\/api\/admin\/flags\/[^/]+$/, 'تعديل ميزة'],
+  [/^\/api\/admin\/flags$/, 'ميزة جديدة']
 ];
 function adminActionLabel(p) {
   for (let i = 0; i < ADMIN_ACTION_LABELS.length; i++) if (ADMIN_ACTION_LABELS[i][0].test(String(p || ''))) return ADMIN_ACTION_LABELS[i][1];
@@ -7001,6 +7004,95 @@ function appStorageBytes() {
 // ===== 4.363: عدّاد بيانات حقيقي — الخروج من كل مصدر، والداخل من الرفع، وتنبيه عند ٧٠٪ =====
 const NETSTATS_KEY = 'netstats';
 let netStats = { day: '', out: { supabase: 0, b2: 0, local: 0 }, up: 0, files: 0, savedAt: 0 };
+
+// ===== 4.554: إجمالي كل يوم محفوظ — الشهر لحد النهاردة بدل «النهاردة × 30» =====
+const NETDAYS_KEY = 'net_days_v1';
+const NETDAYS_MAX = 70;
+let netDays = {};
+function netDaysLoad() {
+  try {
+    const v = cache.get(NETDAYS_KEY);
+    netDays = (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+  } catch (e) { netDays = {}; }
+}
+function netDaysSave() {
+  try { cache.set(NETDAYS_KEY, netDays); scheduleSave(NETDAYS_KEY, netDays); } catch (e) { }
+}
+function netDayBump(day, kind, n) {
+  if (!netDays[day] || typeof netDays[day] !== 'object') netDays[day] = { supabase: 0, b2: 0, local: 0 };
+  const row = netDays[day];
+  row[kind] = (Number(row[kind]) || 0) + n;
+  const keys = Object.keys(netDays).sort();
+  while (keys.length > NETDAYS_MAX) { const k = keys.shift(); delete netDays[k]; }
+  netDaysSave();
+}
+// أول تشغيل بعد التحديث: بنسجّل اللي العدّاد شايفه النهاردة عشان الشهر ما يطلعش ناقص
+function netSeedToday() {
+  const day = netDayNow();
+  const row = (netDays[day] && typeof netDays[day] === 'object') ? netDays[day] : { supabase: 0, b2: 0, local: 0 };
+  row.supabase = Math.max(Number(row.supabase) || 0, Number(netStats.out.supabase) || 0);
+  row.b2 = Math.max(Number(row.b2) || 0, Number(netStats.out.b2) || 0);
+  row.local = Math.max(Number(row.local) || 0, Number(netStats.out.local) || 0);
+  netDays[day] = row;
+  netDaysSave();
+}
+function netMonthToDate() {
+  const prefix = new Date().toISOString().slice(0, 7);
+  const out = { supabase: 0, b2: 0, local: 0, days: 0, month: prefix };
+  const keys = Object.keys(netDays).sort();
+  for (const k of keys) {
+    if (String(k).indexOf(prefix) !== 0) continue;
+    const row = netDays[k] || {};
+    const a = Number(row.supabase) || 0, b = Number(row.b2) || 0, c = Number(row.local) || 0;
+    out.supabase += a; out.b2 += b; out.local += c;
+    if (a || b || c) out.days += 1;
+  }
+  return out;
+}
+function renderBwBytes() {
+  const env = Number(process.env.RENDER_BANDWIDTH_MB || 0);
+  const st = Number(settings.render_bw_mb || 0);
+  const mb = env > 0 ? env : st;
+  return mb > 0 ? mb * 1024 * 1024 : 0;
+}
+// كل مصدر لوحده وحصته الحقيقية. pct = null يعني مفيش حصة معروفة (بنقولها، ما بنخمّنش)
+function egressLines(mtd) {
+  const days = Math.max(1, Number((mtd || {}).days) || 1);
+  const m = mtd || { supabase: 0, b2: 0, local: 0 };
+  const lines = [];
+  lines.push({
+    key: 'egress_supabase',
+    label: 'خروج Supabase Storage',
+    used: m.supabase,
+    limit: SUPABASE_FREE.egressBytes,
+    pct: pctOf(m.supabase, SUPABASE_FREE.egressBytes),
+    hint: 'من أول الشهر لحد النهاردة (UTC) — الحصة المجانية ٥ جيجا في الشهر'
+  });
+  const b2Stored = (B2_ON && b2State.usage) ? (Number(b2State.usage.bytes) || 0) : 0;
+  const b2Limit = b2Stored > 0 ? (b2Stored * 3 * days) : 0;
+  lines.push({
+    key: 'egress_b2',
+    label: 'تنزيلات B2',
+    used: m.b2,
+    limit: b2Limit,
+    pct: b2Limit > 0 ? pctOf(m.b2, b2Limit) : null,
+    hint: b2Stored > 0
+      ? ('من أول الشهر لحد النهاردة (UTC) — التنزيل المجاني في B2 ٣ أضعاف المخزّن: ' + mbRound(b2Stored) + ' ميجا × ٣ × ' + days + ' يوم')
+      : 'مفيش ملفات على B2، فمفيش حصة تنزيل تتحسب'
+  });
+  const rl = renderBwBytes();
+  lines.push({
+    key: 'egress_local',
+    label: 'ملفات من ديسك السيرفر (باندويدث ريندر)',
+    used: m.local,
+    limit: rl,
+    pct: rl > 0 ? pctOf(m.local, rl) : null,
+    hint: rl > 0
+      ? 'من أول الشهر لحد النهاردة (UTC) — الحصة من إعداد render_bw_mb'
+      : 'من أول الشهر لحد النهاردة (UTC) — حصة ريندر مش معروفة للوحة، فالرقم ده قياس مش نسبة'
+  });
+  return lines;
+}
 function netDayNow() { return new Date().toISOString().slice(0, 10); }
 function netResetDay() { netStats.day = netDayNow(); netStats.out = { supabase: 0, b2: 0, local: 0 }; netStats.up = 0; netStats.files = 0; }
 function netInit() {
@@ -7022,6 +7114,8 @@ function netInit() {
     netResetDay();
   }
   if (netStats.day !== netDayNow()) netResetDay();
+  netDaysLoad();
+  netSeedToday();
 }
 function netSave(force) {
   const now = Date.now();
@@ -7034,7 +7128,7 @@ function netAdd(kind, bytes) {
   if (!n) return;
   if (netStats.day !== netDayNow()) netResetDay();
   if (kind === 'up') netStats.up += n;
-  else if (netStats.out[kind] !== undefined) { netStats.out[kind] += n; netStats.files += 1; }
+  else if (netStats.out[kind] !== undefined) { netStats.out[kind] += n; netStats.files += 1; netDayBump(netDayNow(), kind, n); }
   else return;
   netSave(false);
 }
@@ -7095,10 +7189,14 @@ function storageAlertsNow() {
   const kvb = kvBytesNow();
   const dbPct = pctOf(kvb, SUPABASE_FREE.dbBytes);
   if (dbPct >= 70) out.push({ key: 'db', label: 'قاعدة البيانات', pct: dbPct, usedMb: mbRound(kvb), limitMb: Math.round(SUPABASE_FREE.dbBytes / (1024 * 1024)), hint: 'الخطة المجانية ٥٠٠ ميجا' });
-  const outBytes = netStats.out.supabase + netStats.out.b2 + netStats.out.local;
-  const proj = outBytes * 30;
-  const egPct = pctOf(proj, SUPABASE_FREE.egressBytes);
-  if (egPct >= 70) out.push({ key: 'egress', label: 'باندويدث (تقدير شهري)', pct: egPct, usedMb: mbRound(proj), limitMb: Math.round(SUPABASE_FREE.egressBytes / (1024 * 1024)), hint: 'تقدير من بايتات النهاردة × ٣٠ — الخطة المجانية ٥ جيجا' });
+  // 4.554: مفيش «النهاردة × 30» — إجمالي الشهر لحد النهاردة، وكل مصدر على حصته
+  const egMtd = netMonthToDate();
+  const egList = egressLines(egMtd);
+  for (const ln of egList) {
+    if (ln.pct !== null && ln.pct >= 70) {
+      out.push({ key: ln.key, label: ln.label, pct: ln.pct, usedMb: mbRound(ln.used), limitMb: Math.round(ln.limit / (1024 * 1024)), hint: ln.hint });
+    }
+  }
   return out;
 }
 
@@ -9653,7 +9751,8 @@ const ADMIN_CONFIRM_RULES = [
   ['POST', /^\/api\/admin\/devices\/revoke-others$/],
   ['POST', /^\/api\/admin\/push\/broadcast$/],
   ['DELETE', /^\/api\/admin\/app\/publish$/],
-  ['POST', /^\/api\/admin\/verify-requests\/[^/]+$/]
+  ['POST', /^\/api\/admin\/verify-requests\/[^/]+$/],
+  ['POST', /^\/api\/admin\/flags\/[^/]+\/delete$/]
 ];
 function adminNeedsConfirm(p, method) {
   const m = String(method || '').toUpperCase();
@@ -10137,6 +10236,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       <div class="navGroup">معلومات عامة</div>
       <button data-tab="overview" class="on">نظرة عامة</button>
       <button data-tab="apps">التطبيقات</button>
+      <button data-tab="flags">الميزات</button>
       <button data-tab="identity">الهوية</button>
       <button data-tab="behaviour">السلوك</button>
       <button data-tab="screens">الشاشات</button>
@@ -10173,13 +10273,14 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       <button data-tab="audit">سجل العمليات</button>
       <button data-tab="statuses">اليوميات</button>
       <button data-tab="notifs">الإشعارات</button>
-      <button data-tab="notifs">الإشعارات</button>
       <div class="navGroup">المراجعة</div>
       <button data-tab="review">مراجعة التطبيق</button>
     </div>
     <select id="navSel" aria-label="أقسام اللوحة">
       <optgroup label="معلومات عامة">
         <option value="overview">نظرة عامة</option>
+        <option value="apps">التطبيقات</option>
+        <option value="flags">الميزات</option>
         <option value="identity">الهوية</option>
         <option value="behaviour">السلوك</option>
         <option value="screens">الشاشات</option>
@@ -10224,6 +10325,76 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       <div style="margin-top:16px" id="dashStorage"></div>
       <div style="margin-top:12px" id="dashB2"></div>
       <div style="margin-top:16px;border-top:1px solid #1b2a3a;padding-top:14px" id="dashLive"></div>
+    </div>
+    <div class="card hidden" id="tab-flags">
+      <h2>الميزات</h2>
+      <p class="hint">كل ميزة بتنزل في الكود مقفولة، ومن هنا بتفتحها لمين وامتى. التطبيق بيسأل <span style="direction:ltr;font-family:ui-monospace,Menlo,monospace">/api/flags</span> مرة واحدة أول ما يفتح وبياخد قراره. مفتاح الإيقاف بيلغي كل حاجة في نفس اللحظة من غير نسخة جديدة.</p>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">الـ endpoint شغال على السيرفر دلوقتي، بس التطبيق الحالي لسه مش بينادي عليه. المفاتيح دي هتتحكم في التطبيق أول ما النسخة اللي بتقرا /api/flags تنزل.</p>
+      <div id="ffEmpty" class="hint">لسه مفيش ميزات. القايمة بتبدأ فاضية، وأول ميزة تضيفها هنا هي اللي التطبيق هيشوفها.</div>
+      <div id="ffList" style="margin-top:6px"></div>
+      <div style="margin-top:12px"><button class="primary" id="ffNew" type="button">ميزة جديدة</button></div>
+      <div id="ffForm" class="hidden" style="margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px">
+        <b id="ffFormTitle" style="font-size:15px">ميزة جديدة</b>
+        <div id="ffErr" class="hint" style="display:none;color:var(--danger);font-weight:800;margin-top:8px"></div>
+        <label>اسم الميزة</label>
+        <input id="ffName" type="text" maxlength="60" placeholder="مثال: التغذية الجديدة في الرئيسية">
+        <label>اسم المفتاح (اللي التطبيق بيسأل عليه)</label>
+        <input id="ffKey" type="text" maxlength="60" placeholder="new_home_feed" style="direction:ltr;font-family:ui-monospace,Menlo,monospace">
+        <label>مين يشوفها</label>
+        <select id="ffType">
+          <option value="all">كل الناس</option>
+          <option value="pct">نسبة من الأجهزة</option>
+          <option value="country">بلاد محددة</option>
+          <option value="account">حسابات محددة</option>
+          <option value="version">مدى إصدار</option>
+        </select>
+        <div id="ffgPct">
+          <label>النسبة %</label>
+          <input id="ffPct" type="number" min="0" max="100" value="0">
+        </div>
+        <div id="ffgCountry" style="display:none">
+          <label>البلاد (كودين لكل بلد، مفصولين بفاصلة)</label>
+          <input id="ffCountries" type="text" placeholder="EG, SA" style="direction:ltr">
+        </div>
+        <div id="ffgAccount" style="display:none">
+          <label>الحسابات (id أو اسم المستخدم، مفصولين بفاصلة)</label>
+          <input id="ffAccounts" type="text" placeholder="user_id_1, user_id_2" style="direction:ltr">
+        </div>
+        <div id="ffgVersion" style="display:none">
+          <div class="row">
+            <div><label>من نسخة</label><input id="ffVerMin" type="text" placeholder="4.2.0" style="direction:ltr"></div>
+            <div><label>لحد نسخة (فاضية = مفتوح)</label><input id="ffVerMax" type="text" placeholder="" style="direction:ltr"></div>
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:14px"><input id="ffOn" type="checkbox" style="width:auto"> تبدأ شغالة على طول</label>
+        <p class="hint" style="margin-top:2px">سيبها مقفولة لحد ما تكون جاهز، وبعدها افتحها من القايمة.</p>
+        <label style="margin-top:14px">جدول التوسيع</label>
+        <p class="hint" style="margin-top:0">ضيف مراحل: بعد كام ساعة توصل لنسبة كام. النسبة اللي فوق بتشتغل لحد أول مرحلة.</p>
+        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+          <div><label>بعد (ساعة)</label><input id="ffWidenHrs" type="number" min="0" step="1" value="6" style="width:100px"></div>
+          <div><label>نسبة %</label><input id="ffWidenPct" type="number" min="0" max="100" step="5" value="10" style="width:100px"></div>
+          <button type="button" class="small" id="ffWidenAdd">ضيف مرحلة</button>
+        </div>
+        <div id="ffWidenList" style="margin-top:10px"></div>
+        <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+          <button class="primary" id="ffSave" type="button">إضافة الميزة</button>
+          <button class="small" id="ffCancel" type="button">إلغاء</button>
+        </div>
+      </div>
+      <div style="margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px">
+        <b style="font-size:14px">مين هيشوفها دلوقتي؟</b>
+        <p class="hint">جرّب نفس المدخلات اللي التطبيق بيبعتها وشوف القرار قبل ما تشغّل أي حاجة.</p>
+        <div class="row">
+          <div><label>الجهاز</label><input id="ffPDevice" type="text" placeholder="device id" style="direction:ltr"></div>
+          <div><label>النسخة</label><input id="ffPVer" type="text" placeholder="4.2.0" style="direction:ltr"></div>
+        </div>
+        <div class="row">
+          <div><label>البلد</label><input id="ffPCountry" type="text" placeholder="EG" style="direction:ltr"></div>
+          <div><label>الحساب</label><input id="ffPAccount" type="text" placeholder="user id" style="direction:ltr"></div>
+        </div>
+        <button class="small" id="ffPrev" type="button" style="margin-top:10px">جرّب</button>
+        <div id="ffPrevOut" style="margin-top:10px"></div>
+      </div>
     </div>
     <div class="card hidden" id="tab-apps">
       <h2>التطبيقات</h2>
@@ -13041,6 +13212,237 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       }
     }
     render();
+  }
+  // ===== 4.554: تبويب «الميزات» — مفاتيح الميزات، القايمة بتبدأ فاضية =====
+  var FF = { flags: [], widen: [], editing: null, bound: false };
+  function ffTime(iso) {
+    var t = Date.parse(String(iso || ''));
+    if (!isFinite(t)) return '';
+    var d = new Date(t);
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    var today = new Date();
+    var same = d.getFullYear() === today.getFullYear() && d.getMonth() === today.getMonth() && d.getDate() === today.getDate();
+    var hm = two(d.getHours()) + ':' + two(d.getMinutes());
+    if (same) return hm;
+    return two(d.getDate()) + '/' + two(d.getMonth() + 1) + ' ' + hm;
+  }
+  function ffSw(on, id, act) {
+    var bg = on ? 'var(--accent)' : '#9aa3b2';
+    return '<button type="button" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" data-ff="' + act + '" data-id="' + esc(id) + '" style="width:52px;height:30px;border-radius:15px;border:0;position:relative;cursor:pointer;background:' + bg + ';flex:0 0 auto"><i style="position:absolute;top:3px;' + (on ? 'right:3px' : 'left:3px') + ';width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></i></button>';
+  }
+  function ffTypeLabel(t) {
+    if (t === 'pct') return 'نسبة من الأجهزة';
+    if (t === 'country') return 'بلاد محددة';
+    if (t === 'account') return 'حسابات محددة';
+    if (t === 'version') return 'مدى إصدار';
+    return 'كل الناس';
+  }
+  function ffPaint() {
+    var list = FF.flags || [];
+    var empty = $('ffEmpty'), box = $('ffList');
+    if (empty) empty.style.display = list.length ? 'none' : 'block';
+    if (!box) return;
+    if (!list.length) { box.innerHTML = ''; return; }
+    var h = '';
+    for (var i = 0; i < list.length; i++) {
+      var f = list[i];
+      var stateTxt = f.kill ? 'متوقفة بمفتاح الإيقاف' : (f.on ? 'شغالة' : 'مقفولة');
+      var stateCol = f.kill ? 'var(--danger)' : (f.on ? 'var(--accent)' : 'var(--muted)');
+      h += '<div style="border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px">';
+      h += '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">';
+      h += '<div style="flex:1;min-width:180px"><div style="font-size:15px;font-weight:800">' + esc(f.name) + '</div>';
+      h += '<div style="display:flex;align-items:center;gap:6px;margin-top:4px"><span style="direction:ltr;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:1px 6px">' + esc(f.key) + '</span>';
+      h += '<button type="button" class="small" data-ff="copy" data-key="' + esc(f.key) + '" style="padding:2px 8px;font-size:11px">انسخ</button></div></div>';
+      h += '<div style="display:flex;align-items:center;gap:8px">';
+      h += '<span style="font-size:12px;font-weight:800;color:' + stateCol + '">' + stateTxt + '</span>';
+      h += ffSw(f.on === true, f.id, 'toggle');
+      h += '</div></div>';
+      h += '<div class="m" style="margin-top:8px;font-size:12px">التارجت: ' + esc(f.targetText) + (f.pctNow !== null && f.pctNow !== undefined ? ' · النسبة الفعلية دلوقتي ' + f.pctNow + '%' : '') + '</div>';
+      if (f.widen && f.widen.length) {
+        var w = [];
+        for (var k = 0; k < f.widen.length; k++) w.push(ffTime(f.widen[k].at) + ' ← ' + f.widen[k].pct + '%');
+        h += '<div class="m" style="margin-top:3px;font-size:12px">جدول التوسيع: ' + esc(w.join(' · ')) + '</div>';
+      }
+      h += '<div class="m" style="margin-top:3px;font-size:11.5px;color:var(--muted)">آخر تغيير: ' + esc(ffTime(f.updatedAt) || 'لسه') + ' · ' + esc(f.updatedBy || '') + (f.history && f.history[0] ? ' · ' + esc(f.history[0].what || '') : '') + '</div>';
+      h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">';
+      h += '<button type="button" class="small" data-ff="edit" data-id="' + esc(f.id) + '">تعديل</button>';
+      h += '<button type="button" class="small" data-ff="kill" data-id="' + esc(f.id) + '" style="color:var(--danger);border-color:var(--danger)">' + (f.kill ? 'إرجاع المفتاح' : 'إيقاف فوري') + '</button>';
+      h += '<button type="button" class="small" data-ff="delete" data-id="' + esc(f.id) + '" style="color:var(--danger)">حذف</button>';
+      h += '</div></div>';
+    }
+    box.innerHTML = h;
+  }
+  function ffAttach() {
+    if (FF.bound) { ffLoad(); return; }
+    FF.bound = true;
+    var nb = $('ffNew'); if (nb) nb.addEventListener('click', function () { ffFormOpen(null); });
+    var sv = $('ffSave'); if (sv) sv.addEventListener('click', ffSave);
+    var cx = $('ffCancel'); if (cx) cx.addEventListener('click', ffFormClose);
+    var ty = $('ffType'); if (ty) ty.addEventListener('change', ffTypePaint);
+    var wa = $('ffWidenAdd'); if (wa) wa.addEventListener('click', ffWidenAdd);
+    var pv = $('ffPrev'); if (pv) pv.addEventListener('click', ffPreview);
+    var nm = $('ffName'); if (nm) nm.addEventListener('input', function () { var kk = $('ffKey'); if (!kk || kk.getAttribute('data-touched')) return; var slug = ffKeyify(nm.value); if (slug) kk.value = slug; });
+    var kk2 = $('ffKey'); if (kk2) kk2.addEventListener('input', function () { kk2.setAttribute('data-touched', '1'); });
+    var box = $('ffList');
+    if (box) box.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-ff]') : null;
+      if (!b) return;
+      var act = b.getAttribute('data-ff');
+      var id = b.getAttribute('data-id');
+      if (act === 'copy') { lpCopy(b.getAttribute('data-key')); return; }
+      if (act === 'toggle') { ffToggle(id); return; }
+      if (act === 'kill') { ffKill(id); return; }
+      if (act === 'delete') { ffDelete(id); return; }
+      if (act === 'edit') { ffFormOpen(ffFind(id)); return; }
+    });
+    ffLoad();
+  }
+  function ffFind(id) {
+    for (var i = 0; i < FF.flags.length; i++) if (FF.flags[i].id === id) return FF.flags[i];
+    return null;
+  }
+  function ffKeyify(v) {
+    return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+/, '').replace(/_+$/, '').slice(0, 60);
+  }
+  function ffLoad() {
+    var box = $('ffList');
+    if (box && !FF.flags.length) box.innerHTML = '<p class="hint">بيحمّل…</p>';
+    api('/api/admin/flags').then(function (d) {
+      FF.flags = d.flags || [];
+      ffPaint();
+    }).catch(function (e) {
+      if (box) box.innerHTML = '<p class="hint" style="color:var(--danger)">' + esc(appErrText(e)) + '</p>';
+    });
+  }
+  function ffTypePaint() {
+    var t = $('ffType') ? $('ffType').value : 'all';
+    var map = { ffgPct: 'pct', ffgCountry: 'country', ffgAccount: 'account', ffgVersion: 'version' };
+    for (var id in map) { var el = $(id); if (el) el.style.display = (map[id] === t) ? 'block' : 'none'; }
+  }
+  function ffFormOpen(flag) {
+    FF.editing = flag ? flag.id : null;
+    FF.widen = flag && flag.widen ? flag.widen.slice() : [];
+    var f = $('ffForm'); if (!f) return;
+    f.classList.remove('hidden');
+    $('ffName').value = flag ? flag.name : '';
+    var kEl = $('ffKey');
+    kEl.value = flag ? flag.key : '';
+    if (flag) kEl.setAttribute('data-touched', '1'); else kEl.removeAttribute('data-touched');
+    kEl.disabled = !!flag;
+    var t = flag ? (flag.target || {}) : {};
+    $('ffType').value = t.type || 'all';
+    $('ffPct').value = (t.pct === undefined || t.pct === null) ? 0 : t.pct;
+    $('ffCountries').value = (t.countries || []).join(', ');
+    $('ffAccounts').value = (t.accounts || []).join(', ');
+    $('ffVerMin').value = t.verMin || '';
+    $('ffVerMax').value = t.verMax || '';
+    var onEl = $('ffOn');
+    if (onEl) onEl.checked = flag ? (flag.on === true) : false;
+    $('ffFormTitle').textContent = flag ? ('تعديل: ' + flag.name) : 'ميزة جديدة';
+    $('ffSave').textContent = flag ? 'حفظ التعديل' : 'إضافة الميزة';
+    ffTypePaint();
+    ffWidenPaint();
+    f.scrollIntoView({ block: 'nearest' });
+  }
+  function ffFormClose() {
+    var f = $('ffForm'); if (f) f.classList.add('hidden');
+    FF.editing = null; FF.widen = [];
+  }
+  function ffWidenPaint() {
+    var box = $('ffWidenList'); if (!box) return;
+    if (!FF.widen.length) { box.innerHTML = '<span class="hint" style="font-size:12px">مفيش مراحل. من غير جدول، النسبة اللي فوق هي اللي شغالة على طول.</span>'; return; }
+    var h = '';
+    for (var i = 0; i < FF.widen.length; i++) {
+      h += '<span style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;margin:0 0 6px 6px">' + esc(ffTime(FF.widen[i].at)) + ' ← ' + FF.widen[i].pct + '%<button type="button" data-ffw="' + i + '" style="border:0;background:transparent;color:var(--danger);cursor:pointer;font-size:14px;line-height:1">×</button></span>';
+    }
+    box.innerHTML = h;
+    var bs = box.querySelectorAll('[data-ffw]');
+    for (var j = 0; j < bs.length; j++) {
+      (function (b) {
+        b.addEventListener('click', function () { FF.widen.splice(Number(b.getAttribute('data-ffw')), 1); ffWidenPaint(); });
+      })(bs[j]);
+    }
+  }
+  function ffWidenAdd() {
+    var hrs = Number($('ffWidenHrs') ? $('ffWidenHrs').value : 0);
+    var pct = Number($('ffWidenPct') ? $('ffWidenPct').value : 0);
+    if (!isFinite(hrs) || hrs < 0) hrs = 0;
+    if (!isFinite(pct)) pct = 0;
+    pct = Math.max(0, Math.min(100, Math.round(pct)));
+    FF.widen.push({ at: new Date(Date.now() + hrs * 3600 * 1000).toISOString(), pct: pct });
+    FF.widen.sort(function (a, b) { return Date.parse(a.at) - Date.parse(b.at); });
+    ffWidenPaint();
+  }
+  function ffBody() {
+    var eBox = $('ffErr'); if (eBox) { eBox.style.display = 'none'; eBox.textContent = ''; }
+    var name = String($('ffName').value || '').trim();
+    if (!name) { ffFormErr('اكتب اسم الميزة', 'ffName'); return null; }
+    var key = ffKeyify($('ffKey').value);
+    if (!key) { ffFormErr('اكتب اسم المفتاح بالإنجليزي (حروف صغيرة وأرقام و _) — مثال: new_home_feed', 'ffKey'); return null; }
+    var type = $('ffType').value;
+    var target = { type: type, pct: Number($('ffPct').value) || 0, countries: $('ffCountries').value, accounts: $('ffAccounts').value, verMin: $('ffVerMin').value, verMax: $('ffVerMax').value };
+    var onEl = $('ffOn');
+    return { name: name, key: key, target: target, widen: FF.widen, on: !!(onEl && onEl.checked) };
+  }
+  function ffFormErr(msg, focusId) {
+    var eBox = $('ffErr');
+    if (eBox) { eBox.style.display = 'block'; eBox.textContent = msg; }
+    var f = focusId ? $(focusId) : null;
+    if (f && f.focus) f.focus();
+    err(msg);
+  }
+  function ffSave() {
+    var b = ffBody(); if (!b) return;
+    var done = function (d) {
+      FF.flags = FF.flags || [];
+      ok(FF.editing ? 'اتحفظ التعديل' : 'اتضافت الميزة');
+      ffFormClose();
+      ffLoad();
+    };
+    var bad = function (e) { ffFormErr(appErrText(e)); };
+    if (FF.editing) {
+      api('/api/admin/flags/' + encodeURIComponent(FF.editing), { method: 'POST', body: { name: b.name, target: b.target, widen: b.widen, on: b.on } }).then(done).catch(bad);
+    } else {
+      api('/api/admin/flags', { method: 'POST', body: b }).then(done).catch(bad);
+    }
+  }
+  function ffToggle(id) {
+    var f = ffFind(id); if (!f) return;
+    api('/api/admin/flags/' + encodeURIComponent(id), { method: 'POST', body: { on: !(f.on === true) } })
+      .then(function () { ok(f.on ? 'اتقفلت' : 'اتشغلت'); ffLoad(); })
+      .catch(function (e) { err(appErrText(e)); });
+  }
+  function ffKill(id) {
+    var f = ffFind(id); if (!f) return;
+    var next = !(f.kill === true);
+    if (next && !confirm('مفتاح الإيقاف هيخرج الميزة من كل الناس في نفس اللحظة. تكمل؟')) return;
+    api('/api/admin/flags/' + encodeURIComponent(id), { method: 'POST', body: { kill: next } })
+      .then(function () { ok(next ? 'اتوقفت فورًا' : 'المفتاح رجع'); ffLoad(); })
+      .catch(function (e) { err(appErrText(e)); });
+  }
+  function ffDelete(id) {
+    var f = ffFind(id); if (!f) return;
+    if (!confirm('حذف المفتاح «' + f.name + '» نهائي؟ التطبيق مش هيشوفه تاني.')) return;
+    api('/api/admin/flags/' + encodeURIComponent(id) + '/delete', { method: 'POST', body: { confirm: true } })
+      .then(function () { ok('اتحذف'); ffLoad(); })
+      .catch(function (e) { err(appErrText(e)); });
+  }
+  function ffPreview() {
+    var q = '?device=' + encodeURIComponent(String($('ffPDevice') ? $('ffPDevice').value : '')) +
+      '&ver=' + encodeURIComponent(String($('ffPVer') ? $('ffPVer').value : '')) +
+      '&country=' + encodeURIComponent(String($('ffPCountry') ? $('ffPCountry').value : '')) +
+      '&account=' + encodeURIComponent(String($('ffPAccount') ? $('ffPAccount').value : ''));
+    api('/api/admin/flags/preview' + q).then(function (d) {
+      var box = $('ffPrevOut'); if (!box) return;
+      var keys = Object.keys(d.flags || {});
+      if (!keys.length) { box.innerHTML = '<p class="hint">مفيش مفاتيح لسه.</p>'; return; }
+      var h = '';
+      for (var i = 0; i < keys.length; i++) {
+        var v = d.flags[keys[i]];
+        h += '<div style="display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0;font-size:12.5px"><span style="direction:ltr;font-family:ui-monospace,Menlo,monospace">' + esc(keys[i]) + '</span><b style="color:' + (v ? 'var(--accent)' : 'var(--muted)') + '">' + (v ? 'هيشوفها' : 'مش هيشوفها') + '</b></div>';
+      }
+      box.innerHTML = h;
+    }).catch(function (e) { var box2 = $('ffPrevOut'); if (box2) box2.innerHTML = '<p class="hint" style="color:var(--danger)">' + esc(appErrText(e)) + '</p>'; });
   }
   function longPress(el, cb) {
     if (!el || el.getAttribute('data-lp')) return;
@@ -16851,7 +17253,19 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       }
       var net = st.net || {};
       var netHtml = '<div class="m" style="margin-top:6px">بيانات النهاردة (' + (net.day || '') + '): خروج ' + (net.outMb || 0) + ' ميجا · دخول ' + (net.upMb || 0) + ' ميجا · ' + (net.requests || 0) + ' ملف · قاعدة البيانات ' + Math.round((st.kvBytes || 0) / 1024) + ' كيلو · التحويل على B2 عند ' + (st.spillPct || 85) + '%</div>';
-      $('dashStorage').innerHTML = alHtml + '<div class="m">تخزين التطبيق: ' + st.usedMb + ' ميجا من ' + st.limitMb + ' (' + st.usedPct + '%) · ' + st.files + ' ملف · أقصى حجم للملف ' + st.maxUploadMb + ' ميجا</div>' + dashBar(st.usedPct) + netHtml;
+      var mn = net.month || null;
+      var monthHtml = '';
+      if (mn) {
+        var lns = net.lines || [];
+        monthHtml += '<div class="m" style="margin-top:10px;font-weight:800">من أول الشهر لحد النهاردة (UTC) — ' + (mn.days || 0) + ' يوم فيه خروج</div>';
+        for (var li = 0; li < lns.length; li++) {
+          var LN = lns[li] || {};
+          monthHtml += '<div class="m" style="margin-top:2px">' + esc(LN.label || '') + ': <b>' + (LN.usedMb || 0) + ' ميجا</b>';
+          if (LN.limitMb) monthHtml += ' من ' + LN.limitMb + ' (' + LN.pct + '%)';
+          monthHtml += ' — <span style="font-size:11.5px">' + esc(LN.hint || '') + '</span></div>';
+        }
+      }
+      $('dashStorage').innerHTML = alHtml + '<div class="m">تخزين التطبيق: ' + st.usedMb + ' ميجا من ' + st.limitMb + ' (' + st.usedPct + '%) · ' + st.files + ' ملف · أقصى حجم للملف ' + st.maxUploadMb + ' ميجا</div>' + dashBar(st.usedPct) + netHtml + monthHtml;
     }).catch(function(e){ $('dashStorage').innerHTML = ''; err(e.message); });
     api('/api/admin/storage/b2').then(function(d){
       var b = d.b2;
@@ -17286,6 +17700,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     { k:'storage', label:'التخزين', cards:['storage'] },
     { k:'overview', label:'نظرة عامة', cards:['overview'] },
     { k:'apps', label:'التطبيقات', cards:['apps'] },
+    { k:'flags', label:'الميزات', cards:['flags'] },
     { k:'identity', label:'الهوية', cards:['identity'] },
     { k:'behaviour', label:'السلوك', cards:['behaviour'] },
     { k:'screens', label:'الشاشات', cards:['screens'] },
@@ -17317,7 +17732,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
   var NOTBUILT = ['video', 'products', 'search', 'web', 'html', 'quiz', 'stickers', 'audio', 'player', 'social', 'chatroom', 'chatsfinder', 'submenu', 'rss', 'cards', 'textimg', 'offices', 'forum', 'game', 'latest', 'qr', 'lastvisited', 'twod', 'pdf', 'anon', 'plugin', 'aicreate', 'notifs'];
   var NOTBUILT_NOTE = 'قيد البناء — البيانات بتتحفظ ومش بتظهر.';
   var curTabKey = 'overview';
-  var ALL_CARDS = ['apps','verifyreq','storage','imagegen','youtube','tiktok','feeds','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review','audit','statuses'];
+  var ALL_CARDS = ['flags','apps','verifyreq','storage','imagegen','youtube','tiktok','feeds','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review','audit','statuses'];
   var revOpen = null;
   var revData = null;
   function renderReview(){
@@ -17481,6 +17896,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     if (id === 'texts') { refreshPolicy(); renderPrivacy(); renderTerms(); }
     if (id === 'screens') { renderBanner(); try { renderScreenPreview(); } catch (e) { } }
     if (id === 'apps') { try { apBoot(); } catch (e) { } }
+    if (id === 'flags') { try { ffAttach(); } catch (e) { } }
     if (id === 'lists') renderArrange();
     if (id === 'listsgrid') { ptPaint(); ptAttach(); }
     if (id === 'translate') { trPaint(); trAttach(); }
@@ -18824,6 +19240,279 @@ function appsCsv(rows){
   for (const a of rows) lines.push([q(a.name), q(a.pkg), a.adfree ? 1 : 0, a.pinned ? 1 : 0, q(a.createdAt || '')].join(','));
   return lines.join('\r\n') + '\r\n';
 }
+// ===== 4.554: مفاتيح الميزات — القايمة بتبدأ فاضية، ومفيش ولا مفتاح مزروع =====
+// الفكرة: الميزة بتنزل في الكود مقفولة، واللوحة بتفتحها لشريحة (الكل/نسبة/بلد/حساب/مدى إصدار)،
+// والتطبيق بيسأل endpoint واحد عند الفتح. مفتاح الإيقاف بيلغي كل حاجة في نفس اللحظة من غير نسخة جديدة.
+const FLAGS_KEY = 'feature_flags';
+const FLAGS_MAX = 200;
+const FLAGS_HISTORY_MAX = 20;
+const FLAGS_TARGET_TYPES = ['all', 'pct', 'country', 'account', 'version'];
+
+function flagsRaw() {
+  try {
+    const raw = settings[FLAGS_KEY];
+    const v = Array.isArray(raw) ? raw : JSON.parse(String(raw || '[]'));
+    return Array.isArray(v) ? v : [];
+  } catch (e) { return []; }
+}
+function flagsNormKey(v) {
+  return String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/^_+/, '').replace(/_+$/, '').slice(0, 60);
+}
+function flagsNumPct(v) {
+  const n = Math.round(Number(v));
+  if (!isFinite(n)) return 0;
+  return Math.max(0, Math.min(100, n));
+}
+function flagsWiden(list) {
+  const out = [];
+  if (!Array.isArray(list)) return out;
+  for (const w of list) {
+    if (!w || typeof w !== 'object') continue;
+    const t = Date.parse(String(w.at || ''));
+    if (!isFinite(t)) continue;
+    out.push({ at: new Date(t).toISOString(), pct: flagsNumPct(w.pct) });
+  }
+  out.sort(function (a, b) { return Date.parse(a.at) - Date.parse(b.at); });
+  return out.slice(0, 20);
+}
+function flagsTarget(raw) {
+  const t = (raw && typeof raw === 'object') ? raw : {};
+  const type = FLAGS_TARGET_TYPES.indexOf(String(t.type || '')) >= 0 ? String(t.type) : 'all';
+  const out = { type: type, pct: flagsNumPct(t.pct), countries: [], accounts: [], verMin: '', verMax: '' };
+  if (type === 'country') {
+    const list = Array.isArray(t.countries) ? t.countries : String(t.countries || '').split(',');
+    out.countries = list.map(function (x) { return String(x || '').trim().toUpperCase(); }).filter(function (x) { return /^[A-Z]{2}$/.test(x); }).slice(0, 60);
+  }
+  if (type === 'account') {
+    const list = Array.isArray(t.accounts) ? t.accounts : String(t.accounts || '').split(',');
+    out.accounts = list.map(function (x) { return String(x || '').trim(); }).filter(Boolean).slice(0, 200);
+  }
+  if (type === 'version') {
+    out.verMin = String(t.verMin || '').trim().slice(0, 24);
+    out.verMax = String(t.verMax || '').trim().slice(0, 24);
+  }
+  return out;
+}
+function flagsClean(f) {
+  const o = (f && typeof f === 'object') ? f : {};
+  return {
+    id: String(o.id || ''),
+    key: flagsNormKey(o.key),
+    name: String(o.name || '').slice(0, 60),
+    on: o.on === true,
+    kill: o.kill === true,
+    target: flagsTarget(o.target),
+    widen: flagsWiden(o.widen),
+    createdAt: o.createdAt || null,
+    createdBy: String(o.createdBy || ''),
+    updatedAt: o.updatedAt || null,
+    updatedBy: String(o.updatedBy || ''),
+    history: Array.isArray(o.history) ? o.history.slice(0, FLAGS_HISTORY_MAX) : []
+  };
+}
+function flagsRead() {
+  return flagsRaw().map(flagsClean).filter(function (f) { return f.id && f.key && f.name; });
+}
+async function flagsSave(list) {
+  const out = Object.assign({}, settings);
+  out[FLAGS_KEY] = JSON.stringify(list.slice(0, FLAGS_MAX));
+  await saveSettings(out);
+}
+function flagsTargetText(f) {
+  const t = (f && f.target) || {};
+  if (t.type === 'pct') return 'نسبة ' + flagsPctNow(f, Date.now()) + '% من الأجهزة';
+  if (t.type === 'country') return 'بلاد: ' + (t.countries.length ? t.countries.join(' · ') : 'مفيش بلد متحدد');
+  if (t.type === 'account') return 'حسابات: ' + (t.accounts.length ? t.accounts.join(' · ') : 'مفيش حساب متحدد');
+  if (t.type === 'version') {
+    if (t.verMin && t.verMax) return 'نسخة من ' + t.verMin + ' لـ ' + t.verMax;
+    if (t.verMin) return 'نسخة ' + t.verMin + ' وأحدث';
+    if (t.verMax) return 'نسخة لحد ' + t.verMax;
+    return 'مدى إصدار مفتوح';
+  }
+  return 'كل الناس';
+}
+function flagsPctNow(f, now) {
+  const t = (f && f.target) || {};
+  let pct = flagsNumPct(t.pct);
+  const w = Array.isArray(f && f.widen) ? f.widen : [];
+  for (const w1 of w) {
+    if (w1 && w1.at && Date.parse(w1.at) <= now) pct = flagsNumPct(w1.pct);
+  }
+  return pct;
+}
+// نفس الجهاز بياخد نفس القرار كل مرة — هاش ثابت على (المفتاح + الجهاز)
+function flagsBucket(flagKey, device) {
+  const s = String(flagKey || '') + '|' + String(device || '');
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return Math.abs(h) % 100;
+}
+function flagsVerParts(v) {
+  return String(v || '').trim().replace(/^v/i, '').split('.').map(function (x) { return parseInt(String(x).replace(/[^0-9]/g, ''), 10) || 0; });
+}
+function flagsVerCmp(a, b) {
+  const x = flagsVerParts(a), y = flagsVerParts(b);
+  const n = Math.max(x.length, y.length, 3);
+  for (let i = 0; i < n; i++) {
+    const p = x[i] || 0, q = y[i] || 0;
+    if (p > q) return 1;
+    if (p < q) return -1;
+  }
+  return 0;
+}
+function flagsCtxFrom(url) {
+  const q = (url && url.searchParams) ? url.searchParams : null;
+  const get = function (a, b) { return q ? String(q.get(a) || q.get(b) || '') : ''; };
+  return {
+    device: get('device', 'did').slice(0, 80),
+    ver: get('ver', 'version').slice(0, 24),
+    country: get('country', 'cc').slice(0, 8),
+    account: get('account', 'uid').slice(0, 80)
+  };
+}
+function flagsEvalOne(f, ctx, now) {
+  if (!f || f.on !== true || f.kill === true) return false;
+  const t = f.target || { type: 'all' };
+  if (t.type === 'all') return true;
+  if (t.type === 'pct') {
+    const pct = flagsPctNow(f, now);
+    if (pct <= 0) return false;
+    if (pct >= 100) return true;
+    if (!ctx.device) return false;
+    return flagsBucket(f.key, ctx.device) < pct;
+  }
+  if (t.type === 'country') {
+    if (!ctx.country) return false;
+    return (t.countries || []).indexOf(String(ctx.country).toUpperCase()) >= 0;
+  }
+  if (t.type === 'account') {
+    if (!ctx.account) return false;
+    return (t.accounts || []).indexOf(String(ctx.account)) >= 0;
+  }
+  if (t.type === 'version') {
+    if (!ctx.ver) return false;
+    if (t.verMin && flagsVerCmp(ctx.ver, t.verMin) < 0) return false;
+    if (t.verMax && flagsVerCmp(ctx.ver, t.verMax) > 0) return false;
+    return true;
+  }
+  return false;
+}
+function flagsEvalAll(ctx) {
+  const now = Date.now();
+  const out = {};
+  for (const f of flagsRead()) out[f.key] = flagsEvalOne(f, ctx, now);
+  return out;
+}
+function flagsActorOf(req) {
+  try { return String((req && req.headers && req.headers['x-ci-key']) ? 'ci' : 'اللوحة'); } catch (e) { return 'اللوحة'; }
+}
+function flagsIpOf(req) {
+  try { return String(clientIp(req) || '').slice(0, 40); } catch (e) { return ''; }
+}
+function flagsNote(f, req, what) {
+  f.updatedAt = new Date().toISOString();
+  f.updatedBy = flagsActorOf(req);
+  if (!Array.isArray(f.history)) f.history = [];
+  f.history.unshift({ at: f.updatedAt, by: f.updatedBy, ip: flagsIpOf(req), what: String(what || '').slice(0, 160) });
+  f.history = f.history.slice(0, FLAGS_HISTORY_MAX);
+}
+function flagsPublicRow(f) {
+  return {
+    id: f.id, key: f.key, name: f.name, on: f.on, kill: f.kill,
+    target: f.target, widen: f.widen,
+    targetText: flagsTargetText(f),
+    pctNow: f.target.type === 'pct' ? flagsPctNow(f, Date.now()) : null,
+    updatedAt: f.updatedAt, updatedBy: f.updatedBy,
+    history: f.history.slice(0, 5)
+  };
+}
+async function flagsApi(req, res, url, p) {
+  if (!adminAuthed(req, url)) return fail(res, 401, 'unauthorized');
+  const rest = p.split('/').filter(Boolean).slice(3);
+  const body = async function () { return readJsonBody(req).catch(function () { return {}; }); };
+
+  if (req.method === 'GET' && rest.length === 0) {
+    const list = flagsRead();
+    return send(res, 200, { ok: true, flags: list.map(flagsPublicRow), at: new Date().toISOString() });
+  }
+
+  if (req.method === 'GET' && rest.length === 1 && rest[0] === 'preview') {
+    const ctx = flagsCtxFrom(url);
+    return send(res, 200, { ok: true, ctx: ctx, flags: flagsEvalAll(ctx) });
+  }
+
+  if (req.method === 'POST' && rest.length === 0) {
+    const b = await body();
+    const name = String((b && b.name) || '').trim().slice(0, 60);
+    if (!name) return fail(res, 400, 'bad_name');
+    let key = flagsNormKey(b && b.key ? b.key : name);
+    if (!key) return fail(res, 400, 'bad_key');
+    if (!/^[a-z][a-z0-9_]{1,59}$/.test(key)) return fail(res, 400, 'bad_key');
+    const list = flagsRead();
+    if (list.some(function (f) { return f.key === key; })) return fail(res, 409, 'duplicate_key');
+    if (list.length >= FLAGS_MAX) return fail(res, 400, 'too_many');
+    const f = flagsClean({
+      id: 'ff_' + newId().replace(/-/g, '').slice(0, 16),
+      key: key, name: name, on: b.on === true, kill: false,
+      target: b.target, widen: b.widen,
+      createdAt: new Date().toISOString(), createdBy: flagsActorOf(req)
+    });
+    flagsNote(f, req, 'إنشاء المفتاح (مقفول)');
+    list.push(f);
+    await flagsSave(list);
+    return send(res, 200, { ok: true, flag: flagsPublicRow(f) });
+  }
+
+  if (req.method === 'POST' && rest.length === 1) {
+    const b = await body();
+    const list = flagsRead();
+    const f = list.filter(function (x) { return x.id === rest[0]; })[0];
+    if (!f) return fail(res, 404, 'not_found');
+    const what = [];
+    if (typeof b.name === 'string') {
+      const n = b.name.trim().slice(0, 60);
+      if (n && n !== f.name) { what.push('الاسم: ' + f.name + ' → ' + n); f.name = n; }
+    }
+    if (b.target !== undefined) {
+      const t = flagsTarget(b.target);
+      const before = JSON.stringify(f.target);
+      f.target = t;
+      if (JSON.stringify(t) !== before) what.push('التارجت: ' + flagsTargetText(f));
+    }
+    if (b.widen !== undefined) {
+      const w = flagsWiden(b.widen);
+      if (JSON.stringify(w) !== JSON.stringify(f.widen)) {
+        f.widen = w;
+        what.push(w.length ? ('جدول التوسيع: ' + w.length + ' مرحلة') : 'مسح جدول التوسيع');
+      }
+    }
+    if (b.on !== undefined) {
+      const on = b.on === true;
+      if (on !== f.on) { what.push(on ? 'تشغيل' : 'إيقاف'); f.on = on; }
+    }
+    if (b.kill !== undefined) {
+      const k = b.kill === true;
+      if (k !== f.kill) { what.push(k ? 'مفتاح الإيقاف اتفتح (كل الناس بره)' : 'مفتاح الإيقاف اتقفل'); f.kill = k; }
+    }
+    if (!what.length) return send(res, 200, { ok: true, flag: flagsPublicRow(f), unchanged: true });
+    flagsNote(f, req, what.join(' · '));
+    await flagsSave(list);
+    return send(res, 200, { ok: true, flag: flagsPublicRow(f) });
+  }
+
+  if (req.method === 'POST' && rest.length === 2 && rest[1] === 'delete') {
+    const bDel = await body();
+    if (!bDel || bDel.confirm !== true) return fail(res, 400, 'confirm_required');
+    const list = flagsRead();
+    const f = list.filter(function (x) { return x.id === rest[0]; })[0];
+    if (!f) return fail(res, 404, 'not_found');
+    await flagsSave(list.filter(function (x) { return x.id !== f.id; }));
+    return send(res, 200, { ok: true, deleted: f.id, key: f.key });
+  }
+
+  return fail(res, 404, 'not_found');
+}
+
 async function appsApi(req, res, url, p){
   const authed = adminAuthed(req, url);
   const rest = p.split('/').filter(Boolean).slice(2);
@@ -19323,10 +20012,33 @@ function parseRangeHeader(h, total) {
 
 // ===== 4.546: سجل طلبات الوسائط (آخر ٢٠٠ طلب) — للتشخيص بس، من غير أي IP أو معرّفات جهاز
 const REQ_LOG = [];
+// 4.554: بنعدّ القيم المختلفة لبارامتر الملف في اليوم من غير ما نخزّن القيمة نفسها —
+// هاش HMAC بمفتاح عشوائي بيموت مع العملية، ومفيش أي قيمة بتتكتب في السجل أو على الديسك.
+const FILE_PARAM_SALT = require('crypto').randomBytes(16);
+let FILE_PARAM_DAY = { day: '', seen: new Map() };
+function fileParamCount(day, id, kind, value) {
+  if (!kind || kind === 'none' || !value) return 0;
+  if (FILE_PARAM_DAY.day !== day) { FILE_PARAM_DAY.day = day; FILE_PARAM_DAY.seen = new Map(); }
+  if (FILE_PARAM_DAY.seen.size > 5000) FILE_PARAM_DAY.seen = new Map();
+  const key = String(id) + '|' + String(kind);
+  let set = FILE_PARAM_DAY.seen.get(key);
+  if (!set) { set = new Set(); FILE_PARAM_DAY.seen.set(key, set); }
+  let h = '';
+  try { h = require('crypto').createHmac('sha256', FILE_PARAM_SALT).update(String(value)).digest('hex').slice(0, 12); } catch (e) { h = 'x'; }
+  set.add(h);
+  return set.size;
+}
 const REQ_LOG_MAX = 200;
 const REQ_BYTES = new Map();
 function reqLogTrack(req, res, pathName, mediaId) {
   const t0 = Date.now();
+  // 4.554: أي صيغة رابط استُخدمت — ?s= (توقيع السيرفر) أو ?t= (توكن التطبيق) أو مفيش
+  let paramKind = 'none', paramVal = '';
+  try {
+    const qL = new URL(String(req.url || '/'), 'http://localhost');
+    if (qL.searchParams.get('s')) { paramKind = 's'; paramVal = qL.searchParams.get('s'); }
+    else if (qL.searchParams.get('t')) { paramKind = 't'; paramVal = qL.searchParams.get('t'); }
+  } catch (e) { }
   let firstByteAt = 0, bytesOut = 0, statusOut = 0;
   const wWrite = res.write.bind(res);
   res.write = function (chunk, enc) {
@@ -19352,6 +20064,10 @@ function reqLogTrack(req, res, pathName, mediaId) {
         id: mediaId ? String(mediaId) : null,
         status: statusOut || res.statusCode || 0,
         bytes: bytesOut,
+        // 4.554: صيغة الرابط + عدد القيم المختلفة النهاردة لنفس الملف (عدد بس، مفيش قيمة) + If-None-Match
+        param: paramKind,
+        paramValues: fileParamCount(netDayNow(), mediaId || pathName, paramKind, paramVal),
+        ifNoneMatch: !!req.headers['if-none-match'],
         ttfbMs: firstByteAt ? (firstByteAt - t0) : null,
         totalMs: Date.now() - t0,
         range: String(req.headers.range || '').slice(0, 40) || null,
@@ -20263,7 +20979,12 @@ const server = http.createServer(async (req, res) => {
           outMb: mbRound(netStats.out.supabase + netStats.out.b2 + netStats.out.local),
           bySource: { supabase: netStats.out.supabase, b2: netStats.out.b2, local: netStats.out.local },
           upMb: mbRound(netStats.up),
-          requests: netStats.files
+          requests: netStats.files,
+          // 4.554: الشهر لحد النهاردة + سطر لكل مصدر بحصته
+          month: (function () { const m = netMonthToDate(); return { supabase: m.supabase, b2: m.b2, local: m.local, days: m.days, month: m.month }; })(),
+          lines: egressLines(netMonthToDate()).map(function (l) {
+            return { key: l.key, label: l.label, usedMb: mbRound(l.used), limitMb: l.limit ? Math.round(l.limit / (1024 * 1024)) : null, pct: l.pct, hint: l.hint };
+          })
         },
         kvBytes: kvBytesNow(),
         spillPct: B2_SPILL_PCT,
@@ -20671,6 +21392,11 @@ const server = http.createServer(async (req, res) => {
       allV.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
       const pageV = allV.slice(offV, offV + limV);
       return send(res, 200, { ok: true, item: archiveCfg().item, total: allV.length, limit: limV, offset: offV, hasMore: (offV + pageV.length) < allV.length, videos: pageV });
+    }
+    // 4.554: endpoint واحد التطبيق بيسأله أول ما يفتح وبياخد مفاتيحه
+    if (p === '/api/flags' && req.method === 'GET') {
+      const fctx = flagsCtxFrom(url);
+      return send(res, 200, { ok: true, at: new Date().toISOString(), flags: flagsEvalAll(fctx) }, { 'Cache-Control': 'no-store' });
     }
     if (p === '/api/settings' && req.method === 'GET') {
       return send(res, 200, { settings: publicSettings() });
@@ -21199,7 +21925,17 @@ const server = http.createServer(async (req, res) => {
         }
         return send(res, 200, { ok: true, storage: {
           alerts: storageAlertsNow(),
-          net: { day: netStats.day, outMb: mbRound(netStats.out.supabase + netStats.out.b2 + netStats.out.local), bySource: netStats.out, upMb: mbRound(netStats.up), requests: netStats.files },
+          net: {
+            day: netStats.day,
+            outMb: mbRound(netStats.out.supabase + netStats.out.b2 + netStats.out.local),
+            bySource: netStats.out,
+            upMb: mbRound(netStats.up),
+            requests: netStats.files,
+            month: (function () { const m = netMonthToDate(); return { supabase: m.supabase, b2: m.b2, local: m.local, days: m.days, month: m.month }; })(),
+            lines: egressLines(netMonthToDate()).map(function (l) {
+              return { key: l.key, label: l.label, usedMb: mbRound(l.used), limitMb: l.limit ? Math.round(l.limit / (1024 * 1024)) : null, pct: l.pct, hint: l.hint };
+            })
+          },
           kvBytes: kvBytesNow(),
           spillPct: B2_SPILL_PCT,
           usedBytes: usedNow, usedMb: mbRound(usedNow),
@@ -21368,6 +22104,10 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/api/apps' || p.indexOf('/api/apps/') === 0) {
       return appsApi(req, res, url, p);
+    }
+    // 4.554: مفاتيح الميزات — الإدارة من اللوحة (بتتحقق من التوكن جوه flagsApi)
+    if (p === '/api/admin/flags' || p.indexOf('/api/admin/flags/') === 0) {
+      return flagsApi(req, res, url, p);
     }
     // 4.118: من غير توكن مش بنقول غير needsSetup — مفيش داعي نعلن تفاصيل السيرفر
     if (p === '/api/admin/state') {
