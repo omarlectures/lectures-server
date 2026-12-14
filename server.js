@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.559';
+const SERVER_VER = '4.560';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -8629,7 +8629,9 @@ async function aiReply(message, history, engine, extra, files) {
   // 4.478: المحرك المجاني بيسمّي نفسه — الحقل الفاضي كان بيبان كأنه باج في شاشة المساعد
   return { reply: aiClip(out), ms: aiCool.stats.lastMs, engine: 'free', model: 'openai' };
 }
-// ===== 4.559: المساعد بقى شايف حالة اللوحة الحقيقية، وبيقدر ينفّذ أوامر بنفس مسار اللوحة =====
+// ===== 4.560: المساعد — حالة مقتصرة على السؤال، أسرع موديل، ورد من غير جولة تانية =====
+const AI_GEMINI_BASE = String(process.env.AI_GEMINI_BASE || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/, '');
+const AI_T0 = () => Date.now();
 const AI_SWITCHES = [
   ['youtube_on', 'قسم يوتيوب'],
   ['tiktok_on', 'قسم تيك توك'],
@@ -8707,13 +8709,28 @@ function aiScreenParts() {
   } catch (e) { return out; }
   return out;
 }
-function aiLiveState() {
+function aiStatePick(message) {
+  const q = String(message || '');
+  const w = {
+    num: /(كام|كم|عدد|مستخدم|منشور|غرف|غرفة|يوميات|إحصائي|أرقام|تخزين|ميجا|جيجا|باند|باقة|حجم)/.test(q),
+    list: /(قائمة|قايمة|مربع|مربعات|شبكة الإعدادات|lists)/.test(q),
+    sw: /(ميزة|مفتاح|شغال|مقفول|مقفلة|يوتيوب|تيك|ترجمة|صور|مساعد|خلاصات|فعّل|اقفل|شغّل)/.test(q),
+    screen: /(شاشة|جزء|اخفي|خبّي|ترتيب|arrange)/.test(q),
+    bad: /(عطل|مش شغال|بايظ|خطأ|فشل|مشكلة|ناقص|لسه ناقص)/.test(q),
+    secs: /(قسم|أقسام|اقسام|فين ألاقي|فين الاقي|موجود فين|اللوحة فيها)/.test(q)
+  };
+  if (!(w.num || w.list || w.sw || w.screen || w.bad || w.secs)) { w.num = true; w.sw = true; }
+  return w;
+}
+function aiLiveState(message) {
+  const pick = aiStatePick(message);
   const L = [];
-  L.push('=== حالة اللوحة دلوقتي (اتقريت لحظة السؤال — دي الحقيقة، ولو التعارضت مع أي كلام قديم تحت، دي اللي تتبعها) ===');
+  L.push('=== حالة اللوحة دلوقتي (' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC — دي الحقيقة، ولو التعارضت مع أي كلام تحت، دي اللي تتبعها) ===');
   L.push('إصدار السيرفر: ' + SERVER_VER + '.');
-  L.push('مفاتيح الميزات: ' + AI_SWITCHES.map((x) => x[1] + ' [' + x[0] + '] = ' + (aiOnOff(settings[x[0]]) ? 'شغال' : 'مقفول')).join(' · ') + '.');
+  if (pick.sw) L.push('مفاتيح الميزات: ' + AI_SWITCHES.map((x) => x[1] + ' [' + x[0] + '] = ' + (aiOnOff(settings[x[0]]) ? 'شغال' : 'مقفول')).join(' · ') + '.');
   const lists = aiListsNow();
   const act = String(settings.lists_settings || '').trim();
+  if (pick.list) {
   if (!lists.length) {
     L.push('قوائم «شبكة الإعدادات»: مفيش ولا قائمة — القسم فاضي، والتطبيق على شاشته العادية.');
   } else {
@@ -8724,33 +8741,41 @@ function aiLiveState() {
       L.push('- ' + String(l.id || '') + ' «' + String(l.title || 'بدون اسم') + '» · ' + items.length + ' مربع' + (tiles ? ': ' + tiles : ' (فاضية)'));
     }
   }
-  const hid = [];
-  for (const k of Object.keys(AI_SCREEN_AR)) {
-    const raw = String(settings['arrange_' + k + '_hidden'] || '').trim();
-    if (raw) hid.push((AI_SCREEN_AR[k] || k) + ' (' + k + '): ' + raw);
+  } else {
+    L.push('قوائم شبكة الإعدادات: ' + lists.length + ' قائمة، النشطة ' + (act || 'بدون') + '.');
   }
-  L.push(hid.length ? ('أجزاء مخفية في التطبيق: ' + hid.join(' · ') + '.') : 'مفيش جزء مخفي في أي شاشة.');
-  try {
+  if (pick.screen) {
+    const hid = [];
+    for (const k of Object.keys(AI_SCREEN_AR)) {
+      const raw = String(settings['arrange_' + k + '_hidden'] || '').trim();
+      if (raw) hid.push((AI_SCREEN_AR[k] || k) + ' (' + k + '): ' + raw);
+    }
+    L.push(hid.length ? ('أجزاء مخفية في التطبيق: ' + hid.join(' · ') + '.') : 'مفيش جزء مخفي في أي شاشة.');
+  }
+  if (pick.num || pick.bad) try {
     const mtd = netMonthToDate();
     const b2Stored = (B2_ON && b2State && b2State.usage) ? (Number(b2State.usage.bytes) || 0) : 0;
     L.push('التخزين: أقصى حجم ملف مرفوع ' + (Number(settings.maxUploadMb) || 50) + ' ميجا · بيانات شهر ' + mtd.month + ' (UTC): خروج Supabase ' + aiBytesAr(mtd.supabase) + ' · تنزيلات B2 ' + aiBytesAr(mtd.b2) + ' · محلي ' + aiBytesAr(mtd.local) + '.');
     L.push('B2: ' + (B2_ON ? 'مفتوح' : 'مقفول') + (b2Stored ? (' · المخزّن ' + aiBytesAr(b2Stored)) : '') + '.');
-    L.push('أرقام: المستخدمون ' + users.length + ' · المنشورات ' + posts.length + ' · الغرف ' + rooms.length + ' · اليوميات ' + statuses.length + '.');
+    if (pick.num) L.push('أرقام: المستخدمون ' + users.length + ' · المنشورات ' + posts.length + ' · الغرف ' + rooms.length + ' · اليوميات ' + statuses.length + '.');
     const bad = [];
     if (B2_ON && String(b2State.selfTest || '') && String(b2State.selfTest) !== 'ok') bad.push('اختبار قراءة B2: ' + String(b2State.selfTest));
     if (B2_ON && Number(b2State.failed) > 0) bad.push('رفع B2 فشل ' + Number(b2State.failed) + ' مرة');
     if (Number(saveFailures) > 0) bad.push('فشل حفظ ' + Number(saveFailures));
     if (archiveState && archiveState.failed) bad.push('أرشيف فشل ' + Number(archiveState.failed));
     if (aiLast && aiLast.err) bad.push('آخر خطأ في الموديل: ' + String(aiLast.err).slice(0, 80));
-    L.push(bad.length ? ('أعطال مسجّلة دلوقتي: ' + bad.join(' · ') + '.') : 'مفيش عطل مسجّل دلوقتي في العدادات (B2/الحفظ/الأرشيف/الموديل).');
+    if (pick.bad) L.push(bad.length ? ('أعطال مسجّلة دلوقتي: ' + bad.join(' · ') + '.') : 'مفيش عطل مسجّل دلوقتي في العدادات (B2/الحفظ/الأرشيف/الموديل).');
   } catch (e) { }
   return L.join('\n');
 }
 function aiPanelCtxFull(message) {
   // اللوحة دايماً جمهورها المالك: الحالة الحقيقية الأول، بعدها المعرفة الثابتة
-  const keysN = Object.keys(DEFAULT_SETTINGS).length;
+  const pick = aiStatePick(message);
   const baseN = 'أنت مساعد لوحة تحكم TOPY One، وبتتكلم مع مالك التطبيق نفسه. جاوب بالعربي المصري، باختصار وبخطوات عملية. أي سؤال عن التطبيق أو الميزات أو الأرقام: الجواب من «حالة اللوحة» اللي تحت، وهي الأحدث والأصح. لو المعلومة مش موجودة فيها قول إنك مش متأكد بدل ما تخترع.';
-  return baseN + '\n\n' + aiLiveState() + '\n\n' + AI_PANEL_KB + '\n\n' + panelKb() + '\nعدد مفاتيح الإعدادات: ' + keysN + '.';
+  let out = baseN + '\n\n' + aiLiveState(message);
+  if (pick.list || pick.sw || pick.screen || pick.bad || pick.secs) out += '\n\n' + AI_PANEL_KB;
+  if (pick.secs) out += '\n\n' + panelKb();
+  return out;
 }
 // الأدوات اللي الموديل بينادي عليها — كلها بتنفّذ من مسار /api/admin/settings نفسه
 const AI_TOOL_DECLS = [
@@ -8947,76 +8972,90 @@ async function aiDoAction(call, authHeader) {
     return { ok: false, text: 'التنفيذ فشل: ' + String((e && e.message) || e), route: 0 };
   }
 }
-// جولة واحدة على Gemini بستريم — بترجّع النص اللي اتكتب + أي نداءات أدوات
+// جولة واحدة على Gemini بستريم — أسرع موديل الأول، وبتحاول من غير «تفكير» قبل ما تجرب بيه
+async function aiStreamAttempt(key, model, body) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => { try { ctl.abort(); } catch (e) { } }, 30000);
+  let sent = 0;
+  try {
+    const r = await fetch(AI_GEMINI_BASE + '/models/' + encodeURIComponent(model) + ':streamGenerateContent?alt=sse', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify(body),
+      signal: ctl.signal
+    });
+    if (!r.ok || !r.body) return { ok: false, status: r.status, sent: 0 };
+    const reader = r.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '', text = '', calls = [];
+    while (true) {
+      const chunk = await reader.read();
+      if (chunk.done) break;
+      buf += dec.decode(chunk.value, { stream: true });
+      let idx;
+      while ((idx = buf.indexOf(String.fromCharCode(10))) >= 0) {
+        const line = buf.slice(0, idx).trim();
+        buf = buf.slice(idx + 1);
+        if (line.indexOf('data:') !== 0) continue;
+        const pay = line.slice(5).trim();
+        if (!pay || pay === '[DONE]') continue;
+        let j = null;
+        try { j = JSON.parse(pay); } catch (e) { continue; }
+        const cand = (j && j.candidates && j.candidates[0]) || null;
+        const parts = (cand && cand.content && cand.content.parts) || [];
+        for (const pt of parts) {
+          if (pt && typeof pt.text === 'string' && pt.text) {
+            text += pt.text;
+            sent += pt.text.length;
+            if (typeof body.__onText === 'function') { try { body.__onText(pt.text); } catch (e) { } }
+          }
+          if (pt && pt.functionCall && pt.functionCall.name) calls.push({ name: String(pt.functionCall.name), args: pt.functionCall.args || {} });
+        }
+      }
+    }
+    if (!text && !calls.length) return { ok: false, status: 200, sent: 0 };
+    return { ok: true, status: 200, text: text, calls: calls, sent: sent };
+  } catch (e) {
+    return { ok: false, status: 0, sent: sent };
+  } finally { clearTimeout(timer); }
+}
 async function aiStreamTurn(key, message, history, ctx, withTools, onText) {
+  const lite = 'gemini-3.5-flash-lite';
   const primary = String(settings.gemini_model || '').trim() || 'gemini-3.5-flash';
-  const chain = [];
-  for (const m of [primary, 'gemini-3.5-flash-lite']) if (m && chain.indexOf(m) < 0) chain.push(m);
+  const q = String(message || '');
+  const heavy = /(ليه|لماذا|اشرح|فسر|قارن|خطط|خطة|راجع|حلل|اقترح|إزاي أحسن|ازاي احسن)/.test(q) || q.length > 220;
+  const chain = heavy ? [primary, lite] : [lite, primary];
+  const models = [];
+  for (const m of chain) if (m && models.indexOf(m) < 0) models.push(m);
   const contents = [];
   for (const t of (Array.isArray(history) ? history : [])) {
     const r = String((t && t.role) || '');
-    const c = String((t && t.content) || '').slice(0, 2000);
+    const c = String((t && t.content) || '').slice(0, 1200);
     if (!c) continue;
     contents.push({ role: r === 'assistant' ? 'model' : 'user', parts: [{ text: c }] });
   }
-  contents.push({ role: 'user', parts: [{ text: String(message || '').slice(0, 4000) }] });
+  contents.push({ role: 'user', parts: [{ text: String(message || '').slice(0, 2000) }] });
   const body = {
     systemInstruction: { parts: [{ text: String(ctx || '') }] },
     contents: contents,
-    generationConfig: { temperature: 0.5, maxOutputTokens: 1400 }
+    generationConfig: { temperature: heavy ? 0.5 : 0.3, maxOutputTokens: heavy ? 1400 : 500 }
   };
   if (withTools) {
     body.tools = [{ functionDeclarations: AI_TOOL_DECLS }];
     body.toolConfig = { functionCallingConfig: { mode: 'AUTO' } };
   }
-  for (const model of chain) {
-    const ctl = new AbortController();
-    const timer = setTimeout(() => { try { ctl.abort(); } catch (e) { } }, 45000);
-    let sent = 0;
-    try {
-      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':streamGenerateContent?alt=sse', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify(body),
-        signal: ctl.signal
-      });
-      if (!r.ok || !r.body) continue;
-      const reader = r.body.getReader();
-      const dec = new TextDecoder();
-      let buf = '', text = '', calls = [];
-      while (true) {
-        const chunk = await reader.read();
-        if (chunk.done) break;
-        buf += dec.decode(chunk.value, { stream: true });
-        let idx;
-        while ((idx = buf.indexOf('\n')) >= 0) {
-          const line = buf.slice(0, idx).trim();
-          buf = buf.slice(idx + 1);
-          if (line.indexOf('data:') !== 0) continue;
-          const pay = line.slice(5).trim();
-          if (!pay || pay === '[DONE]') continue;
-          let j = null;
-          try { j = JSON.parse(pay); } catch (e) { continue; }
-          const cand = (j && j.candidates && j.candidates[0]) || null;
-          const parts = (cand && cand.content && cand.content.parts) || [];
-          for (const pt of parts) {
-            if (pt && typeof pt.text === 'string' && pt.text) {
-              text += pt.text;
-              sent += pt.text.length;
-              try { onText(pt.text); } catch (e) { }
-            }
-            if (pt && pt.functionCall && pt.functionCall.name) calls.push({ name: String(pt.functionCall.name), args: pt.functionCall.args || {} });
-          }
-        }
-      }
-      if (!text && !calls.length) continue;
-      aiCool.stats.gemini = (aiCool.stats.gemini || 0) + 1;
-      aiCool.stats.lastEngine = 'gemini:' + model;
-      return { ok: true, text: text, calls: calls, model: model, sent: sent };
-    } catch (e) {
-      if (sent > 0) return { ok: true, text: '', calls: [], model: model, sent: sent, cut: true };
-      continue;
-    } finally { clearTimeout(timer); }
+  body.__onText = onText;
+  const bodyNoThink = JSON.parse(JSON.stringify({ systemInstruction: body.systemInstruction, contents: body.contents, generationConfig: body.generationConfig, tools: body.tools, toolConfig: body.toolConfig }));
+  bodyNoThink.generationConfig.thinkingConfig = { thinkingBudget: 0 };
+  bodyNoThink.__onText = onText;
+  for (const model of models) {
+    // الأول من غير تفكير (أسرع بكتير)، ولو الموديل مش بيدعمها نجرب العادي
+    let r = await aiStreamAttempt(key, model, bodyNoThink);
+    if (!r.ok && (r.status === 400 || r.status === 404)) r = await aiStreamAttempt(key, model, body);
+    if (!r.ok) continue;
+    aiCool.stats.gemini = (aiCool.stats.gemini || 0) + 1;
+    aiCool.stats.lastEngine = 'gemini:' + model;
+    return { ok: true, text: r.text, calls: r.calls, model: model, sent: r.sent };
   }
   return { ok: false, text: '', calls: [], model: '', sent: 0 };
 }
@@ -9097,6 +9136,37 @@ async function aiQuickCommand(msg, authHeader) {
       if (sec[1].test(m)) return await aiToggleSection(sec[0], on, authHeader);
     }
   }
+  return null;
+}
+// أسئلة الأرقام المباشرة بتتجاوب من الحالة نفسها في أجزاء من الثانية — مش محتاجة موديل
+function aiFactAnswer(msg) {
+  const m = String(msg || '').trim();
+  if (!m || m.length > 90) return null;
+  const num = (n) => String(Number(n) || 0);
+  if (/(كام|كم|عدد)\s*(مستخدم|مستخدمين|يوزر|حساب)/.test(m) && !/منشور|غرف|بوست/.test(m)) {
+    return 'عندك ' + num(users.length) + ' مستخدم' + (users.length === 1 ? '' : 'ين') + ' دلوقتي.';
+  }
+  if (/(كام|كم|عدد)\s*(منشور|بوست|بوستات)/.test(m) && !/مستخدم|غرف/.test(m)) {
+    return 'عندك ' + num(posts.length) + ' منشور، و' + num(statuses.length) + ' يومية.';
+  }
+  if (/(كام|كم|عدد)\s*(غرفة|غرف|شات|محادثة)/.test(m)) {
+    return 'عندك ' + num(rooms.length) + ' غرفة محادثة.';
+  }
+  if (/(إيه|ايه|قول)\s*(الأرقام|الاحصائيات|الإحصائيات)|أرقام اللوحة|احصائيات اللوحة/.test(m)) {
+    return 'المستخدمون ' + num(users.length) + ' · المنشورات ' + num(posts.length) + ' · الغرف ' + num(rooms.length) + ' · اليوميات ' + num(statuses.length) + ' · إصدار السيرفر ' + SERVER_VER + '.';
+  }
+  if (/(إيه|ايه)\s*(الميزات|المفاتيح)\s*(الشغالة|المفتوحة|اللي شغالة)|الميزات الشغالة/.test(m)) {
+    const on = AI_SWITCHES.filter((x) => aiOnOff(settings[x[0]])).map((x) => x[1] + ' [' + x[0] + ']');
+    const off = AI_SWITCHES.filter((x) => !aiOnOff(settings[x[0]])).map((x) => x[1] + ' [' + x[0] + ']');
+    return 'شغال: ' + (on.length ? on.join(' · ') : 'مفيش') + (off.length ? (' | مقفول: ' + off.join(' · ')) : ' | كله شغال.');
+  }
+  if (/(كام|كم)\s*(قائمة|قوايم|قايمة)|القوائم الموجودة/.test(m)) {
+    const lists = aiListsNow();
+    const act = String(settings.lists_settings || '').trim();
+    if (!lists.length) return 'مفيش ولا قائمة في شبكة الإعدادات، والتطبيق على شاشته العادية.';
+    return 'عندك ' + lists.length + ' قائمة: ' + lists.map((l) => '«' + String(l.title || l.id) + '» (' + (Array.isArray(l.items) ? l.items.length : 0) + ' مربع)').join(' · ') + '. النشطة: ' + (act || 'بدون') + '.';
+  }
+  if (/(إصدار|نسخة)\s*(السيرفر|اللوحة)|النسخة كام/.test(m)) return 'السيرفر على إصدار ' + SERVER_VER + '.';
   return null;
 }
 // ===== 4.437: سحب الخلاصات لوحده كل ربع ساعة — عشان العنصر الجديد يوصل من غير ما حد يفتح التطبيق =====
@@ -23224,7 +23294,7 @@ const server = http.createServer(async (req, res) => {
         const ownerOk = !!(meAdmOwn && isAppOwner(meAdmOwn) && (p === '/api/admin/settings' || p === '/api/admin/push/broadcast' || p === '/api/admin/push/tokens'));
         if (!ownerOk) return fail(res, 401, 'unauthorized');
       }
-      // 4.559: مساعد اللوحة — بيرد ستريم من حالة اللوحة الحقيقية، وبيقدر ينفّذ أوامر بنفس مسار الإعدادات
+      // 4.560: مساعد اللوحة — حالة مقتصرة على السؤال، أسرع موديل، ستريم من أول حرف، ورد التنفيذ من السيرفر
       if (p === '/api/admin/ai/chat-stream' && req.method === 'POST') {
         const bS = await readJsonBody(req);
         if (!bS) return fail(res, 400, 'bad_json');
@@ -23242,12 +23312,18 @@ const server = http.createServer(async (req, res) => {
           'Connection': 'keep-alive',
           'X-Accel-Buffering': 'no'
         });
+        if (typeof res.flushHeaders === 'function') { try { res.flushHeaders(); } catch (e) { } }
         const sseS = (ev, data) => {
           try { res.write('data: ' + JSON.stringify(Object.assign({ ev: ev }, data || {})) + '\n\n'); } catch (e) { }
         };
         const t0S = Date.now();
+        let tFirst = 0;
+        const onTextS = (txt) => {
+          if (!tFirst) tFirst = Date.now() - t0S;
+          sseS('delta', { text: txt });
+        };
         try {
-          const histS = Array.isArray(bS.history) ? bS.history.slice(-8) : [];
+          const histS = Array.isArray(bS.history) ? bS.history.slice(-6) : [];
           const actsS = [];
           // الأوامر الصريحة بتتنفذ على طول — مش محتاجة موديل
           const quickS = await aiQuickCommand(msgS, authS).catch(() => null);
@@ -23255,11 +23331,22 @@ const server = http.createServer(async (req, res) => {
             actsS.push({ name: 'quick', ok: !!quickS.ok, text: quickS.text });
             sseS('action', { name: 'quick', ok: !!quickS.ok, text: quickS.text });
             sseS('delta', { text: quickS.text });
-            sseS('done', { ms: Date.now() - t0S, engine: 'panel-action', actions: actsS });
+            console.log('[ai-timing] quick ctx=0 total=' + (Date.now() - t0S) + 'ms');
+            sseS('done', { ms: Date.now() - t0S, engine: 'panel-action', first: 0, actions: actsS });
+            return res.end();
+          }
+          // أسئلة الأرقام المباشرة: إجابة من الحالة نفسها، من غير موديل
+          const factS = aiFactAnswer(msgS);
+          if (factS) {
+            actsS.push({ name: 'fact', ok: true, text: factS });
+            sseS('delta', { text: factS });
+            console.log('[ai-timing] fact ctx=0 total=' + (Date.now() - t0S) + 'ms');
+            sseS('done', { ms: Date.now() - t0S, engine: 'panel-data', first: 0, actions: [] });
             return res.end();
           }
           const keyS = geminiKeyNow();
           const ctxS = aiPanelCtxFull(msgS);
+          console.log('[ai] ctx=' + ctxS.length + ' chars | q=' + msgS.slice(0, 40).replace(/[\r\n]+/g, ' '));
           if (!keyS) {
             // مفيش مفتاح: المزوّد المجاني، وبندي له الحالة مختصرة عشان الرابط ما يطولش
             let repS = '';
@@ -23272,10 +23359,10 @@ const server = http.createServer(async (req, res) => {
             if (!repS) { sseS('err', { message: 'ai_unavailable' }); return res.end(); }
             sseS('meta', { engine: 'free' });
             sseS('delta', { text: repS });
-            sseS('done', { ms: Date.now() - t0S, engine: 'free', actions: [] });
+            sseS('done', { ms: Date.now() - t0S, engine: 'free', first: 0, actions: [] });
             return res.end();
           }
-          const turn1 = await aiStreamTurn(keyS, msgS, histS, ctxS, true, (txt) => sseS('delta', { text: txt }));
+          const turn1 = await aiStreamTurn(keyS, msgS, histS, ctxS, true, onTextS);
           if (!turn1.ok) { sseS('err', { message: 'ai_unavailable' }); return res.end(); }
           sseS('meta', { engine: 'gemini', model: turn1.model });
           if (turn1.calls && turn1.calls.length) {
@@ -23284,13 +23371,12 @@ const server = http.createServer(async (req, res) => {
               actsS.push({ name: String(callS.name || ''), ok: !!rS.ok, text: rS.text, route: Number(rS.route) || 0 });
               sseS('action', { name: String(callS.name || ''), ok: !!rS.ok, text: rS.text });
             }
-            const sumS = actsS.map((a, i) => (i + 1) + ') ' + a.text).join('\n');
-            const ctx2S = ctxS + '\n\n=== نتايج التنفيذ اللي حصل للتو على السيرفر (دي الحقيقة الوحيدة) ===\n' + sumS +
-              '\n\nقواعد للرد ده: اذكر اللي اتنفذ بنفس الأسماء دي بالظبط، وماتقولش إنك عملت أي حاجة مش في القايمة. لو حاجة فشلت قول إنها فشلت وليه. وماتعيدش كتابة الحالة القديمة.';
-            const turn2 = await aiStreamTurn(keyS, msgS, histS, ctx2S, false, (txt) => sseS('delta', { text: txt }));
-            if (!turn2.ok) { sseS('err', { message: 'ai_unavailable' }); return res.end(); }
+            // مفيش جولة تانية للموديل: اللي اتنفذ بيتكتب من نتيجة السيرفر نفسها
+            const tailS = actsS.map((a) => (a.ok ? '✓ ' : '✕ ') + a.text).join('\n');
+            sseS('delta', { text: (turn1.text ? '\n\n' : '') + tailS });
           }
-          sseS('done', { ms: Date.now() - t0S, engine: 'gemini', model: turn1.model, actions: actsS });
+          console.log('[ai-timing] ctx=' + ctxS.length + ' first=' + tFirst + 'ms total=' + (Date.now() - t0S) + 'ms model=' + turn1.model + ' calls=' + ((turn1.calls || []).length));
+          sseS('done', { ms: Date.now() - t0S, engine: 'gemini', model: turn1.model, first: tFirst, actions: actsS });
           return res.end();
         } catch (e) {
           try { sseS('err', { message: String((e && e.message) || 'ai_unavailable') }); } catch (e2) { }
