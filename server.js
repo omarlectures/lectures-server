@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.463';
+const SERVER_VER = '4.464';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -771,6 +771,12 @@ const DEFAULT_SETTINGS = {
   aichat_engine: '',
   aichat_channels: '',
   aichat_code_limit_per_hour: '',
+  aichat_voice: '',
+  aichat_voice_lang: '',
+  aichat_voice_name: '',
+  aichat_voice_limit_per_hour: '',
+  aichat_stt: '',
+  aichat_stt_engine: '',
   gemini_key: '',
   gemini_model: '',
   gemini_image_model: '',
@@ -6227,6 +6233,12 @@ function publicSettings() {
     aichat_engine: String(settings.aichat_engine || ''),
     aichat_channels: String(settings.aichat_channels || ''),
     aichat_code_limit_per_hour: String(settings.aichat_code_limit_per_hour || ''),
+    aichat_voice: String(settings.aichat_voice || ''),
+    aichat_voice_lang: String(settings.aichat_voice_lang || ''),
+    aichat_voice_name: String(settings.aichat_voice_name || ''),
+    aichat_voice_limit_per_hour: String(settings.aichat_voice_limit_per_hour || ''),
+    aichat_stt: String(settings.aichat_stt || ''),
+    aichat_stt_engine: String(settings.aichat_stt_engine || ''),
     gemini_key: '',
     gemini_key_set: String(settings.gemini_key || '') ? '1' : '',
     gemini_model: String(settings.gemini_model || ''),
@@ -6542,6 +6554,12 @@ function publicSettings() {
     aichat_engine: String(settings.aichat_engine || ''),
     aichat_channels: String(settings.aichat_channels || ''),
     aichat_code_limit_per_hour: String(settings.aichat_code_limit_per_hour || ''),
+    aichat_voice: String(settings.aichat_voice || ''),
+    aichat_voice_lang: String(settings.aichat_voice_lang || ''),
+    aichat_voice_name: String(settings.aichat_voice_name || ''),
+    aichat_voice_limit_per_hour: String(settings.aichat_voice_limit_per_hour || ''),
+    aichat_stt: String(settings.aichat_stt || ''),
+    aichat_stt_engine: String(settings.aichat_stt_engine || ''),
     gemini_key: '',
     gemini_key_set: String(settings.gemini_key || '') ? '1' : '',
     gemini_model: String(settings.gemini_model || ''),
@@ -7550,6 +7568,68 @@ function aiHourlyUsed(ch) {
   const h = new Date().toISOString().slice(0, 13);
   if (aiHourly.hour !== h) return 0;
   return aiHourly.counts[String(ch || 'panel')] || 0;
+}
+// 4.464: الصوت — كلام بيتحول نص والنص بيتحول كلام، كله على الطبقة المجانية
+const AI_VOICES = ['Kore','Puck','Charon','Fenrir','Aoede','Leda','Orus','Zephyr','Autonoe','Enceladus','Iapetus','Umbriel','Algieba','Despina','Erinome','Algenib','Rasalgethi','Laomedeia','Achernar','Alnilam','Schedar','Gacrux','Pulcherrima','Achird','Zubenelgenubi','Vindemiatrix','Sadachbia','Sadaltager','Sulafat'];
+const AI_TTS_MODELS = ['gemini-2.5-flash-preview-tts', 'gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts'];
+const AI_STT_MODEL = 'gemini-transcribe-1';
+const AI_STT_FALLBACK = 'gemini-3.5-flash-lite';
+function aiVoiceOn() {
+  const v = String(settings.aichat_voice || '').trim().toLowerCase();
+  return !(v === 'off' || v === '0' || v === 'false' || v === 'no');
+}
+function aiSttOn() {
+  const v = String(settings.aichat_stt || '').trim().toLowerCase();
+  return !(v === 'off' || v === '0' || v === 'false' || v === 'no');
+}
+function aiVoiceLang() {
+  const v = String(settings.aichat_voice_lang || '').trim();
+  return (v === 'ar' || v === 'en') ? v : 'ar-EG';
+}
+function aiVoiceName() {
+  const v = String(settings.aichat_voice_name || '').trim();
+  return AI_VOICES.indexOf(v) >= 0 ? v : 'Kore';
+}
+function aiSttEngine() {
+  const v = String(settings.aichat_stt_engine || '').trim().toLowerCase();
+  return v === 'gemini' ? 'gemini' : 'browser';
+}
+function aiVoiceLimit() {
+  const n = parseInt(settings.aichat_voice_limit_per_hour, 10);
+  return Number.isFinite(n) && n > 0 ? n : 20;
+}
+// بيحط راس WAV على البايتات اللي راجعة من الموديل عشان المتصفح يشغلها
+function pcmToWav(b64, rate) {
+  const pcm = Buffer.from(String(b64 || ''), 'base64');
+  if (pcm.length > 12 && pcm.slice(0, 4).toString('latin1') === 'RIFF') return pcm;
+  const r = Number(rate) > 0 ? Math.round(Number(rate)) : 24000;
+  const h = Buffer.alloc(44);
+  h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVE', 8); h.write('fmt ', 12);
+  h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(r, 24);
+  h.writeUInt32LE(r * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([h, pcm]);
+}
+// بيلم النص من أي شكل رد في واجهة interactions — من غير ما نفترض شكل واحد
+function aiInteractionText(j) {
+  if (!j) return '';
+  if (typeof j.output_text === 'string' && j.output_text.trim()) return j.output_text.trim();
+  const out = [];
+  const push = (x) => { const t = String((x && x.text) || '').trim(); if (t) out.push(t); };
+  const walk = (arr) => {
+    if (!Array.isArray(arr)) return;
+    for (const it of arr) {
+      if (!it) continue;
+      push(it);
+      walk(it.content); walk(it.steps); walk(it.outputs); walk(it.output); walk(it.candidates);
+    }
+  };
+  walk(j.steps); walk(j.outputs); walk(j.output); walk(j.candidates);
+  return out.join('\n').trim();
+}
+function aiTtsSample(lang) {
+  const l = String(lang || aiVoiceLang());
+  if (l === 'en') return 'Hi Omar, this is the assistant voice from your control panel. Everything is working.';
+  return 'أهلاً يا عمر، ده صوت المساعد الذكي من لوحة التحكم. كل حاجة شغالة تمام.';
 }
 // 4.463: قاعدة معرفة اللوحة بتتولد من اللوحة نفسها — مش مكتوبة بإيد، فمش بتتقادم
 let PANEL_KB_CACHE = null;
@@ -9728,6 +9808,14 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
           <label style="display:flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="aiChPanel" style="width:auto"> اللوحة</label>
           <label style="display:flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="aiChApp" style="width:auto"> التطبيق</label>
           <button class="small" id="aiChSave" type="button">حفظ القنوات</button></div>
+        <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">الردود الصوتية</div><div class="lpid">aichat_voice · المساعد يقرأ رده بصوت</div></div><button class="small" id="aiVoiceBtn" type="button">…</button></div>
+        <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">لغة الصوت</div><div class="lpid">aichat_voice_lang</div></div><select id="aiVoiceLang" style="flex:0 0 150px"><option value="ar-EG">عربي مصري</option><option value="ar">عربي فصيح</option><option value="en">إنجليزي</option></select></div>
+        <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">الصوت</div><div class="lpid">aichat_voice_name · أصوات جوجل المجانية</div></div><select id="aiVoiceName" style="flex:0 0 150px"><option value="Kore">Kore</option><option value="Puck">Puck</option><option value="Charon">Charon</option><option value="Fenrir">Fenrir</option><option value="Aoede">Aoede</option><option value="Leda">Leda</option><option value="Orus">Orus</option><option value="Zephyr">Zephyr</option><option value="Autonoe">Autonoe</option><option value="Enceladus">Enceladus</option><option value="Iapetus">Iapetus</option><option value="Umbriel">Umbriel</option><option value="Algieba">Algieba</option><option value="Despina">Despina</option><option value="Erinome">Erinome</option><option value="Algenib">Algenib</option><option value="Rasalgethi">Rasalgethi</option><option value="Laomedeia">Laomedeia</option><option value="Achernar">Achernar</option><option value="Alnilam">Alnilam</option><option value="Schedar">Schedar</option><option value="Gacrux">Gacrux</option><option value="Pulcherrima">Pulcherrima</option><option value="Achird">Achird</option><option value="Zubenelgenubi">Zubenelgenubi</option><option value="Vindemiatrix">Vindemiatrix</option><option value="Sadachbia">Sadachbia</option><option value="Sadaltager">Sadaltager</option><option value="Sulafat">Sulafat</option></select></div>
+        <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">حد الصوت في الساعة</div><div class="lpid">aichat_voice_limit_per_hour · 0 = الافتراضي 20 · للكلام والسمع كل واحد لوحده</div></div><input id="aiVoiceLimitIn" type="number" min="0" max="200" style="flex:0 0 90px"><button class="small primary" id="aiVoiceLimitSave" type="button">حفظ</button></div>
+        <div class="lprow" style="margin-top:10px;align-items:center;gap:8px;flex-wrap:wrap"><div class="lpnamewrap"><div class="lpname">اختبار الصوت</div><div class="lpid">POST /api/admin/ai/tts · بيشغّل جملة بجد</div></div><button class="small primary" id="aiVoiceTest" type="button">🔊 اسمعني</button><span class="m" id="st-aiVoice"></span></div>
+        <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">إدخال بالصوت</div><div class="lpid">aichat_stt · مايك في الشات يكتب كلامك</div></div><button class="small" id="aiSttBtn" type="button">…</button></div>
+        <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">محرك تحويل الكلام</div><div class="lpid">aichat_stt_engine · المتصفح شغال دلوقتي · Gemini جاهز للسيرفر والتطبيق</div></div><select id="aiSttEngine" style="flex:0 0 200px"><option value="browser">متصفح (مجاني — شغال)</option><option value="gemini">Gemini Transcribe (مجاني)</option></select></div>
+        <p class="hint" style="margin:10px 0 0">الصوت مجاني بالكامل: الكلام بيتحول نص والرد بيتقرأ بصوت من غير أي مفتاح مدفوع. اللي محتاج بناء تطبيق جديد — مايك جوه التطبيق نفسه وتسجيل صوت المستخدم وسماع الرد والتطبيق مقفول — متسجل في قايمة بناء التطبيق، مش هنا.</p>
         <p class="hint" style="margin:10px 0 0">المساعد بيعمل: يجاوب على أسئلة عن التطبيق وعن اللوحة نفسها، يولّد صور، يكتب كود كامل بأي لغة (Kotlin/Java/Python/JS/HTML/CSS/SQL…) ويصلّح كود مبعوت، يفتح ويقفل ميزات، ويغيّر إعدادات بالكلام — وكل تغيير بيقرا المفتاح تاني ويتأكد قبل ما يقول تم.</p>
         <div class="m" id="st-aiCtl" style="margin-top:6px"></div>
       </div>
@@ -9745,6 +9833,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
           <input id="aiIn" type="text" placeholder="اكتب سؤالك… أو اطلب صورة" style="flex:1 1 160px">
           <button class="small primary" id="aiSend" type="button">ابعت</button>
           <button class="small" id="aiImgBtn" type="button">🎨 صورة</button>
+          <button class="small" id="aiMic" type="button" title="اتكلم بدل ما تكتب">🎤</button>
         </div>
         <div class="lprow" style="margin-top:6px"><span class="m" id="aiNote"></span></div>
       </div>
@@ -12511,6 +12600,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
       aiPush({ role: 'assistant', content: reply });
       aiRetryMsg = '';
+      try { aiVoiceSpeak(reply); } catch (e) { }
       if (note) note.textContent = ((aiTouch().time && r && r.ms) ? (r.ms + 'ms') : '') + (r && r.engine ? (' · ' + (r.engine === 'gemini' ? ('Gemini' + (r.model ? ' · ' + r.model : '')) : (r.engine === 'grok' ? 'Grok' : 'مزوّد مجاني'))) : '');
       try { if (aiTouch().haptic && navigator.vibrate) navigator.vibrate(15); } catch (e) { }
     }).catch(function (e) {
@@ -12658,6 +12748,14 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     var list = ch ? ch.split(',').map(function (x) { return x.trim(); }).filter(Boolean) : ['panel', 'app'];
     var cp = $('aiChPanel'); if (cp) cp.checked = list.indexOf('panel') >= 0;
     var ca = $('aiChApp'); if (ca) ca.checked = list.indexOf('app') >= 0;
+    var von = ['off', '0', 'false', 'no'].indexOf(String(s.aichat_voice || '').trim().toLowerCase()) >= 0;
+    var vb = $('aiVoiceBtn'); if (vb) { vb.textContent = von ? 'مقفول — اضغط للتشغيل' : 'شغال — اضغط للقفل'; vb.className = 'small ' + (von ? '' : 'primary'); }
+    var vl = $('aiVoiceLang'); if (vl) vl.value = (s.aichat_voice_lang === 'ar' || s.aichat_voice_lang === 'en') ? s.aichat_voice_lang : 'ar-EG';
+    var vn = $('aiVoiceName'); if (vn && s.aichat_voice_name) vn.value = String(s.aichat_voice_name);
+    var vli = $('aiVoiceLimitIn'); if (vli && !vli.value) vli.value = String(parseInt(s.aichat_voice_limit_per_hour, 10) || 20);
+    var son = ['off', '0', 'false', 'no'].indexOf(String(s.aichat_stt || '').trim().toLowerCase()) >= 0;
+    var sb = $('aiSttBtn'); if (sb) { sb.textContent = son ? 'مقفول — اضغط للتشغيل' : 'شغال — اضغط للقفل'; sb.className = 'small ' + (son ? '' : 'primary'); }
+    var se = $('aiSttEngine'); if (se) se.value = (s.aichat_stt_engine === 'gemini') ? 'gemini' : 'browser';
   }
   function aiCtlSave(body, okTxt) {
     appSetStatus('aiCtl', 'بيحفظ…', false);
@@ -12668,6 +12766,81 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       for (var k in body) { v = String((state.data.settings || {})[k]); break; }
       appSetStatus('aiCtl', okTxt + ' — المقروء من السيرفر: ' + (v === '' ? '(فاضي = الافتراضي)' : v), false);
     }).catch(function (e) { appSetStatus('aiCtl', appErrText(e), true); });
+  }
+  var aiMicRec = null;
+  function aiVoiceSet(t, bad) {
+    var el = $('st-aiVoice');
+    if (!el) return;
+    el.textContent = String(t || '');
+    el.style.color = bad ? '#a12b1f' : '';
+  }
+  function aiVoiceSpeak(text, force) {
+    var t = String(text || '').trim();
+    if (!t) return;
+    var s = (state.data && state.data.settings) || {};
+    var off = ['off', '0', 'false', 'no'].indexOf(String(s.aichat_voice || '').trim().toLowerCase()) >= 0;
+    if (off && !force) return;
+    var lang = s.aichat_voice_lang === 'en' ? 'en' : (s.aichat_voice_lang === 'ar' ? 'ar' : 'ar-EG');
+    var hd = { 'Content-Type': 'application/json' };
+    if (token) hd['Authorization'] = 'Bearer ' + token;
+    aiVoiceSet('بيجهّز الصوت…');
+    fetch('/api/admin/ai/tts', { method: 'POST', headers: hd, body: JSON.stringify({ text: t.slice(0, 1200), lang: lang, voice: String(s.aichat_voice_name || '') }) }).then(function (r) {
+      var model = r.headers.get('X-TTS-Model') || '';
+      var ct = r.headers.get('Content-Type') || '';
+      if (!r.ok || ct.indexOf('audio') < 0) {
+        return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(String((j && (j.error || j.message)) || ('http_' + r.status))); });
+      }
+      return r.blob().then(function (b) {
+        var url = URL.createObjectURL(b);
+        var au = new Audio(url);
+        au.onended = function () { try { URL.revokeObjectURL(url); } catch (e) { } };
+        return au.play().then(function () {
+          aiVoiceSet('بيتكلم · ' + model + ' · ' + Math.round(b.size / 1024) + ' كيلو بايت');
+        }).catch(function () {
+          aiVoiceSet('المتصفح منع التشغيل التلقائي — دوس «اسمعني» مرة', true);
+        });
+      });
+    }).catch(function (e) {
+      aiVoiceSet('مش قادر يشتغل: ' + String((e && e.message) || '?'), true);
+    });
+  }
+  function aiVoiceTest() {
+    var s = (state.data && state.data.settings) || {};
+    var lang = s.aichat_voice_lang === 'en' ? 'en' : (s.aichat_voice_lang === 'ar' ? 'ar' : 'ar-EG');
+    aiVoiceSpeak(lang === 'en' ? 'Hi Omar, this is the assistant voice from your control panel. Everything is working.' : 'أهلاً يا عمر، ده صوت المساعد الذكي من لوحة التحكم. كل حاجة شغالة تمام.', true);
+  }
+  function aiMicStart() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { aiVoiceSet('المتصفح ده مفيهوش تحويل كلام — استخدم Chrome', true); return; }
+    if (aiMicRec) { try { aiMicRec.stop(); } catch (e) { } aiMicRec = null; return; }
+    var s = (state.data && state.data.settings) || {};
+    var son = ['off', '0', 'false', 'no'].indexOf(String(s.aichat_stt || '').trim().toLowerCase()) >= 0;
+    if (son) { aiVoiceSet('الإدخال بالصوت مقفول في الإعدادات', true); return; }
+    var r = new SR();
+    aiMicRec = r;
+    r.lang = s.aichat_voice_lang === 'en' ? 'en-US' : 'ar-EG';
+    r.interimResults = true;
+    r.continuous = false;
+    r.onresult = function (ev) {
+      var txt = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
+      var inp = $('aiIn');
+      if (inp) inp.value = txt;
+      aiVoiceSet('بيسمع… ' + txt.slice(0, 40));
+    };
+    r.onerror = function (ev) {
+      aiMicRec = null;
+      var mb = $('aiMic'); if (mb) mb.className = 'small';
+      aiVoiceSet('المايك: ' + String((ev && ev.error) || '?'), true);
+    };
+    r.onend = function () {
+      aiMicRec = null;
+      var mb = $('aiMic'); if (mb) mb.className = 'small';
+      aiVoiceSet('خلص السماع — راجع النص ودوس ابعت');
+    };
+    var mb2 = $('aiMic'); if (mb2) mb2.className = 'small primary';
+    aiVoiceSet('بيسمع… اتكلم');
+    try { r.start(); } catch (e) { aiVoiceSet('مش قادر يفتح المايك', true); }
   }
   function aiCtlAttach() {
     aiCtlPaint();
@@ -12695,6 +12868,31 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       if (!arr.length) { appSetStatus('aiCtl', 'لازم تسيب قناة واحدة على الأقل', true); return; }
       aiCtlSave({ aichat_channels: arr.join(',') }, 'القنوات اتحفظت');
     }); }
+    var vob = $('aiVoiceBtn');
+    if (vob && !vob.getAttribute('data-b')) { vob.setAttribute('data-b', '1'); vob.addEventListener('click', function () {
+      var s2 = (state.data && state.data.settings) || {};
+      var von = ['off', '0', 'false', 'no'].indexOf(String(s2.aichat_voice || '').trim().toLowerCase()) >= 0;
+      aiCtlSave({ aichat_voice: von ? '' : 'off' }, von ? 'الصوت اتشغّل' : 'الصوت اتقفل');
+    }); }
+    var vlg = $('aiVoiceLang');
+    if (vlg && !vlg.getAttribute('data-b')) { vlg.setAttribute('data-b', '1'); vlg.addEventListener('change', function () { aiCtlSave({ aichat_voice_lang: vlg.value }, 'لغة الصوت اتحفظت'); }); }
+    var vnm = $('aiVoiceName');
+    if (vnm && !vnm.getAttribute('data-b')) { vnm.setAttribute('data-b', '1'); vnm.addEventListener('change', function () { aiCtlSave({ aichat_voice_name: vnm.value }, 'الصوت اتحفظ'); }); }
+    var vls = $('aiVoiceLimitSave');
+    if (vls && !vls.getAttribute('data-b')) { vls.setAttribute('data-b', '1'); vls.addEventListener('click', function () {
+      var n3 = parseInt(($('aiVoiceLimitIn') || {}).value, 10); if (!isFinite(n3) || n3 < 0) n3 = 0; if (n3 > 200) n3 = 200;
+      aiCtlSave({ aichat_voice_limit_per_hour: n3 }, 'حد الصوت اتحفظ');
+    }); }
+    var vtb = $('aiVoiceTest');
+    if (vtb && !vtb.getAttribute('data-b')) { vtb.setAttribute('data-b', '1'); vtb.addEventListener('click', function () { aiVoiceTest(); }); }
+    var sob = $('aiSttBtn');
+    if (sob && !sob.getAttribute('data-b')) { sob.setAttribute('data-b', '1'); sob.addEventListener('click', function () {
+      var s3 = (state.data && state.data.settings) || {};
+      var son = ['off', '0', 'false', 'no'].indexOf(String(s3.aichat_stt || '').trim().toLowerCase()) >= 0;
+      aiCtlSave({ aichat_stt: son ? '' : 'off' }, son ? 'الإدخال بالصوت اتشغّل' : 'الإدخال بالصوت اتقفل');
+    }); }
+    var sen = $('aiSttEngine');
+    if (sen && !sen.getAttribute('data-b')) { sen.setAttribute('data-b', '1'); sen.addEventListener('change', function () { aiCtlSave({ aichat_stt_engine: sen.value }, 'محرك الكلام اتحفظ'); }); }
   }
   function aiAttach() {
     aiCtlAttach();
@@ -12704,6 +12902,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     var b3 = $('aiImgBtn'); if (b3 && !b3.getAttribute('data-b')) { b3.setAttribute('data-b', '1'); b3.addEventListener('click', aiMakeImage); }
     var b4 = $('aiSetBtn'); if (b4 && !b4.getAttribute('data-b')) { b4.setAttribute('data-b', '1'); b4.addEventListener('click', function () { showTab('aisettings'); }); }
     var es = $('aiEngine'); if (es && !es.getAttribute('data-b')) { es.setAttribute('data-b', '1'); es.addEventListener('change', function () { aiEngineSet(es.value); }); }
+    var mic = $('aiMic'); if (mic && !mic.getAttribute('data-b')) { mic.setAttribute('data-b', '1'); mic.addEventListener('click', function () { aiMicStart(); }); }
     var inp = $('aiIn'); if (inp && !inp.getAttribute('data-b')) { inp.setAttribute('data-b', '1'); inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && aiTouch().enter) { e.preventDefault(); aiSend(); } }); }
   }
   function fdArr() {
@@ -18562,6 +18761,102 @@ const server = http.createServer(async (req, res) => {
         if (!ownerOk) return fail(res, 401, 'unauthorized');
       }
       if (!(await adminConfirmOk(req, p, req.method))) return fail(res, 400, 'confirm_required');
+      // 4.464: صوت المساعد — النص بيتحول كلام حقيقي على الطبقة المجانية
+      if (p === '/api/admin/ai/tts' && req.method === 'POST') {
+        const bT = await readJsonBody(req);
+        const txtT = String((bT && bT.text) || '').trim().slice(0, 1200);
+        if (!txtT) return fail(res, 400, 'text_required');
+        if (!aiVoiceOn()) return send(res, 200, { ok: false, error: 'voice_off' });
+        const keyT = geminiKeyNow();
+        if (!keyT) return send(res, 200, { ok: false, error: 'no_gemini_key' });
+        if (aiHourlyUsed('voice') >= aiVoiceLimit()) return send(res, 429, { ok: false, error: 'voice_limit_reached', limit: aiVoiceLimit(), used: aiHourlyUsed('voice') });
+        const wantV = String((bT && bT.voice) || '').trim();
+        const voiceT = AI_VOICES.indexOf(wantV) >= 0 ? wantV : aiVoiceName();
+        const langT = String((bT && bT.lang) || aiVoiceLang());
+        const lead = langT === 'en' ? 'Read this text exactly as written, in English: ' : 'اقرأ النص ده بالحرف من غير أي زيادة، بالمصري: ';
+        const triesT = [];
+        for (const modelT of AI_TTS_MODELS) {
+          try {
+            const rT = await fetch(GEMINI_BASE + '/v1beta/models/' + encodeURIComponent(modelT) + ':generateContent?key=' + encodeURIComponent(keyT), {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ role: 'user', parts: [{ text: lead + txtT }] }],
+                generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceT } } } }
+              })
+            });
+            const tT = await rT.text();
+            let jT = null;
+            try { jT = JSON.parse(tT); } catch (e) { jT = null; }
+            const pT = jT && jT.candidates && jT.candidates[0] && jT.candidates[0].content && jT.candidates[0].content.parts && jT.candidates[0].content.parts[0];
+            const inl = pT && pT.inlineData;
+            if (rT.ok && inl && inl.data) {
+              aiHourlyHit('voice');
+              const wavT = pcmToWav(inl.data, 24000);
+              res.writeHead(200, {
+                'Content-Type': 'audio/wav',
+                'Content-Length': String(wavT.length),
+                'Cache-Control': 'no-store',
+                'X-TTS-Model': modelT,
+                'X-TTS-Voice': voiceT,
+                'X-TTS-Lang': langT
+              });
+              return res.end(wavT);
+            }
+            triesT.push({ model: modelT, status: rT.status, error: (jT && jT.error && (jT.error.message || jT.error.status)) || String(tT).slice(0, 160) });
+          } catch (e) {
+            triesT.push({ model: modelT, error: String((e && e.message) || e).slice(0, 160) });
+          }
+        }
+        return send(res, 200, { ok: false, error: 'tts_unavailable', voice: voiceT, lang: langT, tries: triesT });
+      }
+      // 4.464: الكلام بيتحول نص — تفريغ حقيقي، والأولوية للموديل المخصص للتفريغ
+      if (p === '/api/admin/ai/stt' && req.method === 'POST') {
+        const bS = await readJsonBody(req);
+        const audS = String((bS && bS.audio) || '').trim();
+        if (!audS || audS.length < 200) return fail(res, 400, 'audio_required');
+        if (audS.length > 1400000) return send(res, 200, { ok: false, error: 'audio_too_big', bytes: audS.length, max: 1400000 });
+        if (!aiSttOn()) return send(res, 200, { ok: false, error: 'stt_off' });
+        const keyS = geminiKeyNow();
+        if (!keyS) return send(res, 200, { ok: false, error: 'no_gemini_key' });
+        if (aiHourlyUsed('stt') >= aiVoiceLimit()) return send(res, 429, { ok: false, error: 'voice_limit_reached', limit: aiVoiceLimit(), used: aiHourlyUsed('stt') });
+        const mimeS = String((bS && bS.mime) || 'audio/wav').slice(0, 60);
+        const langS = String((bS && bS.lang) || aiVoiceLang());
+        const codes = langS === 'en' ? ['en-US'] : ['ar-EG'];
+        const triesS = [];
+        try {
+          const rS = await fetch(GEMINI_BASE + '/v1beta/interactions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': keyS },
+            body: JSON.stringify({ model: AI_STT_MODEL, input: [{ type: 'audio', data: audS, mime_type: mimeS }], generation_config: { transcription_config: { language_codes: codes } } })
+          });
+          const tS = await rS.text();
+          let jS = null;
+          try { jS = JSON.parse(tS); } catch (e) { jS = null; }
+          const txtS = aiInteractionText(jS);
+          if (rS.ok && txtS) { aiHourlyHit('stt'); return send(res, 200, { ok: true, text: txtS, model: AI_STT_MODEL, lang: langS, ms: 0 }); }
+          triesS.push({ model: AI_STT_MODEL, status: rS.status, error: (jS && jS.error && (jS.error.message || jS.error.status)) || String(tS).slice(0, 200) });
+        } catch (e) {
+          triesS.push({ model: AI_STT_MODEL, error: String((e && e.message) || e).slice(0, 160) });
+        }
+        try {
+          const rF = await fetch(GEMINI_BASE + '/v1beta/models/' + encodeURIComponent(AI_STT_FALLBACK) + ':generateContent?key=' + encodeURIComponent(keyS), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'فرّغ الكلام اللي في التسجيل ده نص عادي بلغته. اكتب النص بس من غير أي شرح ولا علامات اقتباس.' }, { inlineData: { mimeType: mimeS, data: audS } }] }] })
+          });
+          const tF = await rF.text();
+          let jF = null;
+          try { jF = JSON.parse(tF); } catch (e) { jF = null; }
+          const pF = jF && jF.candidates && jF.candidates[0] && jF.candidates[0].content && jF.candidates[0].content.parts;
+          const txtF = Array.isArray(pF) ? pF.map((x) => String((x && x.text) || '')).join('').trim() : '';
+          if (rF.ok && txtF) { aiHourlyHit('stt'); return send(res, 200, { ok: true, text: txtF, model: AI_STT_FALLBACK, lang: langS, ms: 0 }); }
+          triesS.push({ model: AI_STT_FALLBACK, status: rF.status, error: (jF && jF.error && (jF.error.message || jF.error.status)) || String(tF).slice(0, 200) });
+        } catch (e) {
+          triesS.push({ model: AI_STT_FALLBACK, error: String((e && e.message) || e).slice(0, 160) });
+        }
+        return send(res, 200, { ok: false, error: 'stt_unavailable', lang: langS, tries: triesS });
+      }
       // 4.439: اختبار رفع حقيقي على archive.org — ملف صغير ويرجّع رابطه
       if (p === '/api/admin/archive/test' && req.method === 'POST') {
         if (!archiveReady()) return send(res, 200, { ok: false, error: 'archive_not_configured' });
@@ -19916,6 +20211,12 @@ const server = http.createServer(async (req, res) => {
           aichat_engine: { type: 'enum', values: ['', 'gemini', 'grok', 'free'] },
           aichat_channels: { type: 'string', max: 60 },
           aichat_code_limit_per_hour: { type: 'int', min: 0, max: 200 },
+          aichat_voice: { type: 'string', max: 10 },
+          aichat_voice_lang: { type: 'enum', values: ['', 'ar-EG', 'ar', 'en'] },
+          aichat_voice_name: { type: 'string', max: 40 },
+          aichat_voice_limit_per_hour: { type: 'int', min: 0, max: 200 },
+          aichat_stt: { type: 'string', max: 10 },
+          aichat_stt_engine: { type: 'enum', values: ['', 'browser', 'gemini'] },
           gemini_key: { type: 'string', max: 300 },
           gemini_model: { type: 'string', max: 60 },
           gemini_image_model: { type: 'string', max: 60 },
