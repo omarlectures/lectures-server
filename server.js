@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.488';
+const SERVER_VER = '4.540';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -137,7 +137,7 @@ const PUBLIC_BASE = (process.env.PUBLIC_BASE || 'https://lectures-server.onrende
 
 // صاحب التطبيق (لوحة الأدمن داخل التطبيق): معرّف واحد أو أكثر من متغير البيئة ADMIN_UID مفصولة بفاصلة
 const ADMIN_UIDS = String(process.env.ADMIN_UID || '').split(',').map((s) => s.trim()).filter(Boolean);
-function isAppOwner(u) { return !!u && ADMIN_UIDS.indexOf(String(u.id)) >= 0; }
+function isAppOwner(u) { return !!u && (ADMIN_UIDS.indexOf(String(u.id)) >= 0 || ownersExtra().indexOf(String(u.id)) >= 0); }
 const cache = new Map();
 let kvLoadOk = false;
 const pending = new Map();
@@ -1082,6 +1082,118 @@ function settingsAuditRecord(next) {
     settingsAuditSave();
   } catch (e) { }
 }
+// ===== 4.540: سجل عمليات اللوحة — كل أمر إداري بيتسجل (وقت/مين/إيه/النتيجة) =====
+const ADMIN_AUDIT_MAX = 800;
+let adminAudit = [];
+function adminAuditFile() { return path.join(DATA, 'admin-audit.json'); }
+function adminAuditLoad() {
+  try { const a = readJson(adminAuditFile(), []); adminAudit = Array.isArray(a) ? a.slice(0, ADMIN_AUDIT_MAX) : []; } catch (e) { adminAudit = []; }
+}
+function adminAuditSave() { try { writeJson(adminAuditFile(), adminAudit); } catch (e) { } }
+const ADMIN_ACTION_LABELS = [
+  [/^\/api\/admin\/users\/[^/]+\/suspend$/, 'إيقاف حساب'],
+  [/^\/api\/admin\/users\/[^/]+\/unsuspend$/, 'رفع الإيقاف عن حساب'],
+  [/^\/api\/admin\/users\/[^/]+\/password$/, 'كلمة سر جديدة لمستخدم'],
+  [/^\/api\/admin\/users\/[^/]+\/owner$/, 'منح أو سحب صلاحية أدمن'],
+  [/^\/api\/admin\/users\/[^/]+\/logout$/, 'طرد مستخدم من كل أجهزته'],
+  [/^\/api\/admin\/users\/[^/]+\/verify$/, 'علامة التوثيق'],
+  [/^\/api\/admin\/users\/[^/]+$/, 'حذف حساب'],
+  [/^\/api\/admin\/posts\/bulk-delete$/, 'حذف منشورات'],
+  [/^\/api\/admin\/posts\/[^/]+\/comments\/[^/]+$/, 'حذف تعليق'],
+  [/^\/api\/admin\/posts\/[^/]+$/, 'حذف منشور'],
+  [/^\/api\/admin\/statuses\/[^/]+$/, 'حذف يومية'],
+  [/^\/api\/admin\/message\/delete$/, 'حذف رسالة غرفة'],
+  [/^\/api\/admin\/chat\/messages\/delete$/, 'حذف رسالة دردشة'],
+  [/^\/api\/admin\/devices\/revoke$/, 'فصل جهاز'],
+  [/^\/api\/admin\/devices\/revoke-others$/, 'فصل باقي الأجهزة'],
+  [/^\/api\/admin\/push\/broadcast$/, 'إشعار لكل المستخدمين'],
+  [/^\/api\/admin\/push\/user$/, 'إشعار لمستخدم واحد'],
+  [/^\/api\/admin\/push\/bulk$/, 'إشعار لمجموعة مختارة'],
+  [/^\/api\/admin\/room\/permissions$/, 'تحويل الغرفة قناة أو جروب'],
+  [/^\/api\/admin\/setup$/, 'تعيين كلمة سر اللوحة'],
+  [/^\/api\/admin\/password$/, 'تغيير كلمة سر اللوحة'],
+  [/^\/api\/admin\/2fa\/(setup|enable|disable)$/, 'إعداد التحقق بخطوتين'],
+  [/^\/api\/admin\/app\/publish$/, 'نشر إصدار'],
+  [/^\/api\/admin\/app\/rollback$/, 'رجوع لإصدار قديم'],
+  [/^\/api\/admin\/settings$/, 'حفظ إعدادات'],
+  [/^\/api\/admin\/sessions\/revoke$/, 'إنهاء جلسة لوحة'],
+  [/^\/api\/admin\/review$/, 'قرار مراجعة'],
+  [/^\/api\/admin\/verify-requests\/[^/]+$/, 'قرار طلب توثيق'],
+  [/^\/api\/admin\/member$/, 'تعديل عضو غرفة'],
+  [/^\/api\/admin\/room\/create$/, 'إنشاء غرفة'],
+  [/^\/api\/admin\/room$/, 'تعديل أو حذف غرفة']
+];
+function adminActionLabel(p) {
+  for (let i = 0; i < ADMIN_ACTION_LABELS.length; i++) if (ADMIN_ACTION_LABELS[i][0].test(String(p || ''))) return ADMIN_ACTION_LABELS[i][1];
+  return 'أمر إداري';
+}
+function adminAuditPush(rec) {
+  adminAudit.unshift(rec);
+  if (adminAudit.length > ADMIN_AUDIT_MAX) adminAudit.length = ADMIN_AUDIT_MAX;
+  adminAuditSave();
+}
+function adminAuditNote(res, status, body) {
+  const a = res && res.__adm;
+  if (!a || a.done) return;
+  a.done = true;
+  const good = status >= 200 && status < 400;
+  adminAuditPush({
+    at: new Date().toISOString(),
+    actor: a.actor || 'panel',
+    method: a.method,
+    path: a.path,
+    action: adminActionLabel(a.path),
+    ok: good,
+    status: status,
+    error: good ? null : String((body && body.error) || '')
+  });
+}
+// ===== 4.540: جلسات اللوحة المفتوحة =====
+let adminSessionMeta = {};
+// ===== 4.540: عدّاد تنزيلات التطبيق =====
+let appDownloads = { total: 0, byVersion: {}, lastAt: null };
+function appDownloadsFile() { return path.join(DATA, 'app-downloads.json'); }
+function appDownloadsLoad() {
+  try {
+    const d = readJson(appDownloadsFile(), null);
+    if (d && typeof d === 'object') appDownloads = Object.assign({ total: 0, byVersion: {}, lastAt: null }, d);
+  } catch (e) { }
+}
+function appDownloadsBump(v) {
+  try {
+    appDownloads.total = (Number(appDownloads.total) || 0) + 1;
+    if (!appDownloads.byVersion || typeof appDownloads.byVersion !== 'object') appDownloads.byVersion = {};
+    const k = String(v || '?').slice(0, 20);
+    appDownloads.byVersion[k] = (Number(appDownloads.byVersion[k]) || 0) + 1;
+    appDownloads.lastAt = new Date().toISOString();
+    writeJson(appDownloadsFile(), appDownloads);
+  } catch (e) { }
+}
+// ===== 4.540: أدمن التطبيق من اللوحة فوق ADMIN_UID =====
+let ownersExtraCache = null;
+function ownersExtraFile() { return path.join(DATA, 'owners-extra.json'); }
+function ownersExtra() {
+  if (ownersExtraCache === null) {
+    try { const a = readJson(ownersExtraFile(), []); ownersExtraCache = Array.isArray(a) ? a.map(String) : []; } catch (e) { ownersExtraCache = []; }
+  }
+  return ownersExtraCache;
+}
+function ownersExtraSet(list) {
+  ownersExtraCache = list.slice();
+  try { writeJson(ownersExtraFile(), ownersExtraCache); } catch (e) { }
+}
+function topViewed(kind, n) {
+  const out = [];
+  const pre = String(kind) + ':';
+  for (const k of Object.keys(views)) {
+    if (k.indexOf(pre) !== 0) continue;
+    const arr = views[k];
+    if (!Array.isArray(arr) || !arr.length) continue;
+    out.push({ id: k.slice(pre.length), views: arr.length });
+  }
+  out.sort((a, b) => b.views - a.views);
+  return out.slice(0, n || 5);
+}
 async function saveSettings(next) {
   // 4.480: بنسجّل الفرق قبل ما القيمة القديمة تتكتب فوقها
   settingsAuditRecord(next);
@@ -1892,6 +2004,8 @@ function loadState() {
   migrateStatusUrls();
   settings = Object.assign({}, DEFAULT_SETTINGS, cache.get('settings') || readJson(path.join(DATA, 'settings.json'), {}));
   settingsAuditLoad();
+  adminAuditLoad();
+  appDownloadsLoad();
   // 4.327: توكنات البوش وسجل البث والأرقام بتتقرأ بعد Supabase ما اتقرأ
   pushTokens = readJson(path.join(DATA, 'push-tokens.json'), {}) || {};
   pushBroadcasts = readJson(path.join(DATA, 'push-broadcasts.json'), []) || [];
@@ -4154,6 +4268,7 @@ function joinPage(room) {
 }
 
 function send(res, status, body, headers) {
+  try { adminAuditNote(res, status, body); } catch (e) { }
   const h = Object.assign({
     'Access-Control-Allow-Origin': PUBLIC_BASE,
     'Vary': 'Origin',
@@ -9187,6 +9302,31 @@ function adminStatsPayload() {
     storageFiles: Object.keys(fileMeta).filter(function (k) { return !!fileMeta[k]; }).length,
     maxUploadMb: MAX_UPLOAD_MB,
     b2: { on: B2_ON, bucket: B2_ON ? B2_BUCKET : '', backed: b2State.backed, pending: b2State.pending, failed: b2State.failed, lastError: b2State.lastError, lastAt: b2State.lastAt },
+    // 4.540: أرقام النشاط — مين فتح التطبيق آخر يوم/أسبوع/شهر
+    activeUsers: (function () {
+      const nowA = Date.now();
+      let dA = 0; let wA = 0; let mA = 0;
+      for (const u of users) {
+        const tA = u && u.lastSeenAt ? Date.parse(u.lastSeenAt) : 0;
+        if (!tA) continue;
+        const ageA = nowA - tA;
+        if (ageA <= 86400000) dA++;
+        if (ageA <= 7 * 86400000) wA++;
+        if (ageA <= 30 * 86400000) mA++;
+      }
+      return { dau: dA, wau: wA, mau: mA };
+    })(),
+    downloads: { total: Number(appDownloads.total) || 0, byVersion: appDownloads.byVersion || {}, lastAt: appDownloads.lastAt || null },
+    topStatuses: topViewed('status', 5).map(function (x) {
+      const stT = statuses.find(function (y) { return y && String(y.id) === String(x.id); });
+      const uT = stT ? userById(stT.uid) : null;
+      return { id: x.id, views: x.views, name: uT ? (uT.displayName || uT.username || '') : '', text: stT ? String(stT.text || '').slice(0, 80) : '', at: stT ? stT.createdAt : null };
+    }),
+    topPosts: topViewed('post', 5).map(function (x) {
+      const poT = posts.find(function (y) { return y && String(y.id) === String(x.id); });
+      const uP = poT ? userById(poT.uid) : null;
+      return { id: x.id, views: x.views, name: uP ? (uP.displayName || uP.username || '') : '', text: poT ? String(poT.text || '').slice(0, 80) : '', at: poT ? poT.createdAt : null };
+    }),
     turn: turnStatus()
   };
 }
@@ -9460,9 +9600,17 @@ async function setAdminPassword(password) {
   await saveSettings(next);
 }
 
-function newAdminToken() {
+function newAdminToken(req) {
   const t = crypto.randomBytes(24).toString('hex');
   adminSessions[t] = Date.now() + ADMIN_TTL;
+  try {
+    const h = (req && req.headers) || {};
+    adminSessionMeta[t] = {
+      at: new Date().toISOString(),
+      ip: String(h['x-forwarded-for'] || '').split(',')[0].trim().slice(0, 60),
+      ua: String(h['user-agent'] || '').slice(0, 120)
+    };
+  } catch (e) { }
   for (const k of Object.keys(adminSessions)) if (!(adminSessions[k] > Date.now())) delete adminSessions[k];
   saveAdminSessions();
   return t;
@@ -9484,6 +9632,10 @@ function adminAuthed(req, url) {
 const ADMIN_CONFIRM_RULES = [
   ['DELETE', /^\/api\/admin\/users\/[^/]+$/],
   ['POST', /^\/api\/admin\/users\/[^/]+\/suspend$/],
+  ['POST', /^\/api\/admin\/users\/[^/]+\/password$/],
+  ['POST', /^\/api\/admin\/users\/[^/]+\/owner$/],
+  ['POST', /^\/api\/admin\/users\/[^/]+\/logout$/],
+  ['POST', /^\/api\/admin\/sessions\/revoke$/],
   ['POST', /^\/api\/admin\/posts\/bulk-delete$/],
   ['DELETE', /^\/api\/admin\/posts\/[^/]+$/],
   ['DELETE', /^\/api\/admin\/posts\/[^/]+\/comments\/[^/]+$/],
@@ -9515,6 +9667,8 @@ function adminRoomsData() {
     description: r.description || '', code: r.code || '',
     members: (r.members || []).length, memberIds: (r.members || []).slice(),
     messages: (roomIndex[r.id] || []).length,
+    onlyAdmins: !!r.onlyAdmins,
+    admins: (r.admins || []).slice(),
     createdBy: r.createdBy || null, createdAt: r.createdAt || null
   }));
 }
@@ -9906,6 +10060,8 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       <button data-tab="crashes">الأعطال</button>
       <button data-tab="storage">التخزين</button>
       <button data-tab="security">الأمان</button>
+      <button data-tab="audit">سجل العمليات</button>
+      <button data-tab="statuses">اليوميات</button>
       <button data-tab="notifs">الإشعارات</button>
       <button data-tab="notifs">الإشعارات</button>
       <div class="navGroup">المراجعة</div>
@@ -9957,6 +10113,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       <div id="dashGrid"></div>
       <div style="margin-top:16px" id="dashStorage"></div>
       <div style="margin-top:12px" id="dashB2"></div>
+      <div style="margin-top:16px;border-top:1px solid #1b2a3a;padding-top:14px" id="dashLive"></div>
     </div>
 
     <div class="card hidden" id="tab-layout">
@@ -10737,6 +10894,20 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
         <pre id="bcOut" style="margin-top:10px;white-space:pre-wrap;word-break:break-word;font-size:12px;direction:ltr;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px">—</pre>
       </div>
       <div class="item lpcard">
+        <div class="lprow"><div class="lpnamewrap"><div class="lpname">إشعار لمجموعة مختارة</div><div class="lpid">push/bulk · أسماء المستخدمين بفاصلة</div></div></div>
+        <div class="lprow lpc"><input id="pbUsers" type="text" placeholder="ali, sara, 3f2c1b... (بفاصلة)" style="flex:1 1 240px"></div>
+        <div class="lprow lpc"><input id="pbTitle" type="text" maxlength="120" placeholder="العنوان (اختياري)" style="flex:1 1 160px"></div>
+        <div class="lprow lpc"><input id="pbBody" type="text" maxlength="240" placeholder="النص" style="flex:1 1 220px"></div>
+        <div class="lprow lpc"><button class="small primary" id="pbSend" type="button">ابعت للمجموعة</button><span class="m" id="pbSt"></span></div>
+      </div>
+      <div class="item lpcard">
+        <div class="lprow"><div class="lpnamewrap"><div class="lpname">إشعار لمستخدم واحد</div><div class="lpid">push/user · باليوزر أو بالـ ID</div></div></div>
+        <div class="lprow lpc"><input id="puUser" type="text" placeholder="اسم المستخدم أو الـ ID" style="flex:1 1 160px"></div>
+        <div class="lprow lpc"><input id="puTitle" type="text" maxlength="120" placeholder="العنوان (اختياري)" style="flex:1 1 160px"></div>
+        <div class="lprow lpc"><input id="puBody" type="text" maxlength="240" placeholder="النص" style="flex:1 1 220px"></div>
+        <div class="lprow lpc"><button class="small primary" id="puSend" type="button">ابعت للمستخدم</button><span class="m" id="puSt"></span></div>
+      </div>
+      <div class="item lpcard">
         <div class="lprow"><div class="lpnamewrap"><div class="lpname">اللي اتبعت قبل كده</div><div class="lpid">push/history</div></div></div>
         <div id="bcList" style="margin-top:8px"></div>
         <div class="lprow lpc"><button class="small" id="bcReload" type="button">حدّث السجل</button><span class="m" id="bcCnt"></span></div>
@@ -10794,6 +10965,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
         <div style="margin-top:8px"><div class="m">اسم الغرفة</div><input id="roomName" type="text" maxlength="100" placeholder="مثال: محاضرات الفرقة الرابعة"></div>
         <div style="margin-top:8px"><div class="m">الوصف (اختياري)</div><textarea id="roomDesc" maxlength="200" placeholder="سطر واحد يوضح الغرفة"></textarea></div>
         <div style="margin-top:8px"><div class="m">صورة الغرفة (اختياري)</div><input id="roomCover" type="file" accept="image/*"></div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="roomChannel" style="width:auto"> <span class="m">قناة — الأدمن بس اللي يكتب، والأعضاء يقرأوا</span></label>
         <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <button class="small primary" id="roomCreate">إنشاء غرفة</button>
           <span class="m" id="st-room"></span>
@@ -10810,6 +10982,34 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       <div id="msgList" style="margin-top:14px"></div>
     </div>
 
+    <div class="card hidden" id="tab-audit">
+      <h2>سجل العمليات</h2>
+      <p class="hint">كل أمر إداري اتنفذ من اللوحة: مين، إيه، إمتى، ونجح ولا فشل. بيتحفظ على السيرفر ومحدود بآخر ٨٠٠ عملية.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <input id="auQ" type="text" placeholder="دوّر في السجل (اسم العملية أو المسار)" autocomplete="off" style="flex:1 1 220px">
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="auOnlyFail" style="width:auto"> الفاشلة بس</label>
+        <button class="small primary" id="auLoad" type="button" style="min-height:40px">تحديث</button>
+        <span class="m" id="auSt"></span>
+      </div>
+      <div id="auRows" style="display:flex;flex-direction:column;gap:6px"></div>
+    </div>
+
+    <div class="card hidden" id="tab-statuses">
+      <h2>اليوميات</h2>
+      <p class="hint">كل يومية في التطبيق، شغالة أو منتهية، بصورتها. تشوفها وتشيل أي واحدة.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <select id="stFilter" style="flex:0 1 160px">
+          <option value="all">الكل</option>
+          <option value="live">الشغالة</option>
+          <option value="expired">المنتهية</option>
+        </select>
+        <input id="stQ" type="text" placeholder="اسم صاحبها أو كلام فيها" autocomplete="off" style="flex:1 1 200px">
+        <button class="small primary" id="stLoad" type="button" style="min-height:40px">تحديث</button>
+        <span class="m" id="stSt"></span>
+      </div>
+      <div id="stRows"></div>
+    </div>
+
     <div class="card hidden" id="tab-security">
       <h2>الأمان</h2>
       <p class="hint">تغيير كلمة سر اللوحة، وتسجيل الخروج.</p>
@@ -10818,6 +11018,16 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
         <button class="primary" id="savePass">تغيير كلمة السر</button>
         <button id="logoutBtn">تسجيل الخروج</button>
+      </div>
+      <div style="margin-top:22px;border-top:1px solid #1b2a3a;padding-top:16px">
+        <h2 style="margin-top:0">الجلسات المفتوحة للوحة</h2>
+        <p class="hint">كل متصفح داخل بحساب اللوحة دلوقتي. تقدر تقفل أي واحد، أو تقفل كل الباقي وتسيب الجلسة اللي إنت فيها.</p>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+          <button class="small" id="seLoad" type="button" style="min-height:40px">تحديث الجلسات</button>
+          <button class="small danger" id="seRevokeOthers" type="button" style="min-height:40px">اقفل كل الباقي</button>
+          <span class="m" id="seSt"></span>
+        </div>
+        <div id="seRows" style="display:flex;flex-direction:column;gap:6px"></div>
       </div>
       <div style="margin-top:22px;border-top:1px solid #1b2a3a;padding-top:16px">
         <h2 style="margin-top:0">سجل تغييرات الإعدادات</h2>
@@ -10965,6 +11175,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
         + '<div class="m">اتعملت ' + shortDate(r.createdAt) + ' · كود الدعوة: ' + esc(r.code || '—') + '</div>'
         + '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'
         + '<button class="small" data-act="rename" data-id="' + r.id + '">تعديل الاسم</button>'
+        + '<button class="small" data-act="channel" data-id="' + r.id + '" data-on="' + (r.onlyAdmins ? '1' : '0') + '">' + (r.onlyAdmins ? 'قناة: الأدمن بس يكتب ✓' : 'خليها قناة (الأدمن بس يكتب)') + '</button>'
         + '<button class="small" data-act="members" data-id="' + r.id + '">الأعضاء</button>'
         + '<button class="small danger" data-act="delroom" data-id="' + r.id + '">حذف الغرفة</button>'
         + '</div>'
@@ -10984,6 +11195,8 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     var nm = nameEl ? nameEl.value.trim() : '';
     if (nm.length < 2) { appSetStatus('room', 'اكتب اسم الغرفة الأول', true); return; }
     var body = { name: nm, description: descEl ? descEl.value.trim() : '' };
+    var chEl = $('roomChannel');
+    if (chEl && chEl.checked) body.onlyAdmins = true;
     if (btn) btn.disabled = true;
     appSetStatus('room', 'بيتحفظ…', false);
     var up = Promise.resolve(null);
@@ -11013,6 +11226,15 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
   }
 
   function onRoomAction(ev){
+    var bCh = ev.currentTarget, actCh = bCh.getAttribute('data-act');
+    if (actCh === 'channel') {
+      var ridCh = bCh.getAttribute('data-id');
+      var onCh = bCh.getAttribute('data-on') === '1';
+      api('/api/admin/room/permissions', { method:'POST', body:{ id: ridCh, onlyAdmins: !onCh } })
+        .then(function(){ ok(!onCh ? 'بقت قناة: الأدمن بس يكتب' : 'بقت جروب: الكل يكتب'); loadData(); })
+        .catch(function(e){ err(e.message); });
+      return;
+    }
     var b = ev.currentTarget, id = b.getAttribute('data-id'), act = b.getAttribute('data-act');
     if (act === 'rename') {
       var room = findRoom(id);
@@ -16254,6 +16476,9 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
         + '<button class="small" data-uact="verify" data-uid="' + esc(u.id) + '" data-on="' + (u.verified ? '1' : '0') + '">' + (u.verified ? 'إلغاء التوثيق' : 'توثيق الحساب') + '</button>';
       if (u.suspended) html += '<button class="small" data-uact="unsuspend" data-uid="' + esc(u.id) + '">إلغاء الإيقاف</button>';
       else html += '<button class="small danger" data-uact="suspend" data-uid="' + esc(u.id) + '">إيقاف الحساب</button>';
+      html += '<button class="small" data-uact="password" data-uid="' + esc(u.id) + '">كلمة سر جديدة</button>';
+      html += '<button class="small" data-uact="logout" data-uid="' + esc(u.id) + '">اطرد كل أجهزته</button>';
+      html += '<button class="small" data-uact="owner" data-uid="' + esc(u.id) + '" data-on="' + (u.isOwner ? '1' : '0') + '">' + (u.isOwner ? 'شيل صلاحية الأدمن' : 'خليه أدمن') + '</button>';
       if (!u.isOwner) html += '<button class="small danger" data-uact="delete" data-uid="' + esc(u.id) + '" data-uname="' + esc(u.username) + '">حذف الحساب نهائياً</button>';
       html += '<button class="small" data-uact="close">إغلاق</button></div></div>';
       var box = $('userDetail');
@@ -16288,6 +16513,33 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     if (act === 'unsuspend') {
       api('/api/admin/users/' + encodeURIComponent(uid) + '/unsuspend', { method:'POST', body:{} })
         .then(function(){ ok('اتلغى الإيقاف'); refreshUser(uid); })
+        .catch(function(e){ err(e.message); });
+      return;
+    }
+    if (act === 'password') {
+      var pwIn = prompt('كلمة سر جديدة (٦ حروف على الأقل). سيبها فاضية وأنا أطلعلك واحدة قوية.', '');
+      if (pwIn === null) return;
+      api('/api/admin/users/' + encodeURIComponent(uid) + '/password', { method:'POST', body:{ password: pwIn, confirm: true } })
+        .then(function(r){
+          if (r.generated) alert('كلمة السر الجديدة: ' + r.password + '\\n\\nهتظهر مرة واحدة بس — انسخها وابعتها له دلوقتي.');
+          ok('اتغيرت كلمة السر واتقفلت جلساته');
+          refreshUser(uid);
+        })
+        .catch(function(e){ err(e.message); });
+      return;
+    }
+    if (act === 'logout') {
+      if (!confirm('هيخرج من كل الأجهزة دلوقتي. متأكد؟')) return;
+      api('/api/admin/users/' + encodeURIComponent(uid) + '/logout', { method:'POST', body:{ confirm: true } })
+        .then(function(r){ ok('اتقفلت ' + r.count + ' جلسة'); refreshUser(uid); })
+        .catch(function(e){ err(e.message); });
+      return;
+    }
+    if (act === 'owner') {
+      var onOw = b.getAttribute('data-on') !== '1';
+      if (onOw && !confirm('الحساب ده هيشوف لوحة الإدارة جوه التطبيق، ويقدر يوقف حسابات ويحذف محتوى. متأكد؟')) return;
+      api('/api/admin/users/' + encodeURIComponent(uid) + '/owner', { method:'POST', body:{ on: onOw, confirm: true } })
+        .then(function(){ ok(onOw ? 'بقى أدمن' : 'اتشالت صلاحية الأدمن'); refreshUser(uid); })
         .catch(function(e){ err(e.message); });
       return;
     }
@@ -16412,6 +16664,8 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     { k:'devices', label:'الأجهزة', cards:['devices'] },
     { k:'crashes', label:'الأعطال', cards:['crashes'] },
     { k:'security', label:'الأمان', cards:['security'] },
+    { k:'audit', label:'سجل العمليات', cards:['audit'] },
+    { k:'statuses', label:'اليوميات', cards:['statuses'] },
     { k:'notifs', label:'الإشعارات', cards:['notifs'] },
     { k:'review', label:'مراجعة التطبيق', cards:['review'] }
   ];
@@ -16419,7 +16673,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
   var NOTBUILT = ['video', 'products', 'search', 'web', 'html', 'quiz', 'stickers', 'audio', 'player', 'social', 'chatroom', 'chatsfinder', 'submenu', 'rss', 'cards', 'textimg', 'offices', 'forum', 'game', 'latest', 'qr', 'lastvisited', 'twod', 'pdf', 'anon', 'plugin', 'aicreate', 'notifs'];
   var NOTBUILT_NOTE = 'قيد البناء — البيانات بتتحفظ ومش بتظهر.';
   var curTabKey = 'overview';
-  var ALL_CARDS = ['verifyreq','storage','imagegen','youtube','tiktok','feeds','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review'];
+  var ALL_CARDS = ['verifyreq','storage','imagegen','youtube','tiktok','feeds','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review','audit','statuses'];
   var revOpen = null;
   var revData = null;
   function renderReview(){
@@ -16572,6 +16826,9 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       renderReview();
     }
     if (id === 'verifyreq') { vrAttach(); }
+    if (id === 'audit') { auAttach(); }
+    if (id === 'statuses') { stAttach(); }
+    if (id === 'overview') { ovAttach(); }
     if (id === 'appearance' || id === 'fontsounds' || id === 'bars' || id === 'texts' || id === 'behaviour' || id === 'identity' || id === 'screens') renderAppSettings();
     if (id === 'layout') renderLayout();
     if (id === 'crashes') loadCrashes();
@@ -16584,7 +16841,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
     if (id === 'translate') { trPaint(); trAttach(); }
     if (id === 'youtube') { ytPaint(); ytAttach(); }
     if (id === 'tiktok') { ttPaint(); ttAttach(); }
-    if (id === 'notifs') { bcAttach(); ntAttach(); }
+    if (id === 'notifs') { bcAttach(); ntAttach(); puAttach(); pbAttach(); }
     if (id === 'ai') { aiAttach(); }
     if (id === 'feeds') { fdAttach(); }
     if (id === 'aisettings') { aiSetAttach(); }
@@ -16891,7 +17148,7 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
   }
   function showTab(k){
     setTimeout(markKeys, 30);
-    if (k === 'security') setTimeout(saAttach, 60);
+    if (k === 'security') { setTimeout(saAttach, 60); setTimeout(seAttach, 80); }
     var nowEl = $('tabNow');
     if (nowEl) {
       var labNow = '';
@@ -17198,6 +17455,205 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
   });
   $('msgRoom').addEventListener('change', function(){ loadMessages(this.value); });
 
+  // ===== 4.540: تشغيل تبويبات اللوحة الجديدة على أي ضغطة في القائمة =====
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    var b = (t && t.closest) ? t.closest('#navFlat button[data-tab]') : null;
+    if (!b) return;
+    var k = b.getAttribute('data-tab');
+    setTimeout(function(){
+      try {
+        if (k === 'audit') auAttach();
+        else if (k === 'statuses') stAttach();
+        else if (k === 'overview') ovAttach();
+        else if (k === 'security') seAttach();
+        else if (k === 'notifs') pbAttach();
+      } catch (e) { }
+    }, 150);
+  });
+  // ===== 4.540: سجل العمليات =====
+  function auAttach(){
+    var b = $('auLoad');
+    if (b && !b.getAttribute('data-b')) { b.setAttribute('data-b','1'); b.addEventListener('click', auLoad); }
+    var f = $('auOnlyFail');
+    if (f && !f.getAttribute('data-b')) { f.setAttribute('data-b','1'); f.addEventListener('change', auLoad); }
+    var q = $('auQ');
+    if (q && !q.getAttribute('data-b')) { q.setAttribute('data-b','1'); q.addEventListener('keydown', function(ev){ if (ev.key === 'Enter') auLoad(); }); }
+    auLoad();
+  }
+  function auLoad(){
+    var box = $('auRows');
+    if (!box) return;
+    var q = $('auQ') ? String($('auQ').value || '').trim() : '';
+    var onlyFail = ($('auOnlyFail') && $('auOnlyFail').checked) ? '1' : '0';
+    box.innerHTML = '<p class="hint">جارٍ القراءة…</p>';
+    api('/api/admin/audit?limit=200&q=' + encodeURIComponent(q) + '&fail=' + onlyFail).then(function(d){
+      var st = $('auSt');
+      if (st) st.textContent = d.total + ' عملية · معروض ' + d.count;
+      if (!d.count) { box.innerHTML = '<p class="hint">مفيش عمليات مسجلة لسه.</p>'; return; }
+      var h = '';
+      d.items.forEach(function(r){
+        h += '<div class="item"><div class="flex"><div class="t">' + esc(r.action) + (r.ok ? '' : ' <span class="pill">فشل</span>') + '</div><span class="pill">' + esc(r.actor) + '</span></div>'
+          + '<div class="m">' + shortDate(r.at) + ' · ' + esc(r.method) + ' ' + esc(r.path) + (r.error ? ' · ' + esc(r.error) : '') + '</div></div>';
+      });
+      box.innerHTML = h;
+    }).catch(function(e){ box.innerHTML = '<p class="hint">' + esc(appErrText(e)) + '</p>'; });
+  }
+  // ===== 4.540: اليوميات =====
+  function stAttach(){
+    var b = $('stLoad');
+    if (b && !b.getAttribute('data-b')) { b.setAttribute('data-b','1'); b.addEventListener('click', stLoad); }
+    var sel = $('stFilter');
+    if (sel && !sel.getAttribute('data-b')) { sel.setAttribute('data-b','1'); sel.addEventListener('change', stLoad); }
+    var q = $('stQ');
+    if (q && !q.getAttribute('data-b')) { q.setAttribute('data-b','1'); q.addEventListener('keydown', function(ev){ if (ev.key === 'Enter') stLoad(); }); }
+    stLoad();
+  }
+  function stLoad(){
+    var box = $('stRows');
+    if (!box) return;
+    var f = $('stFilter') ? $('stFilter').value : 'all';
+    var q = $('stQ') ? String($('stQ').value || '').trim() : '';
+    box.innerHTML = '<p class="hint">جارٍ القراءة…</p>';
+    api('/api/admin/statuses?status=' + encodeURIComponent(f) + '&q=' + encodeURIComponent(q) + '&limit=60').then(function(d){
+      var stt = $('stSt');
+      if (stt) stt.textContent = d.total + ' يومية · معروض ' + d.count;
+      if (!d.count) { box.innerHTML = '<p class="hint">مفيش يوميات مطابقة.</p>'; return; }
+      var h = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">';
+      d.items.forEach(function(s){
+        var media = '';
+        if (s.file && /^https?:/.test(String(s.file))) {
+          if (String(s.type || '').indexOf('video') >= 0) media = '<video src="' + esc(s.file) + '" style="width:100%;height:110px;object-fit:cover;border-radius:8px" muted playsinline></video>';
+          else media = '<img src="' + esc(s.file) + '" style="width:100%;height:110px;object-fit:cover;border-radius:8px" alt="">';
+        }
+        h += '<div class="item">' + media
+          + '<div class="t" style="font-size:12.5px">' + esc(s.name || s.username || s.uid) + '</div>'
+          + '<div class="m" style="font-size:11.5px">' + esc(s.type || 'text') + ' · ' + (s.live ? 'شغالة' : 'منتهية') + ' · ' + s.views + ' مشاهدة</div>'
+          + '<div class="m" style="font-size:11px">' + shortDate(s.createdAt) + '</div>'
+          + (s.text ? '<div class="m" style="font-size:11.5px">' + esc(String(s.text).slice(0,80)) + '</div>' : '')
+          + '<div style="margin-top:8px"><button class="small danger" data-sdel="' + esc(s.id) + '">حذف</button></div></div>';
+      });
+      h += '</div>';
+      box.innerHTML = h;
+      var bs = box.querySelectorAll('button[data-sdel]');
+      for (var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(ev){
+        var id = ev.currentTarget.getAttribute('data-sdel');
+        if (!confirm('حذف اليومية دي نهائياً؟')) return;
+        api('/api/admin/statuses/' + encodeURIComponent(id), { method:'DELETE', body:{ confirm:true } })
+          .then(function(){ ok('اتحذفت اليومية'); stLoad(); })
+          .catch(function(e){ err(e.message); });
+      });
+    }).catch(function(e){ box.innerHTML = '<p class="hint">' + esc(appErrText(e)) + '</p>'; });
+  }
+  // ===== 4.540: جلسات اللوحة =====
+  function seAttach(){
+    var b = $('seLoad');
+    if (b && !b.getAttribute('data-b')) { b.setAttribute('data-b','1'); b.addEventListener('click', seLoad); }
+    var r = $('seRevokeOthers');
+    if (r && !r.getAttribute('data-b')) {
+      r.setAttribute('data-b','1');
+      r.addEventListener('click', function(){
+        if (!confirm('هتقفل كل جلسة تانية وتفضل إنت داخل. تمام؟')) return;
+        api('/api/admin/sessions/revoke', { method:'POST', body:{ others:true, confirm:true } })
+          .then(function(d){ ok('اتقفلت ' + d.count + ' جلسة'); seLoad(); })
+          .catch(function(e){ err(e.message); });
+      });
+    }
+    seLoad();
+  }
+  function seLoad(){
+    var box = $('seRows');
+    if (!box) return;
+    box.innerHTML = '<p class="hint">جارٍ القراءة…</p>';
+    api('/api/admin/sessions').then(function(d){
+      var st = $('seSt');
+      if (st) st.textContent = d.count + ' جلسة مفتوحة';
+      if (!d.count) { box.innerHTML = '<p class="hint">مفيش جلسات.</p>'; return; }
+      var h = '';
+      d.sessions.forEach(function(s){
+        h += '<div class="item"><div class="flex"><div class="t">' + (s.current ? 'الجلسة اللي إنت فيها' : 'جلسة تانية') + '</div>'
+          + '<span class="pill">' + esc(s.ip || 'IP غير معروف') + '</span></div>'
+          + '<div class="m">دخلت: ' + shortDate(s.at) + ' · تنتهي: ' + shortDate(s.expiresAt) + '</div>'
+          + '<div class="m" style="direction:ltr;text-align:left;font-size:11px">' + esc(String(s.ua || '').slice(0, 90)) + '</div>'
+          + (s.current ? '' : '<div style="margin-top:8px"><button class="small danger" data-serev="' + esc(s.sid) + '">اقفل الجلسة دي</button></div>')
+          + '</div>';
+      });
+      box.innerHTML = h;
+      var bs = box.querySelectorAll('button[data-serev]');
+      for (var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(ev){
+        var sid = ev.currentTarget.getAttribute('data-serev');
+        if (!confirm('تقفل الجلسة دي؟')) return;
+        api('/api/admin/sessions/revoke', { method:'POST', body:{ sid: sid, confirm:true } })
+          .then(function(){ ok('اتقفلت'); seLoad(); })
+          .catch(function(e){ err(e.message); });
+      });
+    }).catch(function(e){ box.innerHTML = '<p class="hint">' + esc(appErrText(e)) + '</p>'; });
+  }
+  // ===== 4.540: أرقام النشاط =====
+  function ovAttach(){
+    var box = $('dashLive');
+    if (!box) return;
+    box.innerHTML = '<p class="hint">جارٍ حساب الأرقام…</p>';
+    api('/api/admin/stats').then(function(d){
+      var s = d.stats || {};
+      var a = s.activeUsers || {};
+      var dl = s.downloads || {};
+      var h = '<h3 style="margin:0 0 8px">أرقام النشاط</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px">';
+      h += '<div class="item"><div class="t">' + (a.dau || 0) + '</div><div class="m">فتحوا التطبيق آخر ٢٤ ساعة</div></div>';
+      h += '<div class="item"><div class="t">' + (a.wau || 0) + '</div><div class="m">آخر ٧ أيام</div></div>';
+      h += '<div class="item"><div class="t">' + (a.mau || 0) + '</div><div class="m">آخر ٣٠ يوم</div></div>';
+      h += '<div class="item"><div class="t">' + (dl.total || 0) + '</div><div class="m">تنزيل APK من السيرفر</div></div>';
+      h += '</div>';
+      if (s.topStatuses && s.topStatuses.length) {
+        h += '<h3 style="margin:16px 0 8px">أكثر اليوميات مشاهدة</h3>';
+        s.topStatuses.forEach(function(x){ h += '<div class="item"><div class="t">' + esc(x.name || x.id) + '</div><div class="m">' + x.views + ' مشاهدة · ' + esc(String(x.text || '').slice(0, 60)) + '</div></div>'; });
+      }
+      if (s.topPosts && s.topPosts.length) {
+        h += '<h3 style="margin:16px 0 8px">أكثر المنشورات مشاهدة</h3>';
+        s.topPosts.forEach(function(x){ h += '<div class="item"><div class="t">' + esc(x.name || x.id) + '</div><div class="m">' + x.views + ' مشاهدة · ' + esc(String(x.text || '').slice(0, 60)) + '</div></div>'; });
+      }
+      box.innerHTML = h;
+    }).catch(function(e){ box.innerHTML = '<p class="hint">' + esc(appErrText(e)) + '</p>'; });
+  }
+  // ===== 4.540: إشعار لمستخدم واحد =====
+  function pbAttach(){
+    var b = $('pbSend');
+    if (!b || b.getAttribute('data-b')) return;
+    b.setAttribute('data-b','1');
+    b.addEventListener('click', function(){
+      var targets = String($('pbUsers').value || '').trim();
+      var title = String($('pbTitle').value || '').trim();
+      var body = String($('pbBody').value || '').trim();
+      var st = $('pbSt');
+      if (!targets) { err('اكتب أسماء المستخدمين أو أرقامهم بفاصلة'); return; }
+      if (!body) { err('اكتب نص الإشعار'); return; }
+      if (st) st.textContent = 'جارٍ الإرسال…';
+      api('/api/admin/push/bulk', { method:'POST', body:{ targets: targets, title: title, body: body } })
+        .then(function(d){
+          if (st) st.textContent = 'وصل لـ ' + d.count + (d.missing && d.missing.length ? ' · مش موجودين: ' + d.missing.join(', ') : '');
+          ok('اتبعت لـ ' + d.count + ' مستخدم');
+          $('pbBody').value = '';
+        })
+        .catch(function(e){ if (st) st.textContent = ''; err(e.message); });
+    });
+  }
+  function puAttach(){
+    var b = $('puSend');
+    if (!b || b.getAttribute('data-b')) return;
+    b.setAttribute('data-b','1');
+    b.addEventListener('click', function(){
+      var uid = String($('puUser').value || '').trim();
+      var title = String($('puTitle').value || '').trim();
+      var body = String($('puBody').value || '').trim();
+      var st = $('puSt');
+      if (!uid) { err('اكتب اسم المستخدم أو الـ ID'); return; }
+      if (!body) { err('اكتب نص الإشعار'); return; }
+      if (st) st.textContent = 'جارٍ الإرسال…';
+      api('/api/admin/push/user', { method:'POST', body:{ uid: uid, title: title, body: body } })
+        .then(function(d){ if (st) st.textContent = 'وصل لـ @' + (d.username || uid); ok('اتبعت'); $('puBody').value = ''; })
+        .catch(function(e){ if (st) st.textContent = ''; err(e.message); });
+    });
+  }
   start();
 })();
 // عين إظهار/إخفاء كلمة السر في كل حقول الباسورد
@@ -18037,6 +18493,9 @@ function statusPage(req) {
 const server = http.createServer(async (req, res) => {
   const url = parseUrl(req);
   const p = url.pathname;
+  if (String(p).indexOf('/api/admin/') === 0 && req.method !== 'GET') {
+    res.__adm = { path: String(p), method: req.method, actor: (req.headers && req.headers['x-ci-key']) ? 'ci' : 'panel' };
+  }
 
   if (req.method === 'OPTIONS') return send(res, 204, '');
 
@@ -18666,6 +19125,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/app/download' && (req.method === 'GET' || req.method === 'HEAD')) {
       const L = settings.appLatest;
       if (!L || !L.key) return fail(res, 404, 'no_release');
+      if (req.method === 'GET') appDownloadsBump(L.versionCode || L.version || '?');
       if (!B2_ON) return fail(res, 503, 'storage_not_configured');
       const total = Number(L.size) || 0;
       const fname = 'topy-one-' + String(L.versionCode || 'latest') + '.apk';
@@ -19537,7 +19997,7 @@ const server = http.createServer(async (req, res) => {
       if (!setupAllowed) return fail(res, 403, setupKey ? 'setup_key_required' : 'setup_owner_required');
       if (String(body.password || '').length < 8) return fail(res, 400, 'password_short');
       await setAdminPassword(body.password);
-      return send(res, 200, { token: newAdminToken() });
+      return send(res, 200, { token: newAdminToken(req) });
     }
     if (p === '/api/admin/login' && req.method === 'POST') {
       // 4.179: اللوحة كانت من غير أي حد للمحاولات — كلمة سر واحدة هي كل الأمان، فتخمينها كان مفتوح
@@ -19553,7 +20013,7 @@ const server = http.createServer(async (req, res) => {
         for (const kv of adminChallenges.entries()) if (Date.now() - kv[1].at > 5 * 60 * 1000) adminChallenges.delete(kv[0]);
         return send(res, 200, { twoFactorRequired: true, challenge: ch, expiresInSec: 300 });
       }
-      return send(res, 200, { token: newAdminToken() });
+      return send(res, 200, { token: newAdminToken(req) });
     }
     if (p === '/api/admin/login/2fa' && req.method === 'POST') {
       if (!rateLimit('admin2fa:ip:' + clientIp(req), 12, 60000)) return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
@@ -19570,7 +20030,7 @@ const server = http.createServer(async (req, res) => {
       if (!good) good = await consumeRecoveryCode(body.code);
       if (!good) return fail(res, 401, 'code_invalid');
       adminChallenges.delete(cid);
-      return send(res, 200, { token: newAdminToken() });
+      return send(res, 200, { token: newAdminToken(req) });
     }
     // 4.269: إعادة تعيين كلمة سر اللوحة — من غير جلسة، بمفتاح التهيئة أو بحساب صاحب التطبيق
     if (p === '/api/admin/reset' && req.method === 'POST') {
@@ -19596,7 +20056,7 @@ const server = http.createServer(async (req, res) => {
       // إعادة التعيين معناها إن أي جلسة قديمة تخرج
       for (const kOld of Object.keys(adminSessions)) delete adminSessions[kOld];
       saveAdminSessions();
-      return send(res, 200, { ok: true, token: newAdminToken() });
+      return send(res, 200, { ok: true, token: newAdminToken(req) });
     }
     if (p.indexOf('/api/admin/') === 0) {
       // 4.293: صاحب التطبيق بتوكنه بيقدر على مسارين بس: الإعدادات والبث
@@ -20564,6 +21024,162 @@ const server = http.createServer(async (req, res) => {
       if (p === '/api/admin/settings/audit' && req.method === 'GET') {
         const limA = Math.max(1, Math.min(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 200));
         return send(res, 200, { ok: true, count: Math.min(limA, settingsAudit.length), total: settingsAudit.length, items: settingsAudit.slice(0, limA) });
+      }
+      // ===== 4.540: سجل عمليات اللوحة — قراءة =====
+      if (p === '/api/admin/audit' && req.method === 'GET') {
+        const limAu = Math.max(1, Math.min(parseInt(url.searchParams.get('limit') || '100', 10) || 100, 400));
+        const qAu = String(url.searchParams.get('q') || '').trim().toLowerCase();
+        const failAu = String(url.searchParams.get('fail') || '') === '1';
+        let rowsAu = adminAudit.slice();
+        if (failAu) rowsAu = rowsAu.filter((r) => r && r.ok === false);
+        if (qAu) rowsAu = rowsAu.filter((r) => (String(r.action || '') + ' ' + String(r.path || '') + ' ' + String(r.actor || '')).toLowerCase().indexOf(qAu) >= 0);
+        return send(res, 200, { ok: true, total: rowsAu.length, count: Math.min(limAu, rowsAu.length), items: rowsAu.slice(0, limAu) });
+      }
+      // ===== 4.540: الجلسات المفتوحة للوحة =====
+      if (p === '/api/admin/sessions' && req.method === 'GET') {
+        const nowSe = Date.now();
+        const curSe = adminTokenOf(req, url);
+        const rowsSe = Object.keys(adminSessions)
+          .filter((t) => adminSessions[t] > nowSe)
+          .map((t) => {
+            const m = adminSessionMeta[t] || {};
+            return { sid: t.slice(0, 12), at: m.at || null, ip: m.ip || '', ua: m.ua || '', expiresAt: new Date(adminSessions[t]).toISOString(), current: t === curSe };
+          })
+          .sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
+        return send(res, 200, { ok: true, count: rowsSe.length, sessions: rowsSe });
+      }
+      if (p === '/api/admin/sessions/revoke' && req.method === 'POST') {
+        const bodySe = await readJsonBody(req);
+        if (!bodySe) return fail(res, 400, 'bad_json');
+        const curSe2 = adminTokenOf(req, url);
+        let nSe = 0;
+        if (bodySe.others === true) {
+          for (const t of Object.keys(adminSessions)) {
+            if (t === curSe2) continue;
+            delete adminSessions[t];
+            delete adminSessionMeta[t];
+            nSe++;
+          }
+        } else {
+          const sidSe = String(bodySe.sid || '');
+          if (sidSe.length < 6) return fail(res, 400, 'sid_invalid');
+          let hitCur = false;
+          for (const t of Object.keys(adminSessions)) {
+            if (t.indexOf(sidSe) !== 0) continue;
+            if (t === curSe2) { hitCur = true; continue; }
+            delete adminSessions[t];
+            delete adminSessionMeta[t];
+            nSe++;
+          }
+          if (!nSe && hitCur) return fail(res, 400, 'cannot_revoke_current');
+        }
+        saveAdminSessions();
+        return send(res, 200, { ok: true, count: nSe });
+      }
+      // ===== 4.540: تصفح كل اليوميات من اللوحة =====
+      if (p === '/api/admin/statuses' && req.method === 'GET') {
+        const stF = String(url.searchParams.get('status') || 'all');
+        const qSt = String(url.searchParams.get('q') || '').trim().toLowerCase();
+        const limSt = Math.max(1, Math.min(parseInt(url.searchParams.get('limit') || '60', 10) || 60, 200));
+        const nowSt = Date.now();
+        let rowsSt = statuses.map((st) => {
+          const uSt = userById(st.uid) || null;
+          let fileUrlSt = null;
+          if (st.file) {
+            try { fileUrlSt = fileMeta[st.file] ? fileUrl(st.file) : String(st.file); } catch (e) { fileUrlSt = null; }
+          }
+          const liveSt = !!(st.highlightedAt) || (st.expiresAt ? new Date(st.expiresAt).getTime() > nowSt : false);
+          return {
+            id: st.id,
+            uid: st.uid,
+            name: uSt ? (uSt.displayName || uSt.username || st.uid) : '',
+            username: uSt ? (uSt.username || '') : '',
+            type: st.type || 'text',
+            text: st.text || '',
+            file: fileUrlSt,
+            createdAt: st.createdAt || null,
+            expiresAt: st.expiresAt || null,
+            live: liveSt,
+            highlighted: !!st.highlightedAt,
+            hours: st.hours || null,
+            views: (views[viewKey('status', st.id)] || []).length
+          };
+        });
+        if (stF === 'live') rowsSt = rowsSt.filter((r) => r.live);
+        else if (stF === 'expired') rowsSt = rowsSt.filter((r) => !r.live);
+        if (qSt) rowsSt = rowsSt.filter((r) => (r.name + ' ' + r.username + ' ' + r.text).toLowerCase().indexOf(qSt) >= 0);
+        rowsSt.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        return send(res, 200, { ok: true, total: rowsSt.length, count: Math.min(limSt, rowsSt.length), items: rowsSt.slice(0, limSt) });
+      }
+      // ===== 4.540: إشعار لمستخدم واحد =====
+      if (p === '/api/admin/push/user' && req.method === 'POST') {
+        const bodyPu = await readJsonBody(req);
+        if (!bodyPu) return fail(res, 400, 'bad_json');
+        const keyPu = String(bodyPu.uid || bodyPu.username || '').trim();
+        if (!keyPu) return fail(res, 400, 'user_required');
+        const targetPu = userById(keyPu) || users.find((u) => u && String(u.username || '').toLowerCase() === keyPu.replace(/^@/, '').toLowerCase()) || null;
+        if (!targetPu) return fail(res, 404, 'user_not_found');
+        const titlePu = String(bodyPu.title || 'TOPY One').trim().slice(0, 120) || 'TOPY One';
+        const textPu = String(bodyPu.body || '').trim().slice(0, 240);
+        if (!textPu) return fail(res, 400, 'empty_body');
+        try {
+          const listPu = notifListOf(targetPu.id);
+          listPu.unshift({ key: 'admin:' + Date.now(), type: 'admin', text: textPu, at: new Date().toISOString(), read: false, admin: true });
+          saveNotifs();
+        } catch (e) { }
+        try { fcmSendToUser(targetPu.id, { type: 'admin', title: titlePu, body: textPu }).catch(() => { }); } catch (e) { }
+        return send(res, 200, { ok: true, uid: targetPu.id, username: targetPu.username || '' });
+      }
+      // ===== 4.540: كلمة سر جديدة لمستخدم =====
+      const mAPw = /^\/api\/admin\/users\/([^/]+)\/password$/.exec(p);
+      if (mAPw && req.method === 'POST') {
+        const targetPw = userById(mAPw[1]);
+        if (!targetPw) return fail(res, 404, 'user_not_found');
+        const bodyPw = await readJsonBody(req);
+        if (!bodyPw) return fail(res, 400, 'bad_json');
+        let pwNew = String(bodyPw.password || '').trim();
+        const generatedPw = !pwNew;
+        if (generatedPw) {
+          const abcPw = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+          const bPw = crypto.randomBytes(12);
+          pwNew = '';
+          for (let i = 0; i < 10; i++) pwNew += abcPw[bPw[i] % abcPw.length];
+        }
+        if (pwNew.length < 6) return fail(res, 400, 'password_short');
+        const saltPw = crypto.randomBytes(16).toString('hex');
+        targetPw.salt = saltPw;
+        targetPw.hash = hashPassword(pwNew, saltPw);
+        targetPw.passwordChangedAt = new Date().toISOString();
+        targetPw.passwordChangedBy = 'panel';
+        saveUsers();
+        const killedPw = killSessionsOf(targetPw.id);
+        return send(res, 200, { ok: true, generated: generatedPw, password: generatedPw ? pwNew : null, revokedSessions: killedPw, user: { id: targetPw.id, username: targetPw.username || '' } });
+      }
+      // ===== 4.540: أدمن التطبيق من اللوحة =====
+      const mAOw = /^\/api\/admin\/users\/([^/]+)\/owner$/.exec(p);
+      if (mAOw && req.method === 'POST') {
+        const targetOw = userById(mAOw[1]);
+        if (!targetOw) return fail(res, 404, 'user_not_found');
+        const bodyOw = await readJsonBody(req);
+        if (!bodyOw) return fail(res, 400, 'bad_json');
+        const onOw = bodyOw.on !== false;
+        const idOw = String(targetOw.id);
+        const fromEnv = ADMIN_UIDS.indexOf(idOw) >= 0;
+        const listOw = ownersExtra().slice();
+        const iOw = listOw.indexOf(idOw);
+        if (onOw && iOw < 0) listOw.push(idOw);
+        if (!onOw && iOw >= 0) listOw.splice(iOw, 1);
+        if (!onOw && fromEnv) return fail(res, 400, 'owner_from_env');
+        ownersExtraSet(listOw);
+        return send(res, 200, { ok: true, owner: onOw, user: { id: targetOw.id, username: targetOw.username || '' } });
+      }
+      // ===== 4.540: طرد مستخدم من كل أجهزته =====
+      const mALg = /^\/api\/admin\/users\/([^/]+)\/logout$/.exec(p);
+      if (mALg && req.method === 'POST') {
+        const targetLg = userById(mALg[1]);
+        if (!targetLg) return fail(res, 404, 'user_not_found');
+        const nLg = killSessionsOf(targetLg.id);
+        return send(res, 200, { ok: true, count: nLg, user: { id: targetLg.id, username: targetLg.username || '' } });
       }
       if (p === '/api/admin/settings' && req.method === 'POST') {
         const rawBody = await readJsonBody(req);
@@ -21568,7 +22184,48 @@ const server = http.createServer(async (req, res) => {
         if (!owner) return fail(res, 400, 'no_owner');
         const made = createRoomAs(owner, body);
         if (made.error) return fail(res, made.status || 400, made.error);
+        // 4.540: «قناة» = الأدمن بس اللي يكتب — نفس المفتاح اللي التطبيق بيقراه
+        if (body.onlyAdmins === true || body.type === 'channel') {
+          made.room.onlyAdmins = true;
+          made.room.admins = made.room.admins && made.room.admins.length ? made.room.admins : [owner.id];
+          saveRooms();
+        }
         return send(res, 200, { ok: true, room: roomPayload(made.room, owner) });
+      }
+      // ===== 4.540: قناة ولا جروب — مين يقدر يكتب =====
+      if (p === '/api/admin/room/permissions' && req.method === 'POST') {
+        const bodyRp = await readJsonBody(req);
+        if (!bodyRp) return fail(res, 400, 'bad_json');
+        const roomRp = roomById(String(bodyRp.id || bodyRp.roomId || ''));
+        if (!roomRp) return fail(res, 404, 'room_not_found');
+        if (typeof bodyRp.onlyAdmins === 'boolean') roomRp.onlyAdmins = bodyRp.onlyAdmins;
+        saveRooms();
+        return send(res, 200, { ok: true, room: { id: roomRp.id, name: roomRp.name || '', onlyAdmins: !!roomRp.onlyAdmins, admins: (roomRp.admins || []).length } });
+      }
+      // ===== 4.540: إشعار لمجموعة مختارة من المستخدمين =====
+      if (p === '/api/admin/push/bulk' && req.method === 'POST') {
+        const bodyPb = await readJsonBody(req);
+        if (!bodyPb) return fail(res, 400, 'bad_json');
+        const textPb = String(bodyPb.body || '').trim().slice(0, 240);
+        if (!textPb) return fail(res, 400, 'empty_body');
+        const titlePb = String(bodyPb.title || 'TOPY One').trim().slice(0, 120) || 'TOPY One';
+        const rawPb = Array.isArray(bodyPb.targets) ? bodyPb.targets : String(bodyPb.targets || '').split(/[,\s]+/);
+        const wanted = rawPb.map((x) => String(x || '').trim().replace(/^@/, '')).filter(Boolean);
+        if (!wanted.length) return fail(res, 400, 'targets_required');
+        const sentTo = [];
+        const missing = [];
+        for (const key of wanted) {
+          const tu = userById(key) || users.find((u) => u && String(u.username || '').toLowerCase() === key.toLowerCase()) || null;
+          if (!tu) { missing.push(key); continue; }
+          try {
+            const listPb = notifListOf(tu.id);
+            listPb.unshift({ key: 'admin:' + Date.now() + ':' + tu.id, type: 'admin', text: textPb, at: new Date().toISOString(), read: false, admin: true });
+          } catch (e) { }
+          try { fcmSendToUser(tu.id, { type: 'admin', title: titlePb, body: textPb }).catch(() => { }); } catch (e) { }
+          sentTo.push(tu.username || tu.id);
+        }
+        try { saveNotifs(); } catch (e) { }
+        return send(res, 200, { ok: true, count: sentTo.length, sent: sentTo.slice(0, 50), missing: missing.slice(0, 50) });
       }
       if (p === '/api/admin/member' && req.method === 'POST') {
         const body = await readJsonBody(req);
@@ -21577,6 +22234,17 @@ const server = http.createServer(async (req, res) => {
         if (!room) return fail(res, 404, 'room_not_found');
         if (!userById(body.userId)) return fail(res, 404, 'user_not_found');
         room.members = room.members || [];
+        room.admins = room.admins || [];
+        if (body.action === 'admin' || body.action === 'unadmin') {
+          const uidAdm = String(body.userId);
+          const iAdm = room.admins.indexOf(uidAdm);
+          if (body.action === 'admin') {
+            if (room.members.indexOf(body.userId) < 0) room.members.push(body.userId);
+            if (iAdm < 0) room.admins.push(uidAdm);
+          } else if (iAdm >= 0) room.admins.splice(iAdm, 1);
+          saveRooms();
+          return send(res, 200, { ok: true, admins: room.admins.length, isAdmin: body.action === 'admin' });
+        }
         if (body.action === 'add') {
           if (room.members.indexOf(body.userId) < 0) room.members.push(body.userId);
         } else {
