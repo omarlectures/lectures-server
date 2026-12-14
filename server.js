@@ -9326,7 +9326,7 @@ function adminStatsPayload() {
     // 4.542: القوائم بقت من العناصر الموجودة نفسها — العنصر المحذوف مايتعرضش بمعرّفه
     topStatuses: statuses.map(function (st) {
       const uT = userById(st.uid);
-      return { id: st.id, views: (views[viewKey('status', st.id)] || []).length, name: uT ? (uT.displayName || uT.username || 'مستخدم') : 'مستخدم محذوف', text: String(st.text || '').slice(0, 80), at: st.createdAt || null };
+      return { id: st.id, views: (views[viewKey('status', st.id)] || []).length, name: uT ? (uT.displayName || uT.username || 'مستخدم') : 'مستخدم محذوف', text: String(st.text || '').slice(0, 80), mediaKind: (String(st.type || '') === 'video' || String(st.type || '') === 'image' || String(st.type || '') === 'audio') ? String(st.type) : '', at: st.createdAt || null };
     }).sort(function (a, b) { return b.views - a.views; }).slice(0, 5),
     topPosts: posts.map(function (po) {
       const uP = userById(po.uid);
@@ -17527,14 +17527,22 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       var h = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">';
       d.items.forEach(function(s){
         var media = '';
-        if (s.file && /^https?:/.test(String(s.file))) {
-          if (String(s.type || '').indexOf('video') >= 0) media = '<video src="' + esc(s.file) + '" style="width:100%;height:110px;object-fit:cover;border-radius:8px" muted playsinline></video>';
-          else media = '<img src="' + esc(s.file) + '" style="width:100%;height:110px;object-fit:cover;border-radius:8px" alt="">';
+        var kind = String(s.mediaKind || '');
+        if (!kind) { var tyS = String(s.type || ''); if (tyS === 'video' || tyS === 'image' || tyS === 'audio') kind = tyS; }
+        var fS = String(s.file || '');
+        var okS = fS.indexOf('http') === 0 || fS.charAt(0) === '/';
+        if (okS) {
+          if (kind === 'video') media = '<video src="' + esc(fS) + '" style="width:100%;height:110px;object-fit:cover;border-radius:8px;background:#000" muted playsinline controls></video>';
+          else if (kind === 'audio') media = '<div style="height:44px;display:flex;align-items:center;padding:0 8px;border-radius:8px;background:var(--panel2);border:1px solid var(--line)"><audio src="' + esc(fS) + '" controls style="width:100%"></audio></div>';
+          else media = '<img src="' + esc(fS) + '" style="width:100%;height:110px;object-fit:cover;border-radius:8px" alt="">';
+        } else if (kind) {
+          var lblK = kind === 'video' ? 'فيديو' : (kind === 'image' ? 'صورة' : 'صوت');
+          media = '<div style="height:110px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:#6b7280;font-size:12px">' + lblK + ' — الملف مش متاح</div>';
         }
         h += '<div class="item">' + media
           + '<div class="t" style="font-size:12.5px">' + esc(s.name || s.username || 'مستخدم محذوف') + '</div>'
           + '<div class="m" style="font-size:11.5px">' + esc(s.type || 'text') + ' · ' + (s.live ? 'شغالة' : 'منتهية') + ' · ' + s.views + ' مشاهدة</div>'
-          + '<div class="m" style="font-size:11px">' + shortDate(s.createdAt) + '</div>'
+          + '<div class="m" style="font-size:11px">' + shortDate(s.createdAt) + (okS ? ' · <a href="' + esc(fS) + '" target="_blank" rel="noopener">افتح</a>' : '') + '</div>'
           + (s.text ? '<div class="m" style="font-size:11.5px">' + esc(String(s.text).slice(0,80)) + '</div>' : '')
           + '<div style="margin-top:8px"><button class="small danger" data-sdel="' + esc(s.id) + '">حذف</button></div></div>';
       });
@@ -17611,7 +17619,11 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       h += '</div>';
       if (s.topStatuses && s.topStatuses.length) {
         h += '<h3 style="margin:16px 0 8px">أكثر اليوميات مشاهدة</h3>';
-        s.topStatuses.forEach(function(x){ h += '<div class="item"><div class="t">' + esc(x.name || x.id) + '</div><div class="m">' + x.views + ' مشاهدة · ' + esc(String(x.text || '').slice(0, 60)) + '</div></div>'; });
+        s.topStatuses.forEach(function(x){
+          var labT = String(x.text || '').slice(0, 60);
+          if (!labT && x.mediaKind) labT = (x.mediaKind === 'video' ? 'فيديو' : (x.mediaKind === 'image' ? 'صورة' : 'صوت'));
+          h += '<div class="item"><div class="t">' + esc(x.name || x.id) + '</div><div class="m">' + x.views + ' مشاهدة' + (labT ? ' · ' + esc(labT) : '') + '</div></div>';
+        });
       }
       if (s.topPosts && s.topPosts.length) {
         h += '<h3 style="margin:16px 0 8px">أكثر المنشورات مشاهدة</h3>';
@@ -21012,23 +21024,6 @@ const server = http.createServer(async (req, res) => {
       }
       // 4.480: سجل تغييرات الإعدادات — للأدمن بس، وقيم حساسة متخفية
       // 4.485: شكل رد الحالات بس — أسماء الحقول وأنواعها، من غير أي محتوى ولا هوية
-      // ===== 4.545: قايمة ملفات الوسائط مع روابطها الموقّعة — قراءة فقط، للتشخيص والمراجعة
-      if (p === '/api/admin/media/files' && req.method === 'GET') {
-        const beF = String(url.searchParams.get('backend') || '').trim();
-        const limF = Math.max(1, Math.min(parseInt(url.searchParams.get('limit') || '100', 10) || 100, 500));
-        let rowsF = Object.keys(fileMeta).map((k) => fileMeta[k]).filter((m) => m && m.id);
-        if (beF) rowsF = rowsF.filter((m) => String(m.backend || '') === beF);
-        rowsF = rowsF.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
-        return send(res, 200, {
-          ok: true, total: rowsF.length, count: Math.min(limF, rowsF.length),
-          items: rowsF.slice(0, limF).map((m) => ({
-            id: m.id, name: m.name || '', mime: m.mime || '', size: Number(m.size) || 0,
-            backend: m.backend || '', archiveUrl: (m.archive && m.archive.url) || null,
-            b2Key: (m.remote && m.remote.key) || (m.b2 && m.b2.key) || null,
-            createdAt: m.createdAt || null, url: fileUrl(m.id)
-          }))
-        });
-      }
       // ===== 4.544: ترحيل وسائط archive.org إلى B2 — نسخ مش نقل، والتحقق بايت-ببايت قبل أي تحديث للبيانات
       if (p === '/api/admin/media/migrate-archive' && req.method === 'POST') {
         const rowsMig = [];
@@ -21153,9 +21148,29 @@ const server = http.createServer(async (req, res) => {
         const nowSt = Date.now();
         let rowsSt = statuses.map((st) => {
           const uSt = userById(st.uid) || null;
+          // 4.545: st.file كائن {id,name,mime,size} — قبل كده كان بيتحول نص «[object Object]»
           let fileUrlSt = null;
+          let mediaKindSt = '';
           if (st.file) {
-            try { fileUrlSt = fileMeta[st.file] ? fileUrl(st.file) : String(st.file); } catch (e) { fileUrlSt = null; }
+            try {
+              if (typeof st.file === 'string') {
+                if (/^https?:/i.test(st.file)) fileUrlSt = st.file;
+                else if (fileMeta[st.file]) fileUrlSt = fileUrl(st.file);
+              } else if (typeof st.file === 'object') {
+                const fidSt = st.file.id || null;
+                const rawSt = (typeof st.file.url === 'string') ? st.file.url : null;
+                if (fidSt && fileMeta[fidSt]) fileUrlSt = fileUrl(fidSt);
+                else if (rawSt && /^https?:/i.test(rawSt)) fileUrlSt = rawSt;
+                const mimeSt = String(st.file.mime || '');
+                if (mimeSt.indexOf('video') === 0) mediaKindSt = 'video';
+                else if (mimeSt.indexOf('image') === 0) mediaKindSt = 'image';
+                else if (mimeSt.indexOf('audio') === 0) mediaKindSt = 'audio';
+              }
+            } catch (e) { fileUrlSt = null; }
+          }
+          if (!mediaKindSt) {
+            const tSt = String(st.type || '');
+            if (tSt === 'video' || tSt === 'image' || tSt === 'audio') mediaKindSt = tSt;
           }
           const liveSt = !!(st.highlightedAt) || (st.expiresAt ? new Date(st.expiresAt).getTime() > nowSt : false);
           return {
@@ -21167,6 +21182,7 @@ const server = http.createServer(async (req, res) => {
             type: st.type || 'text',
             text: st.text || '',
             file: fileUrlSt,
+            mediaKind: mediaKindSt,
             createdAt: st.createdAt || null,
             expiresAt: st.expiresAt || null,
             live: liveSt,
