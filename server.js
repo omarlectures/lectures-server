@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.462';
+const SERVER_VER = '4.463';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -768,6 +768,9 @@ const DEFAULT_SETTINGS = {
   tiktok_links: '',
   aichat_on: '',
   aichat_limit_per_hour: '',
+  aichat_engine: '',
+  aichat_channels: '',
+  aichat_code_limit_per_hour: '',
   gemini_key: '',
   gemini_model: '',
   gemini_image_model: '',
@@ -6221,6 +6224,9 @@ function publicSettings() {
     notifTypes: String(settings.notifTypes || ''),
     aichat_on: String(settings.aichat_on || ''),
     aichat_limit_per_hour: String(settings.aichat_limit_per_hour || ''),
+    aichat_engine: String(settings.aichat_engine || ''),
+    aichat_channels: String(settings.aichat_channels || ''),
+    aichat_code_limit_per_hour: String(settings.aichat_code_limit_per_hour || ''),
     gemini_key: '',
     gemini_key_set: String(settings.gemini_key || '') ? '1' : '',
     gemini_model: String(settings.gemini_model || ''),
@@ -6533,6 +6539,9 @@ function publicSettings() {
     notifTypes: String(settings.notifTypes || ''),
     aichat_on: String(settings.aichat_on || ''),
     aichat_limit_per_hour: String(settings.aichat_limit_per_hour || ''),
+    aichat_engine: String(settings.aichat_engine || ''),
+    aichat_channels: String(settings.aichat_channels || ''),
+    aichat_code_limit_per_hour: String(settings.aichat_code_limit_per_hour || ''),
     gemini_key: '',
     gemini_key_set: String(settings.gemini_key || '') ? '1' : '',
     gemini_model: String(settings.gemini_model || ''),
@@ -6874,7 +6883,7 @@ async function geminiGenerate(task, text, lang) {
     const parts = (cand && cand.content && cand.content.parts) || [];
     const out = parts.map((x) => String((x && x.text) || '')).join('').trim();
     if (!out) { const e = new Error('empty'); e.code = 'empty'; throw e; }
-    return { model: GEMINI_MODEL, text: out.slice(0, 4000), ms: Date.now() - t0 };
+    return { model: GEMINI_MODEL, text: aiClip(out), ms: Date.now() - t0 };
   } finally {
     clearTimeout(timer);
   }
@@ -6936,7 +6945,7 @@ async function geminiTranslateOnce(text, to) {
     }
     if (!out) out = raw;
     if (srcLang) { srcLang = srcLang.slice(0, 2); if (srcLang === tgt) { same = true; out = ''; } }
-    return { model: GEMINI_MODEL, src: srcLang, text: out.slice(0, 4000), same: same, ms: Date.now() - t0 };
+    return { model: GEMINI_MODEL, src: srcLang, text: aiClip(out), same: same, ms: Date.now() - t0 };
   } finally {
     clearTimeout(timer);
   }
@@ -7499,6 +7508,80 @@ function aiChatLimit() {
   const n = parseInt(settings.aichat_limit_per_hour, 10);
   return Number.isFinite(n) && n > 0 ? n : 30;
 }
+// 4.463: محرّك المساعد الافتراضي + القنوات اللي بيرد عليها + عدّاد الساعة
+const AI_CHANNELS = ['panel', 'app'];
+function aiEngineNow() {
+  const v = String(settings.aichat_engine || '').trim().toLowerCase();
+  return (v === 'gemini' || v === 'grok') ? v : 'free';
+}
+function aiChannelsList() {
+  const raw = String(settings.aichat_channels || '').trim();
+  if (!raw) return AI_CHANNELS.slice();
+  return raw.split(',').map(function (x) { return x.trim().toLowerCase(); }).filter(function (x) { return AI_CHANNELS.indexOf(x) >= 0; });
+}
+function aiChannelOn(ch) {
+  return aiChannelsList().indexOf(String(ch || 'panel').toLowerCase()) >= 0;
+}
+const aiHourly = { hour: '', counts: {} };
+function aiHourlyHit(ch) {
+  const h = new Date().toISOString().slice(0, 13);
+  if (aiHourly.hour !== h) { aiHourly.hour = h; aiHourly.counts = {}; }
+  const k = String(ch || 'panel');
+  aiHourly.counts[k] = (aiHourly.counts[k] || 0) + 1;
+  return aiHourly.counts[k];
+}
+// 4.463: وضع كتابة الكود — له سقفه الخاص وطوله الخاص
+let AI_CODE_MODE = false;
+function aiClip(s) { return String(s || '').slice(0, AI_CODE_MODE ? 12000 : 4000); }
+function aiWantsCode(message) {
+  const m = String(message || '').trim();
+  if (!m) return false;
+  if (/(اكتب|اكتبلي|اكتب لي|اعمل|سوي|برمج|برمجة|كود|code|دالة|function|class|سكربت|script|كويري|query|استعلام)/i.test(m)) {
+    if (/(كود|code|دالة|function|class|سكربت|script|برمج|برمجة|استعلام|query)/i.test(m)) return true;
+  }
+  if (/(صلّح|صلح|fix|error|خطأ|استثناء|exception|stack ?trace|مش شغال|بايظ)/i.test(m) && /(كود|code|```|class |fun |def |function )/.test(m)) return true;
+  return false;
+}
+function aiCodeLimit() {
+  const n = parseInt(settings.aichat_code_limit_per_hour, 10);
+  return Number.isFinite(n) && n > 0 ? n : 20;
+}
+function aiHourlyUsed(ch) {
+  const h = new Date().toISOString().slice(0, 13);
+  if (aiHourly.hour !== h) return 0;
+  return aiHourly.counts[String(ch || 'panel')] || 0;
+}
+// 4.463: قاعدة معرفة اللوحة بتتولد من اللوحة نفسها — مش مكتوبة بإيد، فمش بتتقادم
+let PANEL_KB_CACHE = null;
+function panelKb() {
+  if (PANEL_KB_CACHE) return PANEL_KB_CACHE;
+  try {
+    const html = adminPage();
+    const secs = [];
+    const re = /data-tab="([a-z0-9_]+)">([^<]+)<\/button>/g;
+    let m;
+    while ((m = re.exec(html))) secs.push({ k: m[1], label: String(m[2] || '').trim() });
+    const cards = {};
+    const cre = /id="tab-([a-z0-9_]+)"[\s\S]{0,600}?<h2>([^<]+)<\/h2>/g;
+    while ((m = cre.exec(html))) cards[m[1]] = String(m[2] || '').trim();
+    const hints = {};
+    const hre = /id="tab-([a-z0-9_]+)"[\s\S]{0,900}?<p class="hint"[^>]*>([\s\S]{0,260}?)<\/p>/g;
+    while ((m = hre.exec(html))) { if (!hints[m[1]]) hints[m[1]] = String(m[2] || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200); }
+    const inputs = (html.match(/<input/g) || []).length;
+    const selects = (html.match(/<select/g) || []).length;
+    const wired = APP_WIRED_KEYS.length;
+    let out = 'أقسام لوحة التحكم الحقيقية (' + secs.length + ' قسم) — دي متولدة من اللوحة نفسها:';
+    for (const s of secs) {
+      const t = cards[s.k] || '';
+      const hint = hints[s.k] || '';
+      out += '\n- ' + s.label + (t && t !== s.label ? (' (' + t + ')') : '') + (hint ? (' — ' + hint) : '');
+    }
+    out += '\nعدد حقول الإدخال في اللوحة: ' + inputs + ' · عدد القوائم المنسدلة: ' + selects + ' · مفاتيح متوصلة بالتطبيق: ' + wired + '.';
+    out += '\nالمساعد يقدر ينفّذ بنفسه: قفل/تشغيل ميزة (يوتيوب، تيك توك، الترجمة، الصور، المساعد)، ظبط حد الصور في الساعة، إضافة/حذف قناة يوتيوب (الحذف بيطلب تأكيد)، وتغيير أي إعداد من نفس مفاتيح اللوحة.';
+    PANEL_KB_CACHE = out.slice(0, 9000);
+    return PANEL_KB_CACHE;
+  } catch (e) { return ''; }
+}
 const AI_APP_KB = [
   'تطبيق TOPY One: تطبيق محادثات ونشر على أندرويد (باكدج com.omar.lectures). اللغة عربي، والواجهة فيها شريط سفلي بأربع شاشات رئيسية.',
   'الشاشات الرئيسية في التطبيق: 1) المنشورات (فيد الصفحة الرئيسية: منشورات الناس اللي بتتابعهم، فيها زر منشور جديد بالأعلى). 2) بحث (تدور على حد بالاسم، وتشوف أحدث اليوميات). 3) المحادثات (قائمة الدردشات، والمحادثات المؤرشفة جواها). 4) حسابي (الملف الشخصي: صورتك، اسمك، اسم المستخدم، منشوراتك، ويومك).',
@@ -7532,7 +7615,7 @@ function aiPanelContextBase(message) {
   const base = 'أنت مساعد ذكي لتطبيق TOPY One ولمالكه. جاوب بالعربي المصري، باختصار وبخطوات عملية. لو المعلومة مش في اللي تحت، قول إنك مش متأكد بدل ما تخترع.';
   const keys = Object.keys(DEFAULT_SETTINGS).length;
   if (aud === 'panel') {
-    return base + '\n\nالجمهور: مالك التطبيق بيستخدم لوحة التحكم.\n' + AI_PANEL_KB + '\nعدد مفاتيح الإعدادات: ' + keys + '.';
+    return base + '\n\nالجمهور: مالك التطبيق بيستخدم لوحة التحكم.\n' + AI_PANEL_KB + '\n\n' + panelKb() + '\nعدد مفاتيح الإعدادات: ' + keys + '.';
   }
   return base + '\n\nالجمهور: مستخدم عادي على الموبايل.\n' + AI_APP_KB;
 }
@@ -7583,7 +7666,9 @@ async function aiTryAction(message) {
   if (feat && (offRe.test(msg) || onRe.test(msg))) {
     const val = offRe.test(msg) ? 'off' : '';
     await saveSettings(Object.assign({}, settings, { [feat.key]: val }));
-    return { action: { name: 'toggle', key: feat.key, value: val }, reply: (val === 'off' ? 'قفلت ' : 'شغّلت ') + feat.label + ' — المفتاح ' + feat.key + ' بقى ' + (val === 'off' ? 'off' : 'مفتوح') + '.' };
+    // 4.463: بنقرا المفتاح تاني بعد الحفظ — مفيش «تم» من غير تحقق
+    const readBack = String(settings[feat.key] || '');
+    return { action: { name: 'toggle', key: feat.key, value: val, readBack: readBack }, reply: (val === 'off' ? 'قفلت ' : 'شغّلت ') + feat.label + ' — المفتاح ' + feat.key + ' بقى ' + (val === 'off' ? 'off' : 'مفتوح') + '.' };
   }
   // حد الصور
   const limRe = /(حد|ليميت|عدد)[^\d]{0,12}(\d{1,2})/;
@@ -7664,7 +7749,7 @@ async function aiGeminiReply(message, history, extra) {
       if (!out) continue;
       aiCool.stats.gemini = (aiCool.stats.gemini || 0) + 1;
       aiCool.stats.lastEngine = 'gemini:' + model;
-      return { reply: out.slice(0, 4000), ms: Date.now() - t0, engine: 'gemini', model: model };
+      return { reply: aiClip(out), ms: Date.now() - t0, engine: 'gemini', model: model };
     } catch (e) {
       continue;
     } finally { clearTimeout(timer); }
@@ -7700,7 +7785,7 @@ async function aiGrokReply(message, history, extra) {
     if (!out) return null;
     aiCool.stats.grok = (aiCool.stats.grok || 0) + 1;
     aiCool.stats.lastEngine = 'grok:' + model;
-    return { reply: out.slice(0, 4000), ms: Date.now() - t0, engine: 'grok' };
+    return { reply: aiClip(out), ms: Date.now() - t0, engine: 'grok' };
   } catch (e) {
     return null;
   } finally { clearTimeout(timer); }
@@ -7757,7 +7842,7 @@ async function aiReply(message, history, engine, extra) {
   aiCool.stats.ok++;
   aiCool.stats.lastMs = Date.now() - t0;
   aiCool.stats.lastAt = new Date().toISOString();
-  return { reply: out.slice(0, 4000), ms: aiCool.stats.lastMs };
+  return { reply: aiClip(out), ms: aiCool.stats.lastMs };
 }
 // ===== 4.437: سحب الخلاصات لوحده كل ربع ساعة — عشان العنصر الجديد يوصل من غير ما حد يفتح التطبيق =====
 let feedSweepTimer = null;
@@ -8089,7 +8174,7 @@ async function trFast(text, to) {
     let src = (j && typeof j[2] === 'string') ? j[2].toLowerCase().slice(0, 2) : '';
     if (!src) src = trDetectSrc(text);
     const same = !!src && src === to;
-    return { engine: 'fast', src: src, text: same ? '' : out.slice(0, 4000), same: same, ms: Date.now() - t0 };
+    return { engine: 'fast', src: src, text: same ? '' : aiClip(out), same: same, ms: Date.now() - t0 };
   } finally {
     clearTimeout(timer);
   }
@@ -9634,6 +9719,18 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
         #aiChips button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
       </style>
       <h2>المساعد الذكي</h2>
+      <div class="item lpcard" id="aiCtlCard">
+        <div class="lprow" style="align-items:center"><div class="lpnamewrap"><div class="lpname">تشغيل المساعد</div><div class="lpid">aichat_on · مقفول = السيرفر بيرفض أي سؤال</div></div><button class="small" id="aiOnBtn" type="button">…</button></div>
+        <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">المحرّك</div><div class="lpid">aichat_engine · Grok مفيهوش مجاني، فبيرجع للمزوّد المجاني</div></div><select id="aiEngineSrv" style="flex:0 0 190px"><option value="free">المزوّد المجاني</option><option value="gemini">Gemini</option><option value="grok">Grok (بيرجع للمجاني)</option></select></div>
+        <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">حد الردود في الساعة</div><div class="lpid">aichat_limit_per_hour · 0 = الافتراضي 30</div></div><input id="aiLimitIn" type="number" min="0" max="200" style="flex:0 0 90px"><button class="small primary" id="aiLimitSave" type="button">حفظ</button></div>
+        <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">حد ردود الكود في الساعة</div><div class="lpid">aichat_code_limit_per_hour · 0 = الافتراضي 20 · منفصل عن حد المحادثة</div></div><input id="aiCodeLimitIn" type="number" min="0" max="200" style="flex:0 0 90px"><button class="small primary" id="aiCodeLimitSave" type="button">حفظ</button></div>
+        <div class="lprow" style="margin-top:10px;align-items:center;flex-wrap:wrap"><div class="lpnamewrap"><div class="lpname">القنوات اللي بيرد عليها</div><div class="lpid">aichat_channels · شيل قناة = السيرفر يرفضها</div></div>
+          <label style="display:flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="aiChPanel" style="width:auto"> اللوحة</label>
+          <label style="display:flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="aiChApp" style="width:auto"> التطبيق</label>
+          <button class="small" id="aiChSave" type="button">حفظ القنوات</button></div>
+        <p class="hint" style="margin:10px 0 0">المساعد بيعمل: يجاوب على أسئلة عن التطبيق وعن اللوحة نفسها، يولّد صور، يكتب كود كامل بأي لغة (Kotlin/Java/Python/JS/HTML/CSS/SQL…) ويصلّح كود مبعوت، يفتح ويقفل ميزات، ويغيّر إعدادات بالكلام — وكل تغيير بيقرا المفتاح تاني ويتأكد قبل ما يقول تم.</p>
+        <div class="m" id="st-aiCtl" style="margin-top:6px"></div>
+      </div>
       <div class="lprow" style="gap:8px;margin:6px 0 8px">
         <button class="small primary" id="aiNew" type="button">محادثة جديدة</button>
         <button class="small" id="aiSetBtn" type="button">الإعدادات</button>
@@ -12550,7 +12647,57 @@ input[type=text],input[type=password],textarea{direction:rtl;text-align:right}
       });
     }
   }
+  function aiCtlPaint() {
+    var s = (state.data && state.data.settings) || {};
+    var off = ['off', '0', 'false', 'no'].indexOf(String(s.aichat_on || '').trim().toLowerCase()) >= 0;
+    var b = $('aiOnBtn'); if (b) { b.textContent = off ? 'مقفول — اضغط للتشغيل' : 'شغال — اضغط للقفل'; b.className = 'small ' + (off ? '' : 'primary'); }
+    var en = $('aiEngineSrv'); if (en) en.value = (s.aichat_engine === 'gemini' || s.aichat_engine === 'grok') ? s.aichat_engine : 'free';
+    var li = $('aiLimitIn'); if (li && !li.value) li.value = String(parseInt(s.aichat_limit_per_hour, 10) || 30);
+    var cl = $('aiCodeLimitIn'); if (cl && !cl.value) cl.value = String(parseInt(s.aichat_code_limit_per_hour, 10) || 20);
+    var ch = String(s.aichat_channels || '').trim();
+    var list = ch ? ch.split(',').map(function (x) { return x.trim(); }).filter(Boolean) : ['panel', 'app'];
+    var cp = $('aiChPanel'); if (cp) cp.checked = list.indexOf('panel') >= 0;
+    var ca = $('aiChApp'); if (ca) ca.checked = list.indexOf('app') >= 0;
+  }
+  function aiCtlSave(body, okTxt) {
+    appSetStatus('aiCtl', 'بيحفظ…', false);
+    api('/api/admin/settings', { method: 'POST', body: body }).then(function (d) {
+      state.data.settings = d.settings;
+      aiCtlPaint();
+      var v = '';
+      for (var k in body) { v = String((state.data.settings || {})[k]); break; }
+      appSetStatus('aiCtl', okTxt + ' — المقروء من السيرفر: ' + (v === '' ? '(فاضي = الافتراضي)' : v), false);
+    }).catch(function (e) { appSetStatus('aiCtl', appErrText(e), true); });
+  }
+  function aiCtlAttach() {
+    aiCtlPaint();
+    var ob = $('aiOnBtn');
+    if (ob && !ob.getAttribute('data-b')) { ob.setAttribute('data-b', '1'); ob.addEventListener('click', function () {
+      var s = (state.data && state.data.settings) || {};
+      var off = ['off', '0', 'false', 'no'].indexOf(String(s.aichat_on || '').trim().toLowerCase()) >= 0;
+      aiCtlSave({ aichat_on: off ? '' : 'off' }, off ? 'المساعد اتشغّل' : 'المساعد اتقفل');
+    }); }
+    var en = $('aiEngineSrv');
+    if (en && !en.getAttribute('data-b')) { en.setAttribute('data-b', '1'); en.addEventListener('change', function () { aiCtlSave({ aichat_engine: en.value }, 'المحرّك اتحفظ'); }); }
+    var ls = $('aiLimitSave');
+    if (ls && !ls.getAttribute('data-b')) { ls.setAttribute('data-b', '1'); ls.addEventListener('click', function () {
+      var n = parseInt(($('aiLimitIn') || {}).value, 10); if (!isFinite(n) || n < 0) n = 0; if (n > 200) n = 200;
+      aiCtlSave({ aichat_limit_per_hour: n }, 'الحد اتحفظ');
+    }); }
+    var cls = $('aiCodeLimitSave');
+    if (cls && !cls.getAttribute('data-b')) { cls.setAttribute('data-b', '1'); cls.addEventListener('click', function () {
+      var n2 = parseInt(($('aiCodeLimitIn') || {}).value, 10); if (!isFinite(n2) || n2 < 0) n2 = 0; if (n2 > 200) n2 = 200;
+      aiCtlSave({ aichat_code_limit_per_hour: n2 }, 'حد الكود اتحفظ');
+    }); }
+    var cs = $('aiChSave');
+    if (cs && !cs.getAttribute('data-b')) { cs.setAttribute('data-b', '1'); cs.addEventListener('click', function () {
+      var arr = []; if (($('aiChPanel') || {}).checked) arr.push('panel'); if (($('aiChApp') || {}).checked) arr.push('app');
+      if (!arr.length) { appSetStatus('aiCtl', 'لازم تسيب قناة واحدة على الأقل', true); return; }
+      aiCtlSave({ aichat_channels: arr.join(',') }, 'القنوات اتحفظت');
+    }); }
+  }
   function aiAttach() {
+    aiCtlAttach();
     aiRender();
     var b1 = $('aiSend'); if (b1 && !b1.getAttribute('data-b')) { b1.setAttribute('data-b', '1'); b1.addEventListener('click', aiSend); }
     var b2 = $('aiNew'); if (b2 && !b2.getAttribute('data-b')) { b2.setAttribute('data-b', '1'); b2.addEventListener('click', function () { aiClearErr(); aiRetryMsg = ''; aiNewChat(); }); }
@@ -17743,6 +17890,15 @@ const server = http.createServer(async (req, res) => {
       const msgAi = String(bAi.message || '').trim();
       if (!msgAi) return fail(res, 400, 'message_required');
       if (!aiChatOn()) return fail(res, 503, 'aichat_off');
+      // 4.463: القناة والحد بالساعة — حقيقيين مش زينة
+      const chAi = String(bAi.channel || 'panel').toLowerCase();
+      if (!aiChannelOn(chAi)) return send(res, 403, { error: 'channel_off', channel: chAi, channels: aiChannelsList() });
+      const codeAi = aiWantsCode(msgAi);
+      AI_CODE_MODE = codeAi;
+      const bucketAi = chAi + (codeAi ? ':code' : '');
+      const limAi = codeAi ? aiCodeLimit() : aiChatLimit();
+      if (aiHourlyUsed(bucketAi) >= limAi) return send(res, 429, { error: 'limit_reached', limit: limAi, used: aiHourlyUsed(bucketAi), channel: chAi, code: codeAi });
+      aiHourlyHit(bucketAi);
       try {
         const imgWant = aiWantsImage(msgAi);
         if (imgWant) {
@@ -17755,7 +17911,10 @@ const server = http.createServer(async (req, res) => {
         if (act) return send(res, 200, { ok: true, reply: act.reply, ms: 0, engine: 'action', action: act.action, limit: aiChatLimit(), stats: aiCool.stats });
         const hadImg = bAi.lastImage === true || (Array.isArray(bAi.history) && bAi.history.some((h) => /\[ولّدت صورة/.test(String((h && h.content) || ''))));
         const imgHint = hadImg ? 'ملاحظة مهمة: إنت ولّدت صورة فعلًا في المحادثة دي قبل شوية. فلو سأل «إنت بتعمل صور؟» أو «تقدر تولّد صورة؟» الجواب إنك بتعملها وبتبعتله الصورة. ممنوع تقول إن توليد الصور مش موجود أو مش مدعوم. اللي لسه مش مبني هو «شاشة» مستقلة اسمها توليد الصور جوه تطبيق الأندرويد، مش قدرتك إنت.' : '';
-        const resAi = await aiReply(msgAi, bAi.history, bAi.engine, imgHint);
+        const codeHint = codeAi ? 'وضع كتابة الكود: اكتب كود كامل قابل للتشغيل باللغة اللي طلبها. ابدأ بسطر واحد فيه اسم الملف واللغة (مثال: main.py — Python)، وبعدها الكود كله جوه بلوك ```اللغة. لو بيصلّح كود مبعوت، اشرح سبب الخطأ في سطرين وبعدين الكود المصلّح كامل. متختصرش الكود ومتكتبش «الباقي زي ما هو».' : '';
+        const hintAll = [imgHint, codeHint].filter(Boolean).join('\n');
+        const resAi = await aiReply(msgAi, bAi.history, bAi.engine || aiEngineNow(), hintAll);
+        AI_CODE_MODE = false;
         return send(res, 200, { ok: true, reply: resAi.reply, ms: resAi.ms, engine: resAi.engine || 'free', model: resAi.model || '', limit: aiChatLimit(), stats: aiCool.stats });
       } catch (e) {
         if (e && e.message === 'busy') return send(res, 429, { error: 'busy', message: 'المزوّد المجاني مشغول دلوقتي', retryAfterSec: Number(e.retryAfter) || 45 });
@@ -19754,6 +19913,9 @@ const server = http.createServer(async (req, res) => {
           tiktok_links: { type: 'string', max: 60000 },
           aichat_on: { type: 'string', max: 10 },
           aichat_limit_per_hour: { type: 'int', min: 0, max: 200 },
+          aichat_engine: { type: 'enum', values: ['', 'gemini', 'grok', 'free'] },
+          aichat_channels: { type: 'string', max: 60 },
+          aichat_code_limit_per_hour: { type: 'int', min: 0, max: 200 },
           gemini_key: { type: 'string', max: 300 },
           gemini_model: { type: 'string', max: 60 },
           gemini_image_model: { type: 'string', max: 60 },
