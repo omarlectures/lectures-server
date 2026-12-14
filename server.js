@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.552';
+const SERVER_VER = '4.553';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -12861,6 +12861,187 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     document.body.appendChild(wrap);
     return wrap;
   }
+  // ===== 4.553: نافذة «تعديل الجزء» — معاينة حقيقية بألوان التطبيق + سويتش ظاهر/مخفي + ترتيب جوه النافذة + مفاتيح بأسماء واضحة =====
+  function psColors() {
+    var s = (state.data && state.data.settings) || {};
+    var d = (s.layout && s.layout.design) || {};
+    function hx(v, f) { var t = String(v == null ? '' : v).trim(); return /^#[0-9a-fA-F]{6}$/.test(t) ? t : f; }
+    return {
+      bg: hx(d.themeBg || s.theme_bg, '#0B0B10'),
+      bg2: hx(d.themeBg2 || s.theme_bg_2, '#15151C'),
+      text: hx(d.themeTopbarIcon || s.theme_topbar_icon, '#FFFFFF'),
+      accent: hx(s.theme_tab_active || d.accentColor || s.accentColor, '#7B3DFF'),
+      line: hx(d.themeMenuLine || s.theme_menu_line || d.themeDivider || s.theme_divider, '#232330'),
+      muted: hx(d.themeTabInactive || s.theme_tab_inactive, '#9AA0AB')
+    };
+  }
+  function psKeyLine(k) {
+    var key = String(k || '');
+    if (/^arrange_[a-z0-9]+_order$/.test(key)) {
+      var sc = key.slice(8, -6);
+      return 'ترتيب الأجزاء في الشاشة («' + ((SCREENS_MAP[sc] || {}).label || sc) + '») — أول جزء في القيمة هو أول حاجة فوق.';
+    }
+    if (/^arrange_[a-z0-9]+_hidden$/.test(key)) {
+      var sc2 = key.slice(8, -7);
+      return 'الأجزاء المخفية في الشاشة («' + ((SCREENS_MAP[sc2] || {}).label || sc2) + '») — أي جزء هنا التطبيق ما بيرسمهوش.';
+    }
+    if (/^arrange_[a-z0-9]+_order$/.test(key) === false && /^arrange_[a-z0-9]+_hidden$/.test(key) === false && key.indexOf('arrange_') === 0) {
+      return 'ترتيب أو إظهار مجموعة في التطبيق.';
+    }
+    if (/^top_item_\\d+_on$/.test(key)) return 'الظهور في الشريط العلوي — true يعني الأيقونة بتظهر.';
+    if (/^top_item_\\d+_order$/.test(key)) return 'مكان الأيقونة في الشريط العلوي (١ أول واحدة من اليمين).';
+    if (/^top_item_\\d+_icon$/.test(key)) return 'اسم الأيقونة اللي بتترسم في الشريط العلوي.';
+    if (/^top_item_\\d+_target$/.test(key)) return 'الشاشة اللي بتفتح لما تدوس على الأيقونة.';
+    if (/^top_item_\\d+_url$/.test(key)) return 'رابط خارجي لو الأيقونة بتفتح صفحة ويب.';
+    if (/^nav_item_\\d+_on$/.test(key)) return 'ظهور الزر في الشريط السفلي.';
+    if (/^nav_item_\\d+_label$/.test(key)) return 'النص اللي بيتكتب تحت الزر في الشريط السفلي.';
+    if (/^nav_item_\\d+_icon$/.test(key)) return 'أيقونة الزر في الشريط السفلي.';
+    if (/^nav_item_\\d+_target$/.test(key)) return 'الشاشة اللي الزر بيفتحها.';
+    if (/^nav_item_\\d+_url$/.test(key)) return 'رابط خارجي للزر.';
+    if (key === 'nav_compose_on') return 'زر + اللي في نص الشريط السفلي — true يعني ظاهر.';
+    return 'مفتاح بيقراه التطبيق من إعدادات السيرفر.';
+  }
+  function psCss() {
+    if (document.getElementById('psCss')) return;
+    var st = document.createElement('style');
+    st.id = 'psCss';
+    st.textContent = ''
+      + '#partSheet{position:fixed;inset:0;background:rgba(6,8,14,.55);z-index:10005;display:flex;align-items:flex-end;justify-content:center;padding:0;overflow:auto}'
+      + '#partSheet .psbox{background:var(--panel,#fff);color:var(--text,#111);width:100%;max-width:660px;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px 24px;box-shadow:0 -18px 60px rgba(0,0,0,.4)}'
+      + '@media(min-width:720px){#partSheet{align-items:center;padding:24px}#partSheet .psbox{border-radius:20px}}'
+      + '#partSheet .psrow{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}'
+      + '#partSheet .psk{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-top:8px}'
+      + '#partSheet .pskb{flex:1;min-width:0}'
+      + '#partSheet .pscode{direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;word-break:break-all}'
+      + '#partSheet .psclose{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel2,#f6f7fa);color:var(--text);border-radius:12px;padding:9px 14px;font-size:13.5px;font-weight:800;cursor:pointer}'
+      + '#partSheet .psord{display:inline-flex;align-items:center;gap:6px}'
+      + '#partSheet .psord button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel2,#f6f7fa);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}'
+      + '#partSheet .psord button:disabled{opacity:.35;cursor:default}'
+      + '#partSheet .pssw{width:58px;height:32px;border-radius:16px;border:0;position:relative;cursor:pointer;padding:0}'
+      + '#partSheet .pssw i{position:absolute;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:all .16s}'
+      + '#partSheet .psok{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#1a7f37;opacity:0;transition:opacity .15s}'
+      + '#partSheet .psok.on{opacity:1}'
+      + '#partSheet .pscap{font-size:11.5px;color:var(--muted,#6b7280)}'
+      + '#partSheet svg{display:block}'
+      + '#partSheet .psord button svg{width:20px;height:20px;min-width:20px}'
+      + '#partSheet .psk button svg{width:16px;height:16px;min-width:16px}'
+      + '#partSheet .psclose svg{width:15px;height:15px;min-width:15px}';
+    document.head.appendChild(st);
+  }
+  function psChev(dir) {
+    var d = dir === 'up' ? 'M6 14l6-6 6 6' : 'M6 10l6 6 6-6';
+    return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
+  }
+  function psCopyIco() {
+    return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
+  }
+  function psCheckIco() {
+    return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+  }
+  // opt: { title, sub, read(), onToggle(next), move(delta), save(cb), keys:[{k,line}] }
+  function partSheet(opt) {
+    psCss();
+    var old = document.getElementById('partSheet');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = document.createElement('div');
+    wrap.id = 'partSheet';
+    var box = document.createElement('div');
+    box.className = 'psbox';
+    wrap.appendChild(box);
+    document.body.appendChild(wrap);
+    function close() { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); document.removeEventListener('keydown', onKey); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
+    var toastTimer = null;
+    function flash(msg) {
+      var el = box.querySelector('#psOk');
+      if (!el) return;
+      el.innerHTML = psCheckIco() + '<span>' + esc(msg) + '</span>';
+      el.classList.add('on');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { if (el) el.classList.remove('on'); }, 1700);
+    }
+    function render() {
+      var st = opt.read() || {};
+      var c = psColors();
+      var h = '';
+      // الهيدر
+      h += '<div style="display:flex;align-items:flex-start;gap:10px;justify-content:space-between">';
+      h += '<div style="min-width:0"><div style="font-size:18px;font-weight:800">' + esc(opt.title || 'تعديل الجزء') + '</div>';
+      h += '<div class="pscap" style="margin-top:3px">' + esc(opt.sub || '') + '</div></div>';
+      h += '<div style="display:flex;align-items:center;gap:8px;flex-shrink:0"><span class="psok" id="psOk"></span>';
+      h += '<button type="button" class="psclose" id="psClose"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg> إغلاق</button></div></div>';
+      // المعاينة
+      h += '<div style="margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--panel2,#f6f7fa)">';
+      h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px">';
+      h += '<span style="font-size:12px;font-weight:800">معاينة الجزء في التطبيق</span>';
+      h += '<span class="pscap">بالشكل اللي هيظهر بيه في التطبيق بألوانه — مش سكرين شوت</span></div>';
+      h += '<div style="border:1px solid ' + c.line + ';border-radius:14px;overflow:hidden;background:' + c.bg + '">';
+      h += '<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:' + c.bg2 + ';border-bottom:1px solid ' + c.line + '">';
+      h += '<span style="font-size:12px;font-weight:800;color:' + c.text + '">' + esc(st.screenLabel || '') + '</span>';
+      h += '<span style="font-size:11px;color:' + c.muted + '">' + esc(st.appName || '') + '</span></div>';
+      h += '<div style="padding:16px 14px;display:flex;align-items:center;gap:12px;opacity:' + (st.on === false ? '.42' : '1') + '">';
+      h += '<span style="width:46px;height:46px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;background:rgba(127,127,127,.14);color:' + c.accent + '">' + iconSvg(st.icon || 'more', 26) + '</span>';
+      h += '<span style="flex:1;min-width:0;font-size:15.5px;font-weight:800;color:' + c.text + '">' + esc(st.label || '') + '</span>';
+      if (st.on === false) h += '<span style="font-size:10.5px;font-weight:800;color:#ffb4ae;background:rgba(255,80,80,.14);border:1px solid rgba(255,120,110,.4);border-radius:7px;padding:2px 7px">مخفي</span>';
+      else h += '<span style="color:' + c.muted + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>';
+      h += '</div></div></div>';
+      // سويتش الظهور
+      if (st.canToggle) {
+        var on = st.on !== false;
+        h += '<div class="psrow"><div><div style="font-size:14px;font-weight:800">الظهور في التطبيق</div>';
+        h += '<div class="pscap" id="psStateTxt" style="margin-top:2px">' + (on ? 'ظاهر دلوقتي — الناس شايفاه' : 'مخفي دلوقتي — الناس مش شايفاه') + '</div></div>';
+        h += '<button type="button" class="pssw" id="psSw" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" style="background:' + (on ? c.accent : '#9aa3b2') + '"><i style="' + (on ? 'right:3px' : 'left:3px') + '"></i></button></div>';
+      } else if (st.noToggleNote) {
+        h += '<div class="psrow" style="display:block"><div style="font-size:13px;font-weight:800">مفيش إظهار ولا إخفاء للجزء ده</div><div class="pscap" style="margin-top:3px">' + esc(st.noToggleNote) + '</div></div>';
+      }
+      // الترتيب
+      if (st.canOrder) {
+        h += '<div class="psrow"><div><div style="font-size:14px;font-weight:800">' + esc(st.ordLabel || 'ترتيبه في الشاشة') + '</div>';
+        h += '<div class="pscap" style="margin-top:2px">' + (st.idx + 1) + ' من ' + st.total + ' — التغيير بيتحفظ على طول</div></div>';
+        h += '<div class="psord"><button type="button" id="psUp"' + (st.idx <= 0 ? ' disabled' : '') + ' title="لفوق">' + psChev('up') + '</button>';
+        h += '<button type="button" id="psDown"' + (st.idx >= st.total - 1 ? ' disabled' : '') + ' title="لتحت">' + psChev('down') + '</button></div></div>';
+      }
+      // المفاتيح
+      var keys = opt.keys || [];
+      if (keys.length) {
+        h += '<div style="margin-top:16px"><div style="font-size:13.5px;font-weight:800;margin-bottom:2px">المفاتيح اللي بتحكم الجزء ده</div>';
+        h += '<div class="pscap">دوس على أي مفتاح عشان تنسخه.</div>';
+        for (var i = 0; i < keys.length; i++) {
+          h += '<div class="psk"><button type="button" class="small" data-pscopy="' + esc(keys[i].k) + '" title="انسخ" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex-shrink:0">' + psCopyIco() + '</button>';
+          h += '<div class="pskb"><div class="pscode">' + esc(keys[i].k) + '</div><div class="pscap" style="margin-top:3px">' + esc(keys[i].line || psKeyLine(keys[i].k)) + '</div></div></div>';
+        }
+        h += '</div>';
+      }
+      // ملاحظة الحقيقة
+      if (st.note) h += '<div class="pscap" style="margin-top:14px;line-height:1.65">' + esc(st.note) + '</div>';
+      box.innerHTML = h;
+      // ربط الأحداث
+      var cl = box.querySelector('#psClose'); if (cl) cl.addEventListener('click', close);
+      var sw = box.querySelector('#psSw');
+      if (sw) sw.addEventListener('click', function () {
+        var cur = opt.read() || {};
+        opt.onToggle(!(cur.on !== false));
+        var txt = box.querySelector('#psStateTxt');
+        var nowOn = (opt.read() || {}).on !== false;
+        if (txt) txt.textContent = nowOn ? 'ظاهر دلوقتي — الناس شايفاه' : 'مخفي دلوقتي — الناس مش شايفاه';
+        render();
+        flash(nowOn ? 'اتحفظ: ظاهر' : 'اتحفظ: مخفي');
+      });
+      var up = box.querySelector('#psUp');
+      if (up) up.addEventListener('click', function () { opt.move(-1); render(); flash('اتحفظ: الترتيب'); });
+      var dn = box.querySelector('#psDown');
+      if (dn) dn.addEventListener('click', function () { opt.move(1); render(); flash('اتحفظ: الترتيب'); });
+      var cps = box.querySelectorAll('[data-pscopy]');
+      for (var q = 0; q < cps.length; q++) {
+        (function (b) {
+          b.addEventListener('click', function () { lpCopy(b.getAttribute('data-pscopy')); flash('اتنسخ المفتاح'); });
+        })(cps[q]);
+      }
+    }
+    render();
+  }
   function longPress(el, cb) {
     if (!el || el.getAttribute('data-lp')) return;
     el.setAttribute('data-lp', '1');
@@ -14294,16 +14475,12 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     }
   }
   function scrRowSheet(idx) {
-    var rows = scrLoad()[SCR_CUR] || [];
-    var it = rows[idx]; if (!it) return;
+    var rows0 = scrLoad()[SCR_CUR] || [];
+    var it0 = rows0[idx]; if (!it0) return;
+    var itemId = it0.id;
     var sc = SCREENS_MAP[SCR_CUR] || {};
-    var body = '<div style="font-size:15px;font-weight:700">' + esc(it.label) + '</div>';
-    body += '<div class="m" style="direction:ltr;margin-top:2px">' + esc(it.id) + '</div>';
-    body += '<div class="m" style="margin-top:8px">الشاشة: ' + esc(sc.label || SCR_CUR) + ' · الترتيب: ' + (idx + 1) + ' من ' + rows.length + ' · ' + (it.on ? 'ظاهر' : 'مخفي') + '</div>';
-    body += '<div class="m" style="margin-top:4px">' + (it.display ? 'نوع رسالة — بيتعرض في القسم كجزء للعرض بس، مفيش إظهار ولا ترتيب (الكود بيرسمه بـwhen (m.type)).' : (it.app === 'live' ? 'التطبيق بيقرا الجزء ده فعلًا' : 'النسخة الكبيرة — مش بيتحكم فيه في التطبيق الحالي')) + '</div>';
-    // 4.387: المفاتيح اللي بتحكم الجزء ده هو تحديدًا — مش كل مفاتيح الشاشة
     var scKeys = (SCREENS_MAP[SCR_CUR] || {}).keys || [];
-    // 4.488: الشاشات اللي مالهاش مفتاح ترتيب (زي الملف الشخصي — ترتيبه ثابت في التطبيق) مابتعرضش أزرار لفوق/لتحت
+    // 4.488: الشاشات اللي مالهاش مفتاح ترتيب (زي الملف الشخصي) مابتعرضش أزرار لفوق/لتحت
     var canOrd = scKeys.indexOf('arrange_' + SCR_CUR + '_order') >= 0;
     var parentOf = '';
     var cdef = SCREEN_CHILDREN[SCR_CUR] || {};
@@ -14311,54 +14488,166 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       var arrc = cdef[pid2] || [];
       for (var ci2 = 0; ci2 < arrc.length; ci2++) {
         var cid2 = (typeof arrc[ci2] === 'string') ? arrc[ci2] : arrc[ci2][0];
-        if (cid2 === it.id) parentOf = pid2;
+        if (cid2 === itemId) parentOf = pid2;
       }
     }
     var partKeys = [];
-    if (it.display) partKeys = ['مفيش — نوع رسالة، بيتحدد من m.type في الكود'];
-    else if (parentOf) partKeys = ['متحكم من الأب: ' + parentOf];
+    if (it0.display) partKeys = [];
+    else if (parentOf) partKeys = [];
     else {
-      if (SCR_CUR !== 'home' && scKeys.indexOf('arrange_' + it.id + '_order') >= 0) partKeys.push('arrange_' + it.id + '_order');
-      if (scKeys.indexOf('arrange_' + it.id + '_hidden') >= 0) partKeys.push('arrange_' + it.id + '_hidden');
+      if (SCR_CUR !== 'home' && scKeys.indexOf('arrange_' + itemId + '_order') >= 0) partKeys.push('arrange_' + itemId + '_order');
+      if (scKeys.indexOf('arrange_' + itemId + '_hidden') >= 0) partKeys.push('arrange_' + itemId + '_hidden');
       if (!partKeys.length) {
         if (SCR_CUR === 'chat') partKeys.push('arrange_chat_hidden');
         else if (SCR_CUR === 'home') partKeys.push('arrange_home_hidden');
-        else partKeys.push('arrange_' + SCR_CUR + '_order', 'arrange_' + SCR_CUR + '_hidden');
+        else { partKeys.push('arrange_' + SCR_CUR + '_order', 'arrange_' + SCR_CUR + '_hidden'); }
       }
     }
-    body += '<div class="m" style="margin-top:8px">المفاتيح اللي بتحكم الجزء ده:</div>';
-    body += '<div style="direction:ltr;font-size:12px">' + esc(partKeys.join(' · ')) + '</div>';
-    var acts = [];
-    if (!it.display) {
-      acts.push({ t: it.on ? 'إخفاء' : 'إظهار', fn: function () { it.on = !it.on; scrPaint(); } });
-      if (canOrd) acts.push({ t: '▲ لفوق', off: idx === 0, fn: function () { var a = scrLoad()[SCR_CUR]; var j = idx - 1; if (j < 0) return; var t2 = a[idx]; a[idx] = a[j]; a[j] = t2; scrPaint(); } });
-      if (canOrd) acts.push({ t: '▼ لتحت', off: idx === rows.length - 1, fn: function () { var a = scrLoad()[SCR_CUR]; var j = idx + 1; if (j >= a.length) return; var t2 = a[idx]; a[idx] = a[j]; a[j] = t2; scrPaint(); } });
+    var note = '';
+    if (it0.display) note = 'الجزء ده نوع رسالة — بيتعرض في القسم كجزء للعرض بس، مفيش إظهار ولا ترتيب ليه (الكود بيرسمه بـ when (m.type)).';
+    else if (parentOf) note = 'الجزء ده متحكم من الأب: ' + parentOf + ' — ظهوره وترتيبه بيتظبطوا من الجزء الأب مش من هنا.';
+    else note = (it0.app === 'live') ? 'التطبيق بيقرا الجزء ده فعلًا، فأي تغيير هنا بيوصل على الجهاز أول ما يفتح.' : 'النسخة الكبيرة — الجزء ده مش بيتحكم فيه في التطبيق الحالي.';
+    function findIdx() {
+      var rows = scrLoad()[SCR_CUR] || [];
+      for (var i = 0; i < rows.length; i++) if (rows[i].id === itemId) return i;
+      return -1;
     }
-    acts.push({ t: 'انسخ المفتاح', fn: function () { lpCopy(it.id); } });
-    lpSheet('تعديل الجزء', body, acts);
+    var keys = [];
+    for (var pk = 0; pk < partKeys.length; pk++) keys.push({ k: partKeys[pk], line: psKeyLine(partKeys[pk]) });
+    partSheet({
+      title: 'تعديل الجزء',
+      sub: (sc.label || SCR_CUR) + ' · ' + (it0.label || itemId),
+      keys: keys,
+      read: function () {
+        var rows = scrLoad()[SCR_CUR] || [];
+        var j = findIdx();
+        var it = j >= 0 ? rows[j] : it0;
+        return {
+          label: it.label,
+          screenLabel: sc.label || SCR_CUR,
+          appName: String(((state.data && state.data.settings) || {}).appName || 'TOPY One'),
+          icon: partIconName(it.id, it.label),
+          on: it.on !== false,
+          canToggle: !it.display && !parentOf,
+          noToggleNote: it.display ? note : (parentOf ? note : ''),
+          canOrder: canOrd && !it.display && !parentOf,
+          idx: j < 0 ? 0 : j,
+          total: rows.length,
+          note: note
+        };
+      },
+      onToggle: function (next) {
+        var rows = scrLoad()[SCR_CUR] || [];
+        var j = findIdx(); if (j < 0) return;
+        rows[j].on = next;
+        scrPaint();
+        scrSave();
+      },
+      move: function (delta) {
+        var a = scrLoad()[SCR_CUR] || [];
+        var j = findIdx(); var k = j + delta;
+        if (j < 0 || k < 0 || k >= a.length) return;
+        var t2 = a[j]; a[j] = a[k]; a[k] = t2;
+        scrPaint();
+        scrSave();
+      }
+    });
   }
   function arrangeRowSheet(g, i) {
-    var st = arrangeLoad();
-    var arr = null, label = '', key = '';
-    if (g === 'top') { arr = st.top; label = 'شريحة الشريط العلوي'; key = 'top_item_' + (arr[i] ? arr[i].n : '') + '_on'; }
-    else if (g === 'nav') { arr = st.nav; label = NAV_SLOT_LABELS[(arr[i] || {}).n] || 'زر الشريط السفلي'; key = 'nav_item_' + (arr[i] ? arr[i].n : '') + '_on'; }
-    else if (g === 'compose') { label = 'زر + (نص الشريط)'; key = 'nav_compose_on'; }
-    else { arr = st.lists[g]; label = g; key = 'arrange_' + g + '_order / arrange_' + g + '_hidden'; }
-    var it = arr ? arr[i] : null;
-    var body = '<div style="font-size:15px;font-weight:700">' + esc(label) + '</div>';
-    if (it && it.id) body += '<div class="m" style="direction:ltr;margin-top:2px">' + esc(it.id) + '</div>';
-    if (it) body += '<div class="m" style="margin-top:8px">' + (it.on ? 'ظاهر' : 'مخفي') + ' · الترتيب: ' + (i + 1) + ' من ' + arr.length + '</div>';
-    body += '<div class="m" style="margin-top:8px;direction:ltr">' + esc(key) + '</div>';
-    var acts = [];
-    if (g === 'compose') {
-      acts.push({ t: st.composeOn ? 'إخفاء' : 'إظهار', fn: function () { st.composeOn = !st.composeOn; arrangePaint(); } });
-    } else if (it) {
-      acts.push({ t: it.on ? 'إخفاء' : 'إظهار', fn: function () { it.on = !it.on; arrangePaint(); } });
-      acts.push({ t: '▲ لفوق', off: i === 0, fn: function () { var j = i - 1; if (j < 0) return; var t2 = arr[i]; arr[i] = arr[j]; arr[j] = t2; arrangePaint(); } });
-      acts.push({ t: '▼ لتحت', off: i === arr.length - 1, fn: function () { var j = i + 1; if (j >= arr.length) return; var t2 = arr[i]; arr[i] = arr[j]; arr[j] = t2; arrangePaint(); } });
-      if (it.id) acts.push({ t: 'انسخ المفتاح', fn: function () { lpCopy(it.id); } });
+    var st0 = arrangeLoad();
+    var label = '', isCompose = (g === 'compose');
+    var arr0 = null;
+    if (g === 'top') { arr0 = st0.top; label = 'شريحة الشريط العلوي'; }
+    else if (g === 'nav') { arr0 = st0.nav; label = NAV_SLOT_LABELS[(arr0[i] || {}).n] || 'زر الشريط السفلي'; }
+    else if (g === 'compose') { label = 'زر + (نص الشريط)'; }
+    else { arr0 = st0.lists[g]; label = g; }
+    var it0 = arr0 ? arr0[i] : null;
+    if (!isCompose && !it0) return;
+    var itemId = it0 && it0.id ? it0.id : '';
+    var slotN = it0 && it0.n ? it0.n : 0;
+    function listNow() {
+      var st = arrangeLoad();
+      if (g === 'top') return st.top;
+      if (g === 'nav') return st.nav;
+      if (isCompose) return [];
+      return st.lists[g] || [];
     }
-    lpSheet('تعديل الجزء', body, acts);
+    function findIdx() {
+      var a = listNow();
+      for (var j = 0; j < a.length; j++) {
+        if (itemId && a[j].id === itemId) return j;
+        if (!itemId && slotN && a[j].n === slotN) return j;
+      }
+      return -1;
+    }
+    var keys = [];
+    if (g === 'top') {
+      keys.push({ k: 'top_item_' + slotN + '_on' });
+      keys.push({ k: 'top_item_' + slotN + '_order' });
+      keys.push({ k: 'top_item_' + slotN + '_icon' });
+      keys.push({ k: 'top_item_' + slotN + '_target' });
+    } else if (g === 'nav') {
+      keys.push({ k: 'nav_item_' + slotN + '_on' });
+      keys.push({ k: 'nav_item_' + slotN + '_label' });
+      keys.push({ k: 'nav_item_' + slotN + '_icon' });
+      keys.push({ k: 'nav_item_' + slotN + '_target' });
+    } else if (isCompose) {
+      keys.push({ k: 'nav_compose_on' });
+    } else {
+      keys.push({ k: 'arrange_' + g + '_order' });
+      keys.push({ k: 'arrange_' + g + '_hidden' });
+    }
+    var note = '';
+    if (g === 'top' || g === 'nav') note = 'الشريطين دول بيقروا من نفس المفاتيح اللي فوق — التطبيق بيرسمهم من الإعدادات على طول.';
+    else if (isCompose) note = 'زر + بيتحكم فيه بمفتاح واحد بس.';
+    else note = 'الترتيب والإخفاء بيتحفظوا في arrange_' + g + '_order و arrange_' + g + '_hidden.';
+    partSheet({
+      title: 'تعديل الجزء',
+      sub: label + (it0 && it0.id ? ' · ' + it0.id : ''),
+      keys: keys,
+      read: function () {
+        var a = listNow();
+        var j = findIdx();
+        var it = j >= 0 ? a[j] : it0;
+        var st = arrangeLoad();
+        var on = isCompose ? (st.composeOn !== false) : (it ? it.on !== false : true);
+        var icon = (it && it.icon) ? it.icon : partIconName((it && it.id) || '', label);
+        var itemLabel = isCompose ? 'زر + في نص الشريط السفلي' : ((it && (it.label || it.id)) || ('أيقونة ' + slotN));
+        return {
+          ordLabel: (g === 'top' || g === 'nav') ? 'مكانه في الشريط' : 'ترتيبه في القائمة',
+          label: itemLabel,
+          screenLabel: (g === 'top' ? 'الشريط العلوي' : (g === 'nav' || isCompose ? 'الشريط السفلي' : 'قوائم التطبيق')),
+          appName: String(((state.data && state.data.settings) || {}).appName || 'TOPY One'),
+          icon: icon,
+          on: on,
+          canToggle: true,
+          canOrder: !isCompose,
+          idx: j < 0 ? 0 : j,
+          total: a.length,
+          note: note
+        };
+      },
+      onToggle: function (next) {
+        var st = arrangeLoad();
+        if (isCompose) st.composeOn = next;
+        else {
+          var a = listNow();
+          var j = findIdx(); if (j < 0) return;
+          a[j].on = next;
+        }
+        arrangePaint();
+        arrangeSave();
+      },
+      move: function (delta) {
+        if (isCompose) return;
+        var a = listNow();
+        var j = findIdx(); var k = j + delta;
+        if (j < 0 || k < 0 || k >= a.length) return;
+        var t2 = a[j]; a[j] = a[k]; a[k] = t2;
+        arrangePaint();
+        arrangeSave();
+      }
+    });
   }
   function iconPickerOpen(cur, dflt, apply) {
     var old = document.getElementById('iconPicker');
@@ -14606,7 +14895,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       })(hdls[hh]);
     }
   }
-  function scrSave() {
+  function scrSave(cb) {
     var st = scrLoad();
     var body = {};
     for (var i = 0; i < SCREEN_IDS.length; i++) {
@@ -14621,8 +14910,8 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     }
     appSetStatus('scr', 'بيحفظ…', false);
     api('/api/admin/settings', { method: 'POST', body: body })
-      .then(function (d) { state.data.settings = d.settings; SCR_STATE = null; scrPaint(); appSetStatus('scr', 'اتحفظ', false); })
-      .catch(function (e) { appSetStatus('scr', appErrText(e), true); });
+      .then(function (d) { state.data.settings = d.settings; SCR_STATE = null; scrPaint(); appSetStatus('scr', 'اتحفظ', false); if (typeof cb === 'function') cb(); })
+      .catch(function (e) { appSetStatus('scr', appErrText(e), true); if (typeof cb === 'function') cb(e); });
   }
   // ===== 4.372: «ترتيب التطبيق» =====
   // الشريط العلوي: من top_item_1..4_* نفسها (التطبيق بيقراها فعلًا)
@@ -14799,7 +15088,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       })(rowsEls[x]);
     }
   }
-  function arrangeSave() {
+  function arrangeSave(cb) {
     var st = arrangeLoad();
     var body = {};
     for (var t = 0; t < st.top.length; t++) {
@@ -14836,8 +15125,8 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     }
     appSetStatus('arrange', 'بيحفظ…', false);
     api('/api/admin/settings', { method: 'POST', body: body })
-      .then(function (d) { state.data.settings = d.settings; ARRANGE_STATE = null; arrangePaint(); appSetStatus('arrange', 'اتحفظ', false); })
-      .catch(function (e) { appSetStatus('arrange', appErrText(e), true); });
+      .then(function (d) { state.data.settings = d.settings; ARRANGE_STATE = null; arrangePaint(); appSetStatus('arrange', 'اتحفظ', false); if (typeof cb === 'function') cb(); })
+      .catch(function (e) { appSetStatus('arrange', appErrText(e), true); if (typeof cb === 'function') cb(e); });
   }
 
   // ===== 4.380: بلوك «تنسيق القسم» جوه محرر كل نوع =====
@@ -16558,7 +16847,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       var al = st.alerts || [];
       var alHtml = '';
       if (al.length) {
-        alHtml = '<div class="m" style="color:var(--warn,#e0b341);font-weight:700;margin-bottom:6px">' + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 17H3z"/><path d="M12 9v5M12 17h.01"/></svg>' + ' تحذير حصص: ' + al.map(function(a){ return a.label + ' ' + a.pct + '%'; }).join(' · ') + '</div>';
+        alHtml = '<div class="m" style="color:var(--warn,#e0b341);font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:7px">' + '<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:rgba(224,179,65,.16);flex:0 0 auto">' + iconSvg('warning', 14) + '</span>' + '<span>تحذير حصص: ' + al.map(function(a){ return a.label + ' ' + a.pct + '%'; }).join(' · ') + '</span></div>';
       }
       var net = st.net || {};
       var netHtml = '<div class="m" style="margin-top:6px">بيانات النهاردة (' + (net.day || '') + '): خروج ' + (net.outMb || 0) + ' ميجا · دخول ' + (net.upMb || 0) + ' ميجا · ' + (net.requests || 0) + ' ملف · قاعدة البيانات ' + Math.round((st.kvBytes || 0) / 1024) + ' كيلو · التحويل على B2 عند ' + (st.spillPct || 85) + '%</div>';
@@ -17050,7 +17339,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
         html += '<div class="aset" style="margin-bottom:8px"><div class="item" style="padding:0">'
           + '<button class="small" data-grp="' + i + '" style="width:100%;min-height:46px;text-align:right;display:flex;justify-content:space-between;align-items:center;gap:8px">'
           + '<span style="font-weight:800">' + esc(s.name) + '</span>'
-          + '<span class="m" style="font-size:12px">' + done + '/' + s.items.length + (bad ? (' · بايظ ' + bad) : '') + (open ? ' ▲' : ' ▼') + '</span></button>'
+          + '<span class="m" style="font-size:12px">' + done + '/' + s.items.length + (bad ? (' · بايظ ' + bad) : '') + (open ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M6 14l6-6 6 6"/></svg>' : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M6 10l6 6 6-6"/></svg>') + '</span></button>'
           + '<div id="revg-' + i + '" style="display:' + (open ? 'block' : 'none') + ';padding:0 10px 10px"></div></div></div>';
       }
       box.innerHTML = html;
@@ -17572,7 +17861,8 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     var c = apEl('div', 'ap-card' + (sel ? ' ap-sel' : ''));
     var num = 0;
     try { num = Math.abs(parseInt(String(a.id).replace(/[^0-9]/g, '').slice(0, 6), 10) || 0) % 6; } catch (e) { num = 0; }
-    var ico = apEl('div', 'ap-ico ap-c' + num, sel ? '✓' : String(a.name || '?').trim().charAt(0).toUpperCase());
+    var ico = apEl('div', 'ap-ico ap-c' + num, sel ? '' : String(a.name || '?').trim().charAt(0).toUpperCase());
+    if (sel) ico.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
     ico.setAttribute('aria-hidden', 'true');
     var info = apEl('div');
     if (apState.pick) {
@@ -17928,9 +18218,11 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       nbCard.insertBefore(nbDiv, nbCard.firstChild);
     }
     curTabKey = k;
+    // 4.553: الرابط بيمشي مع التاب — /admin#apps بيفتح التطبيقات، والتاب بيتكتب في الرابط
+    try { if (location.hash !== ('#' + k)) history.replaceState(null, '', '#' + k); } catch (e) { }
   }
   // 4.284: شبكة أنواع الأقسام — «إنشاء قسم» بيفتحها، والنوع اللي مش بيوصل للتطبيق عليه نقطة
-  var SEC_TYPES = [["web", "الويب", "🌐"], ["html", "HTML", "&lt;/&gt;"], ["quiz", "الاختبارات", "؟"], ["stickers", "الصور والملصقات", "🖼️"], ["audio", "الصوت", "🎵"], ["player", "قسم الفيديو", "▶️"], ["social", "الفيديو الاجتماعي", "📱"], ["chatroom", "غرفة دردشة", "💬"], ["chatsfinder", "البحث عن الدردشات", "🔎"], ["submenu", "قائمة فرعية", "📑"], ["rss", "RSS / مدونة", "📡"], ["cards", "بطاقات", "🗂️"], ["textimg", "نص وصور", "📝"], ["offices", "المكاتب", "🏢"], ["forum", "المنتدى", "🗣️"], ["game", "الألعاب", "🎮"], ["latest", "آخر الأنشطة", "🕒"], ["qr", "قارئ QR", "🔳"], ["lastvisited", "آخر زيارة", "👣"], ["twod", "دردشة 2D", "👥"], ["pdf", "PDF", "📄"], ["anon", "تواصل مجهول", "🕵️"], ["plugin", "إضافة", "🧩"], ["aicreate", "إنشاء بالذكاء", "✨"], ["video", "الفيديو", "🎬"], ["products", "المنتجات", "🛍️"], ["search", "البحث عن المستخدمين", "🔍"]];
+  var SEC_TYPES = [["web", "الويب", "globe"], ["html", "HTML", "text"], ["quiz", "الاختبارات", "poll"], ["stickers", "الصور والملصقات", "gallery"], ["audio", "الصوت", "audio"], ["player", "قسم الفيديو", "play"], ["social", "الفيديو الاجتماعي", "reels"], ["chatroom", "غرفة دردشة", "chat"], ["chatsfinder", "البحث عن الدردشات", "search"], ["submenu", "قائمة فرعية", "list"], ["rss", "RSS / مدونة", "feed"], ["cards", "بطاقات", "archive"], ["textimg", "نص وصور", "doc"], ["offices", "المكاتب", "work"], ["forum", "المنتدى", "comment"], ["game", "الألعاب", "ball"], ["latest", "آخر الأنشطة", "clock"], ["qr", "قارئ QR", "qr"], ["lastvisited", "آخر زيارة", "steps"], ["twod", "دردشة 2D", "groups"], ["pdf", "PDF", "doc"], ["anon", "تواصل مجهول", "private"], ["plugin", "إضافة", "wrench"], ["aicreate", "إنشاء بالذكاء", "mood"], ["video", "الفيديو", "video"], ["products", "المنتجات", "market"], ["search", "البحث عن المستخدمين", "search"]];
   function renderSecGrid(){
     var box = $('secGrid');
     if (!box) return;
@@ -17939,7 +18231,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       var st = SEC_TYPES[si];
       html += '<div class="secTile" data-sec="' + st[0] + '">'
         + (NOTBUILT.indexOf(st[0]) >= 0 ? '<span class="dot" title="التطبيق مش بيقراها"></span>' : '')
-        + '<div class="em">' + st[2] + '</div><div class="nm">' + st[1] + '</div></div>';
+        + '<div class="em">' + iconSvg(st[2], 24) + '</div><div class="nm">' + st[1] + '</div></div>';
     }
     box.innerHTML = html;
     var tiles = box.querySelectorAll('.secTile');
@@ -18103,6 +18395,18 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
   for (var i=0;i<tabBtns.length;i++){
     tabBtns[i].addEventListener('click', function(ev){ showTab(ev.currentTarget.getAttribute('data-tab')); });
   }
+  // 4.553: فتح /admin#apps على طول، وأي تغيير في الهاش بيفتح تابّه
+  function tabFromHash(){
+    var h = String(location.hash || '').replace(/^#/, '').trim();
+    if (!h) return '';
+    for (var th = 0; th < TABS.length; th++) if (TABS[th].k === h) return h;
+    return '';
+  }
+  try { var bootTabKey = tabFromHash(); if (bootTabKey) showTab(bootTabKey); } catch (e) { }
+  window.addEventListener('hashchange', function(){
+    var hk = tabFromHash();
+    if (hk && hk !== curTabKey) { try { showTab(hk); } catch (e) { } }
+  });
 
   $('saveBrand').addEventListener('click', function(){
     api('/api/admin/settings', { method:'POST', body:{ appName:$('appName').value.trim() } })
@@ -21753,8 +22057,13 @@ const server = http.createServer(async (req, res) => {
         // 4.470: مفيش نشر لأي ملف شهادته مش شهادة الإصدار — ده اللي يمنع ترقية مستحيلة
         const certSha = apkSignerCertSha256(buf);
         if (!certSha) return fail(res, 400, 'no_signer_cert');
-        // 4.472: لو المفتاح اتغير، التنبيه بيتحط في «ما الجديد» كمان عشان يظهر في نافذة التحديث جوه التطبيق
-        if (certSha !== APK_CERT_486 && notes.indexOf('امسح التطبيق القديم') < 0) {
+        // 4.553: التنبيه بيتحط بس لو شهادة النشر دي مختلفة عن شهادة الإصدار اللي قبله.
+        // المقارنة القديمة كانت بشهادة 4.486 الثابتة، وبعد ما المفتاح بقى 4.471 (69c0dc23) بقت
+        // دايمًا true — يعني كل نشر كان بيقول للمستخدم «امسح التطبيق» من غير سبب.
+        const prevRelease = settings.appLatest ? Object.assign({}, settings.appLatest) : null;
+        const prevCertPub = String((prevRelease && prevRelease.certSha256) || '').toLowerCase();
+        const signerChangedPub = !!(prevCertPub && prevCertPub !== String(certSha).toLowerCase());
+        if (signerChangedPub && notes.indexOf('امسح التطبيق القديم') < 0) {
           notes = ('تنبيه مهم: الشهادة اتغيرت، فلازم تمسح التطبيق القديم وتثبّت الجديد مرة واحدة — بعد كده التحديثات بتركب عادي.\n' + notes).slice(0, 1200);
         }
         const allowed = apkAllowedCerts();
@@ -21766,8 +22075,7 @@ const server = http.createServer(async (req, res) => {
         const key = 'app/topy-one-' + vc + '.apk';
         const put = await b2SignedFetch('PUT', key, buf, 'application/vnd.android.package-archive');
         if (!put.ok) return fail(res, 502, 'b2_failed');
-        // 4.471: الإصدار اللي قبله بيتحفظ عشان الرجوع في أي وقت
-        const prevRelease = settings.appLatest ? Object.assign({}, settings.appLatest) : null;
+        // 4.471: الإصدار اللي قبله بيتحفظ عشان الرجوع في أي وقت (اتقري فوق قبل التنبيه)
         const next = Object.assign({}, settings, {
           appLatest: {
             versionCode: vc,
@@ -21776,7 +22084,7 @@ const server = http.createServer(async (req, res) => {
             size: buf.length,
             sha256: sha,
             certSha256: certSha,
-            signerChanged: !!(prevRelease && String(prevRelease.certSha256 || '').toLowerCase() && String(prevRelease.certSha256).toLowerCase() !== String(certSha).toLowerCase()),
+            signerChanged: signerChangedPub,
             notes: notes,
             publishedAt: new Date().toISOString()
           },
