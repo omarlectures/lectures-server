@@ -2939,6 +2939,10 @@ function publicUser(u, viewer) {
     hobbies: Array.isArray(u.hobbies) ? u.hobbies : [],
     interests: Array.isArray(u.interests) ? u.interests : [],
     links: showInfo && Array.isArray(u.links) ? u.links : [],
+    // 4.592: تفاصيل مثبّتة على الملف — قايمة نصوص قصيرة، وبتتبع نفس خصوصية باقي التفاصيل.
+    pinnedDetails: showInfo && Array.isArray(u.pinnedDetails) ? u.pinnedDetails : [],
+    // 4.592: فئات الملف — لحد ٣ قيم، حقل جديد مستقل عن category القديم (اللي بيفضل نص واحد).
+    categories: showInfo && Array.isArray(u.categories) ? u.categories : [],
     cover: showPhoto ? (u.cover || null) : null,
     coverUrl: showPhoto && u.cover ? ((fileMeta[u.cover] ? fileUrl(u.cover) : String(u.cover))) : null,
     followersCount: followersOf(u.id).length,
@@ -29073,6 +29077,30 @@ const server = http.createServer(async (req, res) => {
       // 4.139: verified بيتظبط من لوحة الأدمن بس — أي قيمة جاية من هنا بتتطنش
       if (body.hobbies !== undefined) me.hobbies = cleanTextList(body.hobbies, 10, 80);
       if (body.interests !== undefined) me.interests = cleanTextList(body.interests, 10, 80);
+      // 4.592: تفاصيل مثبّتة — ٥ كحد أقصى، ٦٤ حرف للواحدة، المكرر بيتشال، والترتيب زي ما هو.
+      // قايمة فاضية بتمسح، وأي نوع تاني بيتطنّش. أكتر من ٥ بيرجع 400 too_many_pinned.
+      if (body.pinnedDetails === null) me.pinnedDetails = [];
+      else if (Array.isArray(body.pinnedDetails)) {
+        const pinnedCount = body.pinnedDetails.filter((x) => String(x == null ? '' : x).trim()).length;
+        if (pinnedCount > 5) return fail(res, 400, 'too_many_pinned');
+        me.pinnedDetails = cleanTextList(body.pinnedDetails, 5, 64);
+      }
+      // 4.592: فئات الملف — لحد ٣ قيم، ٤٠ حرف للواحدة، المكرر بيتشال، والترتيب زي ما هو.
+      // category بيفضل نص واحد زي ما هو، وبيتظبط على أول فئة عشان الكلاينت القديم يفضل شغال.
+      if (body.categories === null) { me.categories = []; me.category = null; }
+      else if (Array.isArray(body.categories)) {
+        const catsCount = body.categories.filter((x) => String(x == null ? '' : x).trim()).length;
+        if (catsCount > 3) return fail(res, 400, 'too_many_categories');
+        const catsNew = cleanTextList(body.categories, 3, 40);
+        me.categories = catsNew;
+        me.category = catsNew.length ? catsNew[0] : null;
+      }
+      // كلاينت قديم بيبعت category لوحده — بنظبط categories منه عشان الحقلين ما يتناقضوش.
+      else if (body.category === null) { me.categories = []; }
+      else if (typeof body.category === 'string') {
+        const catOne = body.category.trim().slice(0, 40);
+        me.categories = catOne ? [catOne] : [];
+      }
       saveUsers();
       return send(res, 200, { user: publicUser(me, me) });
     }
