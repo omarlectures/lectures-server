@@ -2462,15 +2462,25 @@ function notifyMentions(text, actor, ref) {
   for (const un of names) {
     const target = users.find((u) => u && u.username === un);
     if (!target || String(target.id) === String(actor.id)) continue;
+    const menTxt = (notifActorLabel(actor) + ' ذكرك في تعليق').slice(0, 140);
     addNotif(target.id, {
       type: 'mention', actorUid: actor.id,
       postId: (ref && ref.postId) || null, pageId: (ref && ref.pageId) || null,
       commentId: (ref && ref.commentId) || null, refType: (ref && ref.refType) || 'post',
-      text: raw.slice(0, 100)
+      text: menTxt
     });
+    // 4.600: الإشارة بقى ليها دفع زي باقي التفاعلات.
+    const menPost = (ref && ref.postId) ? String(ref.postId) : '';
+    pushInteraction(target.id, 'mention', { title: (notifActorLabel(actor) + ' • إشارة'), body: menTxt, postId: menPost || undefined, userId: actor.id, route: menPost ? ('/p/' + menPost) : undefined });
     sent += 1;
   }
   return sent;
+}
+
+// 4.600: اسم الفاعل في نص الإشعار — الاسم المعروض، وبعده اسم المستخدم، وعمره ما يكون فاضي.
+function notifActorLabel(u) {
+  const n = String((u && u.displayName) || '').trim() || String((u && u.username) || '').trim();
+  return n || 'TOPY One';
 }
 
 function notifPayload(n, viewer) {
@@ -10274,11 +10284,11 @@ function notifyPostShare(post, actor, roomName) {
     const now = Date.now();
     const dup = list.some((n) => n && n.type === 'share' && n.actorUid === actor.id && n.postId === post.id && (now - new Date(n.at).getTime()) < 120000);
     if (dup) return;
-    const where = roomName ? (' في ' + roomName) : '';
-    const text = ('شارك منشورك' + where).slice(0, 140);
+    // 4.600: النص بيحمل اسم اللي شارك — الكلاينت بيعرضه زي ما هو.
+    const text = (notifActorLabel(actor) + ' شارك منشورك').slice(0, 140);
     addNotif(post.uid, { type: 'share', actorUid: actor.id, postId: post.id, pageId: post.pageId || null, text: text });
-    const actorName = actor.displayName || actor.username || 'TOPY One';
-    pushInteraction(post.uid, 'share', { title: String(actorName + ' • مشاركة'), body: text, postId: post.id });
+    const actorName = notifActorLabel(actor);
+    pushInteraction(post.uid, 'share', { title: String(actorName + ' • مشاركة'), body: text, postId: post.id, userId: actor.id, route: ('/p/' + post.id) });
   } catch (e) { }
 }
 
@@ -28223,8 +28233,10 @@ const server = http.createServer(async (req, res) => {
         const counts = reactionCounts(post);
         if (before !== type) {
           notifyPostWatchers(post, me, 'reaction', type);
-          if (post.uid !== me.id) addNotif(post.uid, { type: 'reaction', actorUid: me.id, postId: post.id, pageId: post.pageId || null, text: (REACTION_AR[type] || type) });
-          if (post.uid !== me.id) pushInteraction(post.uid, 'like', { title: ((me.displayName || me.username || 'TOPY One') + ' • إعجاب'), body: (REACTION_AR[type] || 'تفاعل'), postId: post.id });
+          // 4.600: نص الإشعار بيحمل اسم الفاعل — الكلاينت بيعرض النص زي ما هو.
+          const likeTxt = notifActorLabel(me) + ' أعجبه منشورك';
+          if (post.uid !== me.id) addNotif(post.uid, { type: 'reaction', actorUid: me.id, postId: post.id, pageId: post.pageId || null, text: likeTxt });
+          if (post.uid !== me.id) pushInteraction(post.uid, 'like', { title: ((me.displayName || me.username || 'TOPY One') + ' • إعجاب'), body: likeTxt, postId: post.id, userId: me.id, route: ('/p/' + post.id) });
         }
         return send(res, 200, {
           reactions: counts, total: Object.keys(m).length,
@@ -28386,17 +28398,17 @@ const server = http.createServer(async (req, res) => {
         savePosts();
         const label = text || (audio ? 'رسالة صوتية' : 'مرفق');
         notifyPostWatchers(post, me, 'comment', label);
-        if (post.uid !== me.id) addNotif(post.uid, { type: 'comment', actorUid: me.id, postId: post.id, pageId: post.pageId || null, text: label });
+        if (post.uid !== me.id) addNotif(post.uid, { type: 'comment', actorUid: me.id, postId: post.id, pageId: post.pageId || null, text: (notifActorLabel(me) + ' علّق على منشورك') });
         // 4.336: الرد على تعليق بيوصل لصاحب التعليق الأصلي — مش لصاحب المنشور ومش للفاعل نفسه
         if (c.parentId) {
           const parCmt = post.comments.find((x) => x && String(x.id) === String(c.parentId));
           if (parCmt && String(parCmt.uid) !== String(me.id) && String(parCmt.uid) !== String(post.uid)) {
-            addNotif(parCmt.uid, { type: 'reply', actorUid: me.id, postId: post.id, pageId: post.pageId || null, commentId: String(c.id), refType: 'comment', text: ('رد على تعليقك: ' + label).slice(0, 140) });
-            pushInteraction(parCmt.uid, 'comment', { title: ((me.displayName || me.username || 'TOPY One') + ' • رد'), body: label, postId: post.id, userId: me.id });
+            addNotif(parCmt.uid, { type: 'reply', actorUid: me.id, postId: post.id, pageId: post.pageId || null, commentId: String(c.id), refType: 'comment', text: (notifActorLabel(me) + ' رد على تعليقك').slice(0, 140) });
+            pushInteraction(parCmt.uid, 'comment', { title: ((me.displayName || me.username || 'TOPY One') + ' • رد'), body: (notifActorLabel(me) + ' رد على تعليقك'), postId: post.id, userId: me.id, route: ('/p/' + post.id) });
           }
         }
         notifyMentions(text, me, { postId: post.id, pageId: post.pageId || null, commentId: String(c.id), refType: 'comment' });
-        if (post.uid !== me.id) pushInteraction(post.uid, 'comment', { title: ((me.displayName || me.username || 'TOPY One') + ' • تعليق'), body: label, postId: post.id });
+        if (post.uid !== me.id) pushInteraction(post.uid, 'comment', { title: ((me.displayName || me.username || 'TOPY One') + ' • تعليق'), body: (notifActorLabel(me) + ' علّق على منشورك'), postId: post.id, userId: me.id, route: ('/p/' + post.id) });
         const out = commentsPayloadOf(post, me);
         return send(res, 200, { comment: commentPayload(c, me, post.uid, post.comments), comments: out.comments, count: out.count });
       }
