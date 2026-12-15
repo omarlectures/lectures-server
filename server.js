@@ -28398,7 +28398,7 @@ const server = http.createServer(async (req, res) => {
         savePosts();
         const label = text || (audio ? 'رسالة صوتية' : 'مرفق');
         notifyPostWatchers(post, me, 'comment', label);
-        if (post.uid !== me.id) addNotif(post.uid, { type: 'comment', actorUid: me.id, postId: post.id, pageId: post.pageId || null, text: (notifActorLabel(me) + ' علّق على منشورك') });
+        if (post.uid !== me.id) addNotif(post.uid, { type: 'comment', actorUid: me.id, postId: post.id, pageId: post.pageId || null, commentId: String(c.id), refType: 'comment', text: (notifActorLabel(me) + ' علّق على منشورك') });
         // 4.336: الرد على تعليق بيوصل لصاحب التعليق الأصلي — مش لصاحب المنشور ومش للفاعل نفسه
         if (c.parentId) {
           const parCmt = post.comments.find((x) => x && String(x.id) === String(c.parentId));
