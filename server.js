@@ -2943,6 +2943,8 @@ function publicUser(u, viewer) {
     pinnedDetails: showInfo && Array.isArray(u.pinnedDetails) ? u.pinnedDetails : [],
     // 4.592: فئات الملف — لحد ٣ قيم، حقل جديد مستقل عن category القديم (اللي بيفضل نص واحد).
     categories: showInfo && Array.isArray(u.categories) ? u.categories : [],
+    // 4.600: الأماكن اللي زارها — قايمة نصوص، وبتتبع نفس خصوصية باقي التفاصيل.
+    places: showInfo && Array.isArray(u.places) ? u.places : [],
     cover: showPhoto ? (u.cover || null) : null,
     coverUrl: showPhoto && u.cover ? ((fileMeta[u.cover] ? fileUrl(u.cover) : String(u.cover))) : null,
     followersCount: followersOf(u.id).length,
@@ -29100,6 +29102,14 @@ const server = http.createServer(async (req, res) => {
       else if (typeof body.category === 'string') {
         const catOne = body.category.trim().slice(0, 40);
         me.categories = catOne ? [catOne] : [];
+      }
+      // 4.600: الأماكن اللي زارها — ٥٠ كحد أقصى، ٦٠ حرف للواحد، المكرر بيتشال، والترتيب زي ما هو.
+      // قايمة فاضية بتمسح، وأي نوع تاني بيتطنّش. أكتر من ٥٠ بيرجع 400 too_many_places.
+      if (body.places === null) me.places = [];
+      else if (Array.isArray(body.places)) {
+        const placesCount = body.places.filter((x) => String(x == null ? '' : x).trim()).length;
+        if (placesCount > 50) return fail(res, 400, 'too_many_places');
+        me.places = cleanTextList(body.places, 50, 60);
       }
       saveUsers();
       return send(res, 200, { user: publicUser(me, me) });
