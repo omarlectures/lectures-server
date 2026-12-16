@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.579';
+const SERVER_VER = '4.580';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -6710,14 +6710,14 @@ function publicSettings() {
     arrange_chat_hidden: String(settings.arrange_chat_hidden || ''),
     arrange_bottomnav_hidden: String(settings.arrange_bottomnav_hidden || ''),
     translate_on: String(settings.translate_on || ''),
-    youtube_on: String(settings.youtube_on || ''),
+    youtube_on: flagStr01(settings.youtube_on),
     youtube_channels: String(settings.youtube_channels || ''),
-    tiktok_on: String(settings.tiktok_on || ''),
+    tiktok_on: flagStr01(settings.tiktok_on),
     tiktok_links: String(settings.tiktok_links || ''),
     feeds_on: String(settings.feeds_on || ''),
     feeds_list: String(settings.feeds_list || ''),
     notifTypes: String(settings.notifTypes || ''),
-    aichat_on: String(settings.aichat_on || ''),
+    aichat_on: flagStr01(settings.aichat_on),
     aichat_limit_per_hour: String(settings.aichat_limit_per_hour || ''),
     aichat_engine: String(settings.aichat_engine || ''),
     aichat_channels: String(settings.aichat_channels || ''),
@@ -6745,7 +6745,7 @@ function publicSettings() {
     xai_key: '',
     xai_key_set: String(settings.xai_key || '') ? '1' : '',
     xai_model: String(settings.xai_model || ''),
-    imagegen_on: String(settings.imagegen_on || ''),
+    imagegen_on: flagStr01(settings.imagegen_on),
     imagegen_limit_per_hour: imageGenLimit(),
     arrange_comments_hidden: String(settings.arrange_comments_hidden || ''),
     arrange_saved_hidden: String(settings.arrange_saved_hidden || ''),
@@ -7034,14 +7034,14 @@ function publicSettings() {
     arrange_home_hidden: String(settings.arrange_home_hidden || ''),
     arrange_chat_hidden: String(settings.arrange_chat_hidden || ''),
     translate_on: String(settings.translate_on || ''),
-    youtube_on: String(settings.youtube_on || ''),
+    youtube_on: flagStr01(settings.youtube_on),
     youtube_channels: String(settings.youtube_channels || ''),
-    tiktok_on: String(settings.tiktok_on || ''),
+    tiktok_on: flagStr01(settings.tiktok_on),
     tiktok_links: String(settings.tiktok_links || ''),
     feeds_on: String(settings.feeds_on || ''),
     feeds_list: String(settings.feeds_list || ''),
     notifTypes: String(settings.notifTypes || ''),
-    aichat_on: String(settings.aichat_on || ''),
+    aichat_on: flagStr01(settings.aichat_on),
     aichat_limit_per_hour: String(settings.aichat_limit_per_hour || ''),
     aichat_engine: String(settings.aichat_engine || ''),
     aichat_channels: String(settings.aichat_channels || ''),
@@ -7069,7 +7069,7 @@ function publicSettings() {
     xai_key: '',
     xai_key_set: String(settings.xai_key || '') ? '1' : '',
     xai_model: String(settings.xai_model || ''),
-    imagegen_on: String(settings.imagegen_on || ''),
+    imagegen_on: flagStr01(settings.imagegen_on),
     imagegen_limit_per_hour: imageGenLimit(),
     arrange_comments_hidden: String(settings.arrange_comments_hidden || ''),
     arrange_saved_hidden: String(settings.arrange_saved_hidden || ''),
@@ -8108,6 +8108,12 @@ async function ttResolve(input) {
 }
 // ===== 4.413: المساعد الذكي في اللوحة — مزوّد نص مجاني بدون مفتاح =====
 const aiCool = { until: 0, stats: { ok: 0, fail: 0, busy: 0, lastMs: 0, lastAt: null } };
+// 4.580: مفاتيح التشغيل بترجع '1' أو '0' صريحة في /api/settings — القيمة الفاضية كانت
+// بتخلي التطبيق يخفي الصفوف (يوتيوب فضل مخفي يومين والسيرفر شغال)، فمفيش '' تاني.
+function flagStr01(v) {
+  const t = String(v === undefined || v === null ? '' : v).trim().toLowerCase();
+  return (t === 'off' || t === '0' || t === 'false' || t === 'no') ? '0' : '1';
+}
 function aiChatOn() {
   const v = String(settings.aichat_on || '').trim().toLowerCase();
   return !(v === 'off' || v === '0' || v === 'false' || v === 'no');
@@ -15037,7 +15043,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     var b1 = $('igSave'); if (b1 && !b1.getAttribute('data-b')) { b1.setAttribute('data-b', '1'); b1.addEventListener('click', function () {
       var sel = $('igOn'); if (!sel) return;
       appSetStatus('ig', 'بيحفظ…', false);
-      api('/api/admin/settings', { method: 'POST', body: { imagegen_on: String(sel.value || '') } }).then(function (d) {
+      api('/api/admin/settings', { method: 'POST', body: { imagegen_on: (sel.value === 'off' ? '0' : '1') } }).then(function (d) {
         if (d && d.settings) state.data.settings = d.settings;
         appSetStatus('ig', sel.value === 'off' ? 'اتقفل' : 'مفتوح', false);
       }).catch(function () { appSetStatus('ig', 'فشل الحفظ', false); });
@@ -15123,7 +15129,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     var b1 = $('ytSave'); if (b1 && !b1.getAttribute('data-b')) { b1.setAttribute('data-b', '1'); b1.addEventListener('click', function () {
       var sel = $('ytOn'); if (!sel) return;
       appSetStatus('yt', 'بيحفظ…', false);
-      api('/api/admin/settings', { method: 'POST', body: { youtube_on: String(sel.value || '') } }).then(function (d) {
+      api('/api/admin/settings', { method: 'POST', body: { youtube_on: (sel.value === 'off' ? '0' : '1') } }).then(function (d) {
         if (d && d.settings) state.data.settings = d.settings;
         appSetStatus('yt', sel.value === 'off' ? 'اتقفل' : 'مفتوح', false);
       }).catch(function () { appSetStatus('yt', 'فشل الحفظ', false); });
@@ -15196,7 +15202,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     var b1 = $('ttSave'); if (b1 && !b1.getAttribute('data-b')) { b1.setAttribute('data-b', '1'); b1.addEventListener('click', function () {
       var sel = $('ttOn'); if (!sel) return;
       appSetStatus('tt', 'بيحفظ…', false);
-      api('/api/admin/settings', { method: 'POST', body: { tiktok_on: String(sel.value || '') } }).then(function (d) {
+      api('/api/admin/settings', { method: 'POST', body: { tiktok_on: (sel.value === 'off' ? '0' : '1') } }).then(function (d) {
         if (d && d.settings) state.data.settings = d.settings;
         appSetStatus('tt', sel.value === 'off' ? 'اتقفل' : 'مفتوح', false);
       }).catch(function () { appSetStatus('tt', 'فشل الحفظ', false); });
@@ -16024,7 +16030,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     if (ob && !ob.getAttribute('data-b')) { ob.setAttribute('data-b', '1'); ob.addEventListener('click', function () {
       var s = (state.data && state.data.settings) || {};
       var off = ['off', '0', 'false', 'no'].indexOf(String(s.aichat_on || '').trim().toLowerCase()) >= 0;
-      aiCtlSave({ aichat_on: off ? '' : 'off' }, off ? 'المساعد اتشغّل' : 'المساعد اتقفل');
+      aiCtlSave({ aichat_on: off ? '1' : '0' }, off ? 'المساعد اتشغّل' : 'المساعد اتقفل');
     }); }
     var en = $('aiEngineSrv');
     if (en && !en.getAttribute('data-b')) { en.setAttribute('data-b', '1'); en.addEventListener('change', function () { aiCtlSave({ aichat_engine: en.value }, 'المحرّك اتحفظ'); }); }
@@ -23267,7 +23273,7 @@ const server = http.createServer(async (req, res) => {
         const rec = AI_FILES.get(String(fid || ''));
         if (rec) filesOk.push(rec);
       }
-      if (filesIn.length && !filesOk.length) return send(res, 200, { ok: false, error: 'file_expired', message: 'الملف اتشال من الذاكرة (١٥ دقيقة). ارفعه تاني.' });
+      if (filesIn.length && !filesOk.length) return send(res, 200, { ok: false, code: 'file_expired', text: '', retryAfterSec: 0, error: 'file_expired', message: 'الملف اتشال من الذاكرة (١٥ دقيقة). ارفعه تاني.' });
       let filesHint = '';
       const filesBin = [];
       if (filesOk.length) {
@@ -27056,13 +27062,13 @@ const server = http.createServer(async (req, res) => {
       if (!bAc) return fail(res, 400, 'bad_json');
       const msgAc = String(bAc.message || '').trim();
       if (!msgAc) return fail(res, 400, 'message_required');
-      if (msgAc.length > 4000) return send(res, 400, { ok: false, error: 'message_too_long', max: 4000 });
-      if (!aiChatOn()) return send(res, 503, { ok: false, error: 'aichat_off', message: 'المساعد مقفول دلوقتي.' });
-      if (!aiChannelOn('app')) return send(res, 403, { ok: false, error: 'channel_off', channel: 'app' });
-      if (aiWantsImage(msgAc)) return send(res, 200, { ok: false, error: 'image_unsupported_in_app', message: 'توليد الصور من التطبيق لسه مش مبني. استخدمه من اللوحة.' });
+      if (msgAc.length > 4000) return send(res, 400, { ok: false, code: 'message_too_long', text: '', retryAfterSec: 0, error: 'message_too_long', max: 4000 });
+      if (!aiChatOn()) return send(res, 503, { ok: false, code: 'aichat_off', error: 'aichat_off', text: '', retryAfterSec: 0, message: 'المساعد مقفول دلوقتي.' });
+      if (!aiChannelOn('app')) return send(res, 403, { ok: false, code: 'channel_off', error: 'channel_off', text: '', retryAfterSec: 0, channel: 'app' });
+      if (aiWantsImage(msgAc)) return send(res, 200, { ok: false, code: 'image_unsupported_in_app', text: '', retryAfterSec: 0, error: 'image_unsupported_in_app', message: 'توليد الصور من التطبيق لسه مش مبني. استخدمه من اللوحة.' });
       const limAc = aiChatLimit();
-      if (!aiAppUserOk(me.id, 'chat', limAc)) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'user', limit: limAc, windowSec: 3600, retryAfterSec: 60 });
-      if (aiHourlyUsed('app:chat') >= AI_APP_GLOBAL_LIMIT) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'global', limit: AI_APP_GLOBAL_LIMIT, windowSec: 3600, retryAfterSec: 300 });
+      if (!aiAppUserOk(me.id, 'chat', limAc)) return send(res, 429, { ok: false, code: 'limit_reached', text: '', error: 'limit_reached', scope: 'user', limit: limAc, windowSec: 3600, retryAfterSec: 60 });
+      if (aiHourlyUsed('app:chat') >= AI_APP_GLOBAL_LIMIT) return send(res, 429, { ok: false, code: 'limit_reached', text: '', error: 'limit_reached', scope: 'global', limit: AI_APP_GLOBAL_LIMIT, windowSec: 3600, retryAfterSec: 300 });
       const fIdsAc = Array.isArray(bAc.files) ? bAc.files.slice(0, AI_FILES_PER_MSG) : [];
       aiFileSweep();
       const fOkAc = [];
@@ -27091,10 +27097,13 @@ const server = http.createServer(async (req, res) => {
         const engineAc = fOkAc.length ? 'gemini' : aiEngineNow();
         const rAc = await aiReply(msgModelAc, bAc.history, engineAc, hintAc, filesBinAc);
         AI_CODE_MODE = false;
+        // 4.580: نفس العقد اللي التطبيق بيقراه بالحرف: text هو الرد، code سترينج فاضي،
+        // retryAfterSec رقم، والملفات بترجع بالمعرّف ومدة الصلاحية. reply لسه موجودة للتوافق.
         return send(res, 200, {
-          ok: true, reply: rAc.reply, engine: rAc.engine || 'free', model: rAc.model || '', ms: rAc.ms,
-          limit: limAc, code: codeAc,
-          files: fOkAc.map((r) => ({ name: r.name, size: r.size, kind: r.kind, chars: (r.text || '').length }))
+          ok: true, code: '', text: String(rAc.reply || ''), reply: rAc.reply,
+          engine: rAc.engine || 'free', model: rAc.model || '', ms: rAc.ms,
+          limit: limAc, codeMode: codeAc, retryAfterSec: 0,
+          files: fOkAc.map((r) => ({ id: r.id || '', name: r.name, size: r.size, kind: r.kind, chars: (r.text || '').length, ttlSec: Math.round(AI_FILE_TTL_MS / 1000) }))
         });
       } catch (e) {
         AI_CODE_MODE = false;
