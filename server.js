@@ -6604,6 +6604,7 @@ function publicSettings() {
     archive_s3_secret_set: String(settings.archive_s3_secret || '') ? '1' : '',
     ci_log_key: '',
     ci_log_key_set: String(settings.ci_log_key || '') ? '1' : '',
+    app_publish_key_set: String(settings.app_publish_key || '') ? '1' : '',
     xai_key: '',
     xai_key_set: String(settings.xai_key || '') ? '1' : '',
     xai_model: String(settings.xai_model || ''),
@@ -6927,6 +6928,7 @@ function publicSettings() {
     archive_s3_secret_set: String(settings.archive_s3_secret || '') ? '1' : '',
     ci_log_key: '',
     ci_log_key_set: String(settings.ci_log_key || '') ? '1' : '',
+    app_publish_key_set: String(settings.app_publish_key || '') ? '1' : '',
     xai_key: '',
     xai_key_set: String(settings.xai_key || '') ? '1' : '',
     xai_model: String(settings.xai_model || ''),
@@ -23433,7 +23435,12 @@ const server = http.createServer(async (req, res) => {
         const meAdmOwn = authUser(req, url);
         // 4.298: عدّاد أجهزة البث بيتقرا بنفس توكن صاحب التطبيق اللي بيبعت البث
         const ownerOk = !!(meAdmOwn && isAppOwner(meAdmOwn) && (p === '/api/admin/settings' || p === '/api/admin/push/broadcast' || p === '/api/admin/push/tokens'));
-        if (!ownerOk) return fail(res, 401, 'unauthorized');
+        // publish key: lets the release pipeline mint an upload ticket without a panel session
+        const pubKeySet = String(settings.app_publish_key || '').trim();
+        const pubGiven = String(req.headers['x-publish-key'] || '').trim();
+        const pubOk = !!(pubKeySet && pubGiven && pubGiven === pubKeySet && p === '/api/admin/app/upload-ticket' && req.method === 'POST');
+        if (!ownerOk && !pubOk) return fail(res, 401, 'unauthorized');
+        if (pubOk) { console.log('publish_key_auth', new Date().toISOString(), p); res.__adm = { path: String(p), method: req.method, actor: 'publish-key' }; }
       }
       // 4.560: مساعد اللوحة — حالة مقتصرة على السؤال، أسرع موديل، ستريم من أول حرف، ورد التنفيذ من السيرفر
       if (p === '/api/admin/ai/chat-stream' && req.method === 'POST') {
@@ -25475,6 +25482,7 @@ const server = http.createServer(async (req, res) => {
           archive_s3_access: { type: 'string', max: 300 },
           archive_s3_secret: { type: 'string', max: 300 },
           ci_log_key: { type: 'string', max: 80 },
+          app_publish_key: { type: 'string', max: 80 },
           xai_key: { type: 'string', max: 300 },
           xai_model: { type: 'string', max: 60 },
           imagegen_on: { type: 'string', max: 10 },
