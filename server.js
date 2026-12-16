@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.590';
+const SERVER_VER = '4.591';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -856,6 +856,13 @@ const DEFAULT_SETTINGS = {
   theme_divider: '',
   theme_indicator: '',
   theme_indicator_style: 'line',
+  // 4.591: ألوان كارت المنشور في الرئيسية. الفاضي = التطبيق يستخدم لونه المدمج.
+  post_bg: '',
+  post_text: '',
+  post_text_2: '',
+  post_actions_bg: '',
+  post_actions_text: '',
+  post_like: '',
   app_font: 'default',
   app_font_custom_url: '',
   app_font_file: '',
@@ -7179,6 +7186,13 @@ function publicSettings() {
     theme_divider: String(settings.theme_divider || '').toUpperCase(),
     theme_indicator: String(settings.theme_indicator || '').toUpperCase(),
     theme_indicator_style: settings.theme_indicator_style === 'none' ? 'none' : 'line',
+    // 4.591: ألوان كارت المنشور — بتوصل للتطبيق زي مفاتيح الثيم بالظبط
+    post_bg: String(settings.post_bg || '').toUpperCase(),
+    post_text: String(settings.post_text || '').toUpperCase(),
+    post_text_2: String(settings.post_text_2 || '').toUpperCase(),
+    post_actions_bg: String(settings.post_actions_bg || '').toUpperCase(),
+    post_actions_text: String(settings.post_actions_text || '').toUpperCase(),
+    post_like: String(settings.post_like || '').toUpperCase(),
     app_font: (['default', 'amiri', 'cairo', 'tajawal', 'caviardreams', 'pacifico', 'sansation', 'walkway', 'custom'].indexOf(settings.app_font) >= 0 && !(settings.app_font === 'custom' && !settings.app_font_file)) ? settings.app_font : 'default',
     app_font_custom_url: settings.app_font_file ? '/api/app/font?v=' + String(settings.app_font_file).slice(0, 8) : '',
     chat_sound_incoming: (['default', 'none', 's1', 's2', 's3', 's4', 'custom'].indexOf(settings.chat_sound_incoming) >= 0 && !(settings.chat_sound_incoming === 'custom' && !settings.chat_sound_incoming_file)) ? settings.chat_sound_incoming : 'default',
@@ -11762,7 +11776,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       <h2>التخطيط والأقسام</h2>
       <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">أي تغيير هنا بيظهر في التطبيق أول ما يفتح، مش في اللحظة. الحفظ مش بيبعت للتليفون.</p>
       <p class="hint" id="wiredSummary"></p>
-      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">الألوان اللي بتوصل للتطبيق هي مفاتيح المظهر: theme_bg, theme_bg_2, theme_icon, theme_topbar_icon, theme_tab_active, theme_tab_inactive, theme_indicator, theme_divider, theme_menu_line (Design.kt:100-111). primaryColor و accentColor اتشالوا من /api/settings في 4.364 لأن التطبيق مابيقراهمش. الشريط العلوي والقائمة كمان بيوصلوا: التطبيق بيقرأ مفاتيح top_item و nav_item (Design.kt:213 و311 و318). اللي مش بيوصل من الصفحة دي: ترتيب الصفحة الرئيسية بس (arrange_home_*) — التطبيق مابيقراش المفاتيح دي خالص، فهي بتتحفظ على السيرفر ومش بتأثر على الشاشة. ترتيب قائمة الملف بقى بيوصل (arrange_menu_*، 4.362).</p>
+      <p class="hint" style="font-weight:700;color:var(--warn,#e0b341)">الألوان اللي بتوصل للتطبيق هي مفاتيح المظهر: theme_bg, theme_bg_2, theme_icon, theme_topbar_icon, theme_tab_active, theme_tab_inactive, theme_indicator, theme_divider, theme_menu_line (Design.kt:100-111). primaryColor و accentColor اتشالوا من /api/settings في 4.364 لأن التطبيق مابيقراهمش. الشريط العلوي والقائمة كمان بيوصلوا: التطبيق بيقرأ مفاتيح top_item و nav_item (Design.kt:213 و311 و318). ألوان كارت المنشور (post_bg, post_text, post_text_2, post_actions_bg, post_actions_text, post_like) بتتحفظ وبتوصل في /api/settings زي مفاتيح الثيم، بس التطبيق لسه مابيقراهاش — محتاج بناء جديد يقرأ المفاتيح دي. اللي مش بيوصل من الصفحة دي: ترتيب الصفحة الرئيسية بس (arrange_home_*) — التطبيق مابيقراش المفاتيح دي خالص، فهي بتتحفظ على السيرفر ومش بتأثر على الشاشة. ترتيب قائمة الملف بقى بيوصل (arrange_menu_*، 4.362).</p>
       <p class="hint" style="font-weight:700;color:var(--text);margin-top:18px">أقسام الصفحة الرئيسية</p>
       <p class="hint">الترتيب من فوق لتحت هو اللي هيظهر. القسم المقفول بيختفي من التطبيق.</p>
       <div id="layoutSections"></div>
@@ -13301,6 +13315,15 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     ['theme_menu_line','لون خط القائمة','الفاضي = لون التطبيق المدمج.',''],
     ['theme_divider','لون خط الفصل','الفاضي = مفيش خط فصل خالص.','hide']
   ];
+  // 4.591: ألوان كارت المنشور في الرئيسية — نفس المكوّن: منتقي لون + مسح + حفظ
+  var POST_COLOUR_ROWS = [
+    ['post_bg','خلفية الكارت','الفاضي = لون الكارت المدمج في التطبيق.',''],
+    ['post_text','لون النص الأساسي','الاسم والنص الأساسي جوه الكارت.',''],
+    ['post_text_2','لون النص الثانوي','الوقت، «العامة»، وعدّاد الإعجاب والمشاركة.',''],
+    ['post_actions_bg','خلفية أزرار الإجراءات','خلفية أزرار: أعجبني / تعليق / مشاركة.',''],
+    ['post_actions_text','لون كتابة أزرار الإجراءات','النص والأيقونة جوه أزرار الإجراءات.',''],
+    ['post_like','لون زر الإعجاب','الأكسنت بتاع الإعجاب (الزر والحالة النشطة).','']
+  ];
   var FONT_PICKED = null;
 
   function appHex(v){ var x = String(v || '').toUpperCase(); return /^#([0-9A-F]{6}|[0-9A-F]{8})$/.test(x) ? x : ''; }
@@ -13310,12 +13333,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
   function appWheelBtn(key){ return '<button type="button" id="cpb-' + esc(key) + '" data-apick="' + esc(key) + '" title="اختر لون" style="width:38px;height:38px;border-radius:50%;padding:0;border:1px solid rgba(255,255,255,.25);background:' + appWheelBg('') + '"></button>'; }
   // 4.590: الفاضي يفضل فاضي في الخانة — قبل كده كان بيظهر #000000 فالحفظ من غير اختيار بيكتب أسود
   function appHexField(key, val){ return '<input id="in-' + esc(key) + '" type="text" maxlength="9" placeholder="افتراضي" value="' + esc(val ? appHex(val) : '') + '" style="max-width:150px">'; }
-  function appClearColour(key){
-    var body = {};
-    body[key] = '';
-    if (key === 'theme_bg') body.theme_bg_2 = '';
-    appPost(body, key);
-  }
+
   function appPickerHtml(key){
     var h = '<div id="pk-' + esc(key) + '" style="display:none;margin-top:10px;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px">';
     h += '<div style="display:flex;gap:10px;align-items:flex-start">';
@@ -13932,6 +13950,8 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     for (var c = 0; c < COLOUR_ROWS.length; c++) h += colourRow(s, COLOUR_ROWS[c][0], COLOUR_ROWS[c][1], COLOUR_ROWS[c][2], COLOUR_ROWS[c][3]);
     h += radioRow(s, 'theme_indicator_style', 'شكل مؤشر القسم', 'خط تحت القسم، أو من غير مؤشر.', [['none','لا شيء'],['line','سطر']]);
     h += '</div>';
+    h += '<div class="item" style="margin-top:18px">' + appRowHead('ألوان كارت المنشور', 'ألوان كارت المنشور في الرئيسية. الفاضي = التطبيق يستخدم لونه المدمج، و«مسح» بيرجّع اللون المدمج.') + '</div>';
+    for (var pc = 0; pc < POST_COLOUR_ROWS.length; pc++) h += colourRow(s, POST_COLOUR_ROWS[pc][0], POST_COLOUR_ROWS[pc][1], POST_COLOUR_ROWS[pc][2], POST_COLOUR_ROWS[pc][3]);
     var tBox = $('themeSetList'); if (tBox) tBox.innerHTML = h;
     h = '';
     var xBox = $('textsList');
@@ -18605,7 +18625,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     else if (key === 'theme_indicator_style' || key === 'theme_mode' || key === 'exit_notice_mode' || key === 'splash_loader') {
       var rd = document.querySelector('input[name="rd-' + key + '"]:checked');
       body[key] = rd ? rd.value : '';
-    } else if (key.indexOf('theme_') === 0) {
+    } else if (key.indexOf('theme_') === 0 || key.indexOf('post_') === 0) {
       var raw = String(el && el.value || '').trim();
       if (raw !== '' && !appHex(raw)) { appSetStatus(key, 'اللون لازم يكون زي ‎#7B3DFF', true); return; }
       body[key] = raw === '' ? '' : appHex(raw);
@@ -18756,8 +18776,6 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       if (k) { var box = $('pk-' + k); if (box) box.style.display = box.style.display === 'none' ? 'block' : 'none'; return; }
       var chip = t.getAttribute('data-chip');
       if (chip) { var f = $('in-feature_name'); if (f) { f.value = chip; f.dispatchEvent(new Event('input', { bubbles: true })); } return; }
-      var aclr = t.getAttribute('data-aclr');
-      if (aclr && typeof appClearColour === 'function') { appClearColour(aclr); return; }
       var aset = t.getAttribute('data-aset');
       if (aset && typeof appSaveSimple === 'function') { appSaveSimple(aset); return; }
     }, true);
@@ -18872,7 +18890,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     els = list.querySelectorAll('button[data-asdel]');
     for (var asd = 0; asd < els.length; asd++) els[asd].addEventListener('click', function(ev){ var slot = ev.currentTarget.getAttribute('data-asdel'); appDeleteFile('/api/owner/sound?slot=' + slot, 'chat_sound_' + slot); });
     var inputs = list.querySelectorAll('input[type=text]');
-    for (var it = 0; it < inputs.length; it++) inputs[it].addEventListener('input', function(ev){ var id = ev.currentTarget.id; if (id.indexOf('in-theme_') === 0) appColourSync(id.slice(3)); });
+    for (var it = 0; it < inputs.length; it++) inputs[it].addEventListener('input', function(ev){ var id = ev.currentTarget.id; if (id.indexOf('in-theme_') === 0 || id.indexOf('in-post_') === 0) appColourSync(id.slice(3)); });
     var fsel = $('fontFile');
     if (fsel) fsel.addEventListener('change', function(ev){ var f = ev.target.files && ev.target.files[0]; FONT_PICKED = f || null; var nm = $('fontName'); if (nm) nm.textContent = f ? f.name : 'لم يتم اختيار أي ملف'; });
     var rds = list.querySelectorAll('input[name="rd-font"]');
@@ -18899,6 +18917,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     var hd = $('hid-theme_divider');
     if (hd) hd.addEventListener('change', function(ev){ var t = $('in-theme_divider'); if (ev.target.checked && t) { t.value = ''; appColourSync('theme_divider'); } });
     for (var cw = 0; cw < COLOUR_ROWS.length; cw++) appColourSync(COLOUR_ROWS[cw][0]);
+    for (var pw = 0; pw < POST_COLOUR_ROWS.length; pw++) appColourSync(POST_COLOUR_ROWS[pw][0]);
     if (state.data.settings && state.data.settings.theme_bg_2) appColourSync('theme_bg_2');
   }
 
@@ -26803,7 +26822,13 @@ const server = http.createServer(async (req, res) => {
           nav_item_4_icon: { type: 'icon' },
           nav_item_5_label: { type: 'string', max: 20 },
           nav_item_5_icon: { type: 'icon' },
-          theme_menu_line: { type: 'color' }
+          theme_menu_line: { type: 'color' },
+          post_bg: { type: 'color' },
+          post_text: { type: 'color' },
+          post_text_2: { type: 'color' },
+          post_actions_bg: { type: 'color' },
+          post_actions_text: { type: 'color' },
+          post_like: { type: 'color' }
         };
         const appSetErrs = [];
         // 4.380: قواعد تنسيق الأقسام — ١٦ مفتاح × ٢٦ نوع
