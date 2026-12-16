@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.644';
+const SERVER_VER = '4.645';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -4298,6 +4298,16 @@ function postHasVideo(post) {
   }
   return false;
 }
+// 4.645: معرّف بوستر أول فيديو في المنشور — مصدر واحد للثلاث حقول
+function postThumbIdOf(post) {
+  for (const mid of (Array.isArray(post.media) ? post.media : [])) {
+    const mf = fileMeta[mid];
+    if (!mf || String(mf.mime || '').indexOf('video/') !== 0) continue;
+    const tid = String(mf.thumb || '');
+    if (tid && fileMeta[tid]) return tid;
+  }
+  return '';
+}
 function postPayload(post, me) {
   const u = userById(post.uid);
   const images = (post.images || []).map((fid) => {
@@ -4326,15 +4336,10 @@ function postPayload(post, me) {
     images: images,
     media: mediaPayload(post.media),
     // 4.643: نفس شكل thumb بتاع عناصر يوتيوب/تيك توك — أول فيديو في المنشور
-    thumb: (function () {
-      for (const mid of (Array.isArray(post.media) ? post.media : [])) {
-        const mf = fileMeta[mid];
-        if (!mf || String(mf.mime || '').indexOf('video/') !== 0) continue;
-        const tid = String(mf.thumb || '');
-        if (tid && fileMeta[tid]) return fileUrl(tid);
-      }
-      return null;
-    })(),
+    // 4.645: وبنفس أسماء الحقول التلاتة اللي على عنصر الميديا، عشان التطبيق يقرا أي واحدة
+    thumb: postThumbIdOf(post) ? fileUrl(postThumbIdOf(post)) : null,
+    thumbUrl: postThumbIdOf(post) ? fileUrl(postThumbIdOf(post)) : null,
+    thumbFileId: postThumbIdOf(post) || null,
     // 4.231: هاشتاجات المنشور — إضافة بس
     tags: postTopics(post),
     // 4.235: خلفية المنشور النصي — المفتاح + اللونين محسوبين على السيرفر
@@ -12557,6 +12562,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       <button data-tab="verifyreq">طلبات التوثيق</button>
       <button data-tab="content">المحتوى</button>
       <button data-tab="postbg">خلفيات المنشور</button>
+      <button data-tab="vposter">بوسترات الفيديو</button>
       <button data-tab="storymusic">موسيقى الاستوري</button>
       <button data-tab="whatsnew">الجديد في التحديث</button>
       <button data-tab="rooms">الغرف</button>
@@ -12923,6 +12929,22 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       </div>
       <div id="wnList" class="aset"></div>
       <p class="hint" style="margin-top:18px">التطبيق بيقرا القايمة من <code>GET /api/whats-new</code>.</p>
+    </div>
+
+    <div class="card hidden" id="tab-vposter">
+      <h2>بوسترات الفيديو</h2>
+      <p class="hint">الفيديو اللي من غير بوستر بيتحمّل كله عشان يترسم مكانه. هنا بنستخرج فريم واحد من الفيديو
+        (من المتصفح نفسه، من غير أي سيرفر ولا ffmpeg) ونرفعه كصورة وبنربطه بالفيديو، والتطبيق بيستخدم
+        <code>thumb</code> بعد كده.</p>
+      <div class="item">
+        <div class="t">الفيديوهات اللي ناقصة بوستر</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+          <button class="btn" id="vpLoad">اعرض الناقص</button>
+          <span class="m" id="vpCount"></span>
+        </div>
+        <div class="m">الاستخراج بيشتغل لوحده لأول فيديو بيظهر في الشاشة، واحد ورا التاني، ولو فيديو فشل بيتساب زي ما هو من غير أي إعادة محاولة.</div>
+        <div id="vpList" style="margin-top:12px"></div>
+      </div>
     </div>
 
     <div class="card hidden" id="tab-postbg">
@@ -20539,6 +20561,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
   // ===== 4.188: سبعة أزرار بدل حداشر، والباقي تبويبات جوه الصفحة =====
   var TABS = [
     { k:'postbg', label:'خلفيات المنشور', cards:['postbg'] },
+    { k:'vposter', label:'بوسترات الفيديو', cards:['vposter'] },
     { k:'storymusic', label:'موسيقى الاستوري', cards:['storymusic'] },
     { k:'whatsnew', label:'الجديد في التحديث', cards:['whatsnew'] },
     { k:'translate', label:'الترجمة', cards:['translate'] },
@@ -20887,6 +20910,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     if (id === 'statuses') { stAttach(); }
     if (id === 'overview') { ovAttach(); }
     if (id === 'postbg') { pbgAttach(); pbgLoad(); }
+    if (id === 'vposter') { vpAttach(); }
     if (id === 'storymusic') { smAttach(); smLoad(); }
     if (id === 'whatsnew') { wnAttach(); wnPrefillVersion(); wnLoad(); }
     if (id === 'appearance' || id === 'fontsounds' || id === 'bars' || id === 'texts' || id === 'behaviour' || id === 'identity' || id === 'screens') renderAppSettings();
@@ -22020,6 +22044,141 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       img.onerror = function(){ URL.revokeObjectURL(url); cb(file); };
       img.src = url;
     } catch (e) { cb(file); }
+  }
+  // ===== 4.645: بوسترات الفيديو =====
+  // فريم واحد من الفيديو، في المتصفح، على كانفس. مفيش ffmpeg ومفيش بايتات على السيرفر.
+  var vpQueue = []; var vpBusy = false; var vpSeen = {}; var vpObserver = null;
+  function vpFrameFromUrl(url) {
+    return new Promise(function (resolve) {
+      var v = document.createElement('video');
+      var settled = false;
+      var timer = setTimeout(function () { fail(); }, 25000);
+      function clean() { try { v.removeAttribute('src'); v.load(); } catch (e) { } }
+      function fail() { if (settled) return; settled = true; clearTimeout(timer); clean(); resolve(null); }
+      v.muted = true; v.playsInline = true; v.preload = 'metadata';
+      v.addEventListener('error', fail);
+      v.addEventListener('loadeddata', function () {
+        try { v.currentTime = Math.min(0.5, Math.max(0.1, (v.duration || 1) / 3)); } catch (e) { fail(); }
+      });
+      v.addEventListener('seeked', function () {
+        try {
+          var w = v.videoWidth || 720, h = v.videoHeight || 405;
+          var sc = Math.min(1, 720 / Math.max(w, h));
+          var c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(w * sc)); c.height = Math.max(1, Math.round(h * sc));
+          c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+          c.toBlob(function (blob) {
+            clearTimeout(timer);
+            if (settled) return;
+            settled = true; clean();
+            resolve(blob || null);
+          }, 'image/jpeg', 0.82);
+        } catch (e) { fail(); }
+      });
+      v.src = url;
+    });
+  }
+  function vpUpload(blob, name) {
+    var headers = { 'Content-Type': 'image/jpeg', 'x-file-name': btoa(unescape(encodeURIComponent(name || 'poster.jpg'))) };
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    return fetch('/api/upload', { method: 'POST', headers: headers, body: blob }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.fileId) throw new Error('upload_failed');
+      return d.fileId;
+    });
+  }
+  function vpAttachThumb(videoId, fileId) {
+    return api('/api/files/' + encodeURIComponent(videoId) + '/thumb', { method: 'POST', body: { fileId: fileId } });
+  }
+  // رفع فيديو من اللوحة: البوستر بيتعمل من نفس الملف اللي في المتصفح، من غير أي تنزيل
+  function videoPosterFromFile(file, videoFileId) {
+    if (!file || !videoFileId) return Promise.resolve(false);
+    if (String(file.type || '').indexOf('video/') !== 0) return Promise.resolve(false);
+    var u = '';
+    try { u = URL.createObjectURL(file); } catch (e) { return Promise.resolve(false); }
+    return vpFrameFromUrl(u).then(function (blob) {
+      try { URL.revokeObjectURL(u); } catch (e) { }
+      if (!blob) return false;
+      return vpUpload(blob, (file.name || 'video') + '.jpg').then(function (fid) { return vpAttachThumb(videoFileId, fid).then(function () { return true; }); });
+    }).catch(function () { return false; });
+  }
+  function vpMark(id, txt, ok) {
+    var el = document.getElementById('vpRow-' + id);
+    if (!el) return;
+    var st = el.querySelector('.vpState');
+    if (st) { st.textContent = txt; st.style.color = ok ? '#0a7d33' : '#8a8f98'; }
+  }
+  function vpRun(id) {
+    if (vpSeen[id]) return Promise.resolve(false);
+    vpSeen[id] = true;
+    vpMark(id, 'بيستخرج…', false);
+    return vpFrameFromUrl('/files/' + encodeURIComponent(id) + '?proxy=1').then(function (blob) {
+      if (!blob) { vpMark(id, 'مقدرناش نستخرج بوستر — اتساب زي ما هو', false); return false; }
+      return vpUpload(blob, id + '.jpg').then(function (fid) {
+        return vpAttachThumb(id, fid).then(function () {
+          vpMark(id, 'البوستر اتربط', true);
+          var el = document.getElementById('vpRow-' + id);
+          if (el) { var img = el.querySelector('.vpThumb'); if (img) { img.src = '/files/' + encodeURIComponent(fid); img.style.display = 'block'; } }
+          return true;
+        });
+      });
+    }).catch(function () { vpMark(id, 'مقدرناش نستخرج بوستر — اتساب زي ما هو', false); return false; });
+  }
+  function vpPump() {
+    if (vpBusy) return;
+    var next = vpQueue.shift();
+    if (!next) return;
+    vpBusy = true;
+    vpRun(next).then(function () { vpBusy = false; vpPump(); }).catch(function () { vpBusy = false; vpPump(); });
+  }
+  function vpQueueIt(id) { if (vpSeen[id]) return; vpQueue.push(id); vpPump(); }
+  function vpRender(list) {
+    var box = document.getElementById('vpList');
+    if (!box) return;
+    box.innerHTML = '';
+    if (vpObserver) { try { vpObserver.disconnect(); } catch (e) { } vpObserver = null; }
+    if (!list.length) { box.innerHTML = '<div class="m">مفيش فيديوهات ناقصة بوستر.</div>'; return; }
+    try { vpObserver = new IntersectionObserver(function (rows) {
+      for (var i = 0; i < rows.length; i++) { if (rows[i].isIntersecting) { vpQueueIt(rows[i].target.getAttribute('data-vid')); try { vpObserver.unobserve(rows[i].target); } catch (e) { } } }
+    }, { rootMargin: '120px' }); } catch (e) { vpObserver = null; }
+    for (var k = 0; k < list.length; k++) {
+      var v = list[k];
+      var row = document.createElement('div');
+      row.className = 'item';
+      row.id = 'vpRow-' + v.id;
+      row.setAttribute('data-vid', v.id);
+      row.style.display = 'flex'; row.style.gap = '12px'; row.style.alignItems = 'center';
+      var img = document.createElement('img');
+      img.className = 'vpThumb';
+      img.style.width = '96px'; img.style.height = '54px'; img.style.objectFit = 'cover';
+      img.style.borderRadius = '8px'; img.style.background = '#222';
+      if (v.thumb) { img.src = v.thumb; } else { img.style.display = 'none'; }
+      var meta = document.createElement('div');
+      meta.style.flex = '1';
+      meta.innerHTML = '<div class="t">' + esc(v.name || v.id) + '</div><div class="m">' + (Math.round((Number(v.size) || 0) / 1024)) + ' كيلوبايت</div>';
+      var st = document.createElement('div');
+      st.className = 'vpState m';
+      st.textContent = (v.canThumb === false) ? 'مش من حساب اللوحة' : 'مستني';
+      var btn = document.createElement('button');
+      btn.className = 'btn'; btn.textContent = 'استخرج';
+      btn.addEventListener('click', function () { var vid = this.getAttribute('data-v'); vpSeen[vid] = false; vpQueueIt(vid); });
+      btn.setAttribute('data-v', v.id);
+      row.appendChild(img); row.appendChild(meta); row.appendChild(st); row.appendChild(btn);
+      box.appendChild(row);
+      if (vpObserver && v.canThumb !== false) { try { vpObserver.observe(row); } catch (e) { } }
+    }
+  }
+  function vpLoad() {
+    var c = document.getElementById('vpCount');
+    if (c) c.textContent = 'بيحمّل…';
+    api('/api/admin/files/videos?missing=1&limit=60').then(function (d) {
+      var list = (d && d.videos) || [];
+      if (c) c.textContent = 'ناقص ' + (d && d.total ? d.total : list.length) + ' فيديو';
+      vpRender(list);
+    }).catch(function () { if (c) c.textContent = 'مقدرناش نجيب القايمة'; });
+  }
+  function vpAttach() {
+    var b = document.getElementById('vpLoad');
+    if (b && !b.__vpBound) { b.__vpBound = true; b.addEventListener('click', vpLoad); }
   }
   function pbgAttach(){
     if (pbgBound) return;
@@ -24873,6 +25032,9 @@ const server = http.createServer(async (req, res) => {
           durationMs: Number(fV.durationMs) || 0,
           createdAt: fV.createdAt || '',
           backend: String(fV.backend || ''),
+          // 4.645: البوستر لو موجود — إضافة بس، الشكل القديم زي ما هو
+          thumb: (fV.thumb && fileMeta[fV.thumb]) ? fileUrl(fV.thumb) : null,
+          thumbFileId: (fV.thumb && fileMeta[fV.thumb]) ? String(fV.thumb) : null,
           url: arcV || fileUrl(idV)
         });
       }
@@ -25529,7 +25691,7 @@ const server = http.createServer(async (req, res) => {
       }
       return fail(res, 404, 'not_found');
     }
-    if (p === '/api/admin/b2/probe' || p === '/api/admin/stats' || p === '/api/admin/reports' || p === '/api/admin/storage' || p === '/api/admin/storage/b2' || p === '/api/admin/users' || /^\/api\/admin\/users\/[^/]+\/(verify|suspend|unsuspend)$/.test(p) || /^\/api\/admin\/reports\/[^/]+\/(resolve|action)$/.test(p) || p === '/api/admin/posts' || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/posts\/[^/]+\/comments\/[^/]+$/.test(p) || /^\/api\/admin\/statuses\/[^/]+$/.test(p) || p === '/api/admin/verify-requests' || /^\/api\/admin\/verify-requests\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
+    if (p === '/api/admin/files/videos' || p === '/api/admin/b2/probe' || p === '/api/admin/stats' || p === '/api/admin/reports' || p === '/api/admin/storage' || p === '/api/admin/storage/b2' || p === '/api/admin/users' || /^\/api\/admin\/users\/[^/]+\/(verify|suspend|unsuspend)$/.test(p) || /^\/api\/admin\/reports\/[^/]+\/(resolve|action)$/.test(p) || p === '/api/admin/posts' || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/posts\/[^/]+\/comments\/[^/]+$/.test(p) || /^\/api\/admin\/statuses\/[^/]+$/.test(p) || p === '/api/admin/verify-requests' || /^\/api\/admin\/verify-requests\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
       // 4.172: جسر اللوحة — جلسة اللوحة (كلمة سر + تحقق بخطوتين) بقت كافية للمسارات دي،
       // بدل ما اللوحة تحتاج توكن حساب المالك. نفس الحارس القديم باقي لأي حد تاني.
       let meAdmin = null;
@@ -25581,6 +25743,26 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, { ok: true, stats: adminStatsPayload() });
       }
       // 4.135: تقرير استخدام B2 — قراءة فقط
+      // 4.645: فيديوهات للوحة — عشان تستخرج البوسترات الناقصة واحد واحد
+      if (p === '/api/admin/files/videos' && req.method === 'GET') {
+        const onlyMissing = String(url.searchParams.get('missing') || '') === '1';
+        const limV = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '60', 10) || 60, 1), 200);
+        const rowsV2 = [];
+        const ownerV = users.find((u) => isAppOwner(u)) || users[0] || null;
+        for (const fidV of Object.keys(fileMeta)) {
+          const fmV = fileMeta[fidV];
+          if (!fmV || String(fmV.mime || '').indexOf('video/') !== 0) continue;
+          const hasThumb = !!(fmV.thumb && fileMeta[fmV.thumb]);
+          if (onlyMissing && hasThumb) continue;
+          rowsV2.push({ id: fidV, name: fmV.name || '', size: Number(fmV.size) || 0, createdAt: fmV.createdAt || null,
+            thumb: hasThumb ? fileUrl(fmV.thumb) : null, thumbFileId: hasThumb ? fmV.thumb : null,
+            uploadedBy: fmV.uploadedBy || null,
+            canThumb: !!(ownerV && String(fmV.uploadedBy || '') === String(ownerV.id)) });
+        }
+        rowsV2.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        const pageV = rowsV2.slice(0, limV);
+        return send(res, 200, { ok: true, total: rowsV2.length, count: pageV.length, videos: pageV });
+      }
       if (p === '/api/admin/storage/b2' && req.method === 'GET') {
         if (!B2_ON) return send(res, 200, { ok: true, b2: { configured: false, reason: 'b2_not_configured' } });
         const force = String(url.searchParams.get('force') || '') === '1';
@@ -29200,7 +29382,7 @@ const server = http.createServer(async (req, res) => {
     }
     let me = authUser(req, url);
     // 4.281: اللوحة بتنشئ غرفة وترفع صورتها باسم المالك — نفس مسار المستخدم، مفيش مسار تاني لإنشاء غرفة
-    if (!me && adminAuthed(req, url) && req.method === 'POST' && (p === '/api/rooms' || p === '/api/upload')) {
+    if (!me && adminAuthed(req, url) && req.method === 'POST' && (p === '/api/rooms' || p === '/api/upload' || /^\/api\/files\/[^/]+\/thumb$/.test(p))) {
       me = users.find((u) => isAppOwner(u)) || users[0] || null;
     }
     if (!me) { if (stDiagRec) stDiagRec.auth = 'rejected'; if (p.indexOf('/api/ai/') === 0) aiAppTrack(res, 'unauth'); return fail(res, 401, 'unauthorized'); }
