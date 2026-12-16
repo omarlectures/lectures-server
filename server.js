@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.562';
+const SERVER_VER = '4.570';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -9771,6 +9771,67 @@ function remoteFetch(provider, method, key, body, contentType, query) {
   const cfg = s3CfgOf(provider);
   if (!s3CfgReady(cfg)) return Promise.reject(new Error('storage_provider_not_configured'));
   return s3SignedFetch(cfg, method, key, body, contentType, query);
+}
+// 4.570: رابط قراءة موقّع (SigV4 query) — البايتات بتروح من التخزين للعميل على طول،
+// مش عدّية على السيرفر. ده اللي بيخرج الفيديو والـAPK من باندويدث الاستضافة المدفوعة.
+const presignCache = new Map();
+const PRESIGN_TTL = 6 * 3600;
+function s3PresignUrl(provider, key, ttlSec) {
+  const cfg = s3CfgOf(provider);
+  if (!s3CfgReady(cfg) || !key) return '';
+  const now = new Date();
+  const amzDate = now.toISOString().replace(/[:-]|\.[0-9]{3}/g, '');
+  const dateStamp = amzDate.slice(0, 8);
+  const endpoint = String(cfg.endpoint || '').replace(/\/+$/, '');
+  const host = endpoint.replace(/^https?:\/\//, '');
+  const canonUri = '/' + b2EncodePath(cfg.bucket + '/' + key);
+  const scope = dateStamp + '/' + cfg.region + '/s3/aws4_request';
+  const expSec = Math.max(60, Math.min(Number(ttlSec) || PRESIGN_TTL, 604800));
+  const q = 'X-Amz-Algorithm=AWS4-HMAC-SHA256'
+    + '&X-Amz-Credential=' + encodeURIComponent(cfg.keyId + '/' + scope)
+    + '&X-Amz-Date=' + amzDate
+    + '&X-Amz-Expires=' + expSec
+    + '&X-Amz-SignedHeaders=host';
+  const payloadHash = b2Sha256(Buffer.alloc(0));
+  const canonRequest = ['GET', canonUri, q, 'host:' + host + '\n', 'host', payloadHash].join('\n');
+  const stringToSign = ['AWS4-HMAC-SHA256', amzDate, scope, b2Sha256(Buffer.from(canonRequest, 'utf8'))].join('\n');
+  let k = b2Hmac('AWS4' + cfg.appKey, dateStamp);
+  k = b2Hmac(k, cfg.region); k = b2Hmac(k, 's3'); k = b2Hmac(k, 'aws4_request');
+  const sig = crypto.createHmac('sha256', k).update(stringToSign, 'utf8').digest('hex');
+  return endpoint + canonUri + '?' + q + '&X-Amz-Signature=' + sig;
+}
+// بنتأكد إن الرابط شغال (قراءة بايت واحد) قبل ما نحوّل العميل عليه؛ لو مش شغال
+// بترجع فاضي وبنكمل بالتمرير القديم — يعني مفيش حاجة بتقع.
+async function storageDirectUrl(provider, key) {
+  if (!key) return '';
+  const ck = String(provider) + '|' + String(key);
+  const hit = presignCache.get(ck);
+  const now = Date.now();
+  if (hit && (now - hit.at) < 5 * 60 * 1000) return hit.url;
+  const u = s3PresignUrl(provider, key, PRESIGN_TTL);
+  if (!u) return '';
+  let ok = false;
+  try {
+    const probe = await fetch(u, { headers: { Range: 'bytes=0-0' } });
+    ok = (probe.status === 200 || probe.status === 206);
+    try { if (probe.body && probe.body.cancel) probe.body.cancel(); } catch (e) { }
+  } catch (e) { ok = false; }
+  if (!ok) { presignCache.set(ck, { url: '', at: now }); return ''; }
+  presignCache.set(ck, { url: u, at: now });
+  if (presignCache.size > 400) presignCache.clear();
+  return u;
+}
+function fileRemoteKey(fm) {
+  return String((fm && fm.remote && fm.remote.key) || (fm && fm.b2 && fm.b2.key) || '');
+}
+function fileRemoteProvider(fm) {
+  const p = String((fm && fm.remote && fm.remote.provider) || (fm && fm.backend) || 'b2').toLowerCase();
+  return (p === 'r2') ? 'r2' : 'b2';
+}
+async function mediaDirectUrl(fm) {
+  const key = fileRemoteKey(fm);
+  if (!key) return '';
+  return storageDirectUrl(fileRemoteProvider(fm), key);
 }
 function b2SignedFetch(method, key, body, contentType, query, extraHeaders) {
   const now = new Date();
@@ -21376,7 +21437,20 @@ async function serveFile(req, res, id) {
     return res.end();
   }
   // 4.135: الملفات اللي اتحفظت على B2 وقت ما Supabase كان مليان
-  if (meta.backend === 'b2') {
+  if (meta.backend === 'b2' || meta.backend === 'r2') {
+    // 4.570: الفيديو بيروح من التخزين للعميل مباشرة برابط موقّع — السيرفر مش بيعدّي البايتات
+    if (/^video\//i.test(String(meta.mime || ''))) {
+      const direct = await mediaDirectUrl(meta);
+      if (direct) {
+        res.writeHead(302, {
+          Location: direct,
+          'Cache-Control': 'private, max-age=300',
+          'Accept-Ranges': 'bytes',
+          'X-Direct-Source': fileRemoteProvider(meta)
+        });
+        return res.end();
+      }
+    }
     if (await serveFromB2(req, res, meta)) return;
     return fail(res, 404, 'file_missing');
   }
@@ -22480,6 +22554,18 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(200, hHead);
         return res.end();
       }
+      // 4.570: الـAPK بيتحمّل من B2 على طول برابط موقّع. لو الرابط مش شغال، بنكمل
+      // بالتمرير القديم اللي فيه احتياطي Supabase — يعني التحديث مش بيتوقف.
+      const apkDirect = await storageDirectUrl('b2', String(L.key));
+      if (apkDirect) {
+        res.writeHead(302, {
+          Location: apkDirect,
+          'Cache-Control': 'no-cache',
+          'Accept-Ranges': 'bytes',
+          'Content-Disposition': 'attachment; filename="' + fname + '"'
+        });
+        return res.end();
+      }
       let r = null;
       let dlErr = null;
       try { r = await b2SignedFetch('GET', String(L.key), null, null, '', rangeHdr ? { Range: rangeHdr } : null); } catch (e) { r = null; dlErr = e; }
@@ -22607,18 +22693,24 @@ const server = http.createServer(async (req, res) => {
       const limV = Math.max(1, Math.min(parseInt(url.searchParams.get('limit') || '12', 10) || 12, 48));
       const offV = Math.max(0, parseInt(url.searchParams.get('offset') || '0', 10) || 0);
       const allV = [];
+      // 4.570: كل فيديو في السجل، مش بس اللي على archive.org. الرفع من اللوحة بيروح B2
+      // (backend b2) من 4.543، فالشرط القديم كان بيرمي كل الفيديوهات وtotal كان بيطلع 0.
       for (const kV of Object.keys(fileMeta)) {
         const fV = fileMeta[kV];
-        if (!fV || fV.backend !== 'archive' || !fV.stored) continue;
+        if (!fV) continue;
         if (!/^video\//i.test(String(fV.mime || ''))) continue;
+        const idV = String(fV.id || kV);
+        const arcV = (fV.backend === 'archive' && fV.stored) ? archiveUrlOf(fV.stored) : '';
+        if (!arcV && !fV.stored && !fileRemoteKey(fV)) continue;
         allV.push({
-          id: fV.id,
+          id: idV,
           title: String(fV.name || '').replace(/\.[A-Za-z0-9]{1,9}$/, '') || 'فيديو',
           mime: String(fV.mime || ''),
           size: Number(fV.size) || 0,
           durationMs: Number(fV.durationMs) || 0,
           createdAt: fV.createdAt || '',
-          url: archiveUrlOf(fV.stored)
+          backend: String(fV.backend || ''),
+          url: arcV || fileUrl(idV)
         });
       }
       allV.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
