@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.639';
+const SERVER_VER = '4.640';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -3729,16 +3729,89 @@ function postSavedBy(uid, postId) {
   return Array.isArray(list) ? list.indexOf(postId) >= 0 : false;
 }
 
+// 4.640: لقطة وقت البلاغ — المحتوى المبلَّغ عنه بيتصوّر ساعتها، مش بيتم قراءته بعدين
+function reportSnapshot(type, targetId, body) {
+  const t = String(type || '');
+  const id = String(targetId || '');
+  const snap = { kind: t, targetId: id, at: new Date().toISOString(), text: '', authorUid: null, authorName: null,
+    roomId: null, roomName: null, messageId: null, createdAt: null };
+  try {
+    if (t === 'message') {
+      const room = roomById(String((body && (body.roomId || body.room)) || ''));
+      if (!room) return null;
+      const mid = parseInt(id, 10) || 0;
+      const list = messagesOf(room.id, 0, 4000);
+      const msg = list.find((m) => m && Number(m.id) === mid);
+      if (!msg) return null;
+      const au = userById(msg.uid);
+      snap.roomId = room.id; snap.roomName = String(room.name || '');
+      snap.messageId = Number(msg.id); snap.text = String(msg.text || '').slice(0, 500);
+      snap.authorUid = msg.uid || null; snap.authorName = au ? (au.displayName || au.username || '') : '';
+      snap.createdAt = msg.createdAt || null;
+      return snap;
+    }
+    if (t === 'post') {
+      const po = posts.find((x) => x && x.id === id);
+      if (!po) return null;
+      const au = userById(po.uid);
+      snap.text = String(po.text || '').slice(0, 500); snap.authorUid = po.uid || null;
+      snap.authorName = au ? (au.displayName || au.username || '') : ''; snap.createdAt = po.createdAt || null;
+      return snap;
+    }
+    if (t === 'status') {
+      const st = statuses.find((x) => x && String(x.id) === id);
+      if (!st) return null;
+      const au = userById(st.uid);
+      snap.text = String(st.caption || st.text || '').slice(0, 500); snap.authorUid = st.uid || null;
+      snap.authorName = au ? (au.displayName || au.username || '') : ''; snap.createdAt = st.createdAt || null;
+      return snap;
+    }
+    if (t === 'user') {
+      const uu = userById(id);
+      if (!uu) return null;
+      snap.authorUid = uu.id; snap.authorName = uu.displayName || uu.username || '';
+      snap.text = String(uu.bio || '').slice(0, 500);
+      return snap;
+    }
+    if (t === 'room') {
+      const rr = roomById(id);
+      if (!rr) return null;
+      snap.roomId = rr.id; snap.roomName = String(rr.name || '');
+      snap.text = String(rr.description || '').slice(0, 500);
+      return snap;
+    }
+    if (t === 'image') {
+      const fm2 = fileMeta[id];
+      if (!fm2) return null;
+      snap.text = String(fm2.name || ''); snap.authorUid = fm2.uploadedBy || null;
+      const au2 = fm2.uploadedBy ? userById(fm2.uploadedBy) : null;
+      snap.authorName = au2 ? (au2.displayName || au2.username || '') : '';
+      return snap;
+    }
+    if (t === 'page') {
+      const pg2 = pageById(id);
+      if (!pg2) return null;
+      snap.text = String(pg2.name || ''); snap.authorUid = pg2.ownerUid || null;
+      return snap;
+    }
+  } catch (e) { return null; }
+  return snap;
+}
 function createReport(type, targetId, me, body) {
   const dayAgo = Date.now() - 24 * 3600 * 1000;
-  const dup = reports.find((r) => r.by === me.id && r.type === type && r.targetId === targetId && new Date(r.at).getTime() > dayAgo);
+  // 4.640: بلاغ الرسالة بيتعرّف بالغرفة كمان — رسالتين بنفس الرقم في غرفتين مش نفس البلاغ
+  const dupRoom = (String(type) === 'message') ? String((body && (body.roomId || body.room)) || '') : null;
+  const dup = reports.find((r) => r.by === me.id && r.type === type && r.targetId === targetId
+    && (dupRoom === null || String((r.snap && r.snap.roomId) || '') === dupRoom)
+    && new Date(r.at).getTime() > dayAgo);
   if (dup) return dup;
   const rec = {
     id: newId(), by: me.id, type: String(type), targetId: String(targetId),
     postId: body && body.postId ? String(body.postId) : (type === 'post' ? String(targetId) : null),
     reason: String((body && (body.reason || body.why)) || '').slice(0, 200),
     note: String((body && body.note) || '').slice(0, 500),
-    at: new Date().toISOString(), status: 'open'
+    at: new Date().toISOString(), status: 'open',
+    snap: reportSnapshot(type, targetId, body)
   };
   reports.push(rec);
   if (reports.length > 5000) reports = reports.slice(-5000);
@@ -11422,6 +11495,11 @@ function adminReportPayload(r) {
     id: r.id,
     type: r.type,
     status: r.status || 'open',
+    // 4.640: اللقطة اللي اتاخدت وقت البلاغ + نتيجة الإجراء
+    snap: r.snap || null,
+    action: r.action || null,
+    actionResult: r.actionResult || null,
+    actionNote: r.actionNote || null,
     at: r.at,
     reason: r.reason || '',
     note: r.note || '',
@@ -25427,7 +25505,7 @@ const server = http.createServer(async (req, res) => {
       }
       return fail(res, 404, 'not_found');
     }
-    if (p === '/api/admin/b2/probe' || p === '/api/admin/stats' || p === '/api/admin/reports' || p === '/api/admin/storage' || p === '/api/admin/storage/b2' || p === '/api/admin/users' || /^\/api\/admin\/users\/[^/]+\/(verify|suspend|unsuspend)$/.test(p) || /^\/api\/admin\/reports\/[^/]+\/resolve$/.test(p) || p === '/api/admin/posts' || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/posts\/[^/]+\/comments\/[^/]+$/.test(p) || /^\/api\/admin\/statuses\/[^/]+$/.test(p) || p === '/api/admin/verify-requests' || /^\/api\/admin\/verify-requests\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
+    if (p === '/api/admin/b2/probe' || p === '/api/admin/stats' || p === '/api/admin/reports' || p === '/api/admin/storage' || p === '/api/admin/storage/b2' || p === '/api/admin/users' || /^\/api\/admin\/users\/[^/]+\/(verify|suspend|unsuspend)$/.test(p) || /^\/api\/admin\/reports\/[^/]+\/(resolve|action)$/.test(p) || p === '/api/admin/posts' || /^\/api\/admin\/posts\/[^/]+$/.test(p) || /^\/api\/admin\/posts\/[^/]+\/comments\/[^/]+$/.test(p) || /^\/api\/admin\/statuses\/[^/]+$/.test(p) || p === '/api/admin/verify-requests' || /^\/api\/admin\/verify-requests\/[^/]+$/.test(p) || /^\/api\/admin\/users\/[^/]+$/.test(p)) {
       // 4.172: جسر اللوحة — جلسة اللوحة (كلمة سر + تحقق بخطوتين) بقت كافية للمسارات دي،
       // بدل ما اللوحة تحتاج توكن حساب المالك. نفس الحارس القديم باقي لأي حد تاني.
       let meAdmin = null;
@@ -25590,6 +25668,68 @@ const server = http.createServer(async (req, res) => {
         rows.sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
         const list = rows.slice(0, 200).map(adminReportPayload);
         return send(res, 200, { ok: true, status: want, count: list.length, total: rows.length, reports: list });
+      }
+      // 4.640: إجراء واحد على البلاغ — حذف المحتوى أو تحذير أو إيقاف، وبعدها البلاغ بيتقفل
+      const mAAct = /^\/api\/admin\/reports\/([^/]+)\/action$/.exec(p);
+      if (mAAct && req.method === 'POST') {
+        const recA = reports.find((r) => r && r.id === mAAct[1]);
+        if (!recA) return fail(res, 404, 'report_not_found');
+        const bdA = await readJsonBody(req);
+        if (!bdA) return fail(res, 400, 'bad_json');
+        const actA = String(bdA.action || '');
+        if (['delete_content', 'warn', 'suspend', 'dismiss'].indexOf(actA) < 0) return fail(res, 400, 'bad_action');
+        const daysA = Math.min(Math.max(parseInt(bdA.days || '3', 10) || 3, 1), 365);
+        const authorUidA = (recA.snap && recA.snap.authorUid) || null;
+        let doneA = { action: actA, applied: false, detail: null };
+        if (actA === 'delete_content') {
+          if (recA.type === 'post') { doneA.applied = deletePostById(String(recA.targetId)); doneA.detail = 'post_deleted'; }
+          else if (recA.type === 'message' && recA.snap && recA.snap.roomId) {
+            const roomD = roomById(recA.snap.roomId);
+            if (roomD) {
+              const allD = messagesOf(roomD.id, 0, 100000);
+              const posD = allD.findIndex((m) => m && Number(m.id) === Number(recA.targetId));
+              if (posD >= 0) {
+                allD[posD].deleted = true; allD[posD].text = ''; allD[posD].file = null; allD[posD].files = null;
+                allD[posD].wave = null; allD[posD].deletedAt = new Date().toISOString();
+                rewriteMessages(roomD.id, allD);
+                emitRoomEvent(roomD, { t: 'message_delete', roomId: roomD.id, messageId: Number(recA.targetId), removed: false });
+                doneA.applied = true; doneA.detail = 'message_deleted';
+              }
+            }
+          } else if (recA.type === 'status') {
+            const iS = statuses.findIndex((x) => x && String(x.id) === String(recA.targetId));
+            if (iS >= 0) { statuses.splice(iS, 1); saveStatuses(); doneA.applied = true; doneA.detail = 'status_deleted'; }
+          } else { doneA.detail = 'unsupported_type'; }
+        } else if (actA === 'warn') {
+          if (authorUidA) {
+            const txtW = 'اتحذّر حسابك بسبب محتوى اتبلّغ عنه: ' + String(recA.reason || '') .slice(0, 120);
+            try { addNotif(authorUidA, { type: 'report', title: 'تحذير', text: txtW }); } catch (e) { }
+            try { pushInteraction(authorUidA, 'report', { title: 'TOPY One', body: txtW }); } catch (e) { }
+            doneA.applied = true; doneA.detail = 'warned';
+          } else doneA.detail = 'no_author';
+        } else if (actA === 'suspend') {
+          const uS = authorUidA ? userById(authorUidA) : null;
+          if (uS) {
+            uS.suspendedUntil = new Date(Date.now() + daysA * 24 * 3600 * 1000).toISOString();
+            uS.suspendedReason = String(recA.reason || '').slice(0, 200) || 'report';
+            saveUsers();
+            try { addNotif(uS.id, { type: 'report', title: 'إيقاف مؤقت', text: 'اتوقف حسابك ' + daysA + ' يوم بسبب محتوى اتبلّغ عنه.' }); } catch (e) { }
+            doneA.applied = true; doneA.detail = 'suspended_' + daysA + 'd';
+          } else doneA.detail = 'no_author';
+        } else { doneA.applied = true; doneA.detail = 'dismissed'; }
+        recA.status = 'resolved';
+        recA.resolvedAt = new Date().toISOString();
+        recA.resolvedBy = meAdmin.id;
+        recA.action = actA;
+        recA.actionResult = doneA;
+        recA.actionNote = String(bdA.note || '').slice(0, 300);
+        saveReports();
+        // 4.640: المبلِّغ بيعرف إن بلاغه اتراجع — قبل كده ماكانش بيسمع حاجة
+        try {
+          addNotif(recA.by, { type: 'report', title: 'بلاغك اتراجع',
+            text: (actA === 'dismiss' ? 'بلاغك اتقفل بدون إجراء.' : 'بلاغك اتراجع واتخذنا إجراء.') });
+        } catch (e) { }
+        return send(res, 200, { ok: true, report: adminReportPayload(recA), result: doneA });
       }
       const mARes = /^\/api\/admin\/reports\/([^/]+)\/resolve$/.exec(p);
       if (mARes && req.method === 'POST') {
@@ -30844,8 +30984,17 @@ const server = http.createServer(async (req, res) => {
       if (type === 'user' && !userById(targetId)) return fail(res, 404, 'user_not_found');
       if (type === 'page' && !pageById(targetId)) return fail(res, 404, 'page_not_found');
       if (type === 'room' && !roomById(targetId)) return fail(res, 404, 'room_not_found');
+      // 4.640: بلاغ رسالة لازم يحدد الغرفة والرسالة، وإلا اللوحة مايقدرش توصلها
+      if (type === 'message') {
+        const roomRep = roomById(String(body.roomId || body.room || ''));
+        if (!roomRep) return fail(res, 400, 'room_required');
+        if (!canAccessRoom(roomRep, me)) return fail(res, 403, 'not_member');
+        const midRep = parseInt(targetId, 10) || 0;
+        if (!messagesOf(roomRep.id, 0, 4000).some((m) => m && Number(m.id) === midRep)) return fail(res, 404, 'message_not_found');
+      }
       const rec = createReport(type, targetId, me, body);
-      return send(res, 200, { ok: true, report: { id: rec.id, type: rec.type, targetId: rec.targetId, at: rec.at } });
+      if (type === 'message' && !rec.snap) return fail(res, 400, 'snapshot_failed');
+      return send(res, 200, { ok: true, report: { id: rec.id, type: rec.type, targetId: rec.targetId, at: rec.at, hasSnapshot: !!rec.snap } });
     }
 
     // 4.312: تفاعل على تعليق — نفس مفاتيح المنشور، ونفس مسار الإشعار، واللايك القديم زي ما هو
