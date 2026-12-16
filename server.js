@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.575';
+const SERVER_VER = '4.576';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -3867,6 +3867,58 @@ function postBgById(id) {
   if (!want) return null;
   for (let i = 0; i < postBgs.length; i++) if (String(postBgs[i].id) === want) return postBgs[i];
   return null;
+}
+// 4.576: «الجديد في التحديث» — إدخالات من اللوحة، بتتخزن في الـKV زي الخلفيات
+let whatsNew = [];
+let whatsNewReady = false;
+function wnEnsure() { if (whatsNewReady) return; whatsNewLoad(); }
+function whatsNewLoad() {
+  let v = null;
+  try { v = cache.get('whatsnew'); } catch (e) { v = null; }
+  if (typeof v === 'string') { try { v = JSON.parse(v); } catch (e) { v = null; } }
+  whatsNew = Array.isArray(v) ? v.filter(function (x) { return x && x.id && Array.isArray(x.items) && x.items.length; }) : [];
+  whatsNew.sort(function (a, b) {
+    const dO = (Number(a.order) || 0) - (Number(b.order) || 0);
+    if (dO) return dO;
+    return String(b.date || '').localeCompare(String(a.date || ''));
+  });
+  whatsNewReady = true;
+}
+function wnSave() {
+  whatsNew.sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
+  try { cache.set('whatsnew', whatsNew); } catch (e) { }
+  try { scheduleSave('whatsnew', whatsNew); } catch (e) { }
+}
+function wnItems(v) {
+  const arr = Array.isArray(v) ? v : String(v === undefined || v === null ? '' : v).split('\n');
+  const out = [];
+  for (const it of arr) {
+    const t = String(it === undefined || it === null ? '' : it).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 200);
+    if (!t) continue;
+    out.push(t);
+    if (out.length >= 20) break;
+  }
+  return out;
+}
+function wnDate(v) {
+  const d = String(v || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  return new Date().toISOString().slice(0, 10);
+}
+function wnAdminRow(e) {
+  return {
+    id: e.id, version: String(e.version || ''), title: String(e.title || ''),
+    items: Array.isArray(e.items) ? e.items.slice(0, 20) : [], date: String(e.date || ''),
+    enabled: e.enabled !== false, order: Number(e.order) || 0, createdAt: e.createdAt || null
+  };
+}
+function wnPublicRow(e) {
+  const ver = String(e.version || '');
+  return {
+    id: e.id, version: ver, title: String(e.title || '').trim() || ver,
+    items: Array.isArray(e.items) ? e.items.slice(0, 20) : [], date: String(e.date || ''),
+    enabled: true, order: Number(e.order) || 0
+  };
 }
 // الرابط بيتحسب من الهوست اللي الطلب جاي منه، مش من PUBLIC_BASE، عشان اللينك يفضل صح بعد أي نقل
 function reqBase(req) {
@@ -11345,6 +11397,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       <button data-tab="verifyreq">طلبات التوثيق</button>
       <button data-tab="content">المحتوى</button>
       <button data-tab="postbg">خلفيات المنشور</button>
+      <button data-tab="whatsnew">الجديد في التحديث</button>
       <button data-tab="rooms">الغرف</button>
       <button data-tab="chat">الدردشة</button>
       <button data-tab="translate">الترجمة</button>
@@ -11688,6 +11741,27 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       </div>
       <div id="arrangeBox" class="aset"></div>
       <p class="hint" style="margin-top:18px;font-weight:700;color:var(--text)">التغيير بيبان في التطبيق أول ما يفتحه من جديد، مش وهو شغال.</p>
+    </div>
+
+    <div class="card hidden" id="tab-whatsnew">
+      <h2>الجديد في التحديث</h2>
+      <p class="hint">قايمة «الجديد في التحديث» اللي بتظهر جوه التطبيق. كل إدخال لإصدار: عنوان قصير ونقط في سطر لكل واحدة. اللي مفعّل بس هو اللي بيظهر، والأحدث فوق.</p>
+      <div class="item">
+        <div class="t">إدخال جديد</div>
+        <div class="m" style="margin-bottom:8px">رقم الإصدار بيتحط لوحده من آخر نسخة منشورة — غيّره بس لو بتكتب لإصدار تاني.</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <input id="wnVersion" type="text" maxlength="20" placeholder="الإصدار" style="max-width:130px">
+          <input id="wnTitle" type="text" maxlength="60" placeholder="عنوان قصير (اختياري)" style="max-width:260px">
+          <input id="wnDate" type="date" style="max-width:170px">
+        </div>
+        <div style="margin-top:10px"><textarea id="wnItems" rows="5" placeholder="نقطة في كل سطر" style="width:100%;max-width:640px"></textarea></div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px">
+          <label style="display:flex;gap:8px;align-items:center;margin:0;color:var(--text)"><input id="wnEnabled" type="checkbox" checked style="width:auto"> ظاهرة في التطبيق</label>
+          <button type="button" class="primary" id="wnAdd">أضف</button>
+        </div>
+      </div>
+      <div id="wnList" class="aset"></div>
+      <p class="hint" style="margin-top:18px">التطبيق بيقرا القايمة من <code>GET /api/whats-new</code>.</p>
     </div>
 
     <div class="card hidden" id="tab-postbg">
@@ -19078,6 +19152,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
   // ===== 4.188: سبعة أزرار بدل حداشر، والباقي تبويبات جوه الصفحة =====
   var TABS = [
     { k:'postbg', label:'خلفيات المنشور', cards:['postbg'] },
+    { k:'whatsnew', label:'الجديد في التحديث', cards:['whatsnew'] },
     { k:'translate', label:'الترجمة', cards:['translate'] },
     { k:'youtube', label:'يوتيوب', cards:['youtube'] },
     { k:'tiktok', label:'تيك توك', cards:['tiktok'] },
@@ -19120,7 +19195,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
   var NOTBUILT = ['video', 'products', 'search', 'web', 'html', 'quiz', 'stickers', 'audio', 'player', 'social', 'chatroom', 'chatsfinder', 'submenu', 'rss', 'cards', 'textimg', 'offices', 'forum', 'game', 'latest', 'qr', 'lastvisited', 'twod', 'pdf', 'anon', 'plugin', 'aicreate', 'notifs'];
   var NOTBUILT_NOTE = 'قيد البناء — البيانات بتتحفظ ومش بتظهر.';
   var curTabKey = 'overview';
-  var ALL_CARDS = ['flags','apps','verifyreq','storage','imagegen','youtube','tiktok','feeds','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review','audit','statuses','postbg'];
+  var ALL_CARDS = ['flags','apps','verifyreq','storage','imagegen','youtube','tiktok','feeds','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review','audit','statuses','postbg','whatsnew'];
   var revOpen = null;
   var revData = null;
   function renderReview(){
@@ -19277,6 +19352,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     if (id === 'statuses') { stAttach(); }
     if (id === 'overview') { ovAttach(); }
     if (id === 'postbg') { pbgAttach(); pbgLoad(); }
+    if (id === 'whatsnew') { wnAttach(); wnLoad(); }
     if (id === 'appearance' || id === 'fontsounds' || id === 'bars' || id === 'texts' || id === 'behaviour' || id === 'identity' || id === 'screens') renderAppSettings();
     if (id === 'layout') renderLayout();
     if (id === 'crashes') loadCrashes();
@@ -20212,6 +20288,112 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     var hk = tabFromHash();
     if (hk && hk !== curTabKey) { try { showTab(hk); } catch (e) { } }
   });
+
+  // ===== 4.576: الجديد في التحديث — إضافة وتعديل وترتيب وتفعيل وحذف =====
+  var wnBound = false;
+  var wnBusy = false;
+  function wnTodayStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function wnLoad(){
+    var box = $('wnList');
+    if (!box) return;
+    box.innerHTML = '<div class="item"><div class="m">بنجيب القايمة…</div></div>';
+    api('/api/admin/whats-new').then(function(d){ wnRender(d.entries || []); })
+      .catch(function(e){ box.innerHTML = '<div class="item"><div class="m">مش قادر أجيب القايمة: ' + esc(e.message) + '</div></div>'; });
+  }
+  function wnRender(list){
+    var box = $('wnList');
+    if (!box) return;
+    if (!list.length){ box.innerHTML = '<div class="item"><div class="m">مفيش إدخالات لسه. اكتب أول واحد من فوق.</div></div>'; return; }
+    var h = '';
+    for (var i = 0; i < list.length; i++){
+      var e = list[i];
+      var bullets = (e.items || []).join('\n');
+      h += '<div class="item">';
+      h += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">';
+      h += '<input data-wnv="' + esc(e.id) + '" type="text" maxlength="20" value="' + esc(e.version) + '" style="max-width:120px">';
+      h += '<input data-wnt="' + esc(e.id) + '" type="text" maxlength="60" placeholder="العنوان" value="' + esc(e.title) + '" style="max-width:280px">';
+      h += '<input data-wnd="' + esc(e.id) + '" type="date" value="' + esc(e.date) + '" style="max-width:170px">';
+      h += '</div>';
+      h += '<div style="margin-top:8px"><textarea data-wni="' + esc(e.id) + '" rows="4" style="width:100%;max-width:640px">' + esc(bullets) + '</textarea></div>';
+      h += '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px">';
+      h += '<label style="display:flex;gap:8px;align-items:center;margin:0;color:var(--text)"><input data-wne="' + esc(e.id) + '" type="checkbox"' + (e.enabled ? ' checked' : '') + ' style="width:auto"> ظاهرة</label>';
+      h += '<button type="button" class="small primary" data-wnsave="' + esc(e.id) + '">حفظ</button>';
+      h += '<button type="button" class="small" data-wnup="' + esc(e.id) + '">فوق</button>';
+      h += '<button type="button" class="small" data-wndown="' + esc(e.id) + '">تحت</button>';
+      h += '<button type="button" class="small" data-wndel="' + esc(e.id) + '">حذف</button>';
+      h += '</div></div>';
+    }
+    box.innerHTML = h;
+  }
+  function wnRowVal(id, attr){
+    var el = document.querySelector('#wnList [' + attr + '="' + id + '"]');
+    return el ? el.value : '';
+  }
+  function wnMove(id, dir){
+    api('/api/admin/whats-new').then(function(d){
+      var list = (d.entries || []).slice();
+      var at = -1;
+      for (var i = 0; i < list.length; i++) if (list[i].id === id) at = i;
+      if (at < 0) return;
+      var to = at + dir;
+      if (to < 0 || to >= list.length) return;
+      var tmp = list[at]; list[at] = list[to]; list[to] = tmp;
+      var ids = [];
+      for (var q = 0; q < list.length; q++) ids.push(list[q].id);
+      return api('/api/admin/whats-new/reorder', { method:'POST', body:{ ids: ids } }).then(function(){ wnLoad(); });
+    }).catch(function(e){ err(e.message); });
+  }
+  function wnAttach(){
+    if (wnBound) return;
+    wnBound = true;
+    if ($('wnDate') && !$('wnDate').value) $('wnDate').value = wnTodayStr();
+    // رقم الإصدار بيتحط لوحده من آخر نسخة منشورة — مش مطلوب منه يكتبه
+    if ($('wnVersion') && !$('wnVersion').value) {
+      fetch('/api/app/latest?cb=' + Date.now(), { cache:'no-store' }).then(function(r){ return r.json(); }).then(function(j){
+        if (j && j.versionName && $('wnVersion') && !$('wnVersion').value) $('wnVersion').value = String(j.versionName);
+      }).catch(function(){ });
+    }
+    var addBtn = $('wnAdd');
+    if (addBtn) addBtn.addEventListener('click', function(){
+      if (wnBusy) return;
+      var ver = ($('wnVersion') && $('wnVersion').value) ? $('wnVersion').value.trim() : '';
+      var items = ($('wnItems') && $('wnItems').value) ? $('wnItems').value : '';
+      if (!ver) return err('رقم الإصدار مطلوب');
+      if (!items.trim()) return err('اكتب نقطة واحدة على الأقل');
+      wnBusy = true; addBtn.disabled = true;
+      api('/api/admin/whats-new', { method:'POST', body:{ version: ver, title: ($('wnTitle') ? $('wnTitle').value : ''), items: items, date: ($('wnDate') ? $('wnDate').value : ''), enabled: !!($('wnEnabled') && $('wnEnabled').checked) } })
+        .then(function(){ wnBusy = false; addBtn.disabled = false; if ($('wnItems')) $('wnItems').value = ''; if ($('wnTitle')) $('wnTitle').value = ''; ok('اتضاف الإدخال'); wnLoad(); })
+        .catch(function(e){ wnBusy = false; addBtn.disabled = false; err(e.message); });
+    });
+    var box = $('wnList');
+    if (box) box.addEventListener('click', function(ev){
+      var t = ev.target;
+      if (!t || !t.getAttribute) return;
+      var idS = t.getAttribute('data-wnsave');
+      if (idS){
+        var en = document.querySelector('#wnList [data-wne="' + idS + '"]');
+        api('/api/admin/whats-new/' + idS, { method:'POST', body:{
+          version: wnRowVal(idS, 'data-wnv'), title: wnRowVal(idS, 'data-wnt'),
+          items: wnRowVal(idS, 'data-wni'), date: wnRowVal(idS, 'data-wnd'),
+          enabled: !!(en && en.checked)
+        } }).then(function(){ ok('اتحفظ'); wnLoad(); }).catch(function(e){ err(e.message); });
+        return;
+      }
+      var idU = t.getAttribute('data-wnup');
+      var idD2 = t.getAttribute('data-wndown');
+      if (idU){ wnMove(idU, -1); return; }
+      if (idD2){ wnMove(idD2, 1); return; }
+      var idX = t.getAttribute('data-wndel');
+      if (idX){
+        if (!window.confirm('تحذف الإدخال ده؟')) return;
+        api('/api/admin/whats-new/' + idX, { method:'DELETE' })
+          .then(function(){ ok('اتحذف'); wnLoad(); }).catch(function(e){ err(e.message); });
+      }
+    });
+  }
 
   // ===== 4.572: خلفيات المنشور النصي — رفع، اسم، ترتيب، تفعيل، حذف =====
   var pbgBound = false;
@@ -22930,6 +23112,12 @@ const server = http.createServer(async (req, res) => {
       ciRunsSave();
       return send(res, 200, { ok: true, stored: CI_RUNS.length, runId: ciRec.runId, bytes: ciRec.bytes, truncated: ciRec.truncated, persisted: true });
     }
+    // 4.576: «الجديد في التحديث» — عام، من غير توكن
+    if (p === '/api/whats-new' && req.method === 'GET') {
+      wnEnsure();
+      const wnRows = whatsNew.filter(function (e) { return e.enabled !== false; }).map(wnPublicRow);
+      return send(res, 200, { ok: true, count: wnRows.length, entries: wnRows }, { 'Cache-Control': 'no-store' });
+    }
     // 4.572: خلفيات المنشور النصي — عام، بالتزامن مع /api/settings
     if (p === '/api/post-backgrounds' && req.method === 'GET') {
       postBgsEnsure();
@@ -24661,6 +24849,73 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, { ok: true, lock: lockU });
       }
       // 4.208: المنتجات — مخزن واحد بيديره صاحب اللوحة
+      // ===== 4.576: الجديد في التحديث — إضافة وتعديل وترتيب وتفعيل وحذف =====
+      if (p === '/api/admin/whats-new' && req.method === 'GET') {
+        wnEnsure();
+        return send(res, 200, { ok: true, count: whatsNew.length, entries: whatsNew.map(wnAdminRow) });
+      }
+      if (p === '/api/admin/whats-new' && req.method === 'POST') {
+        const bodyWN = await readJsonBody(req);
+        if (!bodyWN) return fail(res, 400, 'bad_json');
+        wnEnsure();
+        const itemsWN = wnItems(bodyWN.items);
+        if (!itemsWN.length) return fail(res, 400, 'items_required');
+        const verWN = String(bodyWN.version || '').trim().slice(0, 20);
+        if (!verWN) return fail(res, 400, 'version_required');
+        let minWN = 1;
+        for (const eWN of whatsNew) minWN = Math.min(minWN, Number(eWN.order) || 1);
+        const recWN = {
+          id: newId(), version: verWN, title: String(bodyWN.title || '').trim().slice(0, 60),
+          items: itemsWN, date: wnDate(bodyWN.date), enabled: bodyWN.enabled !== false,
+          order: minWN - 1, createdAt: new Date().toISOString()
+        };
+        whatsNew.push(recWN);
+        wnSave();
+        return send(res, 200, { ok: true, entry: wnAdminRow(recWN) });
+      }
+      if (p === '/api/admin/whats-new/reorder' && req.method === 'POST') {
+        const bodyWR = await readJsonBody(req);
+        const idsWR = (bodyWR && Array.isArray(bodyWR.ids)) ? bodyWR.ids.map(String) : [];
+        if (!idsWR.length) return fail(res, 400, 'ids_required');
+        wnEnsure();
+        for (let iWR = 0; iWR < idsWR.length; iWR++) {
+          for (const eWR of whatsNew) if (String(eWR.id) === idsWR[iWR]) eWR.order = iWR + 1;
+        }
+        wnSave();
+        return send(res, 200, { ok: true, count: whatsNew.length });
+      }
+      const mWnId = /^\/api\/admin\/whats-new\/([A-Za-z0-9_-]{4,64})$/.exec(p);
+      if (mWnId && req.method === 'POST') {
+        const bodyWE = await readJsonBody(req);
+        if (!bodyWE) return fail(res, 400, 'bad_json');
+        wnEnsure();
+        const recWE = whatsNew.find(function (e) { return String(e.id) === String(mWnId[1]); });
+        if (!recWE) return fail(res, 404, 'entry_not_found');
+        if (bodyWE.version !== undefined) {
+          const vWE = String(bodyWE.version || '').trim().slice(0, 20);
+          if (!vWE) return fail(res, 400, 'version_required');
+          recWE.version = vWE;
+        }
+        if (bodyWE.title !== undefined) recWE.title = String(bodyWE.title || '').trim().slice(0, 60);
+        if (bodyWE.items !== undefined) {
+          const itWE = wnItems(bodyWE.items);
+          if (!itWE.length) return fail(res, 400, 'items_required');
+          recWE.items = itWE;
+        }
+        if (bodyWE.date !== undefined) recWE.date = wnDate(bodyWE.date);
+        if (bodyWE.enabled !== undefined) recWE.enabled = bodyWE.enabled !== false;
+        if (bodyWE.order !== undefined && isFinite(Number(bodyWE.order))) recWE.order = Number(bodyWE.order);
+        wnSave();
+        return send(res, 200, { ok: true, entry: wnAdminRow(recWE) });
+      }
+      if (mWnId && req.method === 'DELETE') {
+        wnEnsure();
+        const idxWN = whatsNew.findIndex(function (e) { return String(e.id) === String(mWnId[1]); });
+        if (idxWN < 0) return fail(res, 404, 'entry_not_found');
+        const goneWN = whatsNew.splice(idxWN, 1)[0];
+        wnSave();
+        return send(res, 200, { ok: true, deleted: goneWN.id, count: whatsNew.length });
+      }
       // ===== 4.572: خلفيات المنشور النصي — رفع واسم وترتيب وتفعيل وحذف =====
       if (p === '/api/admin/post-backgrounds/upload' && req.method === 'POST') {
         if (!rateLimit('pbgup:' + clientIp(req), 30, 60000)) return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
