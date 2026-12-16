@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.609';
+const SERVER_VER = '4.610';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -1294,6 +1294,41 @@ let reports = [];
 // ===== 4.294: التوثيق المدفوع — طلب من التطبيق، وقرار من اللوحة =====
 let verifyRequests = [];
 function saveVerifyRequests() { writeJson(path.join(DATA, 'verify-requests.json'), verifyRequests); }
+// 4.610: طلبات الاشتراك — المستخدم يبعت المرجع، والأدمن يوافق أو يرفض. مفيش موافقة تلقائية.
+let billingReqs = [];
+function saveBillingReqs() { writeJson(path.join(DATA, 'billing-requests.json'), billingReqs); }
+function billingReqRow(r) {
+  if (!r) return null;
+  return {
+    id: String(r.id || ''),
+    status: String(r.status || 'pending'),
+    reference: String(r.reference || ''),
+    amount: Number(r.amount) || 0,
+    fromWallet: String(r.fromWallet || ''),
+    note: String(r.note || ''),
+    priceEgp: Number(r.priceEgp) || 0,
+    periodDays: Number(r.periodDays) || 0,
+    walletNumber: String(r.walletNumber || ''),
+    walletLabel: String(r.walletLabel || ''),
+    createdAt: String(r.createdAt || ''),
+    decidedAt: r.decidedAt ? String(r.decidedAt) : '',
+    decidedBy: r.decidedBy ? String(r.decidedBy) : ''
+  };
+}
+function billingReqOpenOf(uid) {
+  for (let i = billingReqs.length - 1; i >= 0; i--) {
+    const r = billingReqs[i];
+    if (r && String(r.uid) === String(uid) && String(r.status) === 'pending') return r;
+  }
+  return null;
+}
+function billingReqLastOf(uid) {
+  for (let i = billingReqs.length - 1; i >= 0; i--) {
+    const r = billingReqs[i];
+    if (r && String(r.uid) === String(uid)) return r;
+  }
+  return null;
+}
 function setUserVerified(u, on) {
   if (!u) return null;
   u.verified = !!on;
@@ -2015,6 +2050,7 @@ function loadState() {
   if (!notifs || typeof notifs !== 'object' || Array.isArray(notifs)) notifs = {};
   reports = readJson(path.join(DATA, 'reports.json'), []);
   verifyRequests = readJson(path.join(DATA, 'verify-requests.json'), []);
+  billingReqs = readJson(path.join(DATA, 'billing-requests.json'), []);
   crashes = Array.isArray(cache.get('crashes')) ? cache.get('crashes') : readJson(path.join(DATA, 'crashes.json'), []);
   if (!Array.isArray(crashes)) crashes = [];
   if (crashes.length > 50) crashes = crashes.slice(-50);
@@ -2023,6 +2059,7 @@ function loadState() {
   postNotifs = readJson(path.join(DATA, 'postnotif.json'), {});
   if (!Array.isArray(reports)) reports = [];
   if (!Array.isArray(verifyRequests)) verifyRequests = [];
+  if (!Array.isArray(billingReqs)) billingReqs = [];
   if (!savedPosts || typeof savedPosts !== 'object' || Array.isArray(savedPosts)) savedPosts = {};
   if (!savedCollections || typeof savedCollections !== 'object' || Array.isArray(savedCollections)) savedCollections = {};
   if (!postNotifs || typeof postNotifs !== 'object' || Array.isArray(postNotifs)) postNotifs = {};
@@ -11389,6 +11426,7 @@ const ADMIN_CONFIRM_RULES = [
   ['POST', /^\/api\/admin\/push\/broadcast$/],
   ['DELETE', /^\/api\/admin\/app\/publish$/],
   ['POST', /^\/api\/admin\/verify-requests\/[^/]+$/],
+  ['POST', /^\/api\/admin\/billing\/requests\/[^/]+$/],
   ['POST', /^\/api\/admin\/flags\/[^/]+\/delete$/]
 ];
 function adminNeedsConfirm(p, method) {
@@ -13217,6 +13255,12 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
         <div class="lpid">ابحث بالاسم أو اسم المستخدم أو المعرّف، وبعدين امنح ٣٠ / ٩٠ / ٣٦٥ يوم أو الغِ الاشتراك. المنح بيضيف على المدة الباقية مش بيبدأ من الأول.</div>
         <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><input id="billQ" type="text" placeholder="اسم أو اسم مستخدم أو ID" style="flex:1 1 220px"><button class="small primary" id="billSearch" type="button">بحث</button></div>
         <div id="billList" style="margin-top:12px"></div>
+      </div>
+      <div class="item lpcard" style="margin-top:12px">
+        <div class="lpname">طلبات الاشتراك</div>
+        <div class="lpid">المستخدم بيبعت المرجع من التطبيق. الموافقة بتفعّل الاشتراك بنفس مسار المنح اليدوي، والرفض مابيغيّرش حاجة في الحساب. مفيش موافقة تلقائية.</div>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="small" id="billReqRefresh" type="button">تحديث</button><button class="small" id="billReqAll" type="button">كل الطلبات</button><span class="m" id="st-billreq"></span></div>
+        <div id="billReqList" style="margin-top:12px"></div>
       </div>
     </div>
 
@@ -20260,6 +20304,11 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     var en = $('payEnabled'); if (en) en.checked = s.pay_enabled === true;
     var wn = $('payWallet'); if (wn) wn.value = String(s.pay_wallet_number || '');
     var wl = $('payLabel'); if (wl) wl.value = String(s.pay_wallet_label || '');
+    var rfr = $('billReqRefresh');
+    if (rfr && !rfr.getAttribute('data-b')) { rfr.setAttribute('data-b', '1'); rfr.addEventListener('click', function () { billReqLoad(); }); }
+    var ral = $('billReqAll');
+    if (ral && !ral.getAttribute('data-b')) { ral.setAttribute('data-b', '1'); ral.addEventListener('click', function () { BILL_REQ_ALL = !BILL_REQ_ALL; ral.textContent = BILL_REQ_ALL ? 'المعلّقة بس' : 'كل الطلبات'; billReqLoad(); }); }
+    billReqLoad();
     var pr = $('payPrice'); if (pr) pr.value = String(parseInt(s.pay_price_egp, 10) || 0);
     var pd = $('payDays'); if (pd) pd.value = String(parseInt(s.pay_period_days, 10) || 30);
     var fn = $('payFreeNote'); if (fn) fn.value = String(s.pay_free_note || '');
@@ -20320,6 +20369,62 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       appSetStatus('billing', 'اتمنح ' + days + ' يوم', false);
       billLoad();
     }).catch(function (e) { appSetStatus('billing', appErrText(e), true); });
+  }
+  // ===== 4.610: طلبات الاشتراك — المستخدم بيبعت المرجع، والأدمن بيوافق أو يرفض =====
+  var BILL_REQS = [];
+  var BILL_REQ_ALL = false;
+  function billReqLoad() {
+    var box = $('billReqList'); if (box) box.innerHTML = '<p class="m">بيحمّل…</p>';
+    api('/api/admin/billing/requests?status=' + (BILL_REQ_ALL ? 'all' : 'pending')).then(function (d) {
+      BILL_REQS = d.requests || [];
+      billReqPaint();
+    }).catch(function (e) { if (box) box.innerHTML = '<p class="m">' + esc(appErrText(e)) + '</p>'; });
+  }
+  function billReqPaint() {
+    var box = $('billReqList'); if (!box) return;
+    if (!BILL_REQS.length) { box.innerHTML = '<p class="hint">مفيش طلبات.</p>'; return; }
+    var h = '';
+    for (var i = 0; i < BILL_REQS.length; i++) {
+      var r = BILL_REQS[i];
+      var stTxt = r.status === 'pending' ? 'مستني الموافقة' : (r.status === 'approved' ? 'اتوافق عليه' : 'اترفض');
+      h += '<div class="item" style="margin-bottom:8px">';
+      h += '<div class="lprow"><div class="lpnamewrap"><div class="lpname">' + esc(String(r.displayName || r.username || r.userId || '')) + '</div>';
+      h += '<div class="lpid" dir="ltr" style="text-align:right">@' + esc(String(r.username || '')) + ' · ' + esc(String(r.userId || '').slice(0, 12)) + ' · ' + esc(stTxt) + '</div></div></div>';
+      h += '<div class="m" style="margin:8px 0;line-height:1.8">';
+      h += 'المرجع: ' + esc(String(r.reference || '—')) + ' · المبلغ: ' + esc(String(r.amount || 0)) + ' جنيه';
+      h += ' · من محفظة: ' + esc(String(r.fromWallet || '—'));
+      if (r.walletLabel || r.walletNumber) h += ' · على ' + esc(String(r.walletLabel || '')) + ' ' + esc(String(r.walletNumber || ''));
+      h += ' · المدة: ' + esc(String(r.periodDays || 0)) + ' يوم';
+      if (r.createdAt) h += ' · ' + esc(String(r.createdAt).slice(0, 16).replace('T', ' '));
+      if (r.note) h += ' · ملاحظة المستخدم: ' + esc(String(r.note));
+      h += '</div>';
+      if (r.status === 'pending') {
+        h += '<div class="lprow lpc" style="gap:8px;align-items:center">';
+        h += '<button class="small primary" data-brq-ok="' + esc(String(r.id)) + '" type="button">موافقة وتفعيل</button>';
+        h += '<button class="small" data-brq-no="' + esc(String(r.id)) + '" type="button">رفض</button>';
+        h += '<input id="brqn-' + esc(String(r.id)) + '" type="text" maxlength="200" placeholder="ملاحظة (اختياري)" style="flex:1 1 150px">';
+        h += '</div>';
+      } else {
+        h += '<div class="m">اتقرر: ' + esc(String(r.decidedAt || '').slice(0, 16).replace('T', ' ')) + ' · ' + esc(String(r.decidedBy || '')) + '</div>';
+      }
+      h += '</div>';
+    }
+    box.innerHTML = h;
+    var oks = box.querySelectorAll('[data-brq-ok]');
+    var nos = box.querySelectorAll('[data-brq-no]');
+    for (var a = 0; a < oks.length; a++) oks[a].addEventListener('click', function () { billReqDecide(this.getAttribute('data-brq-ok'), 'approve'); });
+    for (var b = 0; b < nos.length; b++) nos[b].addEventListener('click', function () { billReqDecide(this.getAttribute('data-brq-no'), 'reject'); });
+  }
+  function billReqDecide(id, action) {
+    var okGo = action === 'approve';
+    var msg = okGo ? 'موافقة على الطلب ده وتفعيل الاشتراك؟' : 'رفض الطلب ده؟ الحساب مش هيتغير.';
+    if (!window.confirm(msg)) return;
+    var nEl = $('brqn-' + id);
+    var note = nEl ? String(nEl.value || '').trim() : '';
+    api('/api/admin/billing/requests/' + encodeURIComponent(id), { method: 'POST', body: { action: action, note: note, confirm: true } }).then(function () {
+      appSetStatus('billreq', okGo ? 'اتفعّل' : 'اترفض', false);
+      billReqLoad(); billLoad();
+    }).catch(function (e) { appSetStatus('billreq', appErrText(e), true); });
   }
   function billRevoke(uid) {
     appSetStatus('billing', 'بيحفظ…', false);
@@ -24818,7 +24923,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     // ===== أدمن التطبيق (صاحب الحساب فقط عبر ADMIN_UID) =====
-    if (p === '/api/admin/billing/users' || p === '/api/admin/billing/grant' || p === '/api/admin/billing/revoke') {
+    if (p === '/api/admin/billing/users' || p === '/api/admin/billing/grant' || p === '/api/admin/billing/revoke' || p === '/api/admin/billing/requests' || /^\/api\/admin\/billing\/requests\/[^/]+$/.test(p)) {
       let meBill = null;
       if (adminAuthed(req, url)) meBill = { id: 'panel-admin', panel: true };
       else { meBill = authUser(req, url); if (!meBill) return fail(res, 401, 'unauthorized'); if (!isAppOwner(meBill)) return fail(res, 403, 'forbidden'); }
@@ -24845,6 +24950,53 @@ const server = http.createServer(async (req, res) => {
         const outB = billingGrant(uB, daysB, meBill.id, String(bBg.note || ''));
         saveUsers();
         return send(res, 200, { ok: true, userId: uidB, billing: outB });
+      }
+      if (p === '/api/admin/billing/requests' && req.method === 'GET') {
+        const stQ = String(url.searchParams.get('status') || 'pending').toLowerCase();
+        const rowsQ = billingReqs
+          .filter(function (r) { return r && (stQ === 'all' || String(r.status) === stQ); })
+          .slice(-300)
+          .map(function (r) {
+            const uQ = users.find(function (x) { return String(x.id) === String(r.uid); });
+            return Object.assign(billingReqRow(r), {
+              userId: String(r.uid || ''),
+              username: uQ ? (uQ.username || '') : String(r.username || ''),
+              displayName: uQ ? (uQ.displayName || uQ.username || '') : ''
+            });
+          })
+          .reverse();
+        return send(res, 200, { ok: true, status: stQ, count: rowsQ.length, requests: rowsQ });
+      }
+      const mBRq = /^\/api\/admin\/billing\/requests\/([^/]+)$/.exec(p);
+      if (mBRq && req.method === 'POST') {
+        const bDec = await readJsonBody(req);
+        if (!bDec) return fail(res, 400, 'bad_json');
+        const recD = billingReqs.find(function (r) { return r && String(r.id) === String(mBRq[1]); });
+        if (!recD) return fail(res, 404, 'request_not_found');
+        if (String(recD.status) !== 'pending') return fail(res, 409, 'already_decided');
+        const actD = String(bDec.action || '').toLowerCase();
+        if (actD !== 'approve' && actD !== 'reject') return fail(res, 400, 'bad_action');
+        const uD = users.find(function (x) { return String(x.id) === String(recD.uid); });
+        if (actD === 'approve' && !uD) return fail(res, 404, 'user_not_found');
+        let billingOut = null;
+        if (actD === 'approve') {
+          const daysD = Math.max(1, Math.min(3650, Math.floor(Number(recD.periodDays) || payCfg().periodDays)));
+          billingOut = billingGrant(uD, daysD, meBill.id, 'طلب اشتراك ' + String(recD.reference || ''));
+          saveUsers();
+        }
+        recD.status = actD === 'approve' ? 'approved' : 'rejected';
+        recD.decidedAt = new Date().toISOString();
+        recD.decidedBy = meBill.id;
+        recD.decideNote = String(bDec.note || '').slice(0, 200);
+        saveBillingReqs();
+        if (uD) {
+          const txtD = actD === 'approve'
+            ? ('اتفعّل اشتراكك — شكرًا. باقي ' + (billingOut ? billingOut.daysLeft : 0) + ' يوم.')
+            : ('طلب الاشتراك اترفض' + (recD.decideNote ? ': ' + recD.decideNote : ''));
+          try { addNotif(uD.id, { type: 'billing', text: txtD }); } catch (e) { }
+          try { pushInteraction(uD.id, 'billing', { title: 'TOPY One', body: txtD }); } catch (e) { }
+        }
+        return send(res, 200, { ok: true, request: billingReqRow(recD), billing: billingOut });
       }
       if (p === '/api/admin/billing/revoke' && req.method === 'POST') {
         const bRv = await readJsonBody(req);
@@ -28503,6 +28655,58 @@ const server = http.createServer(async (req, res) => {
         freeNote: cfgB.freeNote,
         pay: { enabled: cfgB.enabled, walletNumber: cfgB.walletNumber, walletLabel: cfgB.walletLabel, priceEgp: cfgB.priceEgp, periodDays: cfgB.periodDays }
       }, { 'Cache-Control': 'no-store, max-age=0' });
+    }
+    // 4.610: طلب اشتراك بالمرجع — المستخدم بيبعت، والأدمن بيوافق. الحالة بتتقري من هنا بس.
+    if (p === '/api/billing/request' && req.method === 'GET') {
+      const rqMe = billingReqLastOf(me.id);
+      return send(res, 200, {
+        ok: true,
+        request: billingReqRow(rqMe),
+        pending: !!(rqMe && String(rqMe.status) === 'pending'),
+        pay: (function () { const c = payCfg(); return { enabled: c.enabled, walletNumber: c.walletNumber, walletLabel: c.walletLabel, priceEgp: c.priceEgp, periodDays: c.periodDays }; })()
+      }, { 'Cache-Control': 'no-store, max-age=0' });
+    }
+    if (p === '/api/billing/request' && req.method === 'POST') {
+      const cfgR = payCfg();
+      if (!cfgR.enabled) return send(res, 403, { ok: false, error: 'pay_off' });
+      if (!rateLimit('billreq:u:' + me.id, 6, 600000)) return send(res, 429, { ok: false, error: 'rate_limited', retryAfterSec: 600 });
+      if (!rateLimit('billreq:ip:' + clientIp(req), 20, 600000)) return send(res, 429, { ok: false, error: 'rate_limited', retryAfterSec: 600 });
+      const bRq = await readJsonBody(req);
+      if (!bRq) return fail(res, 400, 'bad_json');
+      const refRq = String(bRq.reference || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 64);
+      if (refRq.length < 4) return fail(res, 400, 'reference_required');
+      const amtIn = Number(bRq.amount);
+      const amtRq = (Number.isFinite(amtIn) && amtIn > 0) ? Math.min(Math.round(amtIn), 100000) : cfgR.priceEgp;
+      const fromRq = String(bRq.fromWallet || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 40);
+      const noteRq = String(bRq.note || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 200);
+      const openRq = billingReqOpenOf(me.id);
+      const recRq = {
+        id: openRq ? openRq.id : newId(),
+        uid: me.id,
+        username: me.username || '',
+        reference: refRq,
+        amount: amtRq,
+        fromWallet: fromRq,
+        note: noteRq,
+        priceEgp: cfgR.priceEgp,
+        periodDays: cfgR.periodDays,
+        walletNumber: cfgR.walletNumber,
+        walletLabel: cfgR.walletLabel,
+        status: 'pending',
+        createdAt: new Date().toISOString(),
+        decidedAt: null,
+        decidedBy: null
+      };
+      if (openRq) {
+        // طلب واحد مفتوح لكل مستخدم: الجديد بيستبدل القديم بدل ما يتكدس
+        const idxRq = billingReqs.indexOf(openRq);
+        if (idxRq >= 0) billingReqs[idxRq] = recRq; else billingReqs.push(recRq);
+      } else {
+        billingReqs.push(recRq);
+        if (billingReqs.length > 3000) billingReqs = billingReqs.slice(-3000);
+      }
+      saveBillingReqs();
+      return send(res, 200, { ok: true, replaced: !!openRq, request: billingReqRow(recRq) });
     }
     // 4.599: استهلاك المساعد للمستخدم — أرقام حقيقية من عدّاد السيرفر
     if (p === '/api/ai/usage' && req.method === 'GET') {
