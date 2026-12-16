@@ -2782,7 +2782,9 @@ function newId() { return crypto.randomUUID(); }
 // The app never decides who the user is: it sends Google's signed ID token and
 // we verify the signature against Google's published keys, the audience and the
 // issuer here, on the server.
-const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
+const GOOGLE_CLIENT_IDS = String(process.env.GOOGLE_CLIENT_ID || '')
+  .split(',').map((s) => s.trim()).filter(Boolean);
+const GOOGLE_CLIENT_ID = GOOGLE_CLIENT_IDS[0] || '';
 let googleCertCache = { at: 0, keys: {} };
 
 async function googleCerts(force) {
@@ -2827,7 +2829,7 @@ async function verifyGoogleIdToken(idToken) {
   if (typeof payload.exp !== 'number' || payload.exp <= now) return { error: 'token_expired' };
   if (payload.iss !== 'https://accounts.google.com' && payload.iss !== 'accounts.google.com') return { error: 'bad_issuer' };
   const aud = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
-  if (aud.indexOf(GOOGLE_CLIENT_ID) < 0) return { error: 'bad_audience' };
+  if (!aud.some((a) => GOOGLE_CLIENT_IDS.indexOf(a) >= 0)) return { error: 'bad_audience' };
   const verifiedEmail = payload.email_verified === true || payload.email_verified === 'true';
   if (!payload.email || !verifiedEmail) return { error: 'email_unverified' };
   return { payload };
@@ -26213,7 +26215,9 @@ const server = http.createServer(async (req, res) => {
       if (v.error) return fail(res, 401, v.error);
       const g = v.payload;
       const email = String(g.email || '').toLowerCase();
-      let user = users.find((u) => (u.email || '').toLowerCase() === email || (u.googleSub && u.googleSub === g.sub));
+      // 4.63x: a Google subject wins; an email only claims an account that has no Google link yet
+      let user = users.find((u) => u.googleSub && u.googleSub === String(g.sub || ''));
+      if (!user) user = users.find((u) => !u.googleSub && (u.email || '').toLowerCase() === email);
       if (!user) {
         user = {
           id: newId(),
