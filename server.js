@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.580';
+const SERVER_VER = '4.581';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -3867,6 +3867,49 @@ function postBgById(id) {
   if (!want) return null;
   for (let i = 0; i < postBgs.length; i++) if (String(postBgs[i].id) === want) return postBgs[i];
   return null;
+}
+// 4.580: موسيقى الاستوري — تراكات بترفع من اللوحة، بتتخزن في الـKV زي خلفيات المنشور،
+// والملف نفسه بيروح B2 بنفس مسار الوسائط.
+let storyTracks = [];
+let storyTracksReady = false;
+function smLoad() {
+  let v = null;
+  try { v = cache.get('storymusic'); } catch (e) { v = null; }
+  if (typeof v === 'string') { try { v = JSON.parse(v); } catch (e) { v = null; } }
+  storyTracks = Array.isArray(v) ? v.filter(function (x) { return x && x.id && x.fileId; }) : [];
+  storyTracks.sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
+  storyTracksReady = true;
+}
+function smEnsure() { if (!storyTracksReady) smLoad(); }
+function smSave() {
+  storyTracks.sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
+  try { cache.set('storymusic', storyTracks); } catch (e) { }
+  try { scheduleSave('storymusic', storyTracks); } catch (e) { }
+}
+function smById(id) {
+  smEnsure();
+  const want = String(id || '');
+  if (!want) return null;
+  for (let i = 0; i < storyTracks.length; i++) if (String(storyTracks[i].id) === want) return storyTracks[i];
+  return null;
+}
+function smUrlOf(req, t) {
+  if (!t || !t.fileId || !fileMeta[t.fileId]) return '';
+  return reqBase(req) + fileUrl(t.fileId);
+}
+// نوع الصوت من أول بايتات الملف — مفيش ffmpeg على السيرفر، فبنرفض اللي مش صوت
+// بدل ما نتجاهله، وبنخلي حد الحجم ١٢ ميجا (نفس حد خلفيات المنشور).
+function smAudioKind(buf) {
+  if (!buf || buf.length < 12) return '';
+  const h = buf.slice(0, 12);
+  const s4 = h.slice(0, 4).toString('latin1');
+  if (s4 === 'OggS') return 'audio/ogg';
+  if (s4 === 'fLaC') return 'audio/flac';
+  if (s4 === 'RIFF' && h.slice(8, 12).toString('latin1') === 'WAVE') return 'audio/wav';
+  if (h.slice(4, 8).toString('latin1') === 'ftyp') return 'audio/mp4';
+  if (s4 === 'ID3') return 'audio/mpeg';
+  if (buf[0] === 0xFF && (buf[1] & 0xE0) === 0xE0) return 'audio/mpeg';
+  return '';
 }
 // 4.576: «الجديد في التحديث» — إدخالات من اللوحة، بتتخزن في الـKV زي الخلفيات
 let whatsNew = [];
@@ -11403,6 +11446,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       <button data-tab="verifyreq">طلبات التوثيق</button>
       <button data-tab="content">المحتوى</button>
       <button data-tab="postbg">خلفيات المنشور</button>
+      <button data-tab="storymusic">موسيقى الاستوري</button>
       <button data-tab="whatsnew">الجديد في التحديث</button>
       <button data-tab="rooms">الغرف</button>
       <button data-tab="chat">الدردشة</button>
@@ -11784,6 +11828,22 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       </div>
       <div id="pbgList" class="aset"></div>
       <p class="hint" style="margin-top:18px">التطبيق بيقرا القايمة من <code>GET /api/post-backgrounds</code> وبيبعت <code>bgId</code> مع المنشور.</p>
+    </div>
+
+    <div class="card hidden" id="tab-storymusic">
+      <h2>موسيقى الاستوري</h2>
+      <p class="hint">تراكات الموسيقى اللي التطبيق بيعرضها مع الاستوري. اللي مفعّل بيظهر بترتيبه، والتطبيق بيقرا القايمة من <code>GET /api/story-music</code>.</p>
+      <div class="item">
+        <div class="t">تراك جديد</div>
+        <div class="m" style="margin-bottom:8px">MP3 أو M4A أو AAC أو OGG أو WAV لحد ١٢ ميجا. الملف بيترفع على B2 زي باقي وسائط اللوحة، والسيرفر بيرفض أي ملف مش صوت. مفيش ضغط للصوت على السيرفر (مفيش ffmpeg)، فالملف بيترفع زي ما هو جوه الحد.</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <input id="smName" type="text" maxlength="60" placeholder="اسم التراك" style="max-width:200px">
+          <input id="smArtist" type="text" maxlength="40" placeholder="الفنان (اختياري)" style="max-width:170px">
+          <input id="smFile" type="file" accept="audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/wav" style="max-width:260px">
+          <button type="button" class="primary" id="smAdd">أضف</button>
+        </div>
+      </div>
+      <div id="smList" class="aset"></div>
     </div>
 
     <div class="card hidden" id="tab-storage">
@@ -19158,6 +19218,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
   // ===== 4.188: سبعة أزرار بدل حداشر، والباقي تبويبات جوه الصفحة =====
   var TABS = [
     { k:'postbg', label:'خلفيات المنشور', cards:['postbg'] },
+    { k:'storymusic', label:'موسيقى الاستوري', cards:['storymusic'] },
     { k:'whatsnew', label:'الجديد في التحديث', cards:['whatsnew'] },
     { k:'translate', label:'الترجمة', cards:['translate'] },
     { k:'youtube', label:'يوتيوب', cards:['youtube'] },
@@ -19201,7 +19262,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
   var NOTBUILT = ['video', 'products', 'search', 'web', 'html', 'quiz', 'stickers', 'audio', 'player', 'social', 'chatroom', 'chatsfinder', 'submenu', 'rss', 'cards', 'textimg', 'offices', 'forum', 'game', 'latest', 'qr', 'lastvisited', 'twod', 'pdf', 'anon', 'plugin', 'aicreate', 'notifs'];
   var NOTBUILT_NOTE = 'قيد البناء — البيانات بتتحفظ ومش بتظهر.';
   var curTabKey = 'overview';
-  var ALL_CARDS = ['flags','apps','verifyreq','storage','imagegen','youtube','tiktok','feeds','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review','audit','statuses','postbg','whatsnew'];
+  var ALL_CARDS = ['flags','apps','verifyreq','storage','imagegen','youtube','tiktok','feeds','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review','audit','statuses','postbg','whatsnew','storymusic'];
   var revOpen = null;
   var revData = null;
   function renderReview(){
@@ -19358,6 +19419,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     if (id === 'statuses') { stAttach(); }
     if (id === 'overview') { ovAttach(); }
     if (id === 'postbg') { pbgAttach(); pbgLoad(); }
+    if (id === 'storymusic') { smAttach(); smLoad(); }
     if (id === 'whatsnew') { wnAttach(); wnPrefillVersion(); wnLoad(); }
     if (id === 'appearance' || id === 'fontsounds' || id === 'bars' || id === 'texts' || id === 'behaviour' || id === 'identity' || id === 'screens') renderAppSettings();
     if (id === 'layout') renderLayout();
@@ -20532,6 +20594,102 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
         if (!window.confirm('تحذف الخلفية دي؟')) return;
         api('/api/admin/post-backgrounds/' + idX, { method:'DELETE' })
           .then(function(){ ok('اتحذفت'); pbgLoad(); }).catch(function(e){ err(e.message); });
+      }
+    });
+  }
+
+  // ===== 4.580: موسيقى الاستوري — رفع، اسم، فنان، ترتيب، تفعيل، حذف =====
+  var smBound = false;
+  var smBusy = false;
+  function smLoad(){
+    var box = $('smList');
+    if (!box) return;
+    box.innerHTML = '<div class="item"><div class="m">بنجيب التراكات…</div></div>';
+    api('/api/admin/story-music').then(function(d){ smRender(d.tracks || []); })
+      .catch(function(e){ box.innerHTML = '<div class="item"><div class="m">مش قادر أجيب التراكات: ' + esc(e.message) + '</div></div>'; });
+  }
+  function smRender(list){
+    var box = $('smList');
+    if (!box) return;
+    if (!list.length){ box.innerHTML = '<div class="item"><div class="m">مفيش تراكات لسه. ارفع ملف صوت من فوق.</div></div>'; return; }
+    var h = '';
+    for (var i = 0; i < list.length; i++){
+      var t = list[i];
+      h += '<div class="item"><div class="m" style="margin-bottom:6px">ترتيب ' + esc(String(t.order)) + ' · ' + esc(t.backend || '') + ' · ' + esc(String(Math.round((t.size || 0) / 1024))) + ' كيلو</div>';
+      h += '<audio controls preload="none" src="' + esc(t.url) + '" style="width:100%;max-width:420px"></audio>';
+      h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">';
+      h += '<input data-smn="' + esc(t.id) + '" type="text" maxlength="60" value="' + esc(t.name) + '" placeholder="اسم التراك" style="max-width:200px">';
+      h += '<input data-sma="' + esc(t.id) + '" type="text" maxlength="40" value="' + esc(t.artist) + '" placeholder="الفنان" style="max-width:170px">';
+      h += '</div>';
+      h += '<label style="display:flex;gap:8px;align-items:center;margin-top:8px;color:var(--text)"><input data-sme="' + esc(t.id) + '" type="checkbox"' + (t.enabled ? ' checked' : '') + ' style="width:auto"> ظاهر في التطبيق</label>';
+      h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">';
+      h += '<button type="button" class="small primary" data-smsave="' + esc(t.id) + '">حفظ</button>';
+      h += '<button type="button" class="small" data-smup="' + esc(t.id) + '">فوق</button>';
+      h += '<button type="button" class="small" data-smdown="' + esc(t.id) + '">تحت</button>';
+      h += '<button type="button" class="small" data-smdel="' + esc(t.id) + '">حذف</button>';
+      h += '</div></div>';
+    }
+    box.innerHTML = h;
+  }
+  function smField(attr, id){
+    var els = document.querySelectorAll('#smList [' + attr + ']');
+    for (var i = 0; i < els.length; i++) if (els[i].getAttribute(attr) === id) return els[i].value;
+    return '';
+  }
+  function smMove(id, dir){
+    api('/api/admin/story-music').then(function(d){
+      var list = (d.tracks || []).slice();
+      var at = -1;
+      for (var i = 0; i < list.length; i++) if (list[i].id === id) at = i;
+      if (at < 0) return;
+      var to = at + dir;
+      if (to < 0 || to >= list.length) return;
+      var tmp = list[at]; list[at] = list[to]; list[to] = tmp;
+      var ids = [];
+      for (var q = 0; q < list.length; q++) ids.push(list[q].id);
+      return api('/api/admin/story-music/reorder', { method:'POST', body:{ ids: ids } }).then(function(){ smLoad(); });
+    }).catch(function(e){ err(e.message); });
+  }
+  function smAttach(){
+    if (smBound) return;
+    smBound = true;
+    var addBtn = $('smAdd');
+    if (addBtn) addBtn.addEventListener('click', function(){
+      var inp = $('smFile');
+      var f = (inp && inp.files && inp.files[0]) ? inp.files[0] : null;
+      if (!f) return err('اختار ملف صوت الأول');
+      if (f.size > 12 * 1024 * 1024) return err('الملف أكبر من ١٢ ميجا');
+      if (smBusy) return;
+      smBusy = true;
+      var nm = ($('smName') && $('smName').value) ? $('smName').value.trim() : '';
+      var ar = ($('smArtist') && $('smArtist').value) ? $('smArtist').value.trim() : '';
+      addBtn.disabled = true;
+      fetch('/api/admin/story-music/upload', { method:'POST', headers:{ 'Content-Type': f.type || 'application/octet-stream', 'Authorization': 'Bearer ' + token }, body: f })
+        .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) throw new Error(j.error || ('http_' + r.status)); return j; }); })
+        .then(function(j){ return api('/api/admin/story-music', { method:'POST', body:{ name: nm, artist: ar, fileId: j.fileId } }); })
+        .then(function(){ smBusy = false; addBtn.disabled = false; if ($('smName')) $('smName').value = ''; if ($('smArtist')) $('smArtist').value = ''; if ($('smFile')) $('smFile').value = ''; ok('اتضاف التراك'); smLoad(); })
+        .catch(function(e){ smBusy = false; addBtn.disabled = false; err(e.message); });
+    });
+    var box = $('smList');
+    if (box) box.addEventListener('click', function(ev){
+      var t = ev.target;
+      if (!t || !t.getAttribute) return;
+      var idS = t.getAttribute('data-smsave');
+      if (idS){
+        var en = document.querySelector('#smList [data-sme="' + idS + '"]');
+        api('/api/admin/story-music/' + idS, { method:'POST', body:{ name: smField('data-smn', idS), artist: smField('data-sma', idS), enabled: !!(en && en.checked) } })
+          .then(function(){ ok('اتحفظ'); smLoad(); }).catch(function(e){ err(e.message); });
+        return;
+      }
+      var idU = t.getAttribute('data-smup');
+      var idD2 = t.getAttribute('data-smdown');
+      if (idU){ smMove(idU, -1); return; }
+      if (idD2){ smMove(idD2, 1); return; }
+      var idX = t.getAttribute('data-smdel');
+      if (idX){
+        if (!window.confirm('تحذف التراك ده؟')) return;
+        api('/api/admin/story-music/' + idX, { method:'DELETE' })
+          .then(function(){ ok('اتحذف'); smLoad(); }).catch(function(e){ err(e.message); });
       }
     });
   }
@@ -23143,6 +23301,16 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true, count: bgRows.length, backgrounds: bgRows }, { 'Cache-Control': 'no-store' });
     }
     // 4.451: فيديوهات الأرشيف — قايمة الفيديوهات اللي رفعناها على archive.org
+    // 4.580: موسيقى الاستوري — التطبيق بيقرا التراكات المفعّلة بترتيبها
+    if (p === '/api/story-music' && req.method === 'GET') {
+      smEnsure();
+      const smRows = storyTracks.filter(function (t) { return t.enabled !== false; }).map(function (t) {
+        const fmS = fileMeta[t.fileId];
+        return { id: t.id, name: String(t.name || ''), artist: String(t.artist || ''), order: Number(t.order) || 0,
+          mime: (fmS && fmS.mime) || '', size: (fmS && Number(fmS.size)) || 0, url: smUrlOf(req, t) };
+      }).filter(function (t) { return !!t.url; });
+      return send(res, 200, { ok: true, count: smRows.length, tracks: smRows }, { 'Cache-Control': 'no-store' });
+    }
     if (p === '/api/archive/videos' && req.method === 'GET') {
       const limV = Math.max(1, Math.min(parseInt(url.searchParams.get('limit') || '12', 10) || 12, 48));
       const offV = Math.max(0, parseInt(url.searchParams.get('offset') || '0', 10) || 0);
@@ -24933,6 +25101,101 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, { ok: true, deleted: goneWN.id, count: whatsNew.length });
       }
       // ===== 4.572: خلفيات المنشور النصي — رفع واسم وترتيب وتفعيل وحذف =====
+      if (p === '/api/admin/story-music/upload' && req.method === 'POST') {
+        if (!rateLimit('smup:' + clientIp(req), 30, 60000)) return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
+        let sbuf = null;
+        try { sbuf = await readBody(req, 12 * 1024 * 1024 + 1); } catch (e) { return fail(res, 413, 'audio_too_large'); }
+        if (!sbuf || !sbuf.length) return fail(res, 400, 'empty_file');
+        if (sbuf.length > 12 * 1024 * 1024) return fail(res, 413, 'audio_too_large');
+        const smime = smAudioKind(sbuf);
+        if (!smime) return fail(res, 415, 'not_audio');
+        const sext = smime === 'audio/mpeg' ? '.mp3' : (smime === 'audio/mp4' ? '.m4a' : (smime === 'audio/ogg' ? '.ogg' : (smime === 'audio/wav' ? '.wav' : '.flac')));
+        const sid = newId();
+        const skey = 'storymusic/' + sid + sext;
+        let sback = 'local'; let sstored = sid + sext; let sput = false;
+        if (B2_ON) {
+          try { const upS = await b2SignedFetch('PUT', skey, sbuf, smime); if (upS.ok) { sback = 'b2'; sstored = skey; sput = true; } } catch (e) { }
+        }
+        if (!sput && SB_ON) {
+          try {
+            const upS2 = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + skey, { method: 'POST', headers: sbHeaders({ 'Content-Type': smime, 'x-upsert': 'true' }), body: sbuf });
+            if (upS2.ok) { sback = 'supabase'; sstored = skey; sput = true; }
+          } catch (e) { }
+        }
+        if (!sput) { try { fs.writeFileSync(path.join(UPLOADS, sstored), sbuf); sback = 'local'; sput = true; } catch (e) { } }
+        if (!sput) return fail(res, 500, 'upload_failed');
+        fileMeta[sid] = { id: sid, name: 'storymusic' + sext, mime: smime, size: sbuf.length, stored: sstored, uploadedBy: null, createdAt: new Date().toISOString(), backend: sback };
+        if (sback === 'b2') {
+          fileMeta[sid].b2 = { key: skey, at: new Date().toISOString(), size: sbuf.length };
+          fileMeta[sid].remote = { provider: 'b2', key: skey, at: new Date().toISOString(), size: sbuf.length };
+        }
+        saveFiles();
+        return send(res, 200, { ok: true, fileId: sid, mime: smime, size: sbuf.length, backend: sback, url: reqBase(req) + fileUrl(sid) });
+      }
+      if (p === '/api/admin/story-music' && req.method === 'GET') {
+        smEnsure();
+        return send(res, 200, { ok: true, count: storyTracks.length, tracks: storyTracks.map(function (t) {
+          const fmT = fileMeta[t.fileId];
+          return {
+            id: t.id, name: String(t.name || ''), artist: String(t.artist || ''), order: Number(t.order) || 0, enabled: t.enabled !== false,
+            fileId: t.fileId, url: smUrlOf(req, t), mime: (fmT && fmT.mime) || '',
+            size: (fmT && Number(fmT.size)) || 0, backend: (fmT && fmT.backend) || '', createdAt: t.createdAt || null
+          };
+        }) });
+      }
+      if (p === '/api/admin/story-music' && req.method === 'POST') {
+        const bodySM = await readJsonBody(req);
+        if (!bodySM) return fail(res, 400, 'bad_json');
+        smEnsure();
+        const fidSM = String(bodySM.fileId || '').trim();
+        if (!fidSM || !fileMeta[fidSM]) return fail(res, 400, 'file_not_found');
+        const nmSM = String(bodySM.name || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 60) || ('تراك ' + (storyTracks.length + 1));
+        const arSM = String(bodySM.artist || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 40);
+        let maxSM = 0;
+        for (const tSM of storyTracks) maxSM = Math.max(maxSM, Number(tSM.order) || 0);
+        const recSM = { id: newId(), name: nmSM, artist: arSM, fileId: fidSM, order: maxSM + 1, enabled: true, createdAt: new Date().toISOString() };
+        storyTracks.push(recSM);
+        smSave();
+        return send(res, 200, { ok: true, track: { id: recSM.id, name: recSM.name, artist: recSM.artist, order: recSM.order, enabled: true, fileId: recSM.fileId, url: smUrlOf(req, recSM) } });
+      }
+      if (p === '/api/admin/story-music/reorder' && req.method === 'POST') {
+        const bodySR = await readJsonBody(req);
+        const idsSR = (bodySR && Array.isArray(bodySR.ids)) ? bodySR.ids.map(String) : [];
+        if (!idsSR.length) return fail(res, 400, 'ids_required');
+        smEnsure();
+        for (let iSR = 0; iSR < idsSR.length; iSR++) {
+          const hitSR = smById(idsSR[iSR]);
+          if (hitSR) hitSR.order = iSR + 1;
+        }
+        smSave();
+        return send(res, 200, { ok: true, count: storyTracks.length });
+      }
+      const mSmId = /^\/api\/admin\/story-music\/([A-Za-z0-9_-]{4,64})$/.exec(p);
+      if (mSmId && req.method === 'POST') {
+        const bodySE = await readJsonBody(req);
+        if (!bodySE) return fail(res, 400, 'bad_json');
+        const recSE = smById(mSmId[1]);
+        if (!recSE) return fail(res, 404, 'track_not_found');
+        if (bodySE.name !== undefined) recSE.name = String(bodySE.name || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 60);
+        if (bodySE.artist !== undefined) recSE.artist = String(bodySE.artist || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 40);
+        if (bodySE.enabled !== undefined) recSE.enabled = bodySE.enabled !== false;
+        if (bodySE.order !== undefined && isFinite(Number(bodySE.order))) recSE.order = Number(bodySE.order);
+        smSave();
+        return send(res, 200, { ok: true, track: { id: recSE.id, name: recSE.name, artist: recSE.artist, order: recSE.order, enabled: recSE.enabled !== false, fileId: recSE.fileId, url: smUrlOf(req, recSE) } });
+      }
+      if (mSmId && req.method === 'DELETE') {
+        smEnsure();
+        const idxSD = storyTracks.findIndex(function (t) { return String(t.id) === String(mSmId[1]); });
+        if (idxSD < 0) return fail(res, 404, 'track_not_found');
+        const goneSD = storyTracks.splice(idxSD, 1)[0];
+        smSave();
+        const stillSD = storyTracks.some(function (t) { return String(t.fileId) === String(goneSD.fileId); });
+        if (!stillSD && goneSD.fileId) {
+          try { await deleteStoredFile(goneSD.fileId); } catch (e) { }
+          try { delete fileMeta[goneSD.fileId]; saveFiles(); } catch (e) { }
+        }
+        return send(res, 200, { ok: true, deleted: goneSD.id, count: storyTracks.length });
+      }
       if (p === '/api/admin/post-backgrounds/upload' && req.method === 'POST') {
         if (!rateLimit('pbgup:' + clientIp(req), 30, 60000)) return send(res, 429, { error: 'rate_limited', retryAfterSec: 60 });
         let pbuf = null;
@@ -27120,6 +27383,10 @@ const server = http.createServer(async (req, res) => {
       let bAcf = null;
       try { bAcf = JSON.parse(rawAcf.toString('utf8')); } catch (e) { bAcf = null; }
       if (!bAcf) return fail(res, 400, 'bad_json');
+      // 4.580: كان بيقرا متغيرات مش موجودة (nameAcf/mimeAcf/dataAcf) فالراوت كان بيرمي 500.
+      const nameAcf = String(bAcf.name || bAcf.filename || 'file').slice(0, 160);
+      const mimeAcf = String(bAcf.mime || bAcf.type || '').slice(0, 100);
+      const dataAcf = String(bAcf.data || bAcf.dataB64 || bAcf.base64 || bAcf.file || '');
       const ingAcf = aiFileIngest(nameAcf, mimeAcf, dataAcf, me.id);
       return send(res, ingAcf.status, ingAcf.body);
     }
