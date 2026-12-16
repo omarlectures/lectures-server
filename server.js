@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.598';
+const SERVER_VER = '4.599';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -8289,6 +8289,114 @@ function aiDefaultModelId() {
   return on[0].id;
 }
 
+// ===== 4.599: استهلاك المساعد — عدّاد حقيقي لكل مستخدم، يومي وأسبوعي =====
+// السقف بيتحسب على مجموع طلبات الشات + الصور، والسقف اليومي هو نفسه اللي بيتفرض.
+const AI_USE_CAP_DAY = 300;
+const AI_USE_CAP_WEEK = 1500;
+function aiUseTz() {
+  const t = String(settings.ai_usage_tz || '').trim();
+  return /^[A-Za-z]+\/[A-Za-z_]+$/.test(t) ? t : 'Africa/Cairo';
+}
+function aiUseParts(tz, at) {
+  const dtf = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', weekday: 'short' });
+  const p = dtf.formatToParts(new Date(at));
+  const g = function (n) { const f = p.find(function (x) { return x.type === n; }); return f ? f.value : ''; };
+  return { y: Number(g('year')), m: Number(g('month')), d: Number(g('day')), hh: Number(g('hour')) % 24, mm: Number(g('minute')), ss: Number(g('second')), wd: g('weekday') };
+}
+function aiUseOffsetMs(tz, at) {
+  const p = aiUseParts(tz, at);
+  const asUtc = Date.UTC(p.y, p.m - 1, p.d, p.hh, p.mm, p.ss);
+  const base = Math.floor(at / 1000) * 1000;
+  return asUtc - base;
+}
+function aiUseDayKey(tz, at) {
+  const p = aiUseParts(tz, at);
+  return p.y + '-' + String(p.m).padStart(2, '0') + '-' + String(p.d).padStart(2, '0');
+}
+function aiUseWeekKey(tz, at) {
+  const p = aiUseParts(tz, at);
+  const idx = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.wd);
+  const localMid = Date.UTC(p.y, p.m - 1, p.d) - (idx < 0 ? 0 : idx) * 86400000;
+  const w = new Date(localMid);
+  return w.getUTCFullYear() + '-' + String(w.getUTCMonth() + 1).padStart(2, '0') + '-' + String(w.getUTCDate()).padStart(2, '0');
+}
+function aiUseDayReset(tz, at) {
+  const off = aiUseOffsetMs(tz, at);
+  const p = aiUseParts(tz, at);
+  const nextLocal = Date.UTC(p.y, p.m - 1, p.d + 1, 0, 0, 0);
+  let guess = nextLocal - off;
+  guess = nextLocal - aiUseOffsetMs(tz, guess);
+  return new Date(guess).toISOString();
+}
+function aiUseWeekReset(tz, at) {
+  const off = aiUseOffsetMs(tz, at);
+  const p = aiUseParts(tz, at);
+  const idx = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.wd);
+  const daysToMon = idx < 0 ? 7 : (7 - idx);
+  const nextLocal = Date.UTC(p.y, p.m - 1, p.d + daysToMon, 0, 0, 0);
+  let guess = nextLocal - off;
+  guess = nextLocal - aiUseOffsetMs(tz, guess);
+  return new Date(guess).toISOString();
+}
+function aiUseKvKey(uid) { return 'aiuse:' + String(uid || ''); }
+function aiUseState(uid) {
+  let v = null;
+  try { v = cache.get(aiUseKvKey(uid)); } catch (e) { v = null; }
+  if (!v || typeof v !== 'object') v = { days: {}, weeks: {} };
+  if (!v.days || typeof v.days !== 'object') v.days = {};
+  if (!v.weeks || typeof v.weeks !== 'object') v.weeks = {};
+  return v;
+}
+function aiUseSave(uid, st) {
+  try { cache.set(aiUseKvKey(uid), st); scheduleSave(aiUseKvKey(uid), st); } catch (e) { }
+}
+function aiUseTrim(st) {
+  const dk = Object.keys(st.days).sort();
+  while (dk.length > 10) { delete st.days[dk.shift()]; }
+  const wk = Object.keys(st.weeks).sort();
+  while (wk.length > 6) { delete st.weeks[wk.shift()]; }
+}
+function aiUseRead(uid) {
+  const tz = aiUseTz();
+  const now = Date.now();
+  const st = aiUseState(uid);
+  const dk = aiUseDayKey(tz, now);
+  const wk = aiUseWeekKey(tz, now);
+  const day = st.days[dk] || { chat: 0, img: 0 };
+  const week = st.weeks[wk] || { chat: 0, img: 0 };
+  const dUsed = (Number(day.chat) || 0) + (Number(day.img) || 0);
+  const wUsed = (Number(week.chat) || 0) + (Number(week.img) || 0);
+  return {
+    ok: true,
+    plan: 'free',
+    tz: tz,
+    enforced: true,
+    daily: { used: dUsed, cap: AI_USE_CAP_DAY, percent: Math.min(100, Math.round((dUsed / AI_USE_CAP_DAY) * 100)), resetsAt: aiUseDayReset(tz, now), chat: Number(day.chat) || 0, images: Number(day.img) || 0 },
+    weekly: { used: wUsed, cap: AI_USE_CAP_WEEK, percent: Math.min(100, Math.round((wUsed / AI_USE_CAP_WEEK) * 100)), resetsAt: aiUseWeekReset(tz, now), chat: Number(week.chat) || 0, images: Number(week.img) || 0 }
+  };
+}
+function aiUseHit(uid, kind) {
+  const tz = aiUseTz();
+  const now = Date.now();
+  const st = aiUseState(uid);
+  const dk = aiUseDayKey(tz, now);
+  const wk = aiUseWeekKey(tz, now);
+  const field = kind === 'img' ? 'img' : 'chat';
+  if (!st.days[dk]) st.days[dk] = { chat: 0, img: 0 };
+  if (!st.weeks[wk]) st.weeks[wk] = { chat: 0, img: 0 };
+  st.days[dk][field] = (Number(st.days[dk][field]) || 0) + 1;
+  st.weeks[wk][field] = (Number(st.weeks[wk][field]) || 0) + 1;
+  aiUseTrim(st);
+  aiUseSave(uid, st);
+}
+function aiUseBlocked(uid, kind) {
+  const u = aiUseRead(uid);
+  const bucket = kind === 'img' ? u.daily.images : u.daily.chat;
+  if (u.daily.used >= u.daily.cap) return { blocked: true, scope: 'daily', used: u.daily.used, cap: u.daily.cap, resetsAt: u.daily.resetsAt };
+  if (u.weekly.used >= u.weekly.cap) return { blocked: true, scope: 'weekly', used: u.weekly.used, cap: u.weekly.cap, resetsAt: u.weekly.resetsAt };
+  return { blocked: false, used: u.daily.used, cap: u.daily.cap, resetsAt: u.daily.resetsAt };
+}
+
 // ===== 4.596: ملفات وصور المساعد بتعيش بعد الـ١٥ دقيقة — ٣٠ يوم =====
 const AI_KEEP_DAYS = 30;
 const AI_KEEP_MS = AI_KEEP_DAYS * 24 * 60 * 60 * 1000;
@@ -8998,7 +9106,11 @@ async function aiGeminiStream(message, history, extra, files, modelForce, onDelt
   if (!keysS.length) return null;
   const primary = String(settings.gemini_model || '').trim() || 'gemini-3.5-flash';
   const force = String(modelForce || '').trim();
-  const chain = force ? [force, primary] : [primary, 'gemini-3.5-flash-lite'];
+  // 4.599: نفس اختيار الموديل اللي في المسار العادي — كان بيجرب flash الأول دايمًا
+  // فكان بيضيّع ١٥ ثانية قبل أول توكن في السؤال القصير
+  const qLenS = String(message || '').length;
+  const heavyS = qLenS > 160 || /(ليه|لماذا|اشرح|فسر|قارن|خطط|خطة|راجع|حلل|why|explain|compare|plan)/i.test(String(message || ''));
+  const chain = force ? [force, primary] : (heavyS ? [primary, 'gemini-3.5-flash-lite'] : ['gemini-3.5-flash-lite', primary]);
   if (chain.length > 1 && chain[chain.length - 1] === chain[0]) chain.pop();
   const turns = Array.isArray(history) ? history.slice(-8) : [];
   const contents = [];
@@ -9098,6 +9210,7 @@ async function aiStreamRun(req, res, bSt, opts) {
     const limImgSt = imageGenLimit();
     if (limImgSt > 0 && !rateLimit('img:u:' + opts.uid, limImgSt, 3600000)) { sseSend(res, { done: true, engine: 'image_limit', model: '', error: 'imagegen_limit', limitPerHour: limImgSt, retryAfterSec: 600 }); sseRaw(res, 'data: [DONE]'); return res.end(); }
     const jobSt = imgJobStart(imgWantSt, '', opts.uid);
+    if (opts.uid) aiUseHit(opts.uid, 'img');
     sseSend(res, { done: true, engine: 'image_queued', model: '', job: jobSt.id, imageStatusUrl: '/api/ai/image/' + jobSt.id, finishReason: 'IMAGE', firstTokenMs: 0, ms: 0, files: [] });
     sseRaw(res, 'data: [DONE]');
     return res.end();
@@ -28054,6 +28167,11 @@ const server = http.createServer(async (req, res) => {
 
     // ===== 4.475: المساعد من التطبيق — بتوكن المستخدم، مش بباسورد اللوحة =====
     // نفس قدرات اللوحة (شات، ملفات، تفريغ صوت، نطق) بحدود لكل مستخدم وسقف عام للطبقة المجانية
+    // 4.599: استهلاك المساعد للمستخدم — أرقام حقيقية من عدّاد السيرفر
+    if (p === '/api/ai/usage' && req.method === 'GET') {
+      aiAppTrack(res, 'usage');
+      return send(res, 200, aiUseRead(me.id), { 'Cache-Control': 'no-store, max-age=0' });
+    }
     // 4.596: الموديلات المتاحة للتطبيق — المفعّل بس، والافتراضي بيوصل معاهم
     if (p === '/api/ai/models' && req.method === 'GET') {
       aiAppTrack(res, 'models');
@@ -28099,8 +28217,11 @@ const server = http.createServer(async (req, res) => {
       const limStA = aiChatLimit();
       if (!aiAppUserOk(me.id, 'chat', limStA)) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'user', limit: limStA, retryAfterSec: 60 });
       if (aiHourlyUsed('app:chat') >= AI_APP_GLOBAL_LIMIT) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'global', retryAfterSec: 300 });
+      const useStA = aiUseBlocked(me.id, 'chat');
+      if (useStA.blocked) return send(res, 429, { ok: false, code: 'usage_limit', error: 'usage_limit', scope: useStA.scope, used: useStA.used, cap: useStA.cap, resetsAt: useStA.resetsAt, retryAfterSec: 600 });
       aiHourlyHit('app:chat');
       aiHourlyHit('app');
+      aiUseHit(me.id, 'chat');
       return aiStreamRun(req, res, bStA, { isApp: true, uid: me.id });
     }
     if (p === '/api/ai/chat' && req.method === 'POST') {
@@ -28122,6 +28243,7 @@ const server = http.createServer(async (req, res) => {
           return send(res, 429, { ok: false, code: 'imagegen_limit', text: '', reply: '', error: 'imagegen_limit', limitPerHour: limImgAc, retryAfterSec: 600 });
         }
         const jobAc = imgJobStart(imgWantAc, '', me.id);
+        aiUseHit(me.id, 'img');
         return send(res, 200, {
           ok: true, code: '', text: '', reply: '', engine: 'image_queued',
           job: jobAc.id, image: '', imageStatusUrl: '/api/ai/image/' + jobAc.id,
@@ -28131,6 +28253,9 @@ const server = http.createServer(async (req, res) => {
       const limAc = aiChatLimit();
       if (!aiAppUserOk(me.id, 'chat', limAc)) return send(res, 429, { ok: false, code: 'limit_reached', text: '', error: 'limit_reached', scope: 'user', limit: limAc, windowSec: 3600, retryAfterSec: 60 });
       if (aiHourlyUsed('app:chat') >= AI_APP_GLOBAL_LIMIT) return send(res, 429, { ok: false, code: 'limit_reached', text: '', error: 'limit_reached', scope: 'global', limit: AI_APP_GLOBAL_LIMIT, windowSec: 3600, retryAfterSec: 300 });
+      // 4.599: السقف اليومي والأسبوعي — بيتفرض فعلاً، والأرقام عالية عشان ماتقفش قدامه
+      const useAc = aiUseBlocked(me.id, 'chat');
+      if (useAc.blocked) return send(res, 429, { ok: false, code: 'usage_limit', error: 'usage_limit', text: '', reply: '', scope: useAc.scope, used: useAc.used, cap: useAc.cap, resetsAt: useAc.resetsAt, retryAfterSec: 600 });
       // 4.596: موديل اختياري من قائمة اللوحة. موديل مش في القائمة = رجوع للافتراضي،
       // ومفيش أي سترينج غريب بيوصل للمزوّد.
       const wantModelAc = String(bAc.model || '').trim().slice(0, 80);
@@ -28160,6 +28285,7 @@ const server = http.createServer(async (req, res) => {
       try {
         aiHourlyHit('app:chat');
         aiHourlyHit('app');
+        aiUseHit(me.id, 'chat');
         const engineAc = (fOkAc.length || pickModelAc) ? 'gemini' : aiEngineNow();
         const rAc = await aiReply(msgModelAc, bAc.history, engineAc, hintAc, filesBinAc, pickModelAc ? pickModelAc.provider : '');
         AI_CODE_MODE = false;
@@ -31045,8 +31171,13 @@ const server = http.createServer(async (req, res) => {
       if (limImg > 0 && !rateLimit('img:u:' + me.id, limImg, 3600000)) {
         return send(res, 429, { error: 'imagegen_limit', limitPerHour: limImg, retryAfterSec: 600 });
       }
+      const useImg = aiUseBlocked(me.id, 'img');
+      if (useImg.blocked) {
+        return send(res, 429, { error: 'usage_limit', code: 'usage_limit', scope: useImg.scope, used: useImg.used, cap: useImg.cap, resetsAt: useImg.resetsAt, retryAfterSec: 600 });
+      }
       try {
         const made = await imgGenerate(fullPrompt, { owner: me.id });
+        aiUseHit(me.id, 'img');
         return send(res, 200, { ok: true, id: made.id, url: '/api/imagegen/' + made.id, image: '/api/imagegen/' + made.id, prompt: promptImg, prompt_used: made.usedPrompt || promptImg, provider: made.provider || '', tried: made.tried || [], style: styleImg, cached: made.cached, ms: made.ms, usedPrompt: made.usedPrompt || fullPrompt });
       } catch (e) {
         // 4.403: المزوّد مزحوم = 429 "busy" (التطبيق عنده رسالة إعادة محاولة)، مش 500 ومش 404
