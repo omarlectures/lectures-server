@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.597';
+const SERVER_VER = '4.598';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -8985,6 +8985,172 @@ async function aiGrokReply(message, history, extra) {
   } catch (e) {
     return null;
   } finally { clearTimeout(timer); }
+}
+// ===== 4.598: بث الرد من Gemini توكن بتوكن (SSE) =====
+function sseSend(res, obj) {
+  try { res.write('data: ' + JSON.stringify(obj) + '\n\n'); } catch (e) { }
+}
+function sseRaw(res, line) {
+  try { res.write(line + '\n\n'); } catch (e) { }
+}
+async function aiGeminiStream(message, history, extra, files, modelForce, onDelta) {
+  const keysS = geminiKeysNow();
+  if (!keysS.length) return null;
+  const primary = String(settings.gemini_model || '').trim() || 'gemini-3.5-flash';
+  const force = String(modelForce || '').trim();
+  const chain = force ? [force, primary] : [primary, 'gemini-3.5-flash-lite'];
+  if (chain.length > 1 && chain[chain.length - 1] === chain[0]) chain.pop();
+  const turns = Array.isArray(history) ? history.slice(-8) : [];
+  const contents = [];
+  for (const t of turns) {
+    const r = String((t && t.role) || '');
+    const c = String((t && t.content) || '').slice(0, 2000);
+    if (!c) continue;
+    contents.push({ role: r === 'assistant' ? 'model' : 'user', parts: [{ text: c }] });
+  }
+  const partsS = [{ text: String(message || '').slice(0, 4000) }];
+  const binS = Array.isArray(files) ? files : [];
+  for (const f of binS) {
+    if (!f || !f.b64) continue;
+    const mt = String(f.mime || '').toLowerCase() === 'application/pdf' || /\.pdf$/i.test(String(f.name || '')) ? 'application/pdf' : (String(f.mime || '').toLowerCase() || 'image/jpeg');
+    partsS.push({ inlineData: { mimeType: mt, data: f.b64 } });
+  }
+  contents.push({ role: 'user', parts: partsS });
+  const bodyS = { systemInstruction: { parts: [{ text: aiPanelContext(message, extra) }] }, contents: contents, generationConfig: { temperature: 0.6, maxOutputTokens: 1200 } };
+  for (const model of chain) {
+    for (let ki = 0; ki < keysS.length; ki++) {
+      const t0 = Date.now();
+      let acc = '';
+      let finish = '';
+      let usage = null;
+      try {
+        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':streamGenerateContent?alt=sse', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': keysS[ki] },
+          body: JSON.stringify(bodyS)
+        });
+        if (!r.ok || !r.body) { try { await r.text(); } catch (e) { } continue; }
+        const reader = r.body.getReader();
+        const dec = new TextDecoder();
+        let buf = '';
+        while (true) {
+          const step = await reader.read();
+          if (step.done) break;
+          buf += dec.decode(step.value, { stream: true });
+          let idx;
+          while ((idx = buf.indexOf('\n')) >= 0) {
+            const line = buf.slice(0, idx).trim();
+            buf = buf.slice(idx + 1);
+            if (!line || line.indexOf('data:') !== 0) continue;
+            const payload = line.slice(5).trim();
+            if (!payload || payload === '[DONE]') continue;
+            let j = null;
+            try { j = JSON.parse(payload); } catch (e) { continue; }
+            const cand = (j.candidates && j.candidates[0]) || null;
+            if (cand && cand.content && Array.isArray(cand.content.parts)) {
+              for (const pt of cand.content.parts) {
+                const tx = String((pt && pt.text) || '');
+                if (!tx) continue;
+                acc += tx;
+                try { onDelta(tx); } catch (e) { }
+              }
+            }
+            if (cand && cand.finishReason) finish = String(cand.finishReason);
+            if (j.usageMetadata) usage = j.usageMetadata;
+          }
+        }
+        if (acc) return { text: acc, model: model, finishReason: finish || 'STOP', usage: usage, ms: Date.now() - t0 };
+        continue;
+      } catch (e) {
+        if (acc) return { text: acc, model: model, finishReason: 'ERROR', partial: true, usage: usage, ms: Date.now() - t0 };
+        continue;
+      }
+    }
+  }
+  return null;
+}
+// مسار واحد للبث بيستخدمه التطبيق واللوحة — الاختلاف في الفحوصات بس
+async function aiStreamRun(req, res, bSt, opts) {
+  const isApp = !!(opts && opts.isApp);
+  const msgSt = String(bSt.message || '').trim();
+  const fIdsSt = Array.isArray(bSt.files) ? bSt.files.slice(0, AI_FILES_PER_MSG) : [];
+  aiFileSweep();
+  const fOkSt = [];
+  for (const fidSt of fIdsSt) {
+    const recSt = AI_FILES.get(String(fidSt || ''));
+    if (recSt && (!recSt.owner || !isApp || String(recSt.owner) === String(opts.uid))) fOkSt.push(recSt);
+  }
+  let msgModelSt = msgSt;
+  const filesBinSt = [];
+  if (fOkSt.length) {
+    let filesTextSt = '';
+    for (const recSt of fOkSt) {
+      if (recSt.text) filesTextSt += '\n\n=== ملف مرفق: ' + recSt.name + ' (' + recSt.kind + ' · ' + recSt.size + ' بايت) ===\n' + recSt.text;
+      else filesBinSt.push({ name: recSt.name, mime: recSt.mime, b64: recSt.b64 });
+    }
+    if (filesTextSt) msgModelSt = msgSt + '\n\n' + filesTextSt;
+  }
+  // 4.598: لو الرسالة طالبة صورة، البث مابيبدأش — بنرجّع الشغلانة في حدث done واحد
+  const imgWantSt = isApp ? aiWantsImage(msgSt) : null;
+  if (imgWantSt) {
+    res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store, max-age=0', 'Connection': 'keep-alive', 'X-Accel-Buffering': 'no' });
+    if (!imageGenOn()) { sseSend(res, { done: true, engine: 'image_off', model: '', error: 'imagegen_off' }); sseRaw(res, 'data: [DONE]'); return res.end(); }
+    const limImgSt = imageGenLimit();
+    if (limImgSt > 0 && !rateLimit('img:u:' + opts.uid, limImgSt, 3600000)) { sseSend(res, { done: true, engine: 'image_limit', model: '', error: 'imagegen_limit', limitPerHour: limImgSt, retryAfterSec: 600 }); sseRaw(res, 'data: [DONE]'); return res.end(); }
+    const jobSt = imgJobStart(imgWantSt, '', opts.uid);
+    sseSend(res, { done: true, engine: 'image_queued', model: '', job: jobSt.id, imageStatusUrl: '/api/ai/image/' + jobSt.id, finishReason: 'IMAGE', firstTokenMs: 0, ms: 0, files: [] });
+    sseRaw(res, 'data: [DONE]');
+    return res.end();
+  }
+  const pickSt = aiModelPick(String(bSt.model || '').trim());
+  const wantSt = String(bSt.model || '').trim().slice(0, 80);
+  const hintSt = aiWantsCode(msgSt) ? 'وضع كتابة الكود: اكتب كود كامل قابل للتشغيل باللغة اللي طلبها. ابدأ بسطر واحد فيه اسم الملف واللغة، وبعدها الكود كله جوه بلوك ```اللغة.' : '';
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream; charset=utf-8',
+    'Cache-Control': 'no-store, max-age=0',
+    'Connection': 'keep-alive',
+    'X-Accel-Buffering': 'no'
+  });
+  const modelIdSt = pickSt ? pickSt.id : aiDefaultModelId();
+  let tFirst = 0;
+  const t0 = Date.now();
+  // نبضة كل ١٥ ثانية لحد أول توكن — العميل بيتجاهل السطور اللي بتبدأ بـ«:»
+  const hbSt = setInterval(function () { sseRaw(res, ': ping ' + Date.now()); }, 15000);
+  const streamed = await aiGeminiStream(msgModelSt, bSt.history, hintSt, filesBinSt, pickSt ? pickSt.provider : '', function (d) {
+    if (!tFirst) tFirst = Date.now() - t0;
+    sseSend(res, { delta: d });
+  });
+  clearInterval(hbSt);
+  const filesOutSt = fOkSt.map(function (r) { return { id: r.id || '', name: r.name, size: r.size, kind: r.kind, chars: (r.text || '').length, ttlSec: Math.round(AI_FILE_TTL_MS / 1000), keepId: r.keepId || '' }; });
+  if (!streamed) {
+    // مفيش مفتاح Gemini أو المزوّد رفض البث — بنرد بالمسار العادي مرة واحدة
+    try {
+      const rFb = await aiReply(msgModelSt, bSt.history, aiEngineNow(), hintSt, filesBinSt, pickSt ? pickSt.provider : '');
+      const txtFb = String(rFb.reply || '');
+      if (txtFb) sseSend(res, { delta: txtFb });
+      sseSend(res, { done: true, engine: rFb.engine || 'free', model: rFb.model || '', fallback: true, finishReason: 'STOP', modelId: modelIdSt, ms: Date.now() - t0, firstTokenMs: tFirst || (Date.now() - t0), usage: null, files: filesOutSt });
+    } catch (e) {
+      sseSend(res, { done: true, engine: '', model: '', error: 'ai_unavailable', ms: Date.now() - t0 });
+    }
+    sseRaw(res, 'data: [DONE]');
+    return res.end();
+  }
+  sseSend(res, {
+    done: true,
+    engine: 'gemini',
+    model: streamed.model || '',
+    finishReason: streamed.finishReason || 'STOP',
+    usage: streamed.usage || null,
+    modelId: modelIdSt,
+    modelRequested: wantSt,
+    modelFallback: !!(wantSt && !pickSt),
+    partial: !!streamed.partial,
+    ms: Date.now() - t0,
+    firstTokenMs: tFirst,
+    files: filesOutSt
+  });
+  sseRaw(res, 'data: [DONE]');
+  return res.end();
 }
 async function aiReply(message, history, engine, extra, files, modelForce) {
   const want = String(engine || 'gemini').toLowerCase();
@@ -23928,6 +24094,16 @@ const server = http.createServer(async (req, res) => {
         if (!recG) return send(res, 200, { ok: false, error: 'job_not_found' });
         return send(res, 200, Object.assign({ ok: true }, imgJobPayload(recG)));
       }
+    // 4.598: بث للوحة كمان — نفس الكود، عشان نقدر نقيسه ونتأكد منه من غير توكن مستخدم
+    if (p === '/api/admin/ai/chat/stream' && req.method === 'POST') {
+      const bStP = await readJsonBody(req);
+      if (!bStP) return fail(res, 400, 'bad_json');
+      if (!String(bStP.message || '').trim()) return fail(res, 400, 'message_required');
+      if (!aiChatOn()) return fail(res, 503, 'aichat_off');
+      const chStP = String(bStP.channel || 'panel').toLowerCase();
+      if (!aiChannelOn(chStP)) return send(res, 403, { error: 'channel_off', channel: chStP });
+      return aiStreamRun(req, res, bStP, { isApp: false });
+    }
     if (p === '/api/admin/ai/chat' && req.method === 'POST') {
       const bAi = await readJsonBody(req);
       if (!bAi) return fail(res, 400, 'bad_json');
@@ -27894,6 +28070,39 @@ const server = http.createServer(async (req, res) => {
       });
       return send(res, 200, { ok: true, files: listF, count: listF.length, keepDays: AI_KEEP_DAYS });
     }
+    // 4.598: حالة شغلانة صورة من الشات — التطبيق بيسأل هنا لحد ما تخلص
+    const mAiImg = /^\/api\/ai\/image\/([a-z0-9]+)$/.exec(p);
+    if (mAiImg && req.method === 'GET') {
+      const jobAi = IMG_JOBS.get(mAiImg[1]);
+      if (!jobAi) return send(res, 200, { ok: false, status: 'not_found', error: 'job_not_found' });
+      if (jobAi.owner && String(jobAi.owner) !== String(me.id)) return send(res, 200, { ok: false, status: 'not_found', error: 'job_not_found' });
+      const doneAi = jobAi.status === 'done' && jobAi.imgId;
+      return send(res, 200, {
+        ok: true,
+        status: jobAi.status,
+        image: doneAi ? ('/api/imagegen/' + jobAi.imgId) : '',
+        url: doneAi ? ('/api/imagegen/' + jobAi.imgId) : '',
+        prompt: jobAi.usedPrompt || jobAi.prompt || '',
+        provider: jobAi.provider || '',
+        error: jobAi.error || ''
+      });
+    }
+    // 4.598: نفس عقد الشات، بس بالبث — الرد بيظهر توكن بتوكن
+    if (p === '/api/ai/chat/stream' && req.method === 'POST') {
+      aiAppTrack(res, 'stream');
+      const bStA = await readJsonBody(req);
+      if (!bStA) return fail(res, 400, 'bad_json');
+      if (!String(bStA.message || '').trim()) return fail(res, 400, 'message_required');
+      if (!aiChatOn()) return fail(res, 503, 'aichat_off');
+      if (!aiChannelOn('app')) return send(res, 403, { ok: false, error: 'channel_off', channel: 'app' });
+      if (String(bStA.message || '').trim().length > 4000) return fail(res, 400, 'message_too_long');
+      const limStA = aiChatLimit();
+      if (!aiAppUserOk(me.id, 'chat', limStA)) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'user', limit: limStA, retryAfterSec: 60 });
+      if (aiHourlyUsed('app:chat') >= AI_APP_GLOBAL_LIMIT) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'global', retryAfterSec: 300 });
+      aiHourlyHit('app:chat');
+      aiHourlyHit('app');
+      return aiStreamRun(req, res, bStA, { isApp: true, uid: me.id });
+    }
     if (p === '/api/ai/chat' && req.method === 'POST') {
       aiAppTrack(res, 'chat');
       const bAc = await readJsonBody(req);
@@ -27903,7 +28112,22 @@ const server = http.createServer(async (req, res) => {
       if (msgAc.length > 4000) return send(res, 400, { ok: false, code: 'message_too_long', text: '', retryAfterSec: 0, error: 'message_too_long', max: 4000 });
       if (!aiChatOn()) return send(res, 503, { ok: false, code: 'aichat_off', error: 'aichat_off', text: '', retryAfterSec: 0, message: 'المساعد مقفول دلوقتي.' });
       if (!aiChannelOn('app')) return send(res, 403, { ok: false, code: 'channel_off', error: 'channel_off', text: '', retryAfterSec: 0, channel: 'app' });
-      if (aiWantsImage(msgAc)) return send(res, 200, { ok: false, code: 'image_unsupported_in_app', text: '', retryAfterSec: 0, error: 'image_unsupported_in_app', message: 'توليد الصور من التطبيق لسه مش مبني. استخدمه من اللوحة.' });
+      // 4.598: طلب صورة جوه الشات بقى بيتنفّذ مش بيترفض. نفس حد الصور بالساعة
+      // بتاع شاشة الصور (imagegen_limit_per_hour)، ونفس الطابور، وبيرجع معرف الشغلانة.
+      const imgWantAc = aiWantsImage(msgAc);
+      if (imgWantAc) {
+        if (!imageGenOn()) return send(res, 200, { ok: false, code: 'imagegen_off', text: '', reply: '', error: 'imagegen_off', retryAfterSec: 0, message: 'توليد الصور مقفول من اللوحة دلوقتي.' });
+        const limImgAc = imageGenLimit();
+        if (limImgAc > 0 && !rateLimit('img:u:' + me.id, limImgAc, 3600000)) {
+          return send(res, 429, { ok: false, code: 'imagegen_limit', text: '', reply: '', error: 'imagegen_limit', limitPerHour: limImgAc, retryAfterSec: 600 });
+        }
+        const jobAc = imgJobStart(imgWantAc, '', me.id);
+        return send(res, 200, {
+          ok: true, code: '', text: '', reply: '', engine: 'image_queued',
+          job: jobAc.id, image: '', imageStatusUrl: '/api/ai/image/' + jobAc.id,
+          retryAfterSec: 0, prompt: imgWantAc, limit: limImgAc
+        });
+      }
       const limAc = aiChatLimit();
       if (!aiAppUserOk(me.id, 'chat', limAc)) return send(res, 429, { ok: false, code: 'limit_reached', text: '', error: 'limit_reached', scope: 'user', limit: limAc, windowSec: 3600, retryAfterSec: 60 });
       if (aiHourlyUsed('app:chat') >= AI_APP_GLOBAL_LIMIT) return send(res, 429, { ok: false, code: 'limit_reached', text: '', error: 'limit_reached', scope: 'global', limit: AI_APP_GLOBAL_LIMIT, windowSec: 3600, retryAfterSec: 300 });
