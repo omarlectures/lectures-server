@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.612';
+const SERVER_VER = '4.614';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: 'SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMwAAAAAAAAAAAAAA//twwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAARAAAWCgAcHBwcHCoqKioqKjg4ODg4OEdHR0dHR1VVVVVVVWNjY2NjY3FxcXFxcYCAgICAgI6Ojo6OnJycnJycqqqqqqqquLi4uLi4x8fHx8fH1dXV1dXV4+Pj4+Pj8fHx8fHx//////8AAAAATGF2YzYyLjI4AAAAAAAAAAAAAAAAJAVYAAAAAAAAFgrYFjVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7cMQAAA+UgvAVzIAJ9ItiXzzwAE0zA4VMQicxKGwgDGIiQZsQhn4jGHzubgYBlYxnCcGfT+Z+XWnUWyZNGhoZPGiikepZoynfWcK5nkmOGYIJZsuOWgLwIqJiKkXYxBnDXGdtfct33/f9/3/jcORiMRiMSykpKSnp6enp6enp7djAAAAADDw8PDwAAAABGHh4AANAhFIrOR7LDQqBWo4YAoVrwmAwCmYU4S5kQpQmE6DUZrAoxjMAkGbdxEZ5YZ5gGAYGxaA0YUAFBnMjAGDkCu+YQ6GEEyOmL7ObPYv0ii3/6U113GYXgJb0BIDA53F0Bo8eIOqypBmUzN1kbSlSKV/eALbSiVx2tvs9li0AIQqLZestqglEQBUYD+BIGBJhkBglITEYT6B8GDsiSxjUItEcq6btmNz/+3LEFQISSKsC3fmAAk+z30H0DjlCnokJEGArgIhgUIF4YC6AImAcAFoHXACSgNNZLVUktVdFa6m11KetJ6kVX6KHU1bvqV61JzBEpBqZshteVa28xZXYQFOoqOnTg8djWnxJCoWYLtYfk0vYaSbkhZyXqSikKJNqRy9X5feVeYjpKABGBmCnIAAGzAAQAgwCEASMB6AXz+lFAgwToAZBQD0LAEKQTVnXp7l2tXFYyvqudvUelXMb8POyq8VUhTrpH6/rrSKeaYR4etpl+umywpyctN/l5vDlU1NF+4flh9RIiHXdDbVQ0je6QiyNTnU/Gi5pCWH9JG+w17wGj0HFD7e7GUmw0pezpxvrxgwLkuwqyu3JmAiAADMDrFLjAAQBowAIALMAgAFzAewGw/iVaNME3AHgMA8iQP/7cMQUA5MZzPoPoHHKKadfhf0JUQ8kC0KBJRM63Fz93xH0nDXWPVLbtXmLj38gKilVVyltXxVRNtNQG7Hdt93UMuUOKp602P+Ofvwpbpc2BlKdJ/fQrk0mZgkL7nOZqZ80GS9pJ0jbIqS1SOaoUMWWcLN2NWcn0U2uIuCjXAFqjlLycWdtF7tjsRTKMDmEdzAHgA8wA8ACMAZAHjARgOs9d5WOOxpM6cMMBQHM1kdDKrN8lLyMjKx2onG1JShWmyOgLZHd96O2x5ZAY+zOmr10OzDkJS7pfKcErnus1CVhLqXdiLSsyWswcncFouio4YKtAUx7z2W+KrHcw9ZLRmE5i1VE51tMm8FrXuTN0SF4VcqvaV/kJJglYnoYB+AJGASACpgFQCmYCuDKH2fs5J6M0ZEWmBhhe1n/+3LEFAPSCej6D+xqijinX0H9oVEUfn5bavZLZOl+Tjyloe7fkvHIyrYIXnw+mZb5Q8mOB206S5l8y4GpXPPXKGcbYMeIM/qbkGLdocRpN0vrQvl0+5HDXNeS622wr3LSkc9HK0v9yZfQZSLWyUgrTiFIdjelwHvewtrshfeV6eiqRRgnQmCYB8AGmARgCRgE4CgYCYDKnxoNix3E2Y6WAANL3Mhkk5Fr19OL+trvn+kuprjvle+G7rgLo8U/ddfVVMws0NMkbvPU//1tVx8Jv8pETE030ywvxQ1Nub1fivRYm9oK81twdqUDJu7bQM+tX2Qfpq96qeyOPFe7ZnGSQOc9WHbTMZOoMWGqAAAnLe87ZkS6TA9Q3owCsAAMASABzAFADcwCsEwOnhVtT58DFHQqCUpblH79m//7cMQXAhDdYv8P6KqCDyef2f0NUFxHPcux5yEqytRHuszHouucNNZWmmP2IVLq0MVvvquVyOOK90Qz9HfZUVbWeyDWVF3RGK3Sm1CarfW62pEJovFySMYxLRE4CCj2uY9poTE59dJ/EV44ytEYNkRVw1y1OsGMD8DUQMAqmAJgAhgCYBsYBECYnP4LMR3OJhTgWBqrPDEJyjvd0iciJyOR174V1JO7qU/h75eeXn1f3mnmN5ET//+RudhHZTmU81iL7fgr7hPk+bwpIVk5mDVkNFg2+JBiyxxdBJofPIUvD4pNjkERdgkShWikHYojKkRty+1ZkS1TBKw5oDAMxgCwAOYAoAgmAQgrh1orQ2arBGBEYhBlDWfROX0V/VlS+r+i3ZjW9+79KjO9eft8zuwIS1QCNuoW0V3/+3LEI4BPSKr8D+xKgeSUX5XflRAMqOGZ0BqcMYoWVpafDZ4QXZIyHc4yxToeuExJhCKMcIzQ0RThYAGA+OSgYAlBFRddqmugDXHuPZ1fxpdtYOGUwXAQwTD4wBYFbOkCahjAOgIECgEQiAB1FmwwACA4qqdlbI1bXM+9JqGnWqPqCI6URmf7IQ45AjF7BDXcdC0mNkVIS9kfeJADmkuLiJq1Oi8IoYVnb56OqipuciFEvPva4o+9Iw6qSYw05jz1agBAB3l+9I2KmmOdBgxGCgBmBwemAEgqxzXrWWYA6BABYAjGQAZVFqkBgcEH3d8mtGRqOutVexa6ZaoKu9/d+1+rGDbLciuZbQn1pFGBKs6UvVPpReBNOkyWQaPPHL/HpNT5FShiCBYTNeLcavYBCLHaeZ8vzinzTP/7cMQ8As4orPyu/KiBqKGfgd+VEDCRIYTBUADAsOgIConI6NcQUAfxkAgIAAVWZsb6AQNHaIuhPVv3/t+Z1EPRu9L6SImP2ydq9GlRaWe/3W1m6PlEPToUtZ1ig0tI9tz0gNXa9yF8MKWh5xAvIpM3Pe9oYt48tbXLmd6RrMNX9AHh2MGADMDBDFQXw5ut6TMAGAkCUApKgAQlOzx24vIL+7dey6NSxVpvITRLtoPq+h9TL6qjKKNqHjc/OL0bnAyMPvVPHhVsdLHnBIyDCn5EiBl3KtuaZtYSS1C1uEj3CW5ahrBYUqpYtY+cc820NP7hRyBWM1awkrDYBBcYDiAIQXU5E55UMArAjRAATDoASkozNwIpP3sk9Udi6rs72bX5+66Bt7qu7/nVEYaxrLrEJKvUEmzpx+//+3LEYAJOuKr6DvxIwcQVH1XflRgjQVceSWUHoCFbCGE1zFi7KHW2OMvS6eOThdDrAuAkTxl+eoILMG3vOzkXTUNic4GiDMHABMBhLMAGBpDmZYhUwFgCgAoBeKABiHNeDK4fkF//vZNEarcelzTOrqu1CiiuuxZ2k7u7ajCKrdiIfXXUXNtIExe0XY+qm1xUuZSGVKQecDDTwZqc6plLBsAC1w5YueYYZJLSpz45p9p+FzYFCiK395bljLzfX7GiAGBIKiYwAUELNf0WmDARwGEEACiCNeDpv4BAcc9KEUzP1tTtR/Sq+9fv+na75R33/1U+lu6/ah+/m2GL+TLAQoVOtoUgfWcFZkamYMmqJlqg/Va5ufT7s9/uQAA3oiq7ztiXtcNp5QWGYkAREGzACAN400dNROVOAv/7cMR/Ag78qvgO/EjBnKGf5c+VEI1Ixkb6Q3L7HTAzUOSKi4AUK3tldbtLVdcgv1YXbLocJ4u2eACntPFq/EBhA6zJJQUuuaL3nrwKE20KX7P/oA7sv7zOWM7MDKBbw4AsFgAIZAGDAEQNc0YxKyO3LMAMRvYA7cMAQXZ0po+btuur6qvOifjl0pZ02fXcgM4F0ckpUeS1tXS1C1OiFrLbiGh7ebUnoHf0KgAAKyvvM6SH0hDlv2AxbEgqMC8wDAE+NdzalzqHYxUdBAEj2wxrcPyy25ck6OcyqmimcUd3pOmpgxI/yEXch+pVtC9s7W1U45IPjEFxVaCOBWppcjWt7surGdhvZzlCAAHFQotJ49wp38R7OPcExQABoJFUUGAcgmJqejKsYF2A4mAMADQFAA0hGHs4hyX/+3LEoYJLuCsBLn9IAVmP4CX9FUj2OnZyvdndJVad7Fne4NHdTN3hvVtudaZTohhfs2nnU5DmNohnsdHVilK8/lWrgn0drN3IlSVy7WsyqRXJhQQGCUY0XLJYDawsMNDFip+mLssMFu7t7ExBTUUzLjEwMKqqqqqqqqqqqqrtiVv4l+YAQAOGFjiAxgQ4BqLAOoNAhzAzgvo7ifuZOJkwMdxnMKgsMEQVMBAGLJpjssh+olTeM+WuHpoWzIZ16aUnyWmb8YJ7p10obNLW3wMWOw3BPVbjZ5mrqSLleJM6XimnhrbirZKvjOTNmqoxLeVnPSjYeRC9a7SIvuFu+FjmLahlNcStXN2tGvEt6wNhVmYO6xv47hnYmTnADRYYmH6MynIqgJMZAAAAPrKmkk/z/Oo6ZgxBHl6Gzv/7cMTZgAvUKvsOf2gCFaufac+JGIeGAmDabqlFx1ToKAMTdyNxgAO2UiGd3ctGbK3Z5VRXc7Lrx7rEuvFUsExS73JDtRXQ5LVl1RpJj8rQ6pTrITtfYN3NxsjkZsZVzqRtrCCcwAoAsMK9DfjAiwFMIAaDAHQIEwRoMIOcr6czCzgTYwKMBpMBAALjAHQBcwAwAGMADAA0H10P3hPIZiFVUUxaqbHIVDyIYjoSogqqDC2RGq7mK6Op3S4TZVuzPrR+cxlLZskz+IrndUkuhQlN9pSqQql210Ig4kozummYhJ18NIZi84vm/J1Mjj95wIeRyw6ha2A8nW0Ha+RDAuSi1khkthJ3EL+hhhw0BBgBIBeYT0F8mA/ALBgFYAGYBUA4GCWhapwWmnwd6pCZWDAYjhWYQAkYHgP/+3LE8AAVHc7sD/UKiXEP4PXtCUyYCAAiouuHPWiMR1RllU6kO7PUuktSHMt1Goz039u6oNaNBOij2dHqZaKRzX5kprdBjq7SRrSOMdLqxEetCqUpENdqXoyoximLUqEdVsxrLersZ9XZdk1RTUIVpkOXuYyGu66p7xXbVjOFcOF1ACkIq7qSt2FKwIID1feMpkMwkAjEpDMDuB/DUWZC0wloDGMCHAOzAMgBQwBUAFAwAYW3VO1yX/lfhdIul03mZS8NyPLmf0R+WZX4bfbpDxqvP7/Jl0kL2Mp9nZ5HS1qL57JG/levlNTTpQMMPF3C8Eio595EWe43MBQyAkLEyLLj1yEtMBRL72IrMlHsqAlUha1XiDppGAEVnptyZWKxg8HmNiEYJGEKmjmRsBhZ4GeYFEAfGAhgC//7cMT/g9UyBOoPlHHCdD0dQf6VUZgDgAMYAaAAgYAATEa/GM7Mtbp2JZ0VCVZrI11S67BhGs6s5j3mRUYqOgqqdL6Pts7pexfl9ZEVZN6lyVTStHRdD3bTdDI5zkZ1qPcndyrd7MrVUj3dVxR7t5lrRC94bT11pebRQtUAABiRZbcxE24IIzAA4PG4AyybTBQcMnj0wVwIiM5Hg8TDUANQwMcBBMBSAGDAKQAkwBIAAMAFAAUJa7I3hnusi/SP5Ph2b97D77ehfP+nCh5nNswX3P/z/4d4tO0i8vhGkL7W4Xop/ekdnVnbenAa31pbzJf32O7n9I/nynSh4bQ2uHbabvfMus0nt2ugWqAlYlVrR90FVxADDBJlPlZ8z0tDBJFNIEgwiMLVMxEkdDFGQR8wTwBcMCNAJzD/+3LE7gIRuTruznxowkIz3aXPlRgSgBQwCsANMAUADAAABJDuxbKxLoqtyzTM66L3fGJa8Ee+9croldwFlCC56mK7/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -875,7 +875,9 @@ const DEFAULT_SETTINGS = {
   // 4.609: الرقم اتغيّر لرقم فودافون كاش، والاسم بقى مفتاح لوحده عشان التطبيق يكتب اسم المحفظة الصح
   pay_wallet_number: '01042705173',
   pay_wallet_label: 'فودافون كاش',
-  pay_price_egp: 0,
+  pay_price_egp: 99,
+  // 4.614: سعر أول شراء (زي جوجل) — أول فترة مدفوعة بسعر أقل، والتجديد بالسعر العادي
+  pay_price_first_egp: 29,
   pay_period_days: 30,
   pay_free_note: '',
   app_font: 'default',
@@ -1307,6 +1309,7 @@ function billingReqRow(r) {
     fromWallet: String(r.fromWallet || ''),
     note: String(r.note || ''),
     priceEgp: Number(r.priceEgp) || 0,
+    priceKind: String(r.priceKind || 'regular'),
     periodDays: Number(r.periodDays) || 0,
     walletNumber: String(r.walletNumber || ''),
     walletLabel: String(r.walletLabel || ''),
@@ -5082,9 +5085,22 @@ function payCfg() {
     walletNumber: String(settings.pay_wallet_number || ''),
     walletLabel: String(settings.pay_wallet_label || 'فودافون كاش'),
     priceEgp: Math.max(0, Math.floor(Number(settings.pay_price_egp) || 0)),
+    priceFirstEgp: Math.max(0, Math.floor(Number(settings.pay_price_first_egp === undefined || settings.pay_price_first_egp === '' ? 29 : settings.pay_price_first_egp) || 0)),
     periodDays: Math.max(1, Math.min(3650, Math.floor(Number(settings.pay_period_days) || 30))),
     freeNote: String(settings.pay_free_note || '')
   };
+}
+// 4.614: السعر اللي بيتطبق على المستخدم — أول شراء للي مادفعش قبل كده، وبعدها السعر العادي
+function userEverPaid(u) {
+  if (!u) return false;
+  if (u.everPaid === true) return true;
+  if (u.grantedAt) return true;
+  return false;
+}
+function priceForUser(u) {
+  const c = payCfg();
+  const first = !userEverPaid(u);
+  return { priceEgp: first ? c.priceFirstEgp : c.priceEgp, firstPurchase: first, priceKind: first ? 'first' : 'regular', regularEgp: c.priceEgp, firstEgp: c.priceFirstEgp };
 }
 function userBillingOf(u) {
   const plan = String((u && u.plan) || 'free').toLowerCase() === 'paid' ? 'paid' : 'free';
@@ -5103,6 +5119,7 @@ function billingGrant(u, days, by, note) {
   u.periodEnd = new Date(base + d * 86400000).toISOString();
   u.grantedBy = String(by || '');
   u.grantedAt = new Date(now).toISOString();
+  u.everPaid = true;   // 4.614: خلاص خد فترة مدفوعة، فالسعر العادي هو اللي بيسري عليه من هنا ورايح
   if (note) u.note = String(note).slice(0, 200);
   return userBillingOf(u);
 }
@@ -7285,8 +7302,14 @@ function publicSettings(forPanel) {
     pay_wallet_number: String(settings.pay_wallet_number || ''),
     pay_wallet_label: String(settings.pay_wallet_label || 'فودافون كاش'),
     pay_price_egp: Math.max(0, Math.floor(Number(settings.pay_price_egp) || 0)),
+    pay_price_first_egp: Math.max(0, Math.floor(Number(settings.pay_price_first_egp === undefined || settings.pay_price_first_egp === '' ? 29 : settings.pay_price_first_egp) || 0)),
     pay_period_days: Math.max(1, Math.min(3650, Math.floor(Number(settings.pay_period_days) || 30))),
     pay_free_note: String(settings.pay_free_note || ''),
+    // 4.613: حدود الخطة مقروءة برضه، عشان اللوحة والتطبيق يشوفوا نفس الأرقام اللي بتتنفذ
+    plan_free_msgs: (Number.isFinite(Number(settings.plan_free_msgs)) && Number(settings.plan_free_msgs) >= 0) ? Math.floor(Number(settings.plan_free_msgs)) : PLAN_DEFAULT.free.msgs,
+    plan_free_imgs: (Number.isFinite(Number(settings.plan_free_imgs)) && Number(settings.plan_free_imgs) >= 0) ? Math.floor(Number(settings.plan_free_imgs)) : PLAN_DEFAULT.free.imgs,
+    plan_paid_msgs: (Number.isFinite(Number(settings.plan_paid_msgs)) && Number(settings.plan_paid_msgs) >= 0) ? Math.floor(Number(settings.plan_paid_msgs)) : PLAN_DEFAULT.paid.msgs,
+    plan_paid_imgs: (Number.isFinite(Number(settings.plan_paid_imgs)) && Number(settings.plan_paid_imgs) >= 0) ? Math.floor(Number(settings.plan_paid_imgs)) : PLAN_DEFAULT.paid.imgs,
     theme_mode: settings.theme_mode === 'custom' ? 'custom' : 'default',
     theme_bg: tcol(settings.theme_bg),
     theme_bg_2: tcol(settings.theme_bg_2),
@@ -8484,7 +8507,7 @@ function aiUseHit(uid, kind) {
   aiUseSave(uid, st);
 }
 // ===== 4.612: حدود الخطة — المجاني ٢٠ رسالة وصورة واحدة في اليوم، والمدفوع ١٠٠ رسالة و٥ صور =====
-const PLAN_DEFAULT = { free: { msgs: 20, imgs: 1 }, paid: { msgs: 100, imgs: 5 } };
+const PLAN_DEFAULT = { free: { msgs: 10, imgs: 1 }, paid: { msgs: 50, imgs: 3 } };
 function planLimits(u) {
   const paid = String((u && u.plan) || '').toLowerCase() === 'paid';
   const d = paid ? PLAN_DEFAULT.paid : PLAN_DEFAULT.free;
@@ -13349,6 +13372,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
         <div class="lprow" style="align-items:center"><div class="lpnamewrap"><div class="lpname">تشغيل الاشتراك في التطبيق</div><div class="lpid">pay_enabled · مقفول = التطبيق مابيعرضش شاشة الدفع</div></div><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="payEnabled" style="width:auto"> مفعّل</label></div>
         <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">اسم المحفظة</div><div class="lpid">pay_wallet_label · الاسم اللي التطبيق بيكتبه فوق الرقم (فودافون كاش / اتصالات كاش …)</div></div><input id="payLabel" type="text" maxlength="40" style="flex:0 0 190px"></div>
         <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">رقم المحفظة</div><div class="lpid">pay_wallet_number · الرقم اللي بيظهر للمستخدم في شاشة الاشتراك</div></div><input id="payWallet" type="text" dir="ltr" maxlength="40" style="flex:0 0 190px"></div>
+        <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">سعر أول شهر (جنيه)</div><div class="lpid">pay_price_first_egp · للمستخدم اللي مادفعش قبل كده</div></div><input id="payPriceFirst" type="number" min="0" max="100000" style="flex:0 0 110px"></div>
         <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">السعر (جنيه)</div><div class="lpid">pay_price_egp</div></div><input id="payPrice" type="number" min="0" max="100000" style="flex:0 0 110px"></div>
         <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">مدة الاشتراك (يوم)</div><div class="lpid">pay_period_days · الافتراضي ٣٠</div></div><input id="payDays" type="number" min="1" max="3650" style="flex:0 0 110px"></div>
         <div class="lprow" style="margin-top:10px;align-items:center"><div class="lpnamewrap"><div class="lpname">سطر «المجاني» في شاشة الاشتراك</div><div class="lpid">pay_free_note · نص قصير بيوصف اللي المجاني بيشيله</div></div><input id="payFreeNote" type="text" maxlength="300" style="flex:1 1 220px"></div>
@@ -20414,6 +20438,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     if (ral && !ral.getAttribute('data-b')) { ral.setAttribute('data-b', '1'); ral.addEventListener('click', function () { BILL_REQ_ALL = !BILL_REQ_ALL; ral.textContent = BILL_REQ_ALL ? 'المعلّقة بس' : 'كل الطلبات'; billReqLoad(); }); }
     billReqLoad();
     var pr = $('payPrice'); if (pr) pr.value = String(parseInt(s.pay_price_egp, 10) || 0);
+    var pf = $('payPriceFirst'); if (pf) pf.value = String(parseInt(s.pay_price_first_egp, 10) || 0);
     var pd = $('payDays'); if (pd) pd.value = String(parseInt(s.pay_period_days, 10) || 30);
     var fn = $('payFreeNote'); if (fn) fn.value = String(s.pay_free_note || '');
     var sb = $('paySave');
@@ -20424,6 +20449,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
         pay_wallet_number: String(($('payWallet') || {}).value || '').trim(),
         pay_wallet_label: String(($('payLabel') || {}).value || '').trim(),
         pay_price_egp: parseInt(($('payPrice') || {}).value, 10) || 0,
+        pay_price_first_egp: parseInt(($('payPriceFirst') || {}).value, 10) || 0,
         pay_period_days: parseInt(($('payDays') || {}).value, 10) || 30,
         pay_free_note: String(($('payFreeNote') || {}).value || '').trim()
       } }).then(function (d) { state.data.settings = d.settings; appSetStatus('billing', 'اتحفظ', false); }).catch(function (e) { appSetStatus('billing', appErrText(e), true); });
@@ -27910,6 +27936,7 @@ const server = http.createServer(async (req, res) => {
           plan_free_imgs: { type: 'int', min: 0, max: 100000 },
           plan_paid_imgs: { type: 'int', min: 0, max: 100000 },
           pay_price_egp: { type: 'int', min: 0, max: 100000 },
+          pay_price_first_egp: { type: 'int', min: 0, max: 100000 },
           pay_period_days: { type: 'int', min: 1, max: 3650 },
           pay_free_note: { type: 'string', max: 300 },
           theme_card: { type: 'color' },
@@ -28730,6 +28757,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/billing/status' && req.method === 'GET') {
       const bMe = userBillingOf(me);
       const cfgB = payCfg();
+      const prB = priceForUser(me);
       return send(res, 200, {
         ok: true,
         plan: bMe.plan,
@@ -28737,7 +28765,10 @@ const server = http.createServer(async (req, res) => {
         periodEnd: bMe.periodEnd,
         daysLeft: bMe.daysLeft,
         freeNote: cfgB.freeNote,
-        pay: { enabled: cfgB.enabled, walletNumber: cfgB.walletNumber, walletLabel: cfgB.walletLabel, priceEgp: cfgB.priceEgp, periodDays: cfgB.periodDays }
+        // 4.614: السعر اللي بيسري على المستخدم ده دلوقتي — التطبيق يقرا priceEgp ده وبس
+        priceEgp: prB.priceEgp,
+        firstPurchase: prB.firstPurchase,
+        pay: { enabled: cfgB.enabled, walletNumber: cfgB.walletNumber, walletLabel: cfgB.walletLabel, priceEgp: cfgB.priceEgp, priceFirstEgp: cfgB.priceFirstEgp, periodDays: cfgB.periodDays }
       }, { 'Cache-Control': 'no-store, max-age=0' });
     }
     // 4.610: طلب اشتراك بالمرجع — المستخدم بيبعت، والأدمن بيوافق. الحالة بتتقري من هنا بس.
@@ -28747,7 +28778,9 @@ const server = http.createServer(async (req, res) => {
         ok: true,
         request: billingReqRow(rqMe),
         pending: !!(rqMe && String(rqMe.status) === 'pending'),
-        pay: (function () { const c = payCfg(); return { enabled: c.enabled, walletNumber: c.walletNumber, walletLabel: c.walletLabel, priceEgp: c.priceEgp, periodDays: c.periodDays }; })()
+        priceEgp: priceForUser(me).priceEgp,
+        firstPurchase: priceForUser(me).firstPurchase,
+        pay: (function () { const c = payCfg(); return { enabled: c.enabled, walletNumber: c.walletNumber, walletLabel: c.walletLabel, priceEgp: c.priceEgp, priceFirstEgp: c.priceFirstEgp, periodDays: c.periodDays }; })()
       }, { 'Cache-Control': 'no-store, max-age=0' });
     }
     if (p === '/api/billing/request' && req.method === 'POST') {
@@ -28759,8 +28792,9 @@ const server = http.createServer(async (req, res) => {
       if (!bRq) return fail(res, 400, 'bad_json');
       const refRq = String(bRq.reference || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 64);
       if (refRq.length < 4) return fail(res, 400, 'reference_required');
+      const prRq = priceForUser(me);
       const amtIn = Number(bRq.amount);
-      const amtRq = (Number.isFinite(amtIn) && amtIn > 0) ? Math.min(Math.round(amtIn), 100000) : cfgR.priceEgp;
+      const amtRq = (Number.isFinite(amtIn) && amtIn > 0) ? Math.min(Math.round(amtIn), 100000) : prRq.priceEgp;
       const fromRq = String(bRq.fromWallet || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 40);
       const noteRq = String(bRq.note || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 200);
       const openRq = billingReqOpenOf(me.id);
@@ -28772,7 +28806,8 @@ const server = http.createServer(async (req, res) => {
         amount: amtRq,
         fromWallet: fromRq,
         note: noteRq,
-        priceEgp: cfgR.priceEgp,
+        priceEgp: prRq.priceEgp,
+        priceKind: prRq.priceKind,
         periodDays: cfgR.periodDays,
         walletNumber: cfgR.walletNumber,
         walletLabel: cfgR.walletLabel,
