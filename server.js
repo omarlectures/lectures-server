@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.595';
+const SERVER_VER = '4.596';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -868,6 +868,8 @@ const DEFAULT_SETTINGS = {
   post_actions_bg: '',
   post_actions_text: '',
   post_like: '',
+  // 4.596: قائمة موديلات المساعد — فاضي = البذرة (موديل واحد شغال)
+  ai_models: '',
   app_font: 'default',
   app_font_custom_url: '',
   app_font_file: '',
@@ -7189,6 +7191,8 @@ function publicSettings(forPanel) {
     // فبنبعت ألوان الثيم فاضية كلها — كده حتى تطبيق مابيقراش theme_mode مش هيطبّق لون
     // محفوظ بالغلط. «custom» معناها بنبعت المحفوظ زي ما هو. المفاتيح نفسها بتفضل
     // متخزنة، فالرجوع لـ«مخصص» بيرجّعها على طول.
+    // 4.596: قايمة موديلات المساعد — اللوحة بتحررها، والتطبيق بيقراها من /api/ai/models
+    ai_models: String(settings.ai_models || ''),
     theme_mode: settings.theme_mode === 'custom' ? 'custom' : 'default',
     theme_bg: tcol(settings.theme_bg),
     theme_bg_2: tcol(settings.theme_bg_2),
@@ -7713,7 +7717,21 @@ async function trTranslateSmart(text, wantTo) {
 const ytCache = new Map();
 const YT_TTL_MS = 10 * 60 * 1000;
 // ===== 4.401: توليد صور بالذكاء الاصطناعي — مزوّد مجاني بدون مفتاح + طابور وكاش وحد لكل مستخدم =====
-const IMG_STYLE_MAP = { realistic: 'photorealistic photograph, shot on 50mm lens, natural window light, shallow depth of field, realistic skin texture, true-to-life colors, candid documentary photo, no illustration, no cartoon', anime: 'anime style, cel shaded, vibrant', digital: 'digital art, highly detailed, dramatic light', '3d': '3d render, octane, glossy materials', sketch: 'pencil sketch, hand drawn, monochrome' };
+// 4.596: أربع استايلات جديدة للتطبيق (redesign / design / visualize / creators).
+// الخمسة القديمة لسه شغالة عشان أي نسخة قديمة متكسّرش.
+const IMG_STYLE_MAP = {
+  // الجديدة
+  redesign: 'complete redesign of the subject, modern layout, clean grid, balanced spacing, refined typography-free composition, professional graphic design, high detail',
+  design: 'graphic design, bold flat shapes, strong visual hierarchy, poster-quality composition, crisp edges, high contrast, studio design quality',
+  visualize: 'clear conceptual visualization, explanatory illustration, diagram-like composition, labelled structure without text, data-viz aesthetic, high clarity',
+  creators: 'creator-style social media visual, eye-catching thumbnail composition, bold saturated colours, dynamic framing, high energy, platform-ready',
+  // القديمة (متشالة من التطبيق بس لسه مدعومة)
+  realistic: 'photorealistic photograph, shot on 50mm lens, natural window light, shallow depth of field, realistic skin texture, true-to-life colors, candid documentary photo, no illustration, no cartoon',
+  anime: 'anime style, cel shaded, vibrant',
+  digital: 'digital art, highly detailed, dramatic light',
+  '3d': '3d render, octane, glossy materials',
+  sketch: 'pencil sketch, hand drawn, monochrome'
+};
 const IMG_CACHE = new Map();          // hash -> {id, at, prompt}
 const IMG_BYTES = new Map();          // id -> {buf, mime, at}
 const IMG_MAX = 60;                   // أقصى عدد صور محفوظة في الذاكرة (~3 ميجا)
@@ -7993,14 +8011,14 @@ function imgEngineOrder() {
   return String(settings.img_engine || '').trim().toLowerCase() === 'gemini' ? 'gemini' : 'chain';
 }
 const IMG_JOBS = new Map();
-function imgJobStart(prompt, style) {
+function imgJobStart(prompt, style, owner) {
   const jid = 'j' + crypto.randomBytes(8).toString('hex');
-  const rec = { id: jid, at: Date.now(), status: 'queued', prompt: String(prompt || '').slice(0, 400), imgId: null, error: null, provider: '', style: String(style || '') };
+  const rec = { id: jid, at: Date.now(), status: 'queued', prompt: String(prompt || '').slice(0, 400), imgId: null, error: null, provider: '', style: String(style || ''), owner: String(owner || '') };
   IMG_JOBS.set(jid, rec);
   (async function () {
     rec.status = 'running';
     try {
-      const made = await imgGenerate(rec.prompt);
+      const made = await imgGenerate(rec.prompt, { owner: rec.owner });
       rec.status = 'done';
       rec.imgId = made.id;
       rec.provider = made.provider || '';
@@ -8139,6 +8157,8 @@ async function imgGenerate(prompt, opts) {
     }
     const id = 'img_' + crypto.randomBytes(9).toString('hex');
     IMG_BYTES.set(id, { buf: out.buf, mime: out.mime, at: Date.now() });
+    // 4.596: الصورة المولّدة بتتحفظ كمان عشان تعيش بعد ما الذاكرة تفضى
+    try { aiKeepBytes(out.buf, 'assistant-image' + aiKeepExt('', out.mime), out.mime, 'image', (opts && opts.owner) || '').catch(function () { }); } catch (e) { }
     IMG_CACHE.set(key, { id: id, at: Date.now(), prompt: String(prompt).slice(0, 200) });
     imgPrune();
     // 4.437: الـ45 ثانية كانت لمزوّد pollinations؛ Gemini مالوش الحد ده
@@ -8231,6 +8251,116 @@ function aiChatLimit() {
 }
 // 4.463: محرّك المساعد الافتراضي + القنوات اللي بيرد عليها + عدّاد الساعة
 const AI_CHANNELS = ['panel', 'app'];
+// ===== 4.596: موديلات المساعد — اللوحة بتحررها، التطبيق بياخد المفعّل منها =====
+const AI_MODEL_SEED = [{ id: 'gemini-3.5-flash', name: 'Gemini 3.5 Flash', desc: 'سريع ومتوازن، الافتراضي', provider: 'gemini-3.5-flash', on: true }];
+function aiModelsAll() {
+  const raw = String(settings.ai_models || '').trim();
+  if (!raw) return AI_MODEL_SEED.map(function (m) { return Object.assign({}, m); });
+  let arr = null;
+  try { arr = JSON.parse(raw); } catch (e) { arr = null; }
+  if (!Array.isArray(arr)) return AI_MODEL_SEED.map(function (m) { return Object.assign({}, m); });
+  const out = [];
+  for (const m of arr) {
+    if (!m || typeof m !== 'object') continue;
+    const id = String(m.id || '').trim().slice(0, 40);
+    const provider = String(m.provider || '').trim().slice(0, 80);
+    if (!id || !provider) continue;
+    if (!/^[a-z0-9._-]+$/i.test(id)) continue;
+    if (out.some(function (x) { return x.id === id; })) continue;
+    out.push({ id: id, name: String(m.name || id).slice(0, 60), desc: String(m.desc || '').slice(0, 160), provider: provider, on: m.on !== false });
+    if (out.length >= 20) break;
+  }
+  return out.length ? out : AI_MODEL_SEED.map(function (m) { return Object.assign({}, m); });
+}
+function aiModelsEnabled() { return aiModelsAll().filter(function (m) { return m.on !== false; }); }
+function aiModelPick(want) {
+  const k = String(want || '').trim();
+  if (!k) return null;
+  const on = aiModelsEnabled();
+  for (const m of on) if (m.id === k) return m;
+  for (const m of on) if (m.provider === k) return m;
+  return null;
+}
+function aiDefaultModelId() {
+  const on = aiModelsEnabled();
+  if (!on.length) return '';
+  const defProv = String(settings.gemini_model || '').trim() || 'gemini-3.5-flash';
+  for (const m of on) if (m.provider === defProv) return m.id;
+  return on[0].id;
+}
+
+// ===== 4.596: ملفات وصور المساعد بتعيش بعد الـ١٥ دقيقة — ٣٠ يوم =====
+const AI_KEEP_DAYS = 30;
+const AI_KEEP_MS = AI_KEEP_DAYS * 24 * 60 * 60 * 1000;
+function aiKeepKvKey(uid) { return 'aifiles:' + String(uid || ''); }
+function aiKeepList(uid) {
+  try { const v = cache.get(aiKeepKvKey(uid)); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+}
+function aiKeepSave(uid, list) {
+  try { cache.set(aiKeepKvKey(uid), list); scheduleSave(aiKeepKvKey(uid), list); } catch (e) { }
+}
+function aiKeepPrune(uid) {
+  const now = Date.now();
+  const list = aiKeepList(uid);
+  const keep = [];
+  const gone = [];
+  for (const x of list) {
+    if (!x || !x.id) continue;
+    if ((now - Number(x.ts || 0)) < AI_KEEP_MS) keep.push(x); else gone.push(x);
+  }
+  if (gone.length) {
+    aiKeepSave(uid, keep);
+    for (const g of gone) { aiKeepDrop(g.id).catch(function () { }); }
+  }
+  return keep;
+}
+async function aiKeepDrop(id) {
+  const m = fileMeta[id];
+  if (!m) return;
+  try {
+    if (m.backend === 'supabase' && m.stored) {
+      await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + m.stored, { method: 'DELETE', headers: sbHeaders() });
+    }
+  } catch (e) { }
+  try { delete fileMeta[id]; saveFiles(); } catch (e) { }
+}
+function aiKeepExt(name, mime) {
+  const m = String(mime || '').toLowerCase();
+  if (m === 'image/png') return '.png';
+  if (m === 'image/jpeg' || m === 'image/jpg') return '.jpg';
+  if (m === 'image/webp') return '.webp';
+  if (m === 'image/gif') return '.gif';
+  if (m === 'application/pdf') return '.pdf';
+  if (m === 'text/plain') return '.txt';
+  const n = String(name || '');
+  const i = n.lastIndexOf('.');
+  if (i > 0 && n.length - i <= 8) return n.slice(i).toLowerCase();
+  return '.bin';
+}
+async function aiKeepBytes(buf, name, mime, kind, ownerId) {
+  try {
+    if (!buf || !buf.length) return '';
+    if (!SB_ON) return '';
+    const id = 'ai' + Date.now().toString(36) + crypto.randomBytes(4).toString('hex');
+    const key = 'aifiles/' + id + aiKeepExt(name, mime);
+    const r = await fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + key, {
+      method: 'POST',
+      headers: sbHeaders({ 'Content-Type': String(mime || 'application/octet-stream'), 'x-upsert': 'true' }),
+      body: buf
+    });
+    if (!r.ok) return '';
+    const nm = String(name || 'file').slice(0, 160);
+    fileMeta[id] = { id: id, name: nm, mime: String(mime || ''), size: buf.length, stored: key, uploadedBy: ownerId || null, createdAt: new Date().toISOString(), backend: 'supabase', aiKeep: true };
+    saveFiles();
+    const uid = String(ownerId || '');
+    if (uid) {
+      const list = aiKeepPrune(uid);
+      list.unshift({ id: id, name: nm, size: buf.length, kind: String(kind || 'file'), ts: Date.now() });
+      aiKeepSave(uid, list.slice(0, 200));
+    }
+    return id;
+  } catch (e) { return ''; }
+}
 function aiEngineNow() {
   const v = String(settings.aichat_engine || '').trim().toLowerCase();
   if (v === 'gemini' || v === 'grok') return v;
@@ -8348,7 +8478,10 @@ function aiFileIngest(name, mime, dataB64, ownerId) {
   aiFileSweep();
   if (AI_FILES.size >= 12) { const firstF = AI_FILES.keys().next().value; if (firstF) AI_FILES.delete(firstF); }
   const idF = aiFileNewId();
-  AI_FILES.set(idF, { id: idF, owner: ownerId || null, name: nameF, mime: mimeF, size: bufF.length, kind: kindF, text: textF, b64: aiFileReadable(kindF) ? '' : bufF.toString('base64'), at: Date.now() });
+  const recF = { id: idF, owner: ownerId || null, name: nameF, mime: mimeF, size: bufF.length, kind: kindF, text: textF, b64: aiFileReadable(kindF) ? '' : bufF.toString('base64'), at: Date.now() };
+  AI_FILES.set(idF, recF);
+  // 4.596: نسخة دائمة — الملف بيفضل في مكتبة المستخدم بعد ما الذاكرة تفضى
+  aiKeepBytes(bufF, nameF, mimeF, kindF, ownerId).then(function (keepId) { if (keepId) recF.keepId = keepId; }).catch(function () { });
   return { status: 200, body: {
     ok: true, id: idF, name: nameF, mime: mimeF, size: bufF.length, kind: kindF,
     chars: textF.length, preview: textF ? textF.slice(0, 400) : '',
@@ -8760,14 +8893,16 @@ async function aiTryAction(message) {
   }
   return null;
 }
-async function aiGeminiReply(message, history, extra, files) {
+async function aiGeminiReply(message, history, extra, files, modelForce) {
   const keysG = geminiKeysNow();
   if (!keysG.length) return null;
   const primary = String(settings.gemini_model || '').trim() || 'gemini-3.5-flash';
   const qLen = String(message || '').length;
   const heavy = qLen > 160 || /(ليه|لماذا|اشرح|فسر|قارن|خطط|خطة|راجع|حلل|why|explain|compare|plan)/i.test(String(message || ''));
-  const chain = heavy ? [primary, 'gemini-3.5-flash-lite'] : ['gemini-3.5-flash-lite', primary];
-  if (chain[chain.length - 1] === chain[0]) chain.pop();
+  // 4.596: موديل مختار من التطبيق بيتجرب الأول، وبعده الافتراضي لو الموديل مش متاح
+  const force = String(modelForce || '').trim();
+  const chain = force ? [force, primary] : (heavy ? [primary, 'gemini-3.5-flash-lite'] : ['gemini-3.5-flash-lite', primary]);
+  if (chain.length > 1 && chain[chain.length - 1] === chain[0]) chain.pop();
   const turns = Array.isArray(history) ? history.slice(-8) : [];
   const contents = [];
   for (const t of turns) {
@@ -8851,14 +8986,14 @@ async function aiGrokReply(message, history, extra) {
     return null;
   } finally { clearTimeout(timer); }
 }
-async function aiReply(message, history, engine, extra, files) {
+async function aiReply(message, history, engine, extra, files, modelForce) {
   const want = String(engine || 'gemini').toLowerCase();
   if (want === 'grok') {
     const x = await aiGrokReply(message, history, extra).catch(() => null);
     if (x) return x;
   }
   if (want === 'gemini') {
-    const g = await aiGeminiReply(message, history, extra, files).catch(() => null);
+    const g = await aiGeminiReply(message, history, extra, files, modelForce).catch(() => null);
     if (g) return Object.assign({ engine: 'gemini' }, g);
   }
   // 4.585: المحرك المجاني اتحوّل من GET /text لـ POST /openai. مسار الـGET بقى بيرجع
@@ -12030,7 +12165,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
         <div class="m" style="margin-top:8px">الوصف</div>
         <textarea id="igPrompt" rows="2" maxlength="400" placeholder="قاعة مذاكرة هادية، إضاءة دافئة، فن رقمي">قاعة مذاكرة هادية، إضاءة دافئة، فن رقمي</textarea>
         <div class="lprow lpc">
-          <select id="igStyle" style="flex:1 1 130px"><option value="realistic">واقعي</option><option value="anime">أنمي</option><option value="digital" selected>فن رقمي</option><option value="3d">3D</option><option value="sketch">رسم يدوي</option></select>
+          <select id="igStyle" style="flex:1 1 130px"><option value="redesign">إعادة تصميم</option><option value="design">تصميم</option><option value="visualize">تصوّر / إنفوجرافيك</option><option value="creators">ستايل صنّاع المحتوى</option><option value="realistic">واقعي</option><option value="anime">أنمي</option><option value="digital" selected>فن رقمي</option><option value="3d">3D</option><option value="sketch">رسم يدوي</option></select>
           <select id="igSkip" style="flex:0 0 132px"><option value="0">كل المزوّدين</option><option value="1">تخطّي الأول (اختبار)</option></select>
           <button class="small primary" id="igGo" type="button">أنشئ</button><span class="m" id="igGoSt"></span>
         </div>
@@ -12178,6 +12313,16 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
         <p class="hint" style="margin:10px 0 0">الصوت مجاني بالكامل: الكلام بيتحول نص والرد بيتقرأ بصوت من غير أي مفتاح مدفوع. اللي محتاج بناء تطبيق جديد — مايك جوه التطبيق نفسه وتسجيل صوت المستخدم وسماع الرد والتطبيق مقفول — متسجل في قايمة بناء التطبيق، مش هنا.</p>
         <p class="hint" style="margin:10px 0 0">المساعد بيعمل: يجاوب على أسئلة عن التطبيق وعن اللوحة نفسها، يولّد صور، يكتب كود كامل بأي لغة (Kotlin/Java/Python/JS/HTML/CSS/SQL…) ويصلّح كود مبعوت، يفتح ويقفل ميزات، ويغيّر إعدادات بالكلام — وكل تغيير بيقرا المفتاح تاني ويتأكد قبل ما يقول تم.</p>
         <div class="m" id="st-aiCtl" style="margin-top:6px"></div>
+      </div>
+      <div class="item lpcard" id="aiModelsCard">
+        <div class="lpname">موديلات المساعد</div>
+        <div class="lpid">ai_models · المفعّل بس هو اللي بيظهر في التطبيق من GET /api/ai/models. التطبيق بيبعت المعرّف في حقل model، وأي معرّف مش في القايمة بيرجع للافتراضي.</div>
+        <div id="aiModelsList" style="margin-top:8px"></div>
+        <div class="lprow" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button class="small" id="aiModelAdd" type="button">إضافة موديل</button>
+          <button class="small primary" id="aiModelsSave" type="button">حفظ القائمة</button>
+          <span class="m" id="st-aiModels"></span>
+        </div>
       </div>
       <div class="lprow" style="gap:8px;margin:6px 0 8px">
         <button class="small primary" id="aiNew" type="button">محادثة جديدة</button>
@@ -16082,6 +16227,79 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     var son = ['off', '0', 'false', 'no'].indexOf(String(s.aichat_stt || '').trim().toLowerCase()) >= 0;
     var sb = $('aiSttBtn'); if (sb) { sb.textContent = son ? 'مقفول — اضغط للتشغيل' : 'شغال — اضغط للقفل'; sb.className = 'small ' + (son ? '' : 'primary'); }
     var se = $('aiSttEngine'); if (se) se.value = (s.aichat_stt_engine === 'gemini') ? 'gemini' : 'browser';
+    aiModelsPaint();
+  }
+  // ===== 4.596: محرر موديلات المساعد (id / اسم / وصف / موديل المزوّد / مفعّل) =====
+  var AI_MODEL_ROWS = null;
+  function aiModelsParse() {
+    var raw = String(((state.data && state.data.settings) || {}).ai_models || '').trim();
+    if (!raw) return [];
+    try { var a = JSON.parse(raw); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function aiModelsPaint() {
+    var box = $('aiModelsList');
+    if (!box) return;
+    if (!AI_MODEL_ROWS) AI_MODEL_ROWS = aiModelsParse();
+    var h = '';
+    if (!AI_MODEL_ROWS.length) h = '<p class="hint">مفيش موديلات محفوظة — السيرفر بيستخدم البذرة: gemini-3.5-flash. اضغط «إضافة موديل».</p>';
+    for (var i = 0; i < AI_MODEL_ROWS.length; i++) {
+      var m = AI_MODEL_ROWS[i] || {};
+      h += '<div class="item" style="margin-top:8px">';
+      h += '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">';
+      h += '<input data-mf="id" data-mi="' + i + '" type="text" placeholder="المعرّف" value="' + esc(String(m.id || '')) + '" style="max-width:150px;direction:ltr">';
+      h += '<input data-mf="name" data-mi="' + i + '" type="text" placeholder="الاسم في التطبيق" value="' + esc(String(m.name || '')) + '" style="max-width:160px">';
+      h += '<input data-mf="provider" data-mi="' + i + '" type="text" placeholder="موديل المزوّد" value="' + esc(String(m.provider || '')) + '" style="max-width:180px;direction:ltr">';
+      h += '<label style="display:flex;gap:6px;align-items:center;margin:0"><input data-mf="on" data-mi="' + i + '" type="checkbox" style="width:auto"' + (m.on === false ? '' : ' checked') + '> مفعّل</label>';
+      h += '<button class="small" data-mdel="' + i + '" type="button">حذف</button>';
+      h += '</div>';
+      h += '<input data-mf="desc" data-mi="' + i + '" type="text" placeholder="وصف قصير" value="' + esc(String(m.desc || '')) + '" style="margin-top:6px;width:100%">';
+      h += '</div>';
+    }
+    box.innerHTML = h;
+    var dels = box.querySelectorAll('button[data-mdel]');
+    for (var d = 0; d < dels.length; d++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          aiModelsRead();
+          AI_MODEL_ROWS.splice(Number(btn.getAttribute('data-mdel')), 1);
+          aiModelsPaint();
+        });
+      })(dels[d]);
+    }
+  }
+  function aiModelsRead() {
+    var box = $('aiModelsList');
+    if (!box) return;
+    var els = box.querySelectorAll('[data-mf]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var idx = Number(el.getAttribute('data-mi'));
+      var f = el.getAttribute('data-mf');
+      if (!AI_MODEL_ROWS[idx]) AI_MODEL_ROWS[idx] = {};
+      AI_MODEL_ROWS[idx][f] = (el.type === 'checkbox') ? el.checked : String(el.value || '').trim();
+    }
+  }
+  function aiModelsSave() {
+    aiModelsRead();
+    var clean = [];
+    for (var i = 0; i < AI_MODEL_ROWS.length; i++) {
+      var m = AI_MODEL_ROWS[i] || {};
+      var id = String(m.id || '').trim();
+      var prov = String(m.provider || '').trim();
+      if (!id && !prov) continue;
+      if (!/^[a-z0-9._-]+$/i.test(id)) { appSetStatus('aiModels', 'المعرّف لازم حروف إنجليزي وأرقام ونقطة أو شرطة بس: ' + id, true); return; }
+      if (!prov) { appSetStatus('aiModels', 'موديل المزوّد فاضي للمعرّف ' + id, true); return; }
+      clean.push({ id: id, name: String(m.name || id).trim(), desc: String(m.desc || '').trim(), provider: prov, on: m.on !== false });
+    }
+    if (!clean.length) { appSetStatus('aiModels', 'لازم موديل واحد على الأقل', true); return; }
+    if (!clean.some(function (x) { return x.on !== false; })) { appSetStatus('aiModels', 'فعّل موديل واحد على الأقل', true); return; }
+    appSetStatus('aiModels', 'بيحفظ…', false);
+    api('/api/admin/settings', { method: 'POST', body: { ai_models: JSON.stringify(clean) } }).then(function (d) {
+      state.data.settings = d.settings;
+      AI_MODEL_ROWS = null;
+      aiModelsPaint();
+      appSetStatus('aiModels', 'اتحفظ — ' + clean.length + ' موديل، المفعّل ' + clean.filter(function (x) { return x.on !== false; }).length, false);
+    }).catch(function (e) { appSetStatus('aiModels', appErrText(e), true); });
   }
   function aiCtlSave(body, okTxt) {
     appSetStatus('aiCtl', 'بيحفظ…', false);
@@ -16296,6 +16514,15 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       var n = parseInt(($('aiLimitIn') || {}).value, 10); if (!isFinite(n) || n < 0) n = 0; if (n > 200) n = 200;
       aiCtlSave({ aichat_limit_per_hour: n }, 'الحد اتحفظ');
     }); }
+    var madd = $('aiModelAdd');
+    if (madd && !madd.getAttribute('data-b')) { madd.setAttribute('data-b', '1'); madd.addEventListener('click', function () {
+      aiModelsRead();
+      if (!AI_MODEL_ROWS) AI_MODEL_ROWS = aiModelsParse();
+      AI_MODEL_ROWS.push({ id: '', name: '', desc: '', provider: '', on: true });
+      aiModelsPaint();
+    }); }
+    var msv = $('aiModelsSave');
+    if (msv && !msv.getAttribute('data-b')) { msv.setAttribute('data-b', '1'); msv.addEventListener('click', function () { aiModelsSave(); }); }
     var cls = $('aiCodeLimitSave');
     if (cls && !cls.getAttribute('data-b')) { cls.setAttribute('data-b', '1'); cls.addEventListener('click', function () {
       var n2 = parseInt(($('aiCodeLimitIn') || {}).value, 10); if (!isFinite(n2) || n2 < 0) n2 = 0; if (n2 > 200) n2 = 200;
@@ -23690,7 +23917,7 @@ const server = http.createServer(async (req, res) => {
         const prJ = String((bJ && bJ.prompt) || '').trim().slice(0, 400);
         if (prJ.length < 3) return fail(res, 400, 'prompt_required');
         if (!imageGenOn()) return send(res, 200, { ok: false, error: 'imagegen_off' });
-        const recJ = imgJobStart(prJ, String((bJ && bJ.style) || ''));
+        const recJ = imgJobStart(prJ, String((bJ && bJ.style) || ''), meOwn.id);
         return send(res, 200, { ok: true, job: recJ.id, status: recJ.status });
       }
       const mJob = /^\/api\/admin\/ai\/image-job\/([a-z0-9]+)$/.exec(p);
@@ -26859,6 +27086,7 @@ const server = http.createServer(async (req, res) => {
           nav_item_5_label: { type: 'string', max: 20 },
           nav_item_5_icon: { type: 'icon' },
           theme_menu_line: { type: 'color' },
+          ai_models: { type: 'string', max: 4000 },
           theme_card: { type: 'color' },
           theme_card_2: { type: 'color' },
           theme_text: { type: 'color' },
@@ -27648,6 +27876,22 @@ const server = http.createServer(async (req, res) => {
 
     // ===== 4.475: المساعد من التطبيق — بتوكن المستخدم، مش بباسورد اللوحة =====
     // نفس قدرات اللوحة (شات، ملفات، تفريغ صوت، نطق) بحدود لكل مستخدم وسقف عام للطبقة المجانية
+    // 4.596: الموديلات المتاحة للتطبيق — المفعّل بس، والافتراضي بيوصل معاهم
+    if (p === '/api/ai/models' && req.method === 'GET') {
+      aiAppTrack(res, 'models');
+      if (!aiChatOn()) return send(res, 200, { ok: false, error: 'aichat_off', models: [], default: '' });
+      const listM = aiModelsEnabled().map(function (m) { return { id: m.id, name: m.name, desc: m.desc, provider: m.provider }; });
+      return send(res, 200, { ok: true, models: listM, default: aiDefaultModelId(), count: listM.length });
+    }
+    // 4.596: مكتبة ملفات وصور المساعد للمستخدم — أقدم حاجة بتتشال بعد ٣٠ يوم
+    if (p === '/api/ai/files' && req.method === 'GET') {
+      aiAppTrack(res, 'files');
+      if (!aiChatOn()) return send(res, 200, { ok: false, error: 'aichat_off', files: [], count: 0 });
+      const listF = aiKeepPrune(me.id).map(function (x) {
+        return { id: String(x.id), name: String(x.name || ''), size: Number(x.size) || 0, kind: String(x.kind || 'file'), url: fileUrl(String(x.id)), ts: new Date(Number(x.ts) || 0).toISOString() };
+      });
+      return send(res, 200, { ok: true, files: listF, count: listF.length, keepDays: AI_KEEP_DAYS });
+    }
     if (p === '/api/ai/chat' && req.method === 'POST') {
       aiAppTrack(res, 'chat');
       const bAc = await readJsonBody(req);
@@ -27661,6 +27905,10 @@ const server = http.createServer(async (req, res) => {
       const limAc = aiChatLimit();
       if (!aiAppUserOk(me.id, 'chat', limAc)) return send(res, 429, { ok: false, code: 'limit_reached', text: '', error: 'limit_reached', scope: 'user', limit: limAc, windowSec: 3600, retryAfterSec: 60 });
       if (aiHourlyUsed('app:chat') >= AI_APP_GLOBAL_LIMIT) return send(res, 429, { ok: false, code: 'limit_reached', text: '', error: 'limit_reached', scope: 'global', limit: AI_APP_GLOBAL_LIMIT, windowSec: 3600, retryAfterSec: 300 });
+      // 4.596: موديل اختياري من قائمة اللوحة. موديل مش في القائمة = رجوع للافتراضي،
+      // ومفيش أي سترينج غريب بيوصل للمزوّد.
+      const wantModelAc = String(bAc.model || '').trim().slice(0, 80);
+      const pickModelAc = aiModelPick(wantModelAc);
       const fIdsAc = Array.isArray(bAc.files) ? bAc.files.slice(0, AI_FILES_PER_MSG) : [];
       aiFileSweep();
       const fOkAc = [];
@@ -27686,8 +27934,8 @@ const server = http.createServer(async (req, res) => {
       try {
         aiHourlyHit('app:chat');
         aiHourlyHit('app');
-        const engineAc = fOkAc.length ? 'gemini' : aiEngineNow();
-        const rAc = await aiReply(msgModelAc, bAc.history, engineAc, hintAc, filesBinAc);
+        const engineAc = (fOkAc.length || pickModelAc) ? 'gemini' : aiEngineNow();
+        const rAc = await aiReply(msgModelAc, bAc.history, engineAc, hintAc, filesBinAc, pickModelAc ? pickModelAc.provider : '');
         AI_CODE_MODE = false;
         // 4.580: نفس العقد اللي التطبيق بيقراه بالحرف: text هو الرد، code سترينج فاضي،
         // retryAfterSec رقم، والملفات بترجع بالمعرّف ومدة الصلاحية. reply لسه موجودة للتوافق.
@@ -27695,7 +27943,12 @@ const server = http.createServer(async (req, res) => {
           ok: true, code: '', text: String(rAc.reply || ''), reply: rAc.reply,
           engine: rAc.engine || 'free', model: rAc.model || '', ms: rAc.ms,
           limit: limAc, codeMode: codeAc, retryAfterSec: 0,
-          files: fOkAc.map((r) => ({ id: r.id || '', name: r.name, size: r.size, kind: r.kind, chars: (r.text || '').length, ttlSec: Math.round(AI_FILE_TTL_MS / 1000) }))
+          // 4.596: الموديل اللي اشتغل فعلًا، واللي اتطلب، وهل حصل رجوع
+          modelId: pickModelAc ? pickModelAc.id : aiDefaultModelId(),
+          modelRequested: wantModelAc,
+          modelFallback: !!((wantModelAc && !pickModelAc) || (pickModelAc && String(rAc.model || '') && String(rAc.model) !== pickModelAc.provider)),
+          keepDays: AI_KEEP_DAYS,
+          files: fOkAc.map((r) => ({ id: r.id || '', name: r.name, size: r.size, kind: r.kind, chars: (r.text || '').length, ttlSec: Math.round(AI_FILE_TTL_MS / 1000), keepId: r.keepId || '' }))
         });
       } catch (e) {
         AI_CODE_MODE = false;
@@ -30567,7 +30820,7 @@ const server = http.createServer(async (req, res) => {
         return send(res, 429, { error: 'imagegen_limit', limitPerHour: limImg, retryAfterSec: 600 });
       }
       try {
-        const made = await imgGenerate(fullPrompt);
+        const made = await imgGenerate(fullPrompt, { owner: me.id });
         return send(res, 200, { ok: true, id: made.id, url: '/api/imagegen/' + made.id, image: '/api/imagegen/' + made.id, prompt: promptImg, prompt_used: made.usedPrompt || promptImg, provider: made.provider || '', tried: made.tried || [], style: styleImg, cached: made.cached, ms: made.ms, usedPrompt: made.usedPrompt || fullPrompt });
       } catch (e) {
         // 4.403: المزوّد مزحوم = 429 "busy" (التطبيق عنده رسالة إعادة محاولة)، مش 500 ومش 404
