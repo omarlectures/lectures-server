@@ -1746,34 +1746,6 @@ function saveAppRatings() { writeJson(path.join(DATA, 'app-ratings.json'), appRa
 appRatings = readJson(path.join(DATA, 'app-ratings.json'), []) || [];
 if (!Array.isArray(appRatings)) appRatings = [];
 function savePushTokens() { try { writeJson(path.join(DATA, 'push-tokens.json'), pushTokens); } catch (e) { } }
-function pushRegistrationInfo(body, platform, pushVersion) {
-  const declared = Array.isArray(body.capabilities) ? body.capabilities : [];
-  const androidV3 = platform === 'android' && pushVersion >= 3;
-  const bgReplyVersion = androidV3 && declared.includes('bg_reply') && body.bgReplyVersion === 1 ? 1 : 0;
-  const channelsVersion = androidV3 && declared.includes('channels') && body.channelsVersion === 1 ? 1 : 0;
-  const capabilities = [];
-  if (bgReplyVersion) capabilities.push('bg_reply');
-  if (channelsVersion) capabilities.push('channels');
-  const appVersion = androidV3 && typeof body.appVersion === 'string' && /^[0-9A-Za-z][0-9A-Za-z._+\-]{0,39}$/.test(body.appVersion)
-    ? body.appVersion : '';
-  const deviceId = androidV3 && typeof body.deviceId === 'string'
-    && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.deviceId)
-    ? body.deviceId.toLowerCase() : '';
-  const channelIds = {};
-  if (channelsVersion && body.channelIds && typeof body.channelIds === 'object' && !Array.isArray(body.channelIds)) {
-    for (const category of PUSH_ANDROID_CHANNELS) {
-      const raw = Object.prototype.hasOwnProperty.call(body.channelIds, category) ? body.channelIds[category] : '';
-      const id = verifiedAndroidChannelId(category, raw);
-      if (id) channelIds[category] = id;
-    }
-    if (body.channelIds.topy_default === 'topy_default') channelIds.topy_default = 'topy_default';
-  }
-  return { pushVersion, platform, capabilities, bgReplyVersion, channelsVersion, appVersion, deviceId, channelIds };
-}
-function verifiedAndroidChannelId(category, id) {
-  if (!PUSH_ANDROID_CHANNELS.has(category) || typeof id !== 'string' || !id.startsWith(category + '_')) return '';
-  return /^[A-Za-z0-9_-]{1,64}$/.test(id.slice(category.length + 1)) ? id : '';
-}
 function fcmServiceAccount() {
   if (!FCM_SA_RAW) return null;
   try {
@@ -1827,7 +1799,6 @@ function pushPreview(msg) {
 // ===== 4.147: تفضيلات الإشعارات =====
 // تصنيف ثابت لكل دفعة عشان مفتاح التطبيق يطابقه. أي نوع مش هنا = مش مصنّف = بيتبعت زي الأول.
 // 4.150: statuses = إشعارات الحالة، افتراضي مفتوح زي الباقي
-const PUSH_ANDROID_CHANNELS = new Set(['messages', 'comments', 'likes', 'follows', 'statuses']);
 const NOTIF_CATEGORIES = ['likes', 'comments', 'follows', 'messages', 'calls', 'mentions', 'statuses'];
 // 4.148: المشاركة تفاعل مع المحتوى، فبتدخل تحت مفتاح likes (مفيش مفتاح سابع)
 const PUSH_TYPE_CATEGORY = { like: 'likes', share: 'likes', comment: 'comments', follow: 'follows', message: 'messages', msg: 'messages', call: 'calls', mention: 'mentions', status: 'statuses' };
@@ -1979,7 +1950,6 @@ async function fcmSendToUser(uid, data, retryDepth) {
   if (!sa) return;
   // 4.147: مفتاح مقفول أو إيقاف مؤقت = الدفعة مش بتتبعت. الإشعار في التطبيق بيفضل زي ما هو.
   if (!pushAllowed(uid, data)) return;
-  if (Number(retryDepth || 0) > 0 && !queuedChatPushAllowed(uid, data)) return;
   const list = pushTokens[uid] || [];
   if (!list.length) return;
   const access = await fcmAccessToken();
@@ -2004,9 +1974,6 @@ async function fcmSendToUser(uid, data, retryDepth) {
   }
   let transientFail = false;
   for (const item of list) {
-    // Recheck after token lookup and before each provider send: a queued chat push
-    // must respect a room mute set after the original message was queued.
-    if (Number(retryDepth || 0) > 0 && !queuedChatPushAllowed(uid, data)) break;
     try {
       // 4.120: كلاينت v2 بيستلم ids بس وبينزّل النص بنفسه — مفيش نص بيتبعت لجوجل
       let payload = pushCat ? Object.assign({}, data, { category: pushCat }) : data;
@@ -2019,28 +1986,16 @@ async function fcmSendToUser(uid, data, retryDepth) {
         if (!v2.type) v2.type = 'msg';
         payload = v2;
       }
-      // Legacy devices and other push types keep their original delivery mode.
-      const capable = item.platform === 'android' && Number(item.pushVersion) >= 3 && Array.isArray(item.capabilities);
-      const categorized = capable && item.channelsVersion === 1 && item.capabilities.includes('channels');
-      const channel = categorized && PUSH_ANDROID_CHANNELS.has(pushCat) ? pushCat : 'topy_default';
-      const chatData = capable && item.bgReplyVersion === 1 && item.capabilities.includes('bg_reply')
-        && pushCat === 'messages' && !!data.roomId && !!data.msgId;
-      if (chatData) {
-        payload = { roomId: String(data.roomId), msgId: String(data.msgId), bg_reply: '1' };
-      } else if (data.msgId) {
-        payload = Object.assign({}, payload);
-        delete payload.msgId;
-      }
-      if (categorized) payload = Object.assign({}, payload, { channel });
-      const android = { priority: 'high' };
-      const actualChannelId = categorized && item.channelIds && verifiedAndroidChannelId(channel, item.channelIds[channel]);
-      if (!chatData) android.notification = { channel_id: actualChannelId || 'topy_default' };
-      const message = { token: item.token, data: payload, android };
-      if (!chatData && notifObj) message.notification = notifObj;
+      // 4.354: كل الإشعارات بقت على قناة التطبيق الثابتة topy_default (IMPORTANCE_HIGH في التطبيق).
+      // من غير channel_id أندرويد بيرسم على القناة الافتراضية، ولو أهميتها MIN الإشعار بيوصل ساكت.
+      const androidObj = { priority: 'high', notification: { channel_id: 'topy_default' } };
       const r = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message })
+        // 4.329: البث notification payload · 4.338: الرسايل كمان — data-only مش بيرسم والتطبيق مقفول
+        body: JSON.stringify(notifObj
+          ? { message: { token: item.token, notification: notifObj, data: payload, android: androidObj } }
+          : { message: { token: item.token, data: payload, android: androidObj } })
       });
       // 4.247: بنسجّل رد جوجل — كود الحالة ومعرّف الرسالة — عشان يبقى فيه دليل مش تخمين
       let bodyTxt = '';
@@ -2070,31 +2025,23 @@ async function fcmSendToUser(uid, data, retryDepth) {
   // 4.658: فشل مؤقت (شبكة/5xx) — الدفعة بتتحفظ وتتعاد لوحدها
   if (transientFail && Number(retryDepth || 0) < 3) pushRetryAdd(uid, data, Number(retryDepth || 0));
 }
-function roomPushMuted(room, uid, now = Date.now()) {
-  const pr = (room.prefs && room.prefs[uid]) || {};
-  if (pr.mutedForever === true) return true;
-  if (pr.mutedUntil && Date.parse(pr.mutedUntil) > now) return true;
-  return pr.muted === true && !pr.mutedUntil;
-}
-function queuedChatPushAllowed(uid, data) {
-  if (!data.roomId || pushCategory(data) !== 'messages') return true;
-  const room = roomById(String(data.roomId));
-  const recipient = userById(uid);
-  return !!room && !!recipient && Array.isArray(room.members) && room.members.includes(uid)
-    && !roomPushMuted(room, uid) && !requestHiddenFrom(room, recipient);
-}
 function notifyPush(room, msg) {
   try {
     if (!fcmServiceAccount()) return;
     const members = Array.isArray(room.members) ? room.members : [];
-    const targets = members.filter((id) => id !== msg.uid && !roomPushMuted(room, id) && !senderMutedFor(id, msg.uid) && !requestHiddenFrom(room, userById(id)));
+    const mutedNow = (uid) => {
+      const pr = (room.prefs && room.prefs[uid]) || {};
+      if (pr.mutedForever === true) return true;
+      if (pr.mutedUntil && new Date(pr.mutedUntil).getTime() > Date.now()) return true;
+      return pr.muted === true && !pr.mutedUntil && pr.mutedForever !== true;
+    };
+    const targets = members.filter((id) => id !== msg.uid && !mutedNow(id) && !senderMutedFor(id, msg.uid) && !requestHiddenFrom(room, userById(id)));
     if (!targets.length) return;
     const sender = userById(msg.uid);
     const senderName = (sender && (sender.displayName || sender.username)) || 'TOPY One';
     const title = room.kind === 'dm' ? senderName : ((room.name || '') + (senderName ? ' • ' + senderName : ''));
     const data = {
       roomId: String(room.id),
-      msgId: String(msg.id || ''),
       // 4.147: الرسائل كانوا من غير type، فالتصنيف بيتحدد هنا صريح
       category: 'messages',
       title: String(title || senderName).slice(0, 120),
@@ -9617,16 +9564,19 @@ async function aiGeminiTtsRun(text, voice, lang) {
     const isNew = function (m) { return m.indexOf('gemini-3.8') === 0 ? 0 : 1; };
     return isNew(a) - isNew(b);
   });
+  // 4.680: 4.679 كان بيبعت systemInstruction وده موديلات النطق بترفضه (tts_unavailable).
+  // الصح: النص لوحده من غير أي تعليمات. ولو المزوّد رفض لأي سبب، بنجرب الشكل القديم كاحتياطي.
+  const textT = String(text || '').slice(0, 1200);
+  const leadT = langT === 'en' ? 'Read this text exactly as written, in English: ' : 'اقرأ النص ده بالحرف من غير أي زيادة، بالمصري: ';
+  const shapesT = [textT, leadT + textT];
   for (const modelT of modelOrder) {
+    for (const bodyTxt of shapesT) {
     try {
       const rT = await fetch(GEMINI_BASE + '/v1beta/models/' + encodeURIComponent(modelT) + ':generateContent?key=' + encodeURIComponent(keyT), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        // 4.679: التعليمات كانت جوه النص فالموديل كان بيقراها بصوت عالي في النصوص الطويلة.
-        // بقت systemInstruction منفصلة، والنص لوحده هو اللي بيتقرا.
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: langT === 'en' ? 'Read the user text aloud exactly as written, in English. Do not add anything.' : 'اقرأ نص المستخدم بصوت عالي بالحرف، بالمصري، من غير أي زيادة.' }] },
-          contents: [{ role: 'user', parts: [{ text: String(text || '').slice(0, 1200) }] }],
+          contents: [{ role: 'user', parts: [{ text: bodyTxt }] }],
           generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceT } } } }
         })
       });
@@ -9645,6 +9595,7 @@ async function aiGeminiTtsRun(text, voice, lang) {
       tries.push({ model: modelT, status: rT.status, error: (jT && jT.error && (jT.error.message || jT.error.status)) || String(tT).slice(0, 160) });
     } catch (e) {
       tries.push({ model: modelT, error: String((e && e.message) || e).slice(0, 160) });
+    }
     }
   }
   // 4.675: لو الصوت اللي اتبعت مش مدعوم عند المزوّد، بنجرب مرة واحدة بالصوت الافتراضي
@@ -31543,21 +31494,10 @@ const server = http.createServer(async (req, res) => {
         if (uid !== me.id) pushTokens[uid] = (pushTokens[uid] || []).filter((x) => x.token !== token);
       }
       const list = pushTokens[me.id] || (pushTokens[me.id] = []);
-      if (pushVersion < 3 || platform !== 'android') {
-        const found = list.find(x => x.token === token);
-        if (found) {
-          found.ts = new Date().toISOString(); found.platform = platform; found.pushVersion = pushVersion;
-          // A downgrade keeps the existing legacy record/order, but clears v3-only state.
-          for (const key of ['capabilities', 'bgReplyVersion', 'channelsVersion', 'appVersion', 'deviceId', 'channelIds']) delete found[key];
-        } else list.push({ token: token, platform: platform, ts: new Date().toISOString(), pushVersion: pushVersion });
-        if (list.length > 20) pushTokens[me.id] = list.slice(-20);
-      } else {
-        const registration = pushRegistrationInfo(body, platform, pushVersion);
-        // The random installation ID is only compared within this authenticated account.
-        const kept = list.filter(x => x.token !== token && !(registration.deviceId && x.deviceId === registration.deviceId));
-        kept.push(Object.assign({ token, ts: new Date().toISOString() }, registration));
-        pushTokens[me.id] = kept.slice(-20);
-      }
+      const found = list.find((x) => x.token === token);
+      if (found) { found.ts = new Date().toISOString(); found.platform = platform; found.pushVersion = pushVersion; }
+      else list.push({ token: token, platform: platform, pushVersion: pushVersion, ts: new Date().toISOString() });
+      if (list.length > 20) pushTokens[me.id] = list.slice(-20);
       savePushTokens();
       pushReg.ok++;
       return send(res, 200, { ok: true, count: pushTokens[me.id].length });
