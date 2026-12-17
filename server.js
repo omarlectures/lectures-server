@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.677';
+const SERVER_VER = '4.678';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -773,6 +773,7 @@ const DEFAULT_SETTINGS = {
   app_hold: '',
   tts_provider: '',
   voice_on: '',
+  aichat_live_minutes_per_day: 10,
   aichat_limit_per_hour: '',
   aichat_engine: '',
   aichat_channels: '',
@@ -9602,11 +9603,125 @@ async function aiGeminiTtsRun(text, voice, lang) {
   return { ok: false, error: 'tts_unavailable', voice: voiceT, lang: langT, tries: tries };
 }
 TTS_RUNNERS.gemini = aiGeminiTtsRun;
+// 4.678: الدورة الصوتية كدالة واحدة — التطبيق واللوحة بيستخدموها
+async function aiVoiceTurnRun(res, me, bVt, isAdmin) {
+  const audVt = String((bVt && bVt.audio) || '').trim();
+  if (!audVt || audVt.length < 200) return fail(res, 400, 'audio_required');
+  if (audVt.length > 1400000) return send(res, 413, { ok: false, error: 'audio_too_big', max: 1400000 });
+  if (!aiChatOn()) return send(res, 503, { ok: false, error: 'aichat_off', message: 'المساعد مقفول دلوقتي.' });
+  if (!isAdmin && !aiChannelOn('app')) return send(res, 403, { ok: false, error: 'channel_off', channel: 'app' });
+  if (!aiSttOn()) return send(res, 200, { ok: false, stage: 'stt', error: 'stt_off' });
+  if (!aiVoiceOn()) return send(res, 200, { ok: false, stage: 'tts', error: 'voice_off' });
+  const uidVt = String((me && me.id) || '');
+  if (!isAdmin) {
+    const limVt = aiChatLimit();
+    if (!aiAppUserOk(uidVt, 'chat', limVt)) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'user', limit: limVt, windowSec: 3600, retryAfterSec: 60 });
+    if (aiHourlyUsed('app:chat') >= AI_APP_GLOBAL_LIMIT) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'global', limit: AI_APP_GLOBAL_LIMIT, windowSec: 3600, retryAfterSec: 300 });
+    const planVt = planBlocked(me, 'chat');
+    if (planVt.blocked) return send(res, 429, planLimitBody(planVt));
+    const useVt = aiUseBlocked(uidVt, 'chat');
+    if (useVt.blocked) return send(res, 429, { ok: false, error: 'usage_limit', scope: useVt.scope, used: useVt.used, cap: useVt.cap, resetsAt: useVt.resetsAt, retryAfterSec: 600 });
+  }
+  const langVt = aiLangNorm((bVt && (bVt.lang || bVt.language)) || '');
+  const mimeVt = String((bVt && bVt.mime) || 'audio/wav').slice(0, 60);
+  const t0Vt = Date.now();
+  const sttVt = await aiSttRun(audVt, mimeVt, langVt);
+  const sttMs = Date.now() - t0Vt;
+  if (!sttVt.ok) return send(res, 200, { ok: false, stage: 'stt', error: sttVt.error || 'stt_failed', ms: { stt: sttMs } });
+  const heardVt = String(sttVt.text || '').trim();
+  if (!heardVt) return send(res, 200, { ok: false, stage: 'stt', error: 'no_speech', ms: { stt: sttMs } });
+  if (!isAdmin) { aiHourlyHit('app:chat'); aiHourlyHit('app'); aiUseHit(uidVt, 'chat'); }
+  const t1Vt = Date.now();
+  const repVt = await aiReply(heardVt, [], aiEngineNow(), '', [], '', langVt, false).catch(function () { return null; });
+  const chatMs = Date.now() - t1Vt;
+  if (!repVt || !String(repVt.reply || '').trim()) return send(res, 200, { ok: false, stage: 'chat', error: 'ai_unavailable', heard: heardVt, ms: { stt: sttMs, chat: chatMs } });
+  const replyVt = String(repVt.reply).trim();
+  const t2Vt = Date.now();
+  const ttsVt = await aiTtsRun(replyVt.slice(0, 1200), String((bVt && bVt.voice) || ''), langVt);
+  const ttsMs = Date.now() - t2Vt;
+  if (!ttsVt.ok) return send(res, 200, { ok: false, stage: 'tts', error: ttsVt.error || 'tts_failed', heard: heardVt, reply: replyVt, ms: { stt: sttMs, chat: chatMs, tts: ttsMs } });
+  if (!isAdmin && !ttsVt.cached) aiHourlyHit('app:voice');
+  aiChatNote({ at: new Date().toISOString(), path: isAdmin ? 'voice-turn-admin' : 'voice-turn', uid: aiHashShort(uidVt), msgLen: heardVt.length, replyLen: replyVt.length, engine: repVt.engine || '', model: repVt.model || '', ms: Date.now() - t0Vt });
+  return send(res, 200, {
+    ok: true,
+    heard: heardVt,
+    reply: replyVt,
+    audio: Buffer.from(ttsVt.wav || []).toString('base64'),
+    mime: 'audio/wav',
+    voice: ttsVt.voice || '',
+    ttsModel: ttsVt.model || '',
+    chatModel: repVt.model || '',
+    engine: repVt.engine || '',
+    ms: { stt: sttMs, chat: chatMs, tts: ttsMs, total: Date.now() - t0Vt }
+  });
+}
+// 4.678: المرحلة ١ — توكنز مؤقتة + سقف دقايق لكل مستخدم (عشان التكلفة ما تفلتش)
+const AI_LIVE_MODEL = 'gemini-4-live';
+const AI_LIVE_MIN_PER_DAY = 10;
+function aiLiveKvKey(uid) { return 'ailive:' + String(uid || ''); }
+function aiLiveLimitMin() {
+  const n = parseInt(settings.aichat_live_minutes_per_day, 10);
+  return Number.isFinite(n) && n >= 0 ? n : AI_LIVE_MIN_PER_DAY;
+}
+function aiLiveState(uid) {
+  let v = null;
+  try { v = cache.get(aiLiveKvKey(uid)); } catch (e) { v = null; }
+  if (!v || typeof v !== 'object') v = { day: '', usedSec: 0 };
+  const dk = aiUseDayKey(aiUseTz(), Date.now());
+  if (String(v.day || '') !== dk) { v = { day: dk, usedSec: 0 }; }
+  return v;
+}
+function aiLiveLeftSec(uid) {
+  const lim = aiLiveLimitMin();
+  const st = aiLiveState(uid);
+  const capSec = lim * 60;
+  return { limitMin: lim, usedSec: Number(st.usedSec) || 0, leftSec: Math.max(0, capSec - (Number(st.usedSec) || 0)), day: st.day };
+}
+function aiLiveCharge(uid, seconds) {
+  const add = Math.max(0, Math.min(3600, Math.floor(Number(seconds) || 0)));
+  const st = aiLiveState(uid);
+  st.usedSec = (Number(st.usedSec) || 0) + add;
+  try { cache.set(aiLiveKvKey(uid), st); scheduleSave(aiLiveKvKey(uid), st); } catch (e) { }
+  return aiLiveLeftSec(uid);
+}
+async function aiLiveTokenMint(uid) {
+  const keyL = geminiKeyNow();
+  if (!keyL) return { ok: false, error: 'no_gemini_key' };
+  const left = aiLiveLeftSec(uid);
+  if (left.leftSec < 30) return { ok: false, error: 'live_minutes_exhausted', limitMin: left.limitMin, usedSec: left.usedSec, leftSec: left.leftSec };
+  const nowMs = Date.now();
+  const sessionMin = Math.min(left.limitMin, Math.ceil(left.leftSec / 60));
+  try {
+    const rT = await fetch(GEMINI_BASE + '/v1beta/auth_tokens?key=' + encodeURIComponent(keyL), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        uses: 1,
+        expireTime: new Date(nowMs + Math.min(30, Math.max(2, sessionMin)) * 60000).toISOString(),
+        newSessionExpireTime: new Date(nowMs + 60000).toISOString(),
+        liveConnectConstraints: { model: AI_LIVE_MODEL, config: { responseModalities: ['AUDIO'] } }
+      })
+    });
+    const tT = await rT.text();
+    let jT = null;
+    try { jT = JSON.parse(tT); } catch (e) { jT = null; }
+    if (!rT.ok || !jT || !jT.name) return { ok: false, error: 'token_failed', status: rT.status, body: String(tT).slice(0, 200) };
+    return {
+      ok: true, token: String(jT.name), model: AI_LIVE_MODEL,
+      wsUrl: 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent',
+      expiresAt: jT.expireTime || '', newSessionExpireAt: jT.newSessionExpireTime || '',
+      sessionMin: sessionMin, limitMin: left.limitMin, usedSec: left.usedSec, leftSec: left.leftSec
+    };
+  } catch (e) {
+    return { ok: false, error: 'token_error', detail: String((e && e.message) || e).slice(0, 160) };
+  }
+}
 // 4.677: فحص Live — هل مفتاحنا (الطبقة المجانية) يقدر يفتح جلسة أصلاً؟
 // توكن مؤقت -> WebSocket على BidiGenerateContent -> setup -> ثانية صمت -> قفل.
 const WsClient = (function () { try { return require('ws'); } catch (e) { return null; } })();
-async function aiLiveProbe(modelName) {
-  const out = { model: modelName };
+async function aiLiveProbe(modelName, modeArg) {
+  const mode = String(modeArg || 'token-query');
+  const out = { model: modelName, mode: mode };
   const keyL = geminiKeyNow();
   if (!keyL) { out.error = 'no_gemini_key'; return out; }
   if (!WsClient) { out.error = 'ws_module_missing'; return out; }
@@ -9630,7 +9745,19 @@ async function aiLiveProbe(modelName) {
     out.error = 'token_error: ' + String((e && e.message) || e).slice(0, 160);
     return out;
   }
-  const url = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?access_token=' + encodeURIComponent(tokName);
+  // 4.678: أوضاع المصادقة — بنجرب التوكن في الكويري، التوكن في الهيدر، والمفتاح نفسه
+  const wsBase = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
+  let url = wsBase + '?access_token=' + encodeURIComponent(tokName);
+  let wsOpts = { handshakeTimeout: 12000 };
+  if (mode === 'token-header') {
+    url = wsBase;
+    wsOpts = { handshakeTimeout: 12000, headers: { Authorization: 'Token ' + tokName } };
+  } else if (mode === 'key-query') {
+    url = wsBase + '?key=' + encodeURIComponent(keyL);
+  } else if (mode === 'key-header') {
+    url = wsBase;
+    wsOpts = { handshakeTimeout: 12000, headers: { 'x-goog-api-key': keyL } };
+  }
   out.ws = await new Promise(function (resolve) {
     const rec = { opened: false, setupComplete: false, msgs: [], audioBytes: 0, textOut: '', closeCode: 0, closeReason: '', err: '' };
     const t0 = Date.now();
@@ -9644,7 +9771,7 @@ async function aiLiveProbe(modelName) {
       try { ws.close(1000, 'probe'); } catch (e) { }
       setTimeout(function () { resolve(rec); }, 400);
     };
-    try { ws = new WsClient(url, { handshakeTimeout: 12000 }); } catch (e) { rec.err = String((e && e.message) || e); resolve(rec); return; }
+    try { ws = new WsClient(url, wsOpts); } catch (e) { rec.err = String((e && e.message) || e); resolve(rec); return; }
     const tSetup = setTimeout(function () { finish('setup_timeout'); }, 15000);
     ws.on('open', function () {
       rec.opened = true;
@@ -27489,10 +27616,21 @@ const server = http.createServer(async (req, res) => {
       if (!(await adminConfirmOk(req, p, req.method))) return fail(res, 400, 'confirm_required');
       // 4.464: صوت المساعد — النص بيتحول كلام حقيقي على الطبقة المجانية
       // 4.677: فحص Live من اللوحة — هل المفتاح يفتح جلسة أصلاً
+      // 4.678: الدورة الصوتية من اللوحة — للتحقق بطلب حقيقي من غير توكن تطبيق
+      if (p === '/api/admin/ai/voice-turn' && req.method === 'POST') {
+        const bVa = await readJsonBody(req);
+        if (!bVa) return fail(res, 400, 'bad_json');
+        return aiVoiceTurnRun(res, { id: 'admin' }, bVa, true);
+      }
+      if (p === '/api/admin/ai/live-token' && req.method === 'POST') {
+        const outLt = await aiLiveTokenMint('admin');
+        return send(res, 200, outLt);
+      }
       if (p === '/api/admin/ai/live-probe' && req.method === 'POST') {
         const bLp = await readJsonBody(req);
         const mdlLp = String((bLp && bLp.model) || 'gemini-4-live').slice(0, 60);
-        const outLp = await aiLiveProbe(mdlLp);
+        const modeLp = String((bLp && bLp.mode) || 'token-query').slice(0, 20);
+        const outLp = await aiLiveProbe(mdlLp, modeLp);
         return send(res, 200, outLp);
       }
       // 4.675: نفس القايمة للوحة — عشان تتأكد من المزوّد بنفس المفتاح
@@ -29740,6 +29878,7 @@ const server = http.createServer(async (req, res) => {
           aichat_voice_limit_per_hour: { type: 'int', min: 0, max: 200 },
           tts_provider: { type: 'enum', values: ['', 'gemini'] },
           voice_on: { type: 'enum', values: ['', 'on', 'off', '0', '1', 'false', 'true', 'no', 'yes'] },
+          aichat_live_minutes_per_day: { type: 'int', min: 0, max: 600 },
           aichat_stt: { type: 'string', max: 10 },
           aichat_stt_engine: { type: 'enum', values: ['', 'browser', 'gemini'] },
           gemini_key: { type: 'string', max: 300 },
@@ -31011,60 +31150,32 @@ const server = http.createServer(async (req, res) => {
       aiHourlyHit('app');
       return send(res, 200, { ok: true, text: outAs.text, model: outAs.model, lang: langAs });
     }
+    // 4.678: المرحلة ١ — توكن مؤقت لجلسة Live + محاسبة الدقايق
+    if (p === '/api/ai/live-status' && req.method === 'GET') {
+      const stLv = aiLiveLeftSec(me.id);
+      return send(res, 200, { ok: true, model: AI_LIVE_MODEL, limitMin: stLv.limitMin, usedSec: stLv.usedSec, leftSec: stLv.leftSec, day: stLv.day, voiceOn: aiVoiceOn(), chatOn: aiChatOn(), channelOn: aiChannelOn('app') }, { 'Cache-Control': 'no-store, max-age=0' });
+    }
+    if (p === '/api/ai/live-token' && req.method === 'POST') {
+      if (!aiChatOn()) return send(res, 503, { ok: false, error: 'aichat_off' });
+      if (!aiChannelOn('app')) return send(res, 403, { ok: false, error: 'channel_off', channel: 'app' });
+      if (!aiVoiceOn()) return send(res, 200, { ok: false, error: 'voice_off' });
+      const outLv = await aiLiveTokenMint(me.id);
+      if (!outLv.ok) return send(res, outLv.error === 'live_minutes_exhausted' ? 429 : 200, outLv);
+      return send(res, 200, outLv);
+    }
+    if (p === '/api/ai/live-end' && req.method === 'POST') {
+      const bLe = await readJsonBody(req);
+      if (!bLe) return fail(res, 400, 'bad_json');
+      const stLe = aiLiveCharge(me.id, bLe.seconds);
+      return send(res, 200, { ok: true, usedSec: stLe.usedSec, leftSec: stLe.leftSec, limitMin: stLe.limitMin, day: stLe.day });
+    }
     // 4.677: دورة صوت كاملة في طلب واحد — تفريغ + رد + نطق (المرحلة ٠).
     // الهدف: طلب واحد بدل تلاتة، والرد بيرجع نص + صوت مع بعض.
     if (p === '/api/ai/voice-turn' && req.method === 'POST') {
       aiAppTrack(res, 'voice');
       const bVt = await readJsonBody(req);
       if (!bVt) return fail(res, 400, 'bad_json');
-      const audVt = String(bVt.audio || '').trim();
-      if (!audVt || audVt.length < 200) return fail(res, 400, 'audio_required');
-      if (audVt.length > 1400000) return send(res, 413, { ok: false, error: 'audio_too_big', max: 1400000 });
-      if (!aiChatOn()) return send(res, 503, { ok: false, error: 'aichat_off', message: 'المساعد مقفول دلوقتي.' });
-      if (!aiChannelOn('app')) return send(res, 403, { ok: false, error: 'channel_off', channel: 'app' });
-      if (!aiSttOn()) return send(res, 200, { ok: false, stage: 'stt', error: 'stt_off' });
-      if (!aiVoiceOn()) return send(res, 200, { ok: false, stage: 'tts', error: 'voice_off' });
-      const limVt = aiChatLimit();
-      if (!aiAppUserOk(me.id, 'chat', limVt)) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'user', limit: limVt, windowSec: 3600, retryAfterSec: 60 });
-      if (aiHourlyUsed('app:chat') >= AI_APP_GLOBAL_LIMIT) return send(res, 429, { ok: false, error: 'limit_reached', scope: 'global', limit: AI_APP_GLOBAL_LIMIT, windowSec: 3600, retryAfterSec: 300 });
-      const planVt = planBlocked(me, 'chat');
-      if (planVt.blocked) return send(res, 429, planLimitBody(planVt));
-      const useVt = aiUseBlocked(me.id, 'chat');
-      if (useVt.blocked) return send(res, 429, { ok: false, error: 'usage_limit', scope: useVt.scope, used: useVt.used, cap: useVt.cap, resetsAt: useVt.resetsAt, retryAfterSec: 600 });
-      const langVt = aiLangNorm(bVt.lang || bVt.language);
-      const mimeVt = String(bVt.mime || 'audio/wav').slice(0, 60);
-      const t0Vt = Date.now();
-      const sttVt = await aiSttRun(audVt, mimeVt, langVt);
-      const sttMs = Date.now() - t0Vt;
-      if (!sttVt.ok) return send(res, 200, { ok: false, stage: 'stt', error: sttVt.error || 'stt_failed', ms: { stt: sttMs } });
-      const heardVt = String(sttVt.text || '').trim();
-      if (!heardVt) return send(res, 200, { ok: false, stage: 'stt', error: 'no_speech', ms: { stt: sttMs } });
-      aiHourlyHit('app:chat');
-      aiHourlyHit('app');
-      aiUseHit(me.id, 'chat');
-      const t1Vt = Date.now();
-      const repVt = await aiReply(heardVt, [], aiEngineNow(), '', [], '', langVt, false).catch(function () { return null; });
-      const chatMs = Date.now() - t1Vt;
-      if (!repVt || !String(repVt.reply || '').trim()) return send(res, 200, { ok: false, stage: 'chat', error: 'ai_unavailable', heard: heardVt, ms: { stt: sttMs, chat: chatMs } });
-      const replyVt = String(repVt.reply).trim();
-      const t2Vt = Date.now();
-      const ttsVt = await aiTtsRun(replyVt.slice(0, 1200), String(bVt.voice || ''), langVt);
-      const ttsMs = Date.now() - t2Vt;
-      if (!ttsVt.ok) return send(res, 200, { ok: false, stage: 'tts', error: ttsVt.error || 'tts_failed', heard: heardVt, reply: replyVt, ms: { stt: sttMs, chat: chatMs, tts: ttsMs } });
-      if (!ttsVt.cached) aiHourlyHit('app:voice');
-      aiChatNote({ at: new Date().toISOString(), path: 'voice-turn', uid: aiHashShort(me.id), msgLen: heardVt.length, replyLen: replyVt.length, engine: repVt.engine || '', model: repVt.model || '', ms: Date.now() - t0Vt });
-      return send(res, 200, {
-        ok: true,
-        heard: heardVt,
-        reply: replyVt,
-        audio: Buffer.from(ttsVt.wav || []).toString('base64'),
-        mime: 'audio/wav',
-        voice: ttsVt.voice || '',
-        ttsModel: ttsVt.model || '',
-        chatModel: repVt.model || '',
-        engine: repVt.engine || '',
-        ms: { stt: sttMs, chat: chatMs, tts: ttsMs, total: Date.now() - t0Vt }
-      });
+      return aiVoiceTurnRun(res, me, bVt, false);
     }
     // نطق: بيرجّع audio/wav خام، والهيدرز بتقول الموديل والصوت واللغة
     // 4.671: قايمة الأصوات للتطبيق — نفس أسماء اللوحة، ونفس مصادقة التطبيق
