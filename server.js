@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.666';
+const SERVER_VER = '4.667';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: 'SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMwAAAAAAAAAAAAAA//twwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAARAAAWCgAcHBwcHCoqKioqKjg4ODg4OEdHR0dHR1VVVVVVVWNjY2NjY3FxcXFxcYCAgICAgI6Ojo6OnJycnJycqqqqqqqquLi4uLi4x8fHx8fH1dXV1dXV4+Pj4+Pj8fHx8fHx//////8AAAAATGF2YzYyLjI4AAAAAAAAAAAAAAAAJAVYAAAAAAAAFgrYFjVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7cMQAAA+UgvAVzIAJ9ItiXzzwAE0zA4VMQicxKGwgDGIiQZsQhn4jGHzubgYBlYxnCcGfT+Z+XWnUWyZNGhoZPGiikepZoynfWcK5nkmOGYIJZsuOWgLwIqJiKkXYxBnDXGdtfct33/f9/3/jcORiMRiMSykpKSnp6enp6enp7djAAAAADDw8PDwAAAABGHh4AANAhFIrOR7LDQqBWo4YAoVrwmAwCmYU4S5kQpQmE6DUZrAoxjMAkGbdxEZ5YZ5gGAYGxaA0YUAFBnMjAGDkCu+YQ6GEEyOmL7ObPYv0ii3/6U113GYXgJb0BIDA53F0Bo8eIOqypBmUzN1kbSlSKV/eALbSiVx2tvs9li0AIQqLZestqglEQBUYD+BIGBJhkBglITEYT6B8GDsiSxjUItEcq6btmNz/+3LEFQISSKsC3fmAAk+z30H0DjlCnokJEGArgIhgUIF4YC6AImAcAFoHXACSgNNZLVUktVdFa6m11KetJ6kVX6KHU1bvqV61JzBEpBqZshteVa28xZXYQFOoqOnTg8djWnxJCoWYLtYfk0vYaSbkhZyXqSikKJNqRy9X5feVeYjpKABGBmCnIAAGzAAQAgwCEASMB6AXz+lFAgwToAZBQD0LAEKQTVnXp7l2tXFYyvqudvUelXMb8POyq8VUhTrpH6/rrSKeaYR4etpl+umywpyctN/l5vDlU1NF+4flh9RIiHXdDbVQ0je6QiyNTnU/Gi5pCWH9JG+w17wGj0HFD7e7GUmw0pezpxvrxgwLkuwqyu3JmAiAADMDrFLjAAQBowAIALMAgAFzAewGw/iVaNME3AHgMA8iQP/7cMQUA5MZzPoPoHHKKadfhf0JUQ8kC0KBJRM63Fz93xH0nDXWPVLbtXmLj38gKilVVyltXxVRNtNQG7Hdt93UMuUOKp602P+Ofvwpbpc2BlKdJ/fQrk0mZgkL7nOZqZ80GS9pJ0jbIqS1SOaoUMWWcLN2NWcn0U2uIuCjXAFqjlLycWdtF7tjsRTKMDmEdzAHgA8wA8ACMAZAHjARgOs9d5WOOxpM6cMMBQHM1kdDKrN8lLyMjKx2onG1JShWmyOgLZHd96O2x5ZAY+zOmr10OzDkJS7pfKcErnus1CVhLqXdiLSsyWswcncFouio4YKtAUx7z2W+KrHcw9ZLRmE5i1VE51tMm8FrXuTN0SF4VcqvaV/kJJglYnoYB+AJGASACpgFQCmYCuDKH2fs5J6M0ZEWmBhhe1n/+3LEFAPSCej6D+xqijinX0H9oVEUfn5bavZLZOl+Tjyloe7fkvHIyrYIXnw+mZb5Q8mOB206S5l8y4GpXPPXKGcbYMeIM/qbkGLdocRpN0vrQvl0+5HDXNeS622wr3LSkc9HK0v9yZfQZSLWyUgrTiFIdjelwHvewtrshfeV6eiqRRgnQmCYB8AGmARgCRgE4CgYCYDKnxoNix3E2Y6WAANL3Mhkk5Fr19OL+trvn+kuprjvle+G7rgLo8U/ddfVVMws0NMkbvPU//1tVx8Jv8pETE030ywvxQ1Nub1fivRYm9oK81twdqUDJu7bQM+tX2Qfpq96qeyOPFe7ZnGSQOc9WHbTMZOoMWGqAAAnLe87ZkS6TA9Q3owCsAAMASABzAFADcwCsEwOnhVtT58DFHQqCUpblH79m//7cMQXAhDdYv8P6KqCDyef2f0NUFxHPcux5yEqytRHuszHouucNNZWmmP2IVLq0MVvvquVyOOK90Qz9HfZUVbWeyDWVF3RGK3Sm1CarfW62pEJovFySMYxLRE4CCj2uY9poTE59dJ/EV44ytEYNkRVw1y1OsGMD8DUQMAqmAJgAhgCYBsYBECYnP4LMR3OJhTgWBqrPDEJyjvd0iciJyOR174V1JO7qU/h75eeXn1f3mnmN5ET//+RudhHZTmU81iL7fgr7hPk+bwpIVk5mDVkNFg2+JBiyxxdBJofPIUvD4pNjkERdgkShWikHYojKkRty+1ZkS1TBKw5oDAMxgCwAOYAoAgmAQgrh1orQ2arBGBEYhBlDWfROX0V/VlS+r+i3ZjW9+79KjO9eft8zuwIS1QCNuoW0V3/+3LEI4BPSKr8D+xKgeSUX5XflRAMqOGZ0BqcMYoWVpafDZ4QXZIyHc4yxToeuExJhCKMcIzQ0RThYAGA+OSgYAlBFRddqmugDXHuPZ1fxpdtYOGUwXAQwTD4wBYFbOkCahjAOgIECgEQiAB1FmwwACA4qqdlbI1bXM+9JqGnWqPqCI6URmf7IQ45AjF7BDXcdC0mNkVIS9kfeJADmkuLiJq1Oi8IoYVnb56OqipuciFEvPva4o+9Iw6qSYw05jz1agBAB3l+9I2KmmOdBgxGCgBmBwemAEgqxzXrWWYA6BABYAjGQAZVFqkBgcEH3d8mtGRqOutVexa6ZaoKu9/d+1+rGDbLciuZbQn1pFGBKs6UvVPpReBNOkyWQaPPHL/HpNT5FShiCBYTNeLcavYBCLHaeZ8vzinzTP/7cMQ8As4orPyu/KiBqKGfgd+VEDCRIYTBUADAsOgIConI6NcQUAfxkAgIAAVWZsb6AQNHaIuhPVv3/t+Z1EPRu9L6SImP2ydq9GlRaWe/3W1m6PlEPToUtZ1ig0tI9tz0gNXa9yF8MKWh5xAvIpM3Pe9oYt48tbXLmd6RrMNX9AHh2MGADMDBDFQXw5ut6TMAGAkCUApKgAQlOzx24vIL+7dey6NSxVpvITRLtoPq+h9TL6qjKKNqHjc/OL0bnAyMPvVPHhVsdLHnBIyDCn5EiBl3KtuaZtYSS1C1uEj3CW5ahrBYUqpYtY+cc820NP7hRyBWM1awkrDYBBcYDiAIQXU5E55UMArAjRAATDoASkozNwIpP3sk9Udi6rs72bX5+66Bt7qu7/nVEYaxrLrEJKvUEmzpx+//+3LEYAJOuKr6DvxIwcQVH1XflRgjQVceSWUHoCFbCGE1zFi7KHW2OMvS6eOThdDrAuAkTxl+eoILMG3vOzkXTUNic4GiDMHABMBhLMAGBpDmZYhUwFgCgAoBeKABiHNeDK4fkF//vZNEarcelzTOrqu1CiiuuxZ2k7u7ajCKrdiIfXXUXNtIExe0XY+qm1xUuZSGVKQecDDTwZqc6plLBsAC1w5YueYYZJLSpz45p9p+FzYFCiK395bljLzfX7GiAGBIKiYwAUELNf0WmDARwGEEACiCNeDpv4BAcc9KEUzP1tTtR/Sq+9fv+na75R33/1U+lu6/ah+/m2GL+TLAQoVOtoUgfWcFZkamYMmqJlqg/Va5ufT7s9/uQAA3oiq7ztiXtcNp5QWGYkAREGzACAN400dNROVOAv/7cMR/Ag78qvgO/EjBnKGf5c+VEI1Ixkb6Q3L7HTAzUOSKi4AUK3tldbtLVdcgv1YXbLocJ4u2eACntPFq/EBhA6zJJQUuuaL3nrwKE20KX7P/oA7sv7zOWM7MDKBbw4AsFgAIZAGDAEQNc0YxKyO3LMAMRvYA7cMAQXZ0po+btuur6qvOifjl0pZ02fXcgM4F0ckpUeS1tXS1C1OiFrLbiGh7ebUnoHf0KgAAKyvvM6SH0hDlv2AxbEgqMC8wDAE+NdzalzqHYxUdBAEj2wxrcPyy25ck6OcyqmimcUd3pOmpgxI/yEXch+pVtC9s7W1U45IPjEFxVaCOBWppcjWt7surGdhvZzlCAAHFQotJ49wp38R7OPcExQABoJFUUGAcgmJqejKsYF2A4mAMADQFAA0hGHs4hyX/+3LEoYJLuCsBLn9IAVmP4CX9FUj2OnZyvdndJVad7Fne4NHdTN3hvVtudaZTohhfs2nnU5DmNohnsdHVilK8/lWrgn0drN3IlSVy7WsyqRXJhQQGCUY0XLJYDawsMNDFip+mLssMFu7t7ExBTUUzLjEwMKqqqqqqqqqqqqrtiVv4l+YAQAOGFjiAxgQ4BqLAOoNAhzAzgvo7ifuZOJkwMdxnMKgsMEQVMBAGLJpjssh+olTeM+WuHpoWzIZ16aUnyWmb8YJ7p10obNLW3wMWOw3BPVbjZ5mrqSLleJM6XimnhrbirZKvjOTNmqoxLeVnPSjYeRC9a7SIvuFu+FjmLahlNcStXN2tGvEt6wNhVmYO6xv47hnYmTnADRYYmH6MynIqgJMZAAAAPrKmkk/z/Oo6ZgxBHl6Gzv/7cMTZgAvUKvsOf2gCFaufac+JGIeGAmDabqlFx1ToKAMTdyNxgAO2UiGd3ctGbK3Z5VRXc7Lrx7rEuvFUsExS73JDtRXQ5LVl1RpJj8rQ6pTrITtfYN3NxsjkZsZVzqRtrCCcwAoAsMK9DfjAiwFMIAaDAHQIEwRoMIOcr6czCzgTYwKMBpMBAALjAHQBcwAwAGMADAA0H10P3hPIZiFVUUxaqbHIVDyIYjoSogqqDC2RGq7mK6Op3S4TZVuzPrR+cxlLZskz+IrndUkuhQlN9pSqQql210Ig4kozummYhJ18NIZi84vm/J1Mjj95wIeRyw6ha2A8nW0Ha+RDAuSi1khkthJ3EL+hhhw0BBgBIBeYT0F8mA/ALBgFYAGYBUA4GCWhapwWmnwd6pCZWDAYjhWYQAkYHgP/+3LE8AAVHc7sD/UKiXEP4PXtCUyYCAAiouuHPWiMR1RllU6kO7PUuktSHMt1Goz039u6oNaNBOij2dHqZaKRzX5kprdBjq7SRrSOMdLqxEetCqUpENdqXoyoximLUqEdVsxrLersZ9XZdk1RTUIVpkOXuYyGu66p7xXbVjOFcOF1ACkIq7qSt2FKwIID1feMpkMwkAjEpDMDuB/DUWZC0wloDGMCHAOzAMgBQwBUAFAwAYW3VO1yX/lfhdIul03mZS8NyPLmf0R+WZX4bfbpDxqvP7/Jl0kL2Mp9nZ5HS1qL57JG/levlNTTpQMMPF3C8Eio595EWe43MBQyAkLEyLLj1yEtMBRL72IrMlHsqAlUha1XiDppGAEVnptyZWKxg8HmNiEYJGEKmjmRsBhZ4GeYFEAfGAhgC//7cMT/g9UyBOoPlHHCdD0dQf6VUZgDgAMYAaAAgYAATEa/GM7Mtbp2JZ0VCVZrI11S67BhGs6s5j3mRUYqOgqqdL6Pts7pexfl9ZEVZN6lyVTStHRdD3bTdDI5zkZ1qPcndyrd7MrVUj3dVxR7t5lrRC94bT11pebRQtUAABiRZbcxE24IIzAA4PG4AyybTBQcMnj0wVwIiM5Hg8TDUANQwMcBBMBSAGDAKQAkwBIAAMAFAAUJa7I3hnusi/SP5Ph2b97D77ehfP+nCh5nNswX3P/z/4d4tO0i8vhGkL7W4Xop/ekdnVnbenAa31pbzJf32O7n9I/nynSh4bQ2uHbabvfMus0nt2ugWqAlYlVrR90FVxADDBJlPlZ8z0tDBJFNIEgwiMLVMxEkdDFGQR8wTwBcMCNAJzD/+3LE7gIRuTruznxowkIz3aXPlRgSgBQwCsANMAUADAAABJDuxbKxLoqtyzTM66L3fGJa8Ee+9croldwFlCC56mK7/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -9775,13 +9775,16 @@ function aiLangNorm(v) {
   if (t === 'en' || t.indexOf('en-') === 0 || t === 'english' || t === 'إنجليزي' || t === 'انجليزي') return 'en';
   return '';
 }
-function aiPanelContext(message, extra, lang) {
-  const ctx = aiPanelContextBase(message, lang);
+function aiPanelContext(message, extra, lang, isAdmin) {
+  const ctx = aiPanelContextBase(message, lang, isAdmin);
   const ex = String(extra || '').trim();
   return ex ? (ctx + '\n\n' + ex) : ctx;
 }
-function aiPanelContextBase(message, lang) {
-  const aud = aiAudience(message);
+function aiPanelContextBase(message, lang, isAdmin) {
+  // 4.667: الجمهور من صلاحية مثبتة على السيرفر، مش من كلمات في السؤال.
+  // قبل كده أي مستخدم يكتب «مفتاح» أو «key» كان بياخد سياق اللوحة كامل
+  // (أقسام اللوحة + قيم المفاتيح الخام + حالة القوائم والشاشات).
+  const aud = (isAdmin === true) ? 'panel' : 'app';
   // 4.652: اللغة من البودي لو اتبعتت، وإلا من لغة الرسالة نفسها
   const langUse = String(lang || '') || (/[\u0600-\u06FF]/.test(String(message || '')) ? 'ar' : 'en');
   // 4.618: «باختصار» كانت بتخلي الموديل يرد كلمتين. المطلوب جواب كامل ومفيد، مش مقطوع.
@@ -9950,7 +9953,7 @@ function aiShortNote(rec) {
     while (AI_SHORT_LOG.length > 12) AI_SHORT_LOG.pop();
   } catch (e) { }
 }
-async function aiGeminiReply(message, history, extra, files, modelForce, lang) {
+async function aiGeminiReply(message, history, extra, files, modelForce, lang, isAdmin) {
   const keysG = geminiKeysNow();
   if (!keysG.length) return null;
   const primary = String(settings.gemini_model || '').trim() || 'gemini-3.5-flash';
@@ -9979,7 +9982,7 @@ async function aiGeminiReply(message, history, extra, files, modelForce, lang) {
     partsG.push({ inlineData: { mimeType: mt.indexOf('application/pdf') === 0 ? 'application/pdf' : mt, data: f.b64 } });
   }
   contents.push({ role: 'user', parts: partsG });
-  const bodyG = { systemInstruction: { parts: [{ text: aiPanelContext(message, extra, lang) }] }, contents: contents, generationConfig: { temperature: 0.6, maxOutputTokens: 8192 } };
+  const bodyG = { systemInstruction: { parts: [{ text: aiPanelContext(message, extra, lang, isAdmin) }] }, contents: contents, generationConfig: { temperature: 0.6, maxOutputTokens: 8192 } };
   // 4.665: سقف زمني لكل المحاولات — ٥ مفاتيح × موديلين × ٨ ثواني كانت توصل ٩٧ ثانية
   // قبل ما الرد يرجع (شوفنا ٤٢ و٦٢ ثانية لايف). بعد السقف ده أسوأ حالة ~٢٥ ثانية.
   const DEADLINE_G = Date.now() + 25000;
@@ -10055,11 +10058,11 @@ async function aiGeminiReply(message, history, extra, files, modelForce, lang) {
   }
   return null;
 }
-async function aiGrokReply(message, history, extra, lang) {
+async function aiGrokReply(message, history, extra, lang, isAdmin) {
   const key = String(settings.xai_key || '').trim();
   if (!key) return null;
   const model = String(settings.xai_model || '').trim() || 'grok-4';
-  const msgs = [{ role: 'system', content: aiPanelContext(message, extra, lang) }];
+  const msgs = [{ role: 'system', content: aiPanelContext(message, extra, lang, isAdmin) }];
   const turns = aiHistoryClean(history, message);
   for (const t of turns) {
     msgs.push({ role: t.role === 'assistant' ? 'assistant' : 'user', content: t.content });
@@ -10093,7 +10096,7 @@ function sseSend(res, obj) {
 function sseRaw(res, line) {
   try { res.write(line + '\n\n'); } catch (e) { }
 }
-async function aiGeminiStream(message, history, extra, files, modelForce, onDelta, lang) {
+async function aiGeminiStream(message, history, extra, files, modelForce, onDelta, lang, isAdmin) {
   const keysS = geminiKeysNow();
   if (!keysS.length) return null;
   const primary = String(settings.gemini_model || '').trim() || 'gemini-3.5-flash';
@@ -10132,7 +10135,7 @@ async function aiGeminiStream(message, history, extra, files, modelForce, onDelt
   // 4.601: thinkingBudget=0 اترفض من الموديل (400) فالشات وقع كله — رجعنا نبعت
   // الميزانية الافتراضية، والحل بقى سقف أكبر بكتير عشان التفكير والرد يبقوا في نفس
   // الميزانية من غير ما الرد يتقطع.
-  const bodyS = { systemInstruction: { parts: [{ text: aiPanelContext(message, extra, lang) }] }, contents: contents, generationConfig: { temperature: 0.6, maxOutputTokens: 8192 } };
+  const bodyS = { systemInstruction: { parts: [{ text: aiPanelContext(message, extra, lang, isAdmin) }] }, contents: contents, generationConfig: { temperature: 0.6, maxOutputTokens: 8192 } };
   for (const model of chain) {
     for (let ki = 0; ki < keysS.length; ki++) {
       const t0 = Date.now();
@@ -10263,16 +10266,17 @@ async function aiStreamRun(req, res, bSt, opts) {
   const t0 = Date.now();
   // نبضة كل ١٥ ثانية لحد أول توكن — العميل بيتجاهل السطور اللي بتبدأ بـ«:»
   const hbSt = setInterval(function () { sseRaw(res, ': ping ' + Date.now()); }, 15000);
+  const adminCtxSt = !isApp;
   const streamed = await aiGeminiStream(msgModelSt, bSt.history, hintSt, filesBinSt, pickSt ? pickSt.provider : '', function (d) {
     if (!tFirst) tFirst = Date.now() - t0;
     sseSend(res, { delta: d });
-  }, langSt);
+  }, langSt, adminCtxSt);
   clearInterval(hbSt);
   const filesOutSt = fOkSt.map(function (r) { return { id: r.id || '', name: r.name, size: r.size, kind: r.kind, chars: (r.text || '').length, ttlSec: Math.round(AI_FILE_TTL_MS / 1000), keepId: r.keepId || '' }; });
   if (!streamed) {
     // مفيش مفتاح Gemini أو المزوّد رفض البث — بنرد بالمسار العادي مرة واحدة
     try {
-      const rFb = await aiReply(msgModelSt, bSt.history, aiEngineNow(), hintSt, filesBinSt, pickSt ? pickSt.provider : '', langSt);
+      const rFb = await aiReply(msgModelSt, bSt.history, aiEngineNow(), hintSt, filesBinSt, pickSt ? pickSt.provider : '', langSt, adminCtxSt);
       const txtFb = String(rFb.reply || '');
       aiChatNote({ at: new Date().toISOString(), path: 'stream-fallback', uid: aiHashShort(opts && opts.uid), msgLen: msgSt.length,
         msgHash: aiHashShort(msgSt), historyLen: Array.isArray(bSt.history) ? bSt.history.length : 0,
@@ -10309,14 +10313,14 @@ async function aiStreamRun(req, res, bSt, opts) {
   sseRaw(res, 'data: [DONE]');
   return res.end();
 }
-async function aiReply(message, history, engine, extra, files, modelForce, lang) {
+async function aiReply(message, history, engine, extra, files, modelForce, lang, isAdmin) {
   const want = String(engine || 'gemini').toLowerCase();
   if (want === 'grok') {
-    const x = await aiGrokReply(message, history, extra, lang).catch(() => null);
+    const x = await aiGrokReply(message, history, extra, lang, isAdmin).catch(() => null);
     if (x) return x;
   }
   if (want === 'gemini') {
-    const g = await aiGeminiReply(message, history, extra, files, modelForce, lang).catch(() => null);
+    const g = await aiGeminiReply(message, history, extra, files, modelForce, lang, isAdmin).catch(() => null);
     if (g) return Object.assign({ engine: 'gemini' }, g);
   }
   // 4.585: المحرك المجاني اتحوّل من GET /text لـ POST /openai. مسار الـGET بقى بيرجع
@@ -10331,7 +10335,7 @@ async function aiReply(message, history, engine, extra, files, modelForce, lang)
     if (hit && (Date.now() - hit.at) < 30 * 60 * 1000) return { reply: hit.reply, ms: 0, engine: 'free', model: 'cached' };
   }
   const turns = Array.isArray(history) ? history.slice(-8) : [];
-  const msgs = [{ role: 'system', content: String(aiPanelContext(message, extra, lang) || '').slice(0, 2000) }];
+  const msgs = [{ role: 'system', content: String(aiPanelContext(message, extra, lang, isAdmin) || '').slice(0, 2000) }];
   for (const t of turns) {
     const role = String((t && t.role) || '');
     const content = String((t && t.content) || '').slice(0, 1500);
@@ -10400,7 +10404,7 @@ async function aiReply(message, history, engine, extra, files, modelForce, lang)
   if (!out) {
     // 4.585: لو المزوّد المجاني وقع ومفتاح Gemini موجود، بنجرب Gemini قبل ما نستسلم
     try {
-      const g2 = await aiGeminiReply(message, history, extra, files, '', lang).catch(() => null);
+      const g2 = await aiGeminiReply(message, history, extra, files, '', lang, isAdmin).catch(() => null);
       if (g2 && g2.reply) return Object.assign({ engine: 'gemini' }, g2);
     } catch (e) { }
     // 4.585: التحية عمرها ما تفشل — لو المزوّد واقع والرسالة تحية، بنرد من عندنا بصراحة
@@ -26092,6 +26096,7 @@ const server = http.createServer(async (req, res) => {
     // 4.413: المساعد الذكي — من اللوحة (جلسة أدمن) ومن التطبيق لاحقاً
     // 4.441: وظيفة صورة في الخلفية — الرد فوري والعميل بيسأل عن حالتها
       if (p === '/api/admin/ai/image-job' && req.method === 'POST') {
+        if (!adminAuthed(req, url)) return fail(res, 401, 'unauthorized');
         const bJ = await readJsonBody(req);
         const prJ = String((bJ && bJ.prompt) || '').trim().slice(0, 400);
         if (prJ.length < 3) return fail(res, 400, 'prompt_required');
@@ -26107,6 +26112,7 @@ const server = http.createServer(async (req, res) => {
       }
     // 4.604: اختبار موديل مباشر — بيرجّع نص خطأ المزوّد زي ما هو
     if (p === '/api/admin/ai/model-test' && req.method === 'POST') {
+      if (!adminAuthed(req, url)) return fail(res, 401, 'unauthorized');
       const bMt = await readJsonBody(req);
       if (!bMt) return fail(res, 400, 'bad_json');
       const modelMt = String(bMt.model || '').trim().slice(0, 80);
@@ -26156,6 +26162,8 @@ const server = http.createServer(async (req, res) => {
     }
     // 4.598: بث للوحة كمان — نفس الكود، عشان نقدر نقيسه ونتأكد منه من غير توكن مستخدم
     if (p === '/api/admin/ai/chat/stream' && req.method === 'POST') {
+      // 4.667: المسار ده كان مفتوح من غير أي فحص جلسة — أي حد يقدر ياخد سياق اللوحة.
+      if (!adminAuthed(req, url)) return fail(res, 401, 'unauthorized');
       const bStP = await readJsonBody(req);
       if (!bStP) return fail(res, 400, 'bad_json');
       if (!String(bStP.message || '').trim()) return fail(res, 400, 'message_required');
@@ -26165,6 +26173,8 @@ const server = http.createServer(async (req, res) => {
       return aiStreamRun(req, res, bStP, { isApp: false });
     }
     if (p === '/api/admin/ai/chat' && req.method === 'POST') {
+      // 4.667: نفس الحكاية — المسار ده كان من غير فحص جلسة.
+      if (!adminAuthed(req, url)) return fail(res, 401, 'unauthorized');
       const bAi = await readJsonBody(req);
       if (!bAi) return fail(res, 400, 'bad_json');
       const msgAi = String(bAi.message || '').trim();
@@ -26219,7 +26229,7 @@ const server = http.createServer(async (req, res) => {
         const codeHint = codeAi ? 'وضع كتابة الكود: اكتب كود كامل قابل للتشغيل باللغة اللي طلبها. ابدأ بسطر واحد فيه اسم الملف واللغة (مثال: main.py — Python)، وبعدها الكود كله جوه بلوك ```اللغة. لو بيصلّح كود مبعوت، اشرح سبب الخطأ في سطرين وبعدين الكود المصلّح كامل. متختصرش الكود ومتكتبش «الباقي زي ما هو».' : '';
         const hintAll = [imgHint, codeHint].filter(Boolean).join('\n');
         const engineAi = filesOk.length ? 'gemini' : (bAi.engine || aiEngineNow());
-        const resAi = await aiReply(msgModel, bAi.history, engineAi, hintAll, filesBin);
+        const resAi = await aiReply(msgModel, bAi.history, engineAi, hintAll, filesBin, '', '', true);
         AI_CODE_MODE = false;
         return send(res, 200, {
           ok: true, reply: resAi.reply, ms: resAi.ms, engine: resAi.engine || 'free', model: resAi.model || '', limit: aiChatLimit(), stats: aiCool.stats,
@@ -26545,7 +26555,7 @@ const server = http.createServer(async (req, res) => {
       const msgApp = String(bApp.message || '').trim().slice(0, 2000);
       if (!msgApp) return fail(res, 400, 'message_required');
       const t0App = Date.now();
-      const outApp = await aiReply(msgApp, [], '', '', [], '').catch(function (e) { return null; });
+      const outApp = await aiReply(msgApp, [], '', '', [], '', '', false).catch(function (e) { return null; });
       const txtApp = String((outApp && outApp.reply) || '');
       return send(res, 200, {
         ok: !!outApp,
@@ -27415,7 +27425,7 @@ const server = http.createServer(async (req, res) => {
         const out = { ok: true, ver: SERVER_VER, at: new Date().toISOString() };
         try {
           const t0 = Date.now();
-          const rC = await aiReply('اكتب جملة واحدة قصيرة بالمصري عن الجو النهاردة', [], aiEngineNow(), '');
+          const rC = await aiReply('اكتب جملة واحدة قصيرة بالمصري عن الجو النهاردة', [], aiEngineNow(), '', [], '', '', false);
           out.chat = { ok: !!rC, engine: (rC && rC.engine) || '', model: (rC && rC.model) || '', ms: Date.now() - t0, reply: String((rC && rC.reply) || '').slice(0, 400), chars: String((rC && rC.reply) || '').length };
         } catch (e) { out.chat = { ok: false, error: String((e && e.message) || e).slice(0, 120) }; }
         let wavSt = null;
@@ -30695,7 +30705,7 @@ const server = http.createServer(async (req, res) => {
         const engineAc = (fOkAc.length || pickModelAc) ? 'gemini' : aiEngineNow();
         // 4.652: lang من البودي — ar|en، ولو مش مبعوت بيتحدد من لغة الرسالة
         const langAc = aiLangNorm(bAc.lang || bAc.language);
-        const rAc = await aiReply(msgModelAc, bAc.history, engineAc, hintAc, filesBinAc, pickModelAc ? pickModelAc.provider : '', langAc);
+        const rAc = await aiReply(msgModelAc, bAc.history, engineAc, hintAc, filesBinAc, pickModelAc ? pickModelAc.provider : '', langAc, false);
         AI_CODE_MODE = false;
         // 4.650: سطر تشخيص لكل طلب — بيقول لو الـhistory فيها الرسالة نفسها، والرد طوله وحاله
         aiChatNote({ at: new Date().toISOString(), path: 'chat', uid: aiHashShort(me.id), msgLen: msgAc.length,
