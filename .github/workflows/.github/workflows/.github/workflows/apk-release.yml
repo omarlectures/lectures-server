@@ -1,0 +1,44 @@
+name: APK release mirror
+
+# Mirrors the published APK to a GitHub Release so /api/app/download can redirect here
+# instead of spending Supabase egress. Triggered by hand with the version it belongs to.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'versionName (e.g. 4.729)'
+        required: true
+      code:
+        description: 'versionCode (e.g. 476)'
+        required: true
+      sha:
+        description: 'sha256 of the APK (hex)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the APK from the server
+        run: |
+          set -euo pipefail
+          curl -fsSL -o apk.apk "https://lectures-server-production.up.railway.app/api/app/download?v=${{ inputs.code }}&sha=${{ inputs.sha }}"
+          ls -l apk.apk
+      - name: Verify sha256
+        run: |
+          set -euo pipefail
+          echo "${{ inputs.sha }}  apk.apk" | sha256sum -c -
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="v${{ inputs.version }}"
+          ASSET="topy-one-${{ inputs.version }}.apk"
+          cp apk.apk "$ASSET"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "TOPY One ${{ inputs.version }}" --notes "APK mirror for versionCode ${{ inputs.code }} (sha256 ${{ inputs.sha }}). Same package and signing certificate as the app published on the server."
+          gh release upload "$TAG" "$ASSET" --clobber
+          gh release view "$TAG" --json assets --jq '.assets[] | .name + " " + (.size|tostring)'
