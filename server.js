@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.682';
+const SERVER_VER = '4.683';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -1746,6 +1746,34 @@ function saveAppRatings() { writeJson(path.join(DATA, 'app-ratings.json'), appRa
 appRatings = readJson(path.join(DATA, 'app-ratings.json'), []) || [];
 if (!Array.isArray(appRatings)) appRatings = [];
 function savePushTokens() { try { writeJson(path.join(DATA, 'push-tokens.json'), pushTokens); } catch (e) { } }
+function pushRegistrationInfo(body, platform, pushVersion) {
+  const declared = Array.isArray(body.capabilities) ? body.capabilities : [];
+  const androidV3 = platform === 'android' && pushVersion >= 3;
+  const bgReplyVersion = androidV3 && declared.includes('bg_reply') && body.bgReplyVersion === 1 ? 1 : 0;
+  const channelsVersion = androidV3 && declared.includes('channels') && body.channelsVersion === 1 ? 1 : 0;
+  const capabilities = [];
+  if (bgReplyVersion) capabilities.push('bg_reply');
+  if (channelsVersion) capabilities.push('channels');
+  const appVersion = androidV3 && typeof body.appVersion === 'string' && /^[0-9A-Za-z][0-9A-Za-z._+\-]{0,39}$/.test(body.appVersion)
+    ? body.appVersion : '';
+  const deviceId = androidV3 && typeof body.deviceId === 'string'
+    && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.deviceId)
+    ? body.deviceId.toLowerCase() : '';
+  const channelIds = {};
+  if (channelsVersion && body.channelIds && typeof body.channelIds === 'object' && !Array.isArray(body.channelIds)) {
+    for (const category of PUSH_ANDROID_CHANNELS) {
+      const raw = Object.prototype.hasOwnProperty.call(body.channelIds, category) ? body.channelIds[category] : '';
+      const id = verifiedAndroidChannelId(category, raw);
+      if (id) channelIds[category] = id;
+    }
+    if (body.channelIds.topy_default === 'topy_default') channelIds.topy_default = 'topy_default';
+  }
+  return { pushVersion, platform, capabilities, bgReplyVersion, channelsVersion, appVersion, deviceId, channelIds };
+}
+function verifiedAndroidChannelId(category, id) {
+  if (!PUSH_ANDROID_CHANNELS.has(category) || typeof id !== 'string' || !id.startsWith(category + '_')) return '';
+  return /^[A-Za-z0-9_-]{1,64}$/.test(id.slice(category.length + 1)) ? id : '';
+}
 function fcmServiceAccount() {
   if (!FCM_SA_RAW) return null;
   try {
@@ -1799,6 +1827,7 @@ function pushPreview(msg) {
 // ===== 4.147: تفضيلات الإشعارات =====
 // تصنيف ثابت لكل دفعة عشان مفتاح التطبيق يطابقه. أي نوع مش هنا = مش مصنّف = بيتبعت زي الأول.
 // 4.150: statuses = إشعارات الحالة، افتراضي مفتوح زي الباقي
+const PUSH_ANDROID_CHANNELS = new Set(['messages', 'comments', 'likes', 'follows', 'statuses']);
 const NOTIF_CATEGORIES = ['likes', 'comments', 'follows', 'messages', 'calls', 'mentions', 'statuses'];
 // 4.148: المشاركة تفاعل مع المحتوى، فبتدخل تحت مفتاح likes (مفيش مفتاح سابع)
 const PUSH_TYPE_CATEGORY = { like: 'likes', share: 'likes', comment: 'comments', follow: 'follows', message: 'messages', msg: 'messages', call: 'calls', mention: 'mentions', status: 'statuses' };
@@ -1950,6 +1979,7 @@ async function fcmSendToUser(uid, data, retryDepth) {
   if (!sa) return;
   // 4.147: مفتاح مقفول أو إيقاف مؤقت = الدفعة مش بتتبعت. الإشعار في التطبيق بيفضل زي ما هو.
   if (!pushAllowed(uid, data)) return;
+  if (Number(retryDepth || 0) > 0 && !queuedChatPushAllowed(uid, data)) return;
   const list = pushTokens[uid] || [];
   if (!list.length) return;
   const access = await fcmAccessToken();
@@ -1974,6 +2004,9 @@ async function fcmSendToUser(uid, data, retryDepth) {
   }
   let transientFail = false;
   for (const item of list) {
+    // Recheck after token lookup and before each provider send: a queued chat push
+    // must respect a room mute set after the original message was queued.
+    if (Number(retryDepth || 0) > 0 && !queuedChatPushAllowed(uid, data)) break;
     try {
       // 4.120: كلاينت v2 بيستلم ids بس وبينزّل النص بنفسه — مفيش نص بيتبعت لجوجل
       let payload = pushCat ? Object.assign({}, data, { category: pushCat }) : data;
@@ -1986,16 +2019,28 @@ async function fcmSendToUser(uid, data, retryDepth) {
         if (!v2.type) v2.type = 'msg';
         payload = v2;
       }
-      // 4.354: كل الإشعارات بقت على قناة التطبيق الثابتة topy_default (IMPORTANCE_HIGH في التطبيق).
-      // من غير channel_id أندرويد بيرسم على القناة الافتراضية، ولو أهميتها MIN الإشعار بيوصل ساكت.
-      const androidObj = { priority: 'high', notification: { channel_id: 'topy_default' } };
+      // Legacy devices and other push types keep their original delivery mode.
+      const capable = item.platform === 'android' && Number(item.pushVersion) >= 3 && Array.isArray(item.capabilities);
+      const categorized = capable && item.channelsVersion === 1 && item.capabilities.includes('channels');
+      const channel = categorized && PUSH_ANDROID_CHANNELS.has(pushCat) ? pushCat : 'topy_default';
+      const chatData = capable && item.bgReplyVersion === 1 && item.capabilities.includes('bg_reply')
+        && pushCat === 'messages' && !!data.roomId && !!data.msgId;
+      if (chatData) {
+        payload = { roomId: String(data.roomId), msgId: String(data.msgId), bg_reply: '1' };
+      } else if (data.msgId) {
+        payload = Object.assign({}, payload);
+        delete payload.msgId;
+      }
+      if (categorized) payload = Object.assign({}, payload, { channel });
+      const android = { priority: 'high' };
+      const actualChannelId = categorized && item.channelIds && verifiedAndroidChannelId(channel, item.channelIds[channel]);
+      if (!chatData) android.notification = { channel_id: actualChannelId || 'topy_default' };
+      const message = { token: item.token, data: payload, android };
+      if (!chatData && notifObj) message.notification = notifObj;
       const r = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Authorization': 'Bearer ' + access, 'Content-Type': 'application/json' },
-        // 4.329: البث notification payload · 4.338: الرسايل كمان — data-only مش بيرسم والتطبيق مقفول
-        body: JSON.stringify(notifObj
-          ? { message: { token: item.token, notification: notifObj, data: payload, android: androidObj } }
-          : { message: { token: item.token, data: payload, android: androidObj } })
+        body: JSON.stringify({ message })
       });
       // 4.247: بنسجّل رد جوجل — كود الحالة ومعرّف الرسالة — عشان يبقى فيه دليل مش تخمين
       let bodyTxt = '';
@@ -2025,23 +2070,31 @@ async function fcmSendToUser(uid, data, retryDepth) {
   // 4.658: فشل مؤقت (شبكة/5xx) — الدفعة بتتحفظ وتتعاد لوحدها
   if (transientFail && Number(retryDepth || 0) < 3) pushRetryAdd(uid, data, Number(retryDepth || 0));
 }
+function roomPushMuted(room, uid, now = Date.now()) {
+  const pr = (room.prefs && room.prefs[uid]) || {};
+  if (pr.mutedForever === true) return true;
+  if (pr.mutedUntil && Date.parse(pr.mutedUntil) > now) return true;
+  return pr.muted === true && !pr.mutedUntil;
+}
+function queuedChatPushAllowed(uid, data) {
+  if (!data.roomId || pushCategory(data) !== 'messages') return true;
+  const room = roomById(String(data.roomId));
+  const recipient = userById(uid);
+  return !!room && !!recipient && Array.isArray(room.members) && room.members.includes(uid)
+    && !roomPushMuted(room, uid) && !requestHiddenFrom(room, recipient);
+}
 function notifyPush(room, msg) {
   try {
     if (!fcmServiceAccount()) return;
     const members = Array.isArray(room.members) ? room.members : [];
-    const mutedNow = (uid) => {
-      const pr = (room.prefs && room.prefs[uid]) || {};
-      if (pr.mutedForever === true) return true;
-      if (pr.mutedUntil && new Date(pr.mutedUntil).getTime() > Date.now()) return true;
-      return pr.muted === true && !pr.mutedUntil && pr.mutedForever !== true;
-    };
-    const targets = members.filter((id) => id !== msg.uid && !mutedNow(id) && !senderMutedFor(id, msg.uid) && !requestHiddenFrom(room, userById(id)));
+    const targets = members.filter((id) => id !== msg.uid && !roomPushMuted(room, id) && !senderMutedFor(id, msg.uid) && !requestHiddenFrom(room, userById(id)));
     if (!targets.length) return;
     const sender = userById(msg.uid);
     const senderName = (sender && (sender.displayName || sender.username)) || 'TOPY One';
     const title = room.kind === 'dm' ? senderName : ((room.name || '') + (senderName ? ' • ' + senderName : ''));
     const data = {
       roomId: String(room.id),
+      msgId: String(msg.id || ''),
       // 4.147: الرسائل كانوا من غير type، فالتصنيف بيتحدد هنا صريح
       category: 'messages',
       title: String(title || senderName).slice(0, 120),
@@ -31538,10 +31591,21 @@ const server = http.createServer(async (req, res) => {
         if (uid !== me.id) pushTokens[uid] = (pushTokens[uid] || []).filter((x) => x.token !== token);
       }
       const list = pushTokens[me.id] || (pushTokens[me.id] = []);
-      const found = list.find((x) => x.token === token);
-      if (found) { found.ts = new Date().toISOString(); found.platform = platform; found.pushVersion = pushVersion; }
-      else list.push({ token: token, platform: platform, pushVersion: pushVersion, ts: new Date().toISOString() });
-      if (list.length > 20) pushTokens[me.id] = list.slice(-20);
+      if (pushVersion < 3 || platform !== 'android') {
+        const found = list.find(x => x.token === token);
+        if (found) {
+          found.ts = new Date().toISOString(); found.platform = platform; found.pushVersion = pushVersion;
+          // A downgrade keeps the existing legacy record/order, but clears v3-only state.
+          for (const key of ['capabilities', 'bgReplyVersion', 'channelsVersion', 'appVersion', 'deviceId', 'channelIds']) delete found[key];
+        } else list.push({ token: token, platform: platform, ts: new Date().toISOString(), pushVersion: pushVersion });
+        if (list.length > 20) pushTokens[me.id] = list.slice(-20);
+      } else {
+        const registration = pushRegistrationInfo(body, platform, pushVersion);
+        // The random installation ID is only compared within this authenticated account.
+        const kept = list.filter(x => x.token !== token && !(registration.deviceId && x.deviceId === registration.deviceId));
+        kept.push(Object.assign({ token, ts: new Date().toISOString() }, registration));
+        pushTokens[me.id] = kept.slice(-20);
+      }
       savePushTokens();
       pushReg.ok++;
       return send(res, 200, { ok: true, count: pushTokens[me.id].length });
