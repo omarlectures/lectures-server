@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.674';
+const SERVER_VER = '4.675';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -9546,8 +9546,10 @@ async function aiTtsRun(text, voice, lang) {
 async function aiGeminiTtsRun(text, voice, lang) {
   const keyT = geminiKeyNow();
   if (!keyT) return { ok: false, error: 'no_gemini_key' };
+  // 4.675: أي اسم صوت من المزوّد بيمشي (المزوّد هو اللي يرفض الغلط)، والفاضي بيرجع للافتراضي
   const wantV = String(voice || '').trim();
-  const voiceT = AI_VOICES.indexOf(wantV) >= 0 ? wantV : aiVoiceName();
+  const voiceOk = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/.test(wantV);
+  const voiceT = voiceOk ? wantV : aiVoiceName();
   const langT = (lang === 'en' || lang === 'ar' || lang === 'ar-EG') ? lang : aiVoiceLang();
   const lead = langT === 'en' ? 'Read this text exactly as written, in English: ' : 'اقرأ النص ده بالحرف من غير أي زيادة، بالمصري: ';
   const ck = ttsCacheKey(String(text || '').slice(0, 1200), voiceT, langT);
@@ -9579,9 +9581,81 @@ async function aiGeminiTtsRun(text, voice, lang) {
       tries.push({ model: modelT, error: String((e && e.message) || e).slice(0, 160) });
     }
   }
+  // 4.675: لو الصوت اللي اتبعت مش مدعوم عند المزوّد، بنجرب مرة واحدة بالصوت الافتراضي
+  // بدل ما الرد الصوتي كله يفشل. الرد بيقول صريح إنه رجع للافتراضي.
+  if (voiceT !== aiVoiceName()) {
+    const retryT = await aiGeminiTtsRun(text, aiVoiceName(), langT);
+    if (retryT && retryT.ok) {
+      retryT.voiceFallback = true;
+      retryT.voiceAsked = voiceT;
+      retryT.tries = tries;
+      return retryT;
+    }
+  }
   return { ok: false, error: 'tts_unavailable', voice: voiceT, lang: langT, tries: tries };
 }
 TTS_RUNNERS.gemini = aiGeminiTtsRun;
+// 4.675: قايمة الأصوات بقت من المزوّد نفسه (GET /v1beta/voices) بدل ما تكون مكتوبة بإيدنا.
+// لو المزوّد رفض، بنرجّع الـ٣٠ صوت المعلنين في توثيق جوجل ومصدرها مكتوب في الرد (docs-fallback).
+const AI_VOICES_DOC = [
+  ['Zephyr', 'Bright'], ['Puck', 'Upbeat'], ['Charon', 'Informative'], ['Kore', 'Firm'],
+  ['Fenrir', 'Excitable'], ['Leda', 'Youthful'], ['Orus', 'Firm'], ['Aoede', 'Breezy'],
+  ['Callirrhoe', 'Easy-going'], ['Autonoe', 'Bright'], ['Enceladus', 'Breathy'], ['Iapetus', 'Clear'],
+  ['Umbriel', 'Easy-going'], ['Algieba', 'Smooth'], ['Despina', 'Smooth'], ['Erinome', 'Clear'],
+  ['Algenib', 'Gravelly'], ['Rasalgethi', 'Informative'], ['Laomedeia', 'Upbeat'], ['Achernar', 'Soft'],
+  ['Alnilam', 'Firm'], ['Schedar', 'Even'], ['Gacrux', 'Mature'], ['Pulcherrima', 'Forward'],
+  ['Achird', 'Friendly'], ['Zubenelgenubi', 'Casual'], ['Vindemiatrix', 'Gentle'], ['Sadachbia', 'Lively'],
+  ['Sadaltager', 'Knowledgeable'], ['Sulafat', 'Warm']
+];
+let AI_VOICES_CACHE = { at: 0, lang: null, data: null };
+function aiVoicesMapRow(v) {
+  const rawId = String(v.id || v.name || '');
+  const id = rawId.indexOf('/') >= 0 ? rawId.split('/').pop() : rawId;
+  return {
+    id: id,
+    name: String(v.displayName || v.display_name || id || ''),
+    desc: String(v.description || ''),
+    lang: String(v.languageCode || v.language_code || ''),
+    gender: String(v.gender || ''),
+    accent: String(v.accent || ''),
+    pitch: String(v.pitch || ''),
+    contexts: Array.isArray(v.contexts) ? v.contexts.slice(0, 6) : [],
+    supported: AI_VOICES.indexOf(id) >= 0
+  };
+}
+async function aiVoicesCatalog(langCode) {
+  const keyV = geminiKeyNow();
+  const wantLang = String(langCode || '').trim().slice(0, 20);
+  if (!keyV) return { ok: false, source: 'no_gemini_key', error: 'no_gemini_key', count: 0, voices: [] };
+  const nowV = Date.now();
+  if (AI_VOICES_CACHE.data && AI_VOICES_CACHE.lang === wantLang && (nowV - AI_VOICES_CACHE.at) < 3600000) return AI_VOICES_CACHE.data;
+  const qs = ['page_size=1000', 'type=prebuilt'];
+  if (wantLang) qs.push('language_code=' + encodeURIComponent(wantLang));
+  let out = null;
+  try {
+    const rV = await fetch(GEMINI_BASE + '/v1beta/voices?' + qs.join('&') + '&key=' + encodeURIComponent(keyV));
+    const tV = await rV.text();
+    let jV = null;
+    try { jV = JSON.parse(tV); } catch (e) { jV = null; }
+    if (rV.ok && jV && Array.isArray(jV.voices) && jV.voices.length) {
+      out = { ok: true, source: 'provider', status: rV.status, count: jV.voices.length, voices: jV.voices.map(aiVoicesMapRow) };
+    } else {
+      out = { ok: false, source: 'docs-fallback', status: rV.status, error: String((jV && jV.error && (jV.error.message || jV.error.status)) || tV || '').slice(0, 200), count: 0, voices: [] };
+    }
+  } catch (e) {
+    out = { ok: false, source: 'docs-fallback', status: 0, error: String((e && e.message) || e).slice(0, 200), count: 0, voices: [] };
+  }
+  if (!out.ok) {
+    out.count = AI_VOICES_DOC.length;
+    out.voices = AI_VOICES_DOC.map(function (pair) {
+      return { id: pair[0], name: pair[0], desc: pair[1], lang: '', gender: '', accent: '', pitch: '', contexts: [], supported: AI_VOICES.indexOf(pair[0]) >= 0 };
+    });
+  }
+  out.lang = wantLang;
+  out.at = new Date().toISOString();
+  AI_VOICES_CACHE = { at: nowV, lang: wantLang, data: out };
+  return out;
+}
 // بيحط راس WAV على البايتات اللي راجعة من الموديل عشان المتصفح يشغلها
 function pcmToWav(b64, rate) {
   const pcm = Buffer.from(String(b64 || ''), 'base64');
@@ -27326,6 +27400,16 @@ const server = http.createServer(async (req, res) => {
       }
       if (!(await adminConfirmOk(req, p, req.method))) return fail(res, 400, 'confirm_required');
       // 4.464: صوت المساعد — النص بيتحول كلام حقيقي على الطبقة المجانية
+      // 4.675: نفس القايمة للوحة — عشان تتأكد من المزوّد بنفس المفتاح
+      if (p === '/api/admin/ai/voices' && req.method === 'GET') {
+        const mVl = /[?&]lang=([^&]*)/.exec(String(req.url || ''));
+        const catV2 = await aiVoicesCatalog(mVl ? decodeURIComponent(mVl[1]) : '');
+        return send(res, 200, {
+          ok: true, source: catV2.source, error: catV2.error || '', status: catV2.status || 0,
+          count: catV2.count, langQuery: catV2.lang || '', voices: catV2.voices,
+          current: aiVoiceName(), ttsProvider: ttsProviderNow(), models: AI_TTS_MODELS.slice()
+        });
+      }
       if (p === '/api/admin/ai/tts' && req.method === 'POST') {
         const bT = await readJsonBody(req);
         const txtT = String((bT && bT.text) || '').trim().slice(0, 1200);
@@ -30835,10 +30919,35 @@ const server = http.createServer(async (req, res) => {
     // نطق: بيرجّع audio/wav خام، والهيدرز بتقول الموديل والصوت واللغة
     // 4.671: قايمة الأصوات للتطبيق — نفس أسماء اللوحة، ونفس مصادقة التطبيق
     if (p === '/api/ai/tts/voices' && req.method === 'GET') {
+      // 4.675: القايمة بقت من المزوّد. الاسم القديم (name) فضل زي ما هو = اسم الصوت نفسه
+      // عشان أي كود قديم بيبعت name ما يتكسرش، والاسم المعروض بقى في display.
+      const catV0 = await aiVoicesCatalog('');
       return send(res, 200, {
         ok: true,
-        count: AI_VOICES.length,
-        voices: AI_VOICES.map(function (v) { return { name: v, nameAr: AI_VOICE_AR[v] || v }; }),
+        source: catV0.source,
+        count: catV0.count,
+        voices: catV0.voices.map(function (v) {
+          return { id: v.id, name: v.id, display: v.name, desc: v.desc, supported: v.supported, nameAr: AI_VOICE_AR[v.id] || '' };
+        }),
+        current: aiVoiceName(),
+        lang: aiVoiceLang(),
+        voiceOn: aiVoiceOn(),
+        limitPerHour: aiVoiceLimit(),
+        provider: ttsProviderNow(),
+        providers: TTS_PROVIDERS.slice()
+      }, { 'Cache-Control': 'no-store, max-age=0' });
+    }
+    // 4.675: المسار اللي التطبيق بيقرا منه منتقي الصوت. ?lang=ar-EG يفلتر من المزوّد نفسه.
+    if (p === '/api/ai/voices' && req.method === 'GET') {
+      const mVq = /[?&]lang=([^&]*)/.exec(String(req.url || ''));
+      const catV1 = await aiVoicesCatalog(mVq ? decodeURIComponent(mVq[1]) : '');
+      return send(res, 200, {
+        ok: true,
+        source: catV1.source,
+        error: catV1.error || '',
+        count: catV1.count,
+        langQuery: catV1.lang || '',
+        voices: catV1.voices,
         current: aiVoiceName(),
         lang: aiVoiceLang(),
         voiceOn: aiVoiceOn(),
