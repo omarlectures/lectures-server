@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.657';
+const SERVER_VER = '4.658';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -145,6 +145,9 @@ let saveTimer = null;
 
 const DEFAULT_SETTINGS = {
   appName: 'TOPY One',
+  // 4.658: مدة الرنة (ثانية) وسويتش تأكيد الإيميل — الاتنين بيتقروا من السيرفر
+  call_ring_seconds: 120,
+  email_verify_required: false,
   primaryColor: '#7B3DFF',
   accentColor: '#35C2FF',
   banner: '',
@@ -1897,7 +1900,48 @@ function pushStatusToSubscribers(author, st) {
     return sent;
   } catch (e) { return 0; }
 }
-async function fcmSendToUser(uid, data) {
+// 4.658: احتياطي FCM — أي دفعة تفشل فشل مؤقت بتتحفظ وتتعاد 3 مرات قبل ما تتشال
+const PUSH_RETRY = [];
+const PUSH_RETRY_TTL_MS = 30 * 60 * 1000;
+function pushRetryAdd(uid, data, tries) {
+  try {
+    if (PUSH_RETRY.length >= 300) PUSH_RETRY.shift();
+    PUSH_RETRY.push({ uid: String(uid), data: data, at: Date.now(), tries: Number(tries || 0) });
+  } catch (e) { }
+}
+function pushRetryTick() {
+  if (!PUSH_RETRY.length) return 0;
+  const now = Date.now();
+  const due = PUSH_RETRY.splice(0, PUSH_RETRY.length).filter(function (x) {
+    return x && (now - x.at) < PUSH_RETRY_TTL_MS && Number(x.tries || 0) < 3;
+  });
+  for (const it of due) {
+    try { fcmSendToUser(it.uid, it.data, Number(it.tries || 0) + 1).catch(function () { }); } catch (e) { }
+  }
+  return due.length;
+}
+// 4.658: تنضيف التوكنات الميتة تلقائيًا — اللي فشلت 3 مرات أو مفيش جهاز سجلها 60 يوم
+function pushTokenSweep() {
+  try {
+    const now = Date.now();
+    let removed = 0;
+    for (const uid of Object.keys(pushTokens)) {
+      const list = Array.isArray(pushTokens[uid]) ? pushTokens[uid] : [];
+      const keep = list.filter(function (t) {
+        const ts = Date.parse(String((t && (t.ts || t.at)) || '')) || 0;
+        const stale = ts && (now - ts > 60 * 24 * 3600 * 1000);
+        const dead = Number((t && t.fails) || 0) >= 3;
+        if (stale || dead) { removed += 1; return false; }
+        return true;
+      });
+      if (keep.length !== list.length) pushTokens[uid] = keep;
+      if (!keep.length) delete pushTokens[uid];
+    }
+    if (removed) { pushStats.pruned += removed; savePushTokens(); }
+    return removed;
+  } catch (e) { return 0; }
+}
+async function fcmSendToUser(uid, data, retryDepth) {
   const sa = fcmServiceAccount();
   if (!sa) return;
   // 4.147: مفتاح مقفول أو إيقاف مؤقت = الدفعة مش بتتبعت. الإشعار في التطبيق بيفضل زي ما هو.
@@ -1924,6 +1968,7 @@ async function fcmSendToUser(uid, data) {
     // 4.346: تفاعل الحالة كمان notification payload — data-only مش بيرسم والتطبيق مقفول
     notifObj = { title: String(data.title || 'TOPY One').slice(0, 120), body: String(data.body || 'تفاعل على حالتك').slice(0, 180) };
   }
+  let transientFail = false;
   for (const item of list) {
     try {
       // 4.120: كلاينت v2 بيستلم ids بس وبينزّل النص بنفسه — مفيش نص بيتبعت لجوجل
@@ -1957,6 +2002,7 @@ async function fcmSendToUser(uid, data) {
       pushStats.attempts += 1;
       if (okSend) pushStats.ok += 1; else pushStats.failed += 1;
       if (r.status === 404 || r.status === 400) { dead.push(item.token); pushStats.pruned += 1; }
+      else if (!okSend) { transientFail = true; item.fails = Number(item.fails || 0) + 1; }
       pushStats.last = {
         at: new Date().toISOString(),
         status: r.status,
@@ -1966,12 +2012,14 @@ async function fcmSendToUser(uid, data) {
       };
       pushLastByUid[uid] = pushStats.last;
       savePushStatsSoon();
-    } catch (e) { }
+    } catch (e) { transientFail = true; }
   }
   if (dead.length) {
     pushTokens[uid] = (pushTokens[uid] || []).filter((x) => dead.indexOf(x.token) < 0);
     savePushTokens();
   }
+  // 4.658: فشل مؤقت (شبكة/5xx) — الدفعة بتتحفظ وتتعاد لوحدها
+  if (transientFail && Number(retryDepth || 0) < 3) pushRetryAdd(uid, data, Number(retryDepth || 0));
 }
 function notifyPush(room, msg) {
   try {
@@ -6870,6 +6918,9 @@ function publicSettings(forPanel) {
     appLogo: (settings.appLogo && fileMeta[settings.appLogo]) ? settings.appLogo : null,
     appLogoUrl: (settings.appLogo && fileMeta[settings.appLogo]) ? '/api/app/logo' : null,
     bannerOn: !!settings.bannerOn,
+    // 4.658: سويتش تأكيد الإيميل ومدة الرنة — التطبيق بيقراهم من هنا
+    email_verify_required: settings.email_verify_required === true,
+    call_ring_seconds: Math.round(callRingMs() / 1000),
     // 4.321: شاشة البداية
     splash_loader: String(settings.splash_loader || ''),
     splash_seconds: Math.max(0, Math.min(10, Math.floor(Number(settings.splash_seconds) || 0))),
@@ -12893,6 +12944,8 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       <div class="navGroup">المراقبة والأمان</div>
       <button data-tab="devices">الأجهزة</button>
       <button data-tab="crashes">الأعطال</button>
+      <button data-tab="mail">البريد</button>
+      <button data-tab="calls">المكالمات</button>
       <button data-tab="storage">التخزين</button>
       <button data-tab="security">الأمان</button>
       <button data-tab="audit">سجل العمليات</button>
@@ -13869,6 +13922,34 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       </div>
       <p class="hint" id="crashCount" style="font-weight:700;color:var(--text);margin-top:12px"></p>
       <div id="crashList" class="aset"></div>
+    </div>
+
+    <div class="card hidden" id="tab-mail">
+      <h2>البريد</h2>
+      <p class="hint">حالة إرسال البريد على السيرفر. لو المفاتيح ناقصة، الأسماء الناقصة بتظهر بالحرف. زرار الاختبار بيبعت رسالة حقيقية.</p>
+      <div style="margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <input id="mailTo" type="text" placeholder="إيميل الاختبار (اختياري)" style="flex:1 1 220px">
+        <button class="small primary" id="mailTestBtn">ابعت رسالة اختبار</button>
+        <span class="m" id="st-mail"></span>
+      </div>
+      <div id="mailBox" class="aset" style="margin-top:12px"></div>
+      <div style="margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="mailVerifyReq"> تأكيد الإيميل مطلوب للتسجيل</label>
+        <button class="small" id="mailVerifySave">حفظ</button>
+        <span class="m" id="st-mailverify"></span>
+      </div>
+    </div>
+
+    <div class="card hidden" id="tab-calls">
+      <h2>المكالمات</h2>
+      <p class="hint">مدة الرنة قبل ما المكالمة تتعتبر فايتة، وحالة خادم TURN، وسجل آخر ١٠٠ مكالمة (السجل بيتحفظ ٩٠ يوم).</p>
+      <div style="margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <label style="display:flex;gap:8px;align-items:center">مدة الرنة (ثانية) <input id="callRingSec" type="number" min="30" max="600" style="width:96px"></label>
+        <button class="small primary" id="callRingSave">حفظ</button>
+        <span class="m" id="st-calls"></span>
+      </div>
+      <div id="callTurnBox" class="aset" style="margin-top:12px"></div>
+      <div id="callLogBox" class="aset" style="margin-top:12px"></div>
     </div>
 
     <div class="card hidden" id="tab-arrange">
@@ -19809,6 +19890,76 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     if (!iso) return 'غير معروف';
     try { return new Date(iso).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return String(iso); }
   }
+  function mailRow(k, v){ return '<div class="m" dir="ltr" style="text-align:left">' + esc(k) + ': ' + esc(v) + '</div>'; }
+  function mailInfo(){
+    var box = $('mailBox');
+    if (!box) return;
+    box.innerHTML = '<p class="hint">بيقرأ حالة البريد…</p>';
+    var toEl = $('mailTo');
+    var to = toEl ? String(toEl.value || '').trim() : '';
+    api('/api/admin/mail-test', { method:'POST', body:{ to: to } }).then(function(d){
+      var h = '';
+      h += '<div class="item"><div class="t">' + (d && d.ready ? 'البريد متظبط على السيرفر' : 'البريد مش متظبط') + '</div>';
+      if (d && d.ready) {
+        h += mailRow('host', String(d.host || ''));
+        h += mailRow('port', String(d.port || ''));
+        h += mailRow('secure', d.secure ? 'TLS' : 'بدون');
+        h += mailRow('from', String(d.from || ''));
+        h += mailRow('user', String(d.user || ''));
+        if (d.sent) h += '<div class="m" style="color:var(--ok,#3ecf8e)">وصلت رسالة الاختبار لـ ' + esc(String(d.to || '')) + '</div>';
+        else h += '<div class="m" style="color:var(--warn,#e0b341)">الرسالة مبعتتش: ' + esc(String(d.reason || 'سبب غير معروف')) + '</div>';
+      } else {
+        h += '<div class="m">المتغيرات الناقصة على السيرفر:</div>';
+        var miss = (d && d.missing) || [];
+        if (!miss.length) h += mailRow('ناقص', 'مفيش — المشكلة مش في المفاتيح');
+        for (var i = 0; i < miss.length; i++) h += mailRow('ناقص', String(miss[i]));
+        h += '<div class="m">بعد ما تتحط في Railway، اضغط «ابعت رسالة اختبار» تاني.</div>';
+      }
+      h += '</div>';
+      box.innerHTML = h;
+    }).catch(function(e){ box.innerHTML = '<p class="hint">' + esc(appErrText(e)) + '</p>'; });
+  }
+  function loadMailPanel(){
+    mailInfo();
+    api('/api/settings').then(function(d){
+      var s = (d && d.settings) || {};
+      var cb = $('mailVerifyReq');
+      if (cb) cb.checked = s.email_verify_required === true;
+    }).catch(function(){ });
+  }
+  function callWhen(v){
+    var s = String(v || '');
+    if (!s) return '';
+    return s.slice(0, 16).replace('T', ' ');
+  }
+  function loadCallsPanel(){
+    var boxT = $('callTurnBox');
+    var boxL = $('callLogBox');
+    if (boxT) boxT.innerHTML = '<p class="hint">بيقرأ…</p>';
+    api('/api/admin/calls').then(function(d){
+      var sec = $('callRingSec');
+      if (sec) sec.value = String((d && d.ringSeconds) || 120);
+      var tt = (d && d.turn) || {};
+      var h = '<div class="item"><div class="t">TURN: ' + esc(String(tt.provider || 'none')) + '</div>';
+      h += '<div class="m">الكاش: ' + (tt.cached ? 'جاهز' : 'لسه محصلش') + (tt.exp ? ' · بينتهي ' + esc(callWhen(tt.exp)) : '') + '</div>';
+      if (tt.lastError) h += '<div class="m" style="color:var(--warn,#e0b341)">آخر خطأ: ' + esc(String(tt.lastError).slice(0, 160)) + '</div>';
+      h += '<div class="m">مكالمات شغالة دلوقتي: ' + esc(String((d && d.liveNow) || 0)) + '</div>';
+      h += '</div>';
+      if (boxT) boxT.innerHTML = h;
+      var log = (d && d.calls) || [];
+      if (!boxL) return;
+      if (!log.length) { boxL.innerHTML = '<p class="hint">مفيش مكالمات مسجّلة.</p>'; return; }
+      var g = '';
+      for (var i = 0; i < log.length; i++) {
+        var c = log[i] || {};
+        var st = c.state === 'active' ? 'شغالة' : (c.state === 'ended' ? 'خلصت' : (c.state === 'rejected' ? 'مرفوضة' : (c.state === 'missed' ? 'فايتة' : String(c.state || ''))));
+        var dirTxt = c.fromName && c.toName ? (c.fromName + ' ← ' + c.toName) : '';
+        g += '<div class="item"><div class="t">' + esc(dirTxt) + ' · ' + esc(c.kind === 'video' ? 'فيديو' : 'صوت') + '</div>';
+        g += '<div class="m">' + esc(callWhen(c.createdAt)) + ' · ' + esc(st) + (c.durationSec ? ' · ' + esc(String(c.durationSec)) + ' ثانية' : '') + '</div></div>';
+      }
+      boxL.innerHTML = g;
+    }).catch(function(e){ if (boxT) boxT.innerHTML = '<p class="hint">' + esc(appErrText(e)) + '</p>'; });
+  }
   function loadCrashes(){
     var box = $('crashList');
     if (!box) return;
@@ -19839,9 +19990,19 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
           h += '<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12px;color:var(--accent)">الستاك كامل</summary>';
           h += '<pre dir="ltr" style="text-align:left;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto;font-size:11px;line-height:1.5;margin:8px 0 0;padding:8px;border-radius:8px;background:rgba(255,255,255,0.04)">' + esc(x.stack) + '</pre></details>';
         }
+        h += '<div style="margin-top:8px"><button class="small" data-crashdel="' + esc(String(x.id || '')) + '">مسح البلاغ</button></div>';
         h += '</div>';
       }
       box.innerHTML = h;
+      var delBtns = box.querySelectorAll('[data-crashdel]');
+      for (var d = 0; d < delBtns.length; d++) {
+        delBtns[d].addEventListener('click', function () {
+          var idc = this.getAttribute('data-crashdel');
+          if (!idc) return;
+          this.disabled = true;
+          api('/api/admin/crashes/' + encodeURIComponent(idc), { method:'DELETE' }).then(function(){ loadCrashes(); }).catch(function(e){ alert(appErrText(e)); });
+        });
+      }
     }).catch(function(e){ box.innerHTML = '<p class="hint">' + esc(appErrText(e)) + '</p>'; });
   }
   function renderLockTrail(locks){
@@ -20920,6 +21081,8 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     { k:'chat', label:'الدردشة', cards:['chat'] },
     { k:'devices', label:'الأجهزة', cards:['devices'] },
     { k:'crashes', label:'الأعطال', cards:['crashes'] },
+    { k:'mail', label:'البريد', cards:['mail'] },
+    { k:'calls', label:'المكالمات', cards:['calls'] },
     { k:'security', label:'الأمان', cards:['security'] },
     { k:'audit', label:'سجل العمليات', cards:['audit'] },
     { k:'statuses', label:'اليوميات', cards:['statuses'] },
@@ -20930,7 +21093,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
   var NOTBUILT = ['video', 'products', 'search', 'web', 'html', 'quiz', 'stickers', 'audio', 'player', 'social', 'chatroom', 'chatsfinder', 'submenu', 'rss', 'cards', 'textimg', 'offices', 'forum', 'game', 'latest', 'qr', 'lastvisited', 'twod', 'pdf', 'anon', 'plugin', 'aicreate', 'notifs'];
   var NOTBUILT_NOTE = 'قيد البناء — البيانات بتتحفظ ومش بتظهر.';
   var curTabKey = 'overview';
-  var ALL_CARDS = ['flags','apps','billing','verifyreq','storage','imagegen','youtube','tiktok','feeds','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review','audit','statuses','postbg','whatsnew','storymusic'];
+  var ALL_CARDS = ['flags','apps','billing','verifyreq','storage','imagegen','youtube','tiktok','feeds','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','mail','calls','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review','audit','statuses','postbg','whatsnew','storymusic'];
   var revOpen = null;
   var revData = null;
   function renderReview(){
@@ -21239,6 +21402,8 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     if (id === 'appearance' || id === 'fontsounds' || id === 'bars' || id === 'texts' || id === 'behaviour' || id === 'identity' || id === 'screens') renderAppSettings();
     if (id === 'layout') renderLayout();
     if (id === 'crashes') loadCrashes();
+    if (id === 'mail') loadMailPanel();
+    if (id === 'calls') loadCallsPanel();
     if (id === 'appupdate') renderAppUpdate();
     if (id === 'listsgrid') renderListsGrid();
     if (id === 'texts') { refreshPolicy(); renderPrivacy(); renderTerms(); }
@@ -22085,6 +22250,28 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
   if (roomCreateBtn) roomCreateBtn.addEventListener('click', roomCreateNow);
   var crashRefreshBtn = $('crashRefresh');
   if (crashRefreshBtn) crashRefreshBtn.addEventListener('click', function(){ loadCrashes(); });
+  var mailTestBtn = $('mailTestBtn');
+  if (mailTestBtn) mailTestBtn.addEventListener('click', function(){ mailInfo(); });
+  var mailVerifySave = $('mailVerifySave');
+  if (mailVerifySave) mailVerifySave.addEventListener('click', function(){
+    var cb = $('mailVerifyReq');
+    var on = !!(cb && cb.checked);
+    api('/api/admin/settings', { method:'POST', body:{ email_verify_required: on } }).then(function(){
+      var st = $('st-mailverify');
+      if (st) st.textContent = on ? 'اتحفظ: تأكيد الإيميل مطلوب' : 'اتحفظ: تأكيد الإيميل اختياري';
+    }).catch(function(e){ alert(appErrText(e)); });
+  });
+  var callRingSave = $('callRingSave');
+  if (callRingSave) callRingSave.addEventListener('click', function(){
+    var sec = $('callRingSec');
+    var v = Math.round(Number(sec ? sec.value : 0));
+    if (!isFinite(v) || v < 30 || v > 600) { alert('مدة الرنة من ٣٠ لـ٦٠٠ ثانية'); return; }
+    api('/api/admin/calls/settings', { method:'POST', body:{ ringSeconds: v } }).then(function(){
+      var st = $('st-calls');
+      if (st) st.textContent = 'اتحفظ: ' + v + ' ثانية';
+      loadCallsPanel();
+    }).catch(function(e){ alert(appErrText(e)); });
+  });
   var layoutSaveBtn = $('layoutSave');
   if (layoutSaveBtn) layoutSaveBtn.addEventListener('click', function(){ saveLayout(); });
   var provBtn = $('provSave');
@@ -24358,6 +24545,12 @@ const calls = new Map();
 const CALL_LOG_MAX = 1000;
 const CALL_LOG_DAYS = 90;
 const CALL_RING_TIMEOUT_MS = 60000;
+// 4.658: مدة الرنة بقت إعداد من اللوحة (30–600 ثانية)، والافتراضي 120
+function callRingMs() {
+  const s = Number(settings.call_ring_seconds);
+  const sec = (isFinite(s) && s >= 30 && s <= 600) ? Math.round(s) : 120;
+  return sec * 1000;
+}
 function saveCallLog() { writeJson(path.join(DATA, 'calls.json'), callLog); }
 function callLogPrune() {
   const cutoff = Date.now() - CALL_LOG_DAYS * 24 * 60 * 60 * 1000;
@@ -24392,7 +24585,7 @@ function callLogView(rec, meId) {
   let state = rec.state || 'ended';
   if (state === 'ringing' && !rec.startedAt) {
     const created = Date.parse(rec.createdAt || 0);
-    if (!created || (Date.now() - created) > CALL_RING_TIMEOUT_MS) state = 'missed';
+    if (!created || (Date.now() - created) > callRingMs()) state = 'missed';
   }
   return {
     id: String(rec.id),
@@ -24955,7 +25148,7 @@ const server = http.createServer(async (req, res) => {
         comments: { payloadErrors: commentStats.payloadErrors, lastId: commentStats.lastId, lastErr: commentStats.lastErr, lastAt: commentStats.lastAt },
         tr: { hits: trStats.hits, fast: trStats.fast, model: trStats.model, fastFail: trStats.fastFail, fastOff: !trFastOn(), fastWanted: trFastWanted(), fastCoolSec: Math.max(0, Math.round((trFastCoolUntil - Date.now()) / 1000)), cache: trCacheLoaded ? trCache.size : 0, lastMs: trStats.lastMs, lastEngine: trStats.lastEngine, lastAt: trStats.lastAt, probe: trProbe },
 
-        push: { attempts: pushStats.attempts, ok: pushStats.ok, failed: pushStats.failed, pruned: pushStats.pruned, last: pushStats.last },
+        push: { attempts: pushStats.attempts, ok: pushStats.ok, failed: pushStats.failed, pruned: pushStats.pruned, retry: PUSH_RETRY.length, last: pushStats.last },
         pushPreview: { hits: pushPreviewStat.hits, last: pushPreviewStat.last },
         appAuto: { on: AUTO_PUBLISH, count: autoState.count, last: autoState.last, lastCheck: autoState.lastCheck, lastOk: autoState.lastOk, nextCheckMs: autoState.nextCheckMs, error: autoState.lastError },
         fileAuth: { mode: FILES_AUTH_MODE, unauth: fileAuthStats.unauth, last: fileAuthStats.last },
@@ -26003,10 +26196,14 @@ const server = http.createServer(async (req, res) => {
             id: String(r.id), from: String(r.from), fromName: f ? (f.displayName || f.username || '') : '',
             to: String(r.to), toName: t ? (t.displayName || t.username || '') : '',
             kind: String(r.kind || 'audio'), state: String(r.state || ''), createdAt: r.createdAt || '',
-            startedAt: r.startedAt || '', endedAt: r.endedAt || ''
+            startedAt: r.startedAt || '', endedAt: r.endedAt || '',
+            // 4.658: مدة المكالمة بالثانية
+            durationSec: (() => { const stD = r.startedAt ? Date.parse(r.startedAt) : 0; const enD = r.endedAt ? Date.parse(r.endedAt) : 0; return (stD && enD && enD > stD) ? Math.round((enD - stD) / 1000) : 0; })()
           };
         });
-      return send(res, 200, { ok: true, count: rowsC.length, total: callLog.length, calls: rowsC, liveNow: liveCalls.size, sockets: callSockets.size }, { 'Cache-Control': 'no-store, max-age=0' });
+      // 4.658: مدة الرنة الحالية وحالة TURN مع نفس الرد — اللوحة بتقرا كل حاجة من هنا
+      return send(res, 200, { ok: true, count: rowsC.length, total: callLog.length, calls: rowsC, liveNow: liveCalls.size, sockets: callSockets.size,
+        ringSeconds: Math.round(callRingMs() / 1000), turn: turnStatus() }, { 'Cache-Control': 'no-store, max-age=0' });
     }
     // 4.618: تجربة مسار رد التطبيق من اللوحة (نفس الدالة، نفس التعليمات) — أرقام حقيقية بدل التخمين
     if (p === '/api/admin/ai/app-chat-test' && req.method === 'POST') {
@@ -27450,6 +27647,15 @@ const server = http.createServer(async (req, res) => {
         const listC = crashes.slice().sort((a, b) => String((b && b.at) || '').localeCompare(String((a && a.at) || '')));
         return send(res, 200, { ok: true, count: listC.length, cap: 200, crashes: listC });
       }
+      if (p === '/api/admin/calls/settings' && req.method === 'POST') {
+        const bCS = await readJsonBody(req);
+        if (!bCS) return fail(res, 400, 'bad_json');
+        const secCS = Math.round(Number(bCS.ringSeconds));
+        if (!isFinite(secCS) || secCS < 30 || secCS > 600) return fail(res, 400, 'ring_seconds_range');
+        const nextCS = Object.assign({}, settings, { call_ring_seconds: secCS });
+        await saveSettings(nextCS);
+        return send(res, 200, { ok: true, ringSeconds: secCS });
+      }
       // 4.656: مسح بلاغ عطل واحد من اللوحة — بلاغات المراجعة الوهمية بتتلوّث القايمة
       const mCrashDel = /^\/api\/admin\/crashes\/([A-Za-z0-9_-]{4,64})$/.exec(p);
       if (mCrashDel && req.method === 'DELETE') {
@@ -28835,6 +29041,8 @@ const server = http.createServer(async (req, res) => {
           pdf_no_show_again: { type: 'bool' },
           pdf_no_show_again_default: { type: 'bool' },
           pdf_badge: { type: 'string', max: 300 },
+          call_ring_seconds: { type: 'int', min: 30, max: 600 },
+          email_verify_required: { type: 'bool' },
           anon_title: { type: 'string', max: 40 },
           anon_position: { type: 'int', min: 1, max: 99 },
           anon_notify_email: { type: 'string', max: 120 },
@@ -29389,6 +29597,10 @@ const server = http.createServer(async (req, res) => {
       // 4.161: إيميل اختياري وقت التسجيل — بيتخزن غير مؤكد لحد ما الكود يتأكد
       const regEmail = String(body.email || '').trim().toLowerCase();
       if (regEmail && validEmail(regEmail)) { user.email = regEmail; user.emailVerified = false; }
+      // 4.658: سويتش «تأكيد الإيميل مطلوب» — التسجيل من غير إيميل بيترفض وهو مفتوح
+      if (settings.email_verify_required === true && !(regEmail && validEmail(regEmail))) {
+        return fail(res, 400, 'email_required');
+      }
       users.push(user);
       saveUsers();
       const token = startSession(req, body, user);
@@ -32281,6 +32493,12 @@ const server = http.createServer(async (req, res) => {
         if (post.uid !== me.id) return fail(res, 403, 'not_yours');
         const body = await readJsonBody(req);
         if (!body) return fail(res, 400, 'bad_json');
+        // 4.658: privacy اسم مقبول في التعديل — نفس حقل الجمهور ونفس قيمه بالظبط
+        if (body.privacy !== undefined) {
+          const pvIn = String(body.privacy || '').trim();
+          if (['public', 'friends', 'close', 'only'].indexOf(pvIn) < 0) return fail(res, 400, 'bad_privacy');
+          post.audience = pvIn;
+        }
         // 4.228: تعديل الميديا بنفس قواعد الإنشاء بالظبط
         if (body.fileIds !== undefined) {
           const rawIds2 = Array.isArray(body.fileIds) ? body.fileIds : [];
@@ -35875,7 +36093,7 @@ function attachCallSignaling(server) {
     for (const [id, c] of Array.from(liveCalls.entries())) {
       // 4.655: الرنة بتفضل ١٢٠ ثانية قبل ما تتعتبر فايتة — الإشعار بيوصل بعد ثواني،
       // والمستخدم محتاج وقت يفتح التطبيق ويلتحق (الحد المطلوب ٤٥ ثانية، وإحنا على ١٢٠)
-      if (c.state === 'ringing' && now - c.at > RING_TIMEOUT_MS) {
+      if (c.state === 'ringing' && now - c.at > callRingMs()) {
         liveCalls.delete(id);
         callSend(c.from, { t: 'hangup', callId: id, reason: 'timeout' });
         callSend(c.to, { t: 'hangup', callId: id, reason: 'timeout' });
@@ -36013,6 +36231,10 @@ async function boot() {
   try { cleanupTestData(); } catch (e) { console.error('cleanup error:', e && e.message); }
   // 4.656: لو الإصدار المنشور لسه ملهوش إدخال whats-new، بيتكتب هنا وقت التشغيل
   try { const wnBoot = wnAutoForRelease(settings.appLatest); if (wnBoot) console.log('  whats-new: ' + wnBoot); } catch (e) { console.error('whats-new boot error:', e && e.message); }
+  // 4.658: إعادة إرسال الإشعارات الفاشلة + تنضيف التوكنات الميتة
+  try { const swBoot = pushTokenSweep(); if (swBoot) console.log('  push: اتشال ' + swBoot + ' توكن ميت'); } catch (e) { console.error('push sweep error:', e && e.message); }
+  setInterval(function () { try { pushRetryTick(); } catch (e) { } }, 60 * 1000);
+  setInterval(function () { try { pushTokenSweep(); } catch (e) { } }, 6 * 60 * 60 * 1000);
   attachCallSignaling(server);
   try { attachEventSignaling(server); } catch (e) { console.error('events socket error:', e && e.message); }
   // 4.365: تحديث استخدام B2 كل نص ساعة عشان تنبيه الـ٧٠٪ يشتغل لوحده
