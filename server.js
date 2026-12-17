@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.660';
+const SERVER_VER = '4.661';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -12394,6 +12394,131 @@ function deleteMessageById(roomId, messageId) {
   roomIndex[roomId] = list.map((m) => ({ id: m.id, uid: m.uid, text: String(m.text || '').slice(0, 140), type: m.type }));
   roomLast[roomId] = list.length ? list[list.length - 1] : null;
   return true;
+}
+
+// 4.661: أيقونات PWA — PNG مولّدة (مربع بنفسجي بحرف T) ومضمّنة كـbase64
+const M_ICON_180 = 'iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACX0lEQVR42u3SwW3DQAxFQRYg+OR2UpmLT3IKBFmIdlfrKCaHeBV8TtyW+yU9Pj7V3iU/CgK4+VMcHpZDSTBByWtx+EdKIoEFIvNx2D09kSCDj2k4rFyHSJDBxwQcZq3mI8jg4xQOU9b0EWTwMYjDfJV9BBnqxmEyPuBQJw5j8bGPw0x8wKFOHAbiAw514jCN1j7gUAMOo2jjAw7BoWEc5tCzDzgEh8ZwGEK7wSE4BIfgEByCQ3AIDqXBYQLBITgEh+AQHIJDcAgOwSE4LsvtHhxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccDg44IADDjjggAMOOOCAAw444IADDjjggAMOBwcccPybUn4ODjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAowCO23KHAw444IADDjjggENwCA7BITiUHgcfeu5bBRyCQ8M4+NBGBhyCQydx8KG1DDjUjIMPrTHAoWYcfJABh4Zw8EHGbzj4IAMODeHgo7iMAxx8VJZxjIOPsjKacPBRU0YrDj4KyujAwUc1GX04+CgloxsHH3VkjOBApAKLUzj4SC/jFA5EErOYgwORlCxm4kAkGYv5OCjJYeK1OCh5axM/fQEt+DAtmliAawAAAABJRU5ErkJggg==';
+const M_ICON_192 = 'iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAACj0lEQVR42u3SwZHCQAxFQQVAcSIdItvgd/fIyTO2NNigVr0Ivjrut8e5/Tx/lenc9wUlbF0UkP91wBTckHQVQH7TkFGgg9GZgPygOaNARxlGQY8yhoIeZQwFOsowCnqUMRT0KGMo6FHGUNCjjKGgRxlDAGkZIMNpaCjoUcZQ0KOMIYBUDchMmjcEkEoBGUi7DAGkOkCm0V5DAKkIkFF0wBBAAkinAzKHjhkCSAAJIH0wIEPocAAJIAEkgASQBJAAEkBqAsgEAkgACSABJAEkgASQAJIAUhdAbvIAAggggAACCCCAAAIIIIAAAggggAACCCAHEEAAAQQQQAAB5AACCCCAAAIIIIAcQAABBBBAAAEEEEAAAQQQQAA17Ov/ChBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEE0LsB3W8PgAACCCCAAAJIAEkACSABJICkISCGdKx/OQAJIAGkzwbEkA7oAUgA6SKAGNJePQCpFBBD2qUHIFUDYkjzegDSAkAMaVIPQFoDiCHN6NkCxJCGegaAGNK2HoC0GBBD2uYxBsQQPVlADNGTBcQQPVlADNGTBYQROgWAGKInC4gherKAMGpOpwYQRm3pVALCqCGdekAYtaKzChBJHdy8AxBM34rmtT84HyL8iNq6kQAAAABJRU5ErkJggg==';
+const M_ICON_512 = 'iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAKTklEQVR42u3V0U3EQBAFwQngxNelQ2QEDySAhMC+XbvrqSJYW9Pz9nhyrI/3T+AMzsuxxhO46aAWAoBzD5IgAC4+oAcC4OgDYiAA7j6gBALg7gNKIADuPqAEAuDuA0ogAE4/IAMC4PQDMiAATj8gAwLg9AMyIABOPyADAuD0AzIgAE4/IAMC4H8CZKAYAL8RoAG5APh7ABkoBsBPA2hALgD+FUAGigHwiwAakAuAPwOQgWIA/BCABhQD4FcANCAXAH8AIAPFAPjwAAsbMK4/QLMB4/oDNBswrj9AswHj+gM0GzCuP0CzAeP0AzQzMK4/QLMB4/oDNBsgAAAC4PoDlBowrj9AswHj+gM0GzCuP0CzAeP6AzQbMK4/QLMB4/oDNBsgAAAC4PoDlBowrj9AswHj+gM0GyAAAALg+gOUGjCuP0CzAQIAIACuP0CpAeP6AzQbIAAAAuD6A5QaMK4/QLMBAgAgAK4/QKkBAgAgAK4/QKkBAgAgAK4/QKkBAgAgAK4/QKkBAgAgAK4/QKkBAgAgAK4/QKkBAgAgAK4/QKkBAgAgAK4/QKkBAgAgAAIAIAAeC+D2DRAAAAEQAIB4ADwTQKEBAgAgAAIAUA6ABwKINEAAAARAAACyAfA0AJ0GCACAAAgAgAAAEAqARwFINUAAAATAowAIAAACAMCtA+A5AGoNEAAAAQBAAAAQAAAEAICbBcBDAAQJAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAAPCyAHgCAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAEAQAAAEAAABAAAAQBAAAAQAH7JzH6a+yAAAmAmAAiAAJgJAAIgAGYCgAAIgJkAIAACYCYACIAAmAkAAiAAZgKAAAiAmQAgAAJgJgAIgACYCQACIABmAiAACICZAAgAAmAmAAKAAJgJgAAgAGYCIAAIgJkACAACYCYAAoAAmAmAACAAZgIgAAiAmQAIAAJgJgACIABmJgACIABmJgACIABmAoAACICZACAAAmAmAAiAAJgJAAIgAGYCgAAIgJkAIAACYCYACIAAmAkAAiAAZgKAAAiAmQAgAAJgJgACgACYCYAAIABmAiAACICZAAgAAmAmAAKAAJgJgAAgAGYCIAAIgJkACAACYCYAAoAAmAmAACAAZgIgAAJgZgIgAAJgZgIgAAJgJgBOhAAIgJkAIAACYCYACIAAmAkAAiAAZgKAAAiAmQAgAAJgJgAIgACYCQACIABmAoAACICZACAAAmAmAAiAAJgJgAAgAGYCIAAIgJkACAACYCYAAoAAmAmAACAAZgIgAAiAmQAIAAJgJgACAOroxiEAIAACgACAAPjQCAAIAAgACAAIAAIgACAACIAAgAAgAAIAAoAACAAIAAIgACAACIAAgAAgAAIAAoAACAAIAAIgACAACIAAgAAgAAKAAIAACAACAAIgAAgACIAAIAAgAAKAAIAACAACAAIgAAgACIAAIAAgAAKAAIAACAACAAIgAAgACAAIAAgACAAIAAgAAiAAIAAIgACAACAAAgACgAAIAAgAAiAAIAAIgACAACAAAgACgAAIAAgAAiAAIAAIgAAgAJ4AARAABAAEQAAQABAAAUAAQAAEAAEAARAABAAEQAAQABAAAUAAQAAEAAEAARAABAAEQAAQABAAEAAQABAAEAAQAARAAEAAEAABAAFAAAQABAABEAAQAARAAEAAEAABAAFAAAQABAABEAAQAARAAEAAEAABAAFAAAQAAQABEAAEAARAABAAEAABQABAAAQAAQABEAAEAARAABAAEAABQABAAAQAAQABEAAEAARAABAAEAAQABAAEAAQABAABEAAQAAQAAEAAUAABAAEAAEQABAABEAAQAAQAAEAAUAABAAEAAEQABAABEAAQAAQAAFAALwCAiAACAAIgAAgACAAAoAAgAAIAAIAAiAACAAIgAAgACAAAoAAgAAIAAIAAiAACAAIgAAgACAAIAAgACAAIAAgAAiAAIAAIAACAAKAAAgACAACIAAgAAiAAIAAIAACAAKAAAgACAACIAAgAAiAAIAAIAACAAKAAAgAAgACIAAIAAiAACAAIAACgACAAAgAAgACIAAIAAiAACAAIAACgACAAAgAAgACIAAIAAiAACAAIAAgACAAIAAIgACAACAAAgACgAAIAAgAAiAAIAAIgACAACAAAgACgAAIAAgAAiAAIAAIgACAACAAAgACgAAIAALgFRAAAUAAQAAEAAEAARAABAAEQAAQABAAAUAAQAAEAAEAARAABAAEQAAQABAAAUAAQAAEAAEAAQABAAEAAQABAAFAAAQABAABEAAQAARAAEAAEAABAAFAAAQABAABEAAQAARAAEAAEAABAAFAAAQABAABEAAQAARAABAAEAABQABAAAQAAQABEAAEAARAABAAEAABQABAAAQAAQABEAAEAARAABAAEAABQABAAHxlBAAEAAQABAAEAAEQABAABEAAQAAQAAEAAUAABAAEAAEQABAABEAAQAAQAAEAAUAABAAEAAEQABAABEAAQAAQAAFAAEAABAABAAEQAAQABEAAEAAQAAFAAEAABAABAAEQAAQABEAAEAAQAAFAAEAABAABAAEQAAQABAD2CMDb4+kVEAABQABAAAQAAQABEAAEAARAABAAEAABQABAAAQAAQABEAAEAARAABAAEAABQABAAAQAAQABAAEAAQABAAEAAQBAAAA4NQAaAFDzffkFAEAAABAAAAQAAAEA4H4B0ACA1PUXAAABEAAAAQBAAAAIBEADADrXXwAABEAAAAQAgFwANAAgcv0FAEAABAAgHgANAChcfwEAEAABABAADQC4/fUXAAABEAAAAdAAgNtffwEAEAABABAADQC4/fUXAAAB0ACA0vUXAAAB0ACA0vUXAAAB0ACA0vUXAAAB0ACA0vUXAAAB0ACA0vUXAAAB0ACA0vUXAAAB0ACA0vUXAAAB0ACA0vX/YwA0AODq118AAARAAwBK1/9fAdAAgOtefwEAEAANAChd/wMCoAEAV7z+AgAgABoAULr+hwVAAwCudf2PDIAGAFzo+gsAgABoAEDp+h8fAA0AuMT1PyUAGgCw//U/KwAaALD59T8xABoAsPP1PzcAGgCw7fU/PQAaALDn9RcAAAHQAIDS9X9RADQAYLfr/7oAyADAPqd/QQA0AGCT678gABoAsMP1XxMADQBYfv2XBUADANZe/5UB0ACAhdd/cQA0AGDhBV4cABkAnP50ADQAcP27AdAAwPXvBkAGAKc/HQANAFz/bgBkAHD60wHQAMD17wZABgCnPx0ADQBc/24AZABw+tMBkAHA6U8HQAYApz8dABkAnP50AGQAcPrTAZABwOlPB0AGAKc/HQAZAJz+dACUAHD36wFQAsDdrwdACQB3vx4AJQDid18AxAAc/frpEwA9ABdfAJAEcO5LvgDr1FbRrOdWQwAAAABJRU5ErkJggg==';
+
+
+function mShellHtml() {
+  const B = appBrand();
+  const name = String(B.name || 'TOPY One');
+  const bg = String(B.bg || '#0a0a0e');
+  const accent = String(B.accent || '#35C2FF');
+  const parts = [];
+  parts.push('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">');
+  parts.push('<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">');
+  parts.push('<title>' + escHtml(name) + '</title>');
+  parts.push('<link rel="manifest" href="/m/manifest.webmanifest">');
+  parts.push('<link rel="apple-touch-icon" href="/m/icon-180.png">');
+  parts.push('<meta name="apple-mobile-web-app-capable" content="yes">');
+  parts.push('<meta name="mobile-web-app-capable" content="yes">');
+  parts.push('<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">');
+  parts.push('<meta name="apple-mobile-web-app-title" content="' + escHtml(name) + '">');
+  parts.push('<meta name="theme-color" content="' + bg + '">');
+  parts.push('<style>');
+  parts.push(':root{--bg:' + bg + ';--accent:' + accent + ';--line:rgba(255,255,255,.09);--muted:rgba(255,255,255,.6);--card:rgba(255,255,255,.045)}');
+  parts.push('*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}');
+  parts.push('html,body{margin:0;background:var(--bg);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,sans-serif}');
+  parts.push('body{padding-bottom:calc(74px + env(safe-area-inset-bottom));overscroll-behavior-y:contain}');
+  parts.push('.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:rgba(10,10,14,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}');
+  parts.push('.top b{font-size:17px}');
+  parts.push('.btn{border:0;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;background:var(--accent);color:#08131a}');
+  parts.push('.btn.ghost{background:rgba(255,255,255,.08);color:#fff}');
+  parts.push('.wrap{padding:12px 12px 0;max-width:680px;margin:0 auto}');
+  parts.push('.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}');
+  parts.push('.row{display:flex;align-items:center;gap:10px}');
+  parts.push('.av{width:40px;height:40px;border-radius:50%;object-fit:cover;background:rgba(255,255,255,.12);flex:0 0 auto}');
+  parts.push('.nm{font-weight:700;font-size:14px}.mt{color:var(--muted);font-size:12px}');
+  parts.push('.tx{font-size:15px;line-height:1.65;margin:10px 0 0;white-space:pre-wrap;word-break:break-word}');
+  parts.push('.im{width:100%;border-radius:14px;margin-top:10px;display:block}');
+  parts.push('.acts{display:flex;gap:16px;margin-top:10px;color:var(--muted);font-size:13px}');
+  parts.push('.acts button{background:none;border:0;color:inherit;font:inherit;display:flex;gap:6px;align-items:center;padding:4px 0}');
+  parts.push('.acts button.on{color:#ff5d7a}');
+  parts.push('.nav{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;justify-content:space-around;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,14,.92);border-top:1px solid var(--line);backdrop-filter:blur(14px)}');
+  parts.push('.nav button{background:none;border:0;color:var(--muted);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 16px;border-radius:12px}');
+  parts.push('.nav button.on{color:var(--accent)}');
+  parts.push('.field{width:100%;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font-size:16px;margin-bottom:10px}');
+  parts.push('.hint{color:var(--muted);font-size:12.5px;line-height:1.7}');
+  parts.push('.err{color:#ff6b81;font-size:13px;min-height:18px;margin-top:6px}');
+  parts.push('.hide{display:none!important}');
+  parts.push('.big{font-size:26px;font-weight:800}');
+  parts.push('.stats{display:flex;gap:18px;margin-top:12px}');
+  parts.push('.stats div{text-align:center}.stats b{display:block;font-size:16px}');
+  parts.push('</style></head><body>');
+  parts.push('<div class="top"><b>' + escHtml(name) + '</b><button class="btn ghost hide" id="out">خروج</button></div>');
+  // login
+  parts.push('<div class="wrap" id="loginView"><div class="card" style="margin-top:24px">');
+  parts.push('<div class="big" style="margin-bottom:6px">أهلاً بيك</div>');
+  parts.push('<div class="hint" style="margin-bottom:14px">ادخل بحسابك في ' + escHtml(name) + ' — نفس الحساب اللي في التطبيق.</div>');
+  parts.push('<input class="field" id="u" placeholder="اسم المستخدم" autocapitalize="none" autocomplete="username">');
+  parts.push('<input class="field" id="p" type="password" placeholder="كلمة السر" autocomplete="current-password">');
+  parts.push('<button class="btn" id="go" style="width:100%">دخول</button>');
+  parts.push('<div class="err" id="loginErr"></div>');
+  parts.push('</div></div>');
+  // feed
+  parts.push('<div class="wrap hide" id="feedView"><div id="feed"></div><div class="hint" id="feedEnd" style="text-align:center;padding:18px 0"></div></div>');
+  // profile
+  parts.push('<div class="wrap hide" id="meView"><div class="card" id="meCard"><div class="hint">بيقرأ…</div></div><div id="myPosts"></div></div>');
+  // nav
+  parts.push('<div class="nav hide" id="nav"><button data-v="feed" class="on">الرئيسية</button><button data-v="me">حسابي</button></div>');
+  parts.push('<script>');
+  parts.push(M_SHELL_JS);
+  parts.push('</script></body></html>');
+  return parts.join('');
+}
+
+const M_SHELL_JS = [
+"(function(){",
+"var TK='mtk';",
+"function q(s,r){return (r||document).querySelector(s);}",
+"function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}",
+"function tok(){return localStorage.getItem(TK)||'';}",
+"function api(path,opts){opts=opts||{};var h=opts.headers||{};var t=tok();if(t)h.Authorization='Bearer '+t;if(opts.body)h['Content-Type']='application/json';return fetch(path,{method:opts.method||'GET',headers:h,body:opts.body?JSON.stringify(opts.body):null,cache:'no-store'}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var e=new Error((j&&j.error)||('HTTP '+r.status));e.status=r.status;e.body=j;throw e;}return j;});});}",
+"function show(v){['loginView','feedView','meView'].forEach(function(id){var n=q('#'+id);if(n)n.classList.add('hide');});var map={login:'loginView',feed:'feedView',me:'meView'};var n=q('#'+map[v]);if(n)n.classList.remove('hide');var nav=q('#nav');if(nav)nav.classList[v==='login'?'add':'remove']('hide');var out=q('#out');if(out)out.classList[v==='login'?'add':'remove']('hide');Array.prototype.forEach.call(document.querySelectorAll('.nav button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v);});window.scrollTo(0,0);}",
+"function when(iso){try{var d=new Date(iso);var s=(Date.now()-d.getTime())/1000;if(s<60)return 'الآن';if(s<3600)return Math.floor(s/60)+' د';if(s<86400)return Math.floor(s/3600)+' س';return Math.floor(s/86400)+' ي';}catch(e){return '';}}",
+"function card(p){var c=el('div','card');var r=el('div','row');var av=el('div','av');if(p.authorAvatarUrl){var im=document.createElement('img');im.className='av';im.src=p.authorAvatarUrl;r.appendChild(im);}else{av.style.background=p.authorColor||'rgba(255,255,255,.16)';av.textContent=(p.authorName||'؟').slice(0,1);r.appendChild(av);}var box=el('div');box.appendChild(el('div','nm',p.authorName||''));box.appendChild(el('div','mt',when(p.createdAt)));r.appendChild(box);c.appendChild(r);if(p.text){c.appendChild(el('div','tx',p.text));}var imgs=(p.images||[]).concat(p.media?[p.media]:[]).filter(Boolean);imgs.slice(0,3).forEach(function(m){var u=m.url||m.thumbUrl;if(!u)return;var i=document.createElement('img');i.className='im';i.src=u;i.loading='lazy';c.appendChild(i);});var acts=el('div','acts');var like=el('button',p.likedByMe?'on':'');like.innerHTML='<span>&#9825;</span><span>'+(p.likes||0)+'</span>';like.onclick=function(){api('/api/posts/'+encodeURIComponent(p.id)+'/like',{method:'POST',body:{}}).then(function(){load();}).catch(function(){});};acts.appendChild(like);var cm=el('button','',String(p.comments||0)+' تعليق');cm.onclick=function(){location.href='/m/#c'+p.id;};acts.appendChild(cm);c.appendChild(acts);return c;}",
+"var feedEl,page=0,done=false,busy=false;",
+"function load(){if(busy||done)return;busy=true;feedEl=q('#feed');api('/api/posts?limit=15').then(function(j){var list=(j.posts||[]);if(!list.length){q('#feedEnd').textContent='مفيش منشورات لسه.';done=true;busy=false;return;}list.forEach(function(p){feedEl.appendChild(card(p));});if(list.length<15){done=true;q('#feedEnd').textContent='خلصت المنشورات.';}busy=false;}).catch(function(e){busy=false;if(e.status===401){localStorage.removeItem(TK);show('login');return;}q('#feedEnd').textContent='مش قادر أجيب المنشورات: '+e.message;});}",
+"function meView(){var box=q('#meCard');box.innerHTML='<div class=\"hint\">بيقرأ…</div>';api('/api/me').then(function(j){var u=j.user||{};box.innerHTML='';var r=el('div','row');if(u.avatarUrl){var im=document.createElement('img');im.className='av';im.style.width='56px';im.style.height='56px';im.src=u.avatarUrl;r.appendChild(im);}else{var a=el('div','av',(u.displayName||'؟').slice(0,1));a.style.width='56px';a.style.height='56px';a.style.background=u.color||'rgba(255,255,255,.16)';r.appendChild(a);}var b=el('div');b.appendChild(el('div','nm',u.displayName||''));b.appendChild(el('div','mt','@'+(u.username||'')));r.appendChild(b);box.appendChild(r);var st=el('div','stats');function s(n,v){var d=el('div');d.appendChild(el('b','',String(v||0)));d.appendChild(el('div','mt',n));return d;}st.appendChild(s('متابعين',(u.followers||[]).length));st.appendChild(s('يتابع',(u.following||[]).length));box.appendChild(st);var mp=q('#myPosts');mp.innerHTML='';api('/api/posts?limit=50').then(function(k){var list=(k.posts||[]).filter(function(p){return String(p.uid)===String(u.id);});list.forEach(function(p){mp.appendChild(card(p));});}).catch(function(){});}).catch(function(e){box.innerHTML='<div class=\"hint\">مش قادر أجيب الحساب: '+e.message+'</div>';});}",
+"function boot(){if(tok()){show('feed');load();}else{show('login');}}",
+"document.addEventListener('DOMContentLoaded',function(){feedEl=q('#feed');var go=q('#go');if(go)go.addEventListener('click',function(){var u=q('#u').value.trim().toLowerCase();var p=q('#p').value;var er=q('#loginErr');er.textContent='';if(!u||!p){er.textContent='اكتب الاسم وكلمة السر.';return;}go.disabled=true;go.textContent='بيدخل…';api('/api/login',{method:'POST',body:{username:u,password:p}}).then(function(j){if(j&&j.twoFactorRequired){er.textContent='الحساب ده محمي بخطوتين — ادخل من تطبيق أندرويد.';return;}if(!j||!j.token){er.textContent='مفيش توكن في الرد.';return;}localStorage.setItem(TK,j.token);show('feed');load();}).catch(function(e){er.textContent=(e.status===401?'الاسم أو كلمة السر غلط.':(e.status===429?'محاولات كتير، استنى دقيقة.':e.message));}).then(function(){go.disabled=false;go.textContent='دخول';});});var out=q('#out');if(out)out.addEventListener('click',function(){localStorage.removeItem(TK);location.reload();});Array.prototype.forEach.call(document.querySelectorAll('.nav button'),function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-v');show(v);if(v==='feed'){done=false;page=0;q('#feed').innerHTML='';load();}if(v==='me')meView();});});window.addEventListener('scroll',function(){if(done||busy)return;if((window.innerHeight+window.scrollY)>document.body.offsetHeight-400){load();}});boot();if(navigator.serviceWorker){try{navigator.serviceWorker.register('/m/sw.js',{scope:'/m/'}).catch(function(){});}catch(e){}}});",
+"})();"
+].join('\n');
+
+function mManifest() {
+  const B = appBrand();
+  const name = String(B.name || 'TOPY One');
+  return {
+    name: name,
+    short_name: name,
+    start_url: '/m/',
+    scope: '/m/',
+    display: 'standalone',
+    orientation: 'portrait',
+    background_color: String(B.bg || '#0a0a0e'),
+    theme_color: String(B.bg || '#0a0a0e'),
+    lang: 'ar',
+    dir: 'rtl',
+    icons: [
+      { src: '/m/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: '/m/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: '/m/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+    ]
+  };
+}
+
+function mSwSource() {
+  const V = 'm-v1-' + String(SERVER_VER || '1');
+  return [
+    "const V='" + V + "';",
+    "const SHELL=['/m/','/m/manifest.webmanifest','/m/icon-180.png','/m/icon-192.png'];",
+    "self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL).catch(function(){});}));});",
+    "self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});",
+    "self.addEventListener('fetch',function(e){var u=new URL(e.request.url);if(e.request.method!=='GET')return;if(u.pathname.indexOf('/api/')===0){return;}if(u.origin!==location.origin)return;if(u.pathname.indexOf('/m/')!==0)return;e.respondWith(fetch(e.request).then(function(r){var cp=r.clone();caches.open(V).then(function(c){c.put(e.request,cp);});return r;}).catch(function(){return caches.match(e.request).then(function(m){return m||caches.match('/m/');});}));});"
+  ].join('\n');
 }
 
 const ADMIN_HTML = `<!doctype html>
@@ -25568,6 +25693,23 @@ const server = http.createServer(async (req, res) => {
         }
       } catch (e) { /* العميل قطع التحميل */ }
       return res.end();
+    }
+    // ===== 4.661: نسخة الويب (PWA) على /m — شِل بيقرا نفس الـAPI، ويتثبت على الشاشة الرئيسية =====
+    if ((p === '/m' || p === '/m/') && req.method === 'GET') {
+      return send(res, 200, mShellHtml(), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+    }
+    if (p === '/m/manifest.webmanifest' && req.method === 'GET') {
+      return send(res, 200, mManifest(), { 'Content-Type': 'application/manifest+json; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
+    }
+    if (p === '/m/sw.js' && req.method === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'no-cache' });
+      return res.end(mSwSource());
+    }
+    if ((p === '/m/icon-180.png' || p === '/m/icon-192.png' || p === '/m/icon-512.png') && req.method === 'GET') {
+      const b64m = (p.indexOf('180') > 0) ? M_ICON_180 : ((p.indexOf('192') > 0) ? M_ICON_192 : M_ICON_512);
+      const bufm = Buffer.from(b64m, 'base64');
+      res.writeHead(200, { 'Content-Type': 'image/png', 'Content-Length': String(bufm.length), 'Cache-Control': 'public, max-age=604800' });
+      return res.end(bufm);
     }
     if ((p === '/app' || p === '/app/') && req.method === 'GET') {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
