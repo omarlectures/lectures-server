@@ -1,0 +1,34 @@
+name: APK release mirror
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: versionName (e.g. 4.729)
+        required: true
+      code:
+        description: versionCode (e.g. 476)
+        required: true
+      sha256:
+        description: expected sha256 of the APK
+        required: true
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK from server
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 -o apk.apk "https://lectures-server-production.up.railway.app/api/app/download?v=${{ inputs.code }}"
+          ls -l apk.apk
+          echo "${{ inputs.sha256 }}  apk.apk" | sha256sum -c -
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: apk-${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "TOPY One ${{ inputs.version }}" --notes "APK ${{ inputs.version }} (versionCode ${{ inputs.code }})"
+          gh release upload "$TAG" apk.apk -R "$GITHUB_REPOSITORY" --clobber
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].url'
