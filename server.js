@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.690';
+const SERVER_VER = '4.691';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -3758,6 +3758,28 @@ function stickerPayload(st) {
     size: fm ? (Number(fm.size) || 0) : 0
   };
 }
+// 4.691: عدد صفحات PDF — عدّ /Type /Page في المحتوى (بدون مكتبات)
+function countPdfPages(buf) {
+  try {
+    if (!buf || !buf.length || buf.length > 30 * 1024 * 1024) return 0;
+    const txt = buf.toString('latin1');
+    let n = 0;
+    const re = /\/Type\s*\/Page(?![s])/g;
+    let m;
+    while ((m = re.exec(txt)) !== null) { n += 1; if (n > 5000) break; }
+    if (n) return n;
+    const mc = /\/Count\s+(\d+)/.exec(txt);
+    if (mc) return Math.min(parseInt(mc[1], 10) || 0, 5000);
+    return 0;
+  } catch (e) { return 0; }
+}
+// 4.691: سجل تغييرات الأعضاء على الغرفة
+function roomLogPush(room, type, userId, byId) {
+  if (!room || !userId) return;
+  if (!Array.isArray(room.memberLog)) room.memberLog = [];
+  room.memberLog.push({ type: String(type || '').slice(0, 12), userId: String(userId), byId: byId ? String(byId) : null, at: new Date().toISOString() });
+  if (room.memberLog.length > 500) room.memberLog = room.memberLog.slice(-500);
+}
 async function stickersSave(list) {
   await saveSettings(Object.assign({}, settings, { stickers: JSON.stringify(list) }));
 }
@@ -4898,6 +4920,7 @@ function roomPinnedOf(room) {
       type: m.type,
       text: String(m.text || '').slice(0, 140),
       fileName: m.file ? m.file.name : null,
+      mentionAll: m.mentionAll === true,
       // 4.344: رابط الموقّع جوه عنصر المثبت — التطبيق يعرض صورة المثبت من غير ما يبني رابط
       fileUrl: (m.file && m.file.id) ? fileUrl(m.file.id) : null,
       file: (m.file && m.file.id) ? { id: m.file.id, name: m.file.name || '', mime: m.file.mime || '', size: Number(m.file.size) || 0, url: fileUrl(m.file.id) } : null,
@@ -30546,8 +30569,8 @@ const server = http.createServer(async (req, res) => {
           const iAdm = room.admins.indexOf(uidAdm);
           if (body.action === 'admin') {
             if (room.members.indexOf(body.userId) < 0) room.members.push(body.userId);
-            if (iAdm < 0) room.admins.push(uidAdm);
-          } else if (iAdm >= 0) room.admins.splice(iAdm, 1);
+            if (iAdm < 0) { room.admins.push(uidAdm); roomLogPush(room, 'promote', uidAdm, me.id); }
+          } else if (iAdm >= 0) { room.admins.splice(iAdm, 1); roomLogPush(room, 'demote', uidAdm, me.id); }
           saveRooms();
           return send(res, 200, { ok: true, admins: room.admins.length, isAdmin: body.action === 'admin' });
         }
@@ -35553,10 +35576,21 @@ const server = http.createServer(async (req, res) => {
       const act = mRoomAct[2];
       if (act === 'members' && req.method === 'GET') {
         if (!isMember(room, me)) return fail(res, 403, 'not_member');
-        const list = (room.members || []).map(userById).filter(Boolean).map((u) =>
-          Object.assign(publicUser(u, me), { admin: isRoomAdmin(room, u) })
+        // 4.691: نبذة كل عضو جوه المجموعة
+        const bios = (room.memberBios && typeof room.memberBios === 'object') ? room.memberBios : {};
+        const allM = (room.members || []).map(userById).filter(Boolean).map((u) =>
+          Object.assign(publicUser(u, me), { admin: isRoomAdmin(room, u), bio: String(bios[u.id] || '').slice(0, 200) })
         );
-        return send(res, 200, { members: list });
+        // 4.691: ترقيم اختياري — من غير limit بيرجع الكل زي الأول بالظبط
+        const limM = parseInt(url.searchParams.get('limit') || '0', 10) || 0;
+        if (!limM) return send(res, 200, { members: allM, count: allM.length, nextCursor: null });
+        const limMC = Math.min(Math.max(limM, 1), 200);
+        const curM = String(url.searchParams.get('cursor') || '').trim();
+        let startM = 0;
+        if (curM) { const iM = allM.findIndex((x) => String(x.id) === curM); if (iM >= 0) startM = iM + 1; }
+        const pageM = allM.slice(startM, startM + limMC);
+        const nextM = (startM + limMC < allM.length && pageM.length) ? String(pageM[pageM.length - 1].id) : null;
+        return send(res, 200, { members: pageM, count: pageM.length, total: allM.length, nextCursor: nextM });
       }
       if (act === 'members' && req.method === 'POST') {
         if (!isRoomAdmin(room, me)) return fail(res, 403, 'not_admin');
@@ -35569,6 +35603,7 @@ const server = http.createServer(async (req, res) => {
         room.members.push(target.id);
         if (Array.isArray(room.bans)) room.bans = room.bans.filter((x) => x !== target.id);
         if (Array.isArray(room.requests)) room.requests = room.requests.filter((x) => x.uid !== target.id);
+        roomLogPush(room, 'join', target.id, me.id);
         saveRooms();
         const sysMsg = appendSystemMessage(room, me, (me.displayName || me.username || '') + ' أضاف ' + (target.displayName || target.username || ''));
         return send(res, 200, { ok: true, added: true, members: room.members.slice(), systemMessage: messagePayload(sysMsg, me) });
@@ -35587,6 +35622,7 @@ const server = http.createServer(async (req, res) => {
             return send(res, 200, { room: roomPayload(room, me), pending: true });
           }
           room.members.push(me.id);
+          roomLogPush(room, 'join', me.id, me.id);
           saveRooms();
         }
         return send(res, 200, { room: roomPayload(room, me) });
@@ -35595,6 +35631,7 @@ const server = http.createServer(async (req, res) => {
         if (room.kind === 'dm') return fail(res, 400, 'dm_room');
         if (room.createdBy === me.id) return fail(res, 400, 'creator_cannot_leave');
         room.members = (room.members || []).filter((id) => id !== me.id);
+        roomLogPush(room, 'leave', me.id, me.id);
         room.admins = (room.admins || []).filter((id) => id !== me.id);
         saveRooms();
         return send(res, 200, { ok: true });
@@ -35980,7 +36017,8 @@ const server = http.createServer(async (req, res) => {
           if (!fileOwnedBy(body.fileId, me)) return fail(res, 403, 'file_not_owned');
           file = {
             id: body.fileId, name: meta.name, mime: meta.mime, size: meta.size,
-            durationMs: meta.durationMs || 0, wave: waveToText(meta.wave), width: meta.width || 0, height: meta.height || 0
+            durationMs: meta.durationMs || 0, wave: waveToText(meta.wave), width: meta.width || 0, height: meta.height || 0,
+            pages: Number(meta.pages) || 0
           };
         }
         let heldAsRequest = false;
@@ -35997,6 +36035,8 @@ const server = http.createServer(async (req, res) => {
         }
         if ((room.bans || []).includes(me.id)) return fail(res, 403, 'banned');
         if (room.onlyAdmins && !isRoomAdmin(room, me)) return fail(res, 403, 'admins_only');
+        // 4.691: @الكل — المشرف بس
+        if (body.mentionAll === true && !isRoomAdmin(room, me)) return fail(res, 403, 'mention_all_admin_only');
         if (!isMember(room, me) && room.kind !== 'dm') {
           room.members = room.members || [];
           if (!room.members.includes(me.id)) { room.members.push(me.id); }
@@ -36067,8 +36107,16 @@ const server = http.createServer(async (req, res) => {
         if (loc) msg.location = loc;
         if (gif) msg.gif = gif;
         if (body.forwarded) msg.forwarded = true;
+        if (body.mentionAll === true) msg.mentionAll = true;
         appendMessage(room.id, msg);
         notifyPush(room, msg);
+        // 4.691: إشعار لكل الأعضاء (ما عدا الباعت) لما تكون الرسالة @الكل
+        if (msg.mentionAll) {
+          for (const uidA of roomMemberIds(room)) {
+            if (String(uidA) === String(me.id)) continue;
+            try { addNotif(uidA, { type: 'mention_all', actorUid: me.id, roomId: room.id, messageId: msg.id, text: String(room.name || '') }); } catch (eA) { }
+          }
+        }
         if (postRef) {
           const sharedPost = posts.find((x) => x.id === postRef);
           if (sharedPost) {
@@ -36091,7 +36139,45 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
+    // 4.691: سجل تغييرات الأعضاء
+    const mMemberLog = /^\/api\/rooms\/([^/]+)\/member-log$/.exec(p);
+    if (mMemberLog && req.method === 'GET') {
+      const room = roomById(mMemberLog[1]);
+      if (!room) return fail(res, 404, 'room_not_found');
+      if (!isMember(room, me)) return fail(res, 403, 'not_member');
+      const limL = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '30', 10) || 30, 1), 100);
+      const curL = String(url.searchParams.get('cursor') || '').trim();
+      const logL = (Array.isArray(room.memberLog) ? room.memberLog : []).slice().reverse();
+      let startL = 0;
+      if (curL) { const iL = logL.findIndex((e) => String(e.at) === curL); if (iL >= 0) startL = iL + 1; }
+      const pageL = logL.slice(startL, startL + limL);
+      const nextL = (startL + limL < logL.length && pageL.length) ? String(pageL[pageL.length - 1].at) : null;
+      return send(res, 200, {
+        ok: true,
+        events: pageL.map((e) => {
+          const u = userById(e.userId);
+          return { type: e.type, userId: e.userId, name: u ? (u.displayName || u.username || '') : '', byId: e.byId || null, at: e.at };
+        }),
+        nextCursor: nextL
+      });
+    }
+
     const mMemberOne = /^\/api\/rooms\/([^/]+)\/members\/([^/]+)$/.exec(p);
+    if (mMemberOne && req.method === 'PATCH') {
+      // 4.691: نبذة العضو — لنفسه، أو للأدمن
+      const room = roomById(mMemberOne[1]);
+      if (!room) return fail(res, 404, 'room_not_found');
+      if (!isMember(room, me)) return fail(res, 403, 'not_member');
+      const uidB = String(mMemberOne[2]);
+      if (uidB !== String(me.id) && !isRoomAdmin(room, me)) return fail(res, 403, 'not_admin');
+      const bodyB = await readJsonBody(req);
+      if (!bodyB) return fail(res, 400, 'bad_json');
+      if (!room.memberBios || typeof room.memberBios !== 'object') room.memberBios = {};
+      const bioB = String(bodyB.bio == null ? '' : bodyB.bio).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 200);
+      if (!bioB) delete room.memberBios[uidB]; else room.memberBios[uidB] = bioB;
+      saveRooms();
+      return send(res, 200, { ok: true, userId: uidB, bio: room.memberBios[uidB] || '' });
+    }
     if (mMemberOne && req.method === 'DELETE') {
       const room = roomById(mMemberOne[1]);
       if (!room) return fail(res, 404, 'room_not_found');
@@ -36103,6 +36189,7 @@ const server = http.createServer(async (req, res) => {
       if (!Array.isArray(room.members)) room.members = [];
       if (room.members.indexOf(target.id) < 0) return send(res, 200, { ok: true, removed: false, members: room.members.slice() });
       room.members = room.members.filter((x) => x !== target.id);
+      roomLogPush(room, 'kick', target.id, me.id);
       saveRooms();
       const sysMsg = appendSystemMessage(room, me, (me.displayName || me.username || '') + ' أزال ' + (target.displayName || target.username || ''));
       return send(res, 200, { ok: true, removed: true, members: room.members.slice(), systemMessage: messagePayload(sysMsg, me) });
@@ -37071,6 +37158,8 @@ const server = http.createServer(async (req, res) => {
       let finalDur = durationMs;
       if (!finalDur && String(safeMime).indexOf('video/') === 0) finalDur = mp4DurationMs(buf);
       fileMeta[id] = { id, name, mime: safeMime, size: buf.length, durationMs: finalDur, wave: wave, stored, uploadedBy: me.id, createdAt: new Date().toISOString(), width: dims.width || 0, height: dims.height || 0, backend: backend, alt: altIn };
+      // 4.691: عدد صفحات PDF — بيتحسب مرة واحدة وقت الرفع
+      if (safeMime === 'application/pdf') { const pgN = countPdfPages(buf); if (pgN) fileMeta[id].pages = pgN; }
       if (backend === 'b2' || backend === 'r2') {
         fileMeta[id].remote = { provider: backend, key: b2Key, at: new Date().toISOString(), size: buf.length };
         if (backend === 'b2') fileMeta[id].b2 = { key: b2Key, at: new Date().toISOString(), size: buf.length };
