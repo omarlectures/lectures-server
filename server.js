@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.651';
+const SERVER_VER = '4.652';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -1422,6 +1422,13 @@ function clientIp(req) {
   if (firstPublic) return firstPublic;
   if (parts.length) return parts[parts.length - 1];
   return normIp(req.socket && req.socket.remoteAddress) || 'unknown';
+}
+// 4.652: اختبار السرعة — سقف ٢٥ ميجا، ومفيش أي تخزين ولا كوتا، والبايتات من بلوك عشوائي واحد
+const SPEED_MAX_BYTES = 25 * 1024 * 1024;
+let speedBlockCache = null;
+function speedBlock() {
+  if (!speedBlockCache) speedBlockCache = crypto.randomBytes(64 * 1024);
+  return speedBlockCache;
 }
 function rateLimit(key, max, windowMs) {
   const now = Date.now();
@@ -5626,6 +5633,8 @@ function addGate(owner, sender) {
   if (!owner || !sender) return 'blocked';
   if (String(owner.id) === String(sender.id)) return 'open';
   if (isRestrictedBy(owner, sender.id)) return 'request';
+  // 4.652: الحساب الخاص = المتابعة بطلب دايماً، وإلا الوضع الخاص يبقى شكله بس
+  if (owner.privateAccount === true) return 'request';
   const st = privacySettingsOf(owner).addMe;
   if (st.mode === 'everyone') return 'open';
   if (privAllows(owner, sender, 'addMe')) return 'open';
@@ -5675,6 +5684,45 @@ function requestView(room, me) {
     lastText: requestPreview(room),
     lastAt: last ? last.createdAt : (r.at || null)
   };
+}
+// 4.652: الوضع الخاص — المحتوى بيتقفل على السيرفر، مش في الكلاينت
+function privateContentBlocked(owner, viewer) {
+  if (!owner) return false;
+  if (viewer && String(viewer.id) === String(owner.id)) return false;
+  if (owner.privateAccount !== true) return false;
+  if (!viewer) return true;
+  return followersOf(owner.id).indexOf(String(viewer.id)) < 0;
+}
+function followRequestedBy(owner, viewer) {
+  if (!owner || !viewer) return false;
+  if (String(owner.id) === String(viewer.id)) return false;
+  const rq = Array.isArray(owner.followRequests) ? owner.followRequests : [];
+  return rq.some((r) => r && String(r.uid) === String(viewer.id));
+}
+// 4.652: صور حساب خاص بتترفض لغير المتابعين، ما عدا صورته الشخصية وفيديو/خلفية ملفه
+function privateFileBlocked(fm, fid, me) {
+  if (!fm || !fm.uploadedBy) return false;
+  const owner = userById(String(fm.uploadedBy));
+  if (!owner || owner.privateAccount !== true) return false;
+  if (me && String(me.id) === String(owner.id)) return false;
+  if (me && followersOf(owner.id).indexOf(String(me.id)) >= 0) return false;
+  const oid = String(owner.id);
+  const pid = String(fid);
+  if (String(owner.avatar || '') === pid || String(owner.profileVideo || '') === pid || String(owner.profileBg || '') === pid) return false;
+  for (const p of posts) {
+    if (!p || String(p.uid) !== oid) continue;
+    const ids = [].concat(Array.isArray(p.images) ? p.images : [], Array.isArray(p.media) ? p.media : []).map(String);
+    if (ids.indexOf(pid) >= 0) return true;
+  }
+  for (const st of statuses) {
+    if (!st || String(st.uid) !== oid) continue;
+    const ids = [];
+    if (st.image) ids.push(String(st.image));
+    if (st.media) ids.push(String(st.media));
+    if (Array.isArray(st.images)) for (const x of st.images) ids.push(String(x));
+    if (ids.indexOf(pid) >= 0) return true;
+  }
+  return false;
 }
 function followStateOf(owner, viewer) {
   if (!owner || !viewer) return 'none';
@@ -9468,18 +9516,27 @@ function aiAudience(message) {
 }
 // 4.618: لو الرد طلع قصير جدًا على سؤال محتاج شرح، بنعيد المحاولة بالتعليمات دي
 const AI_FULL_RULE = '\n\nمهم: ردّك اللي فات كان قصير جدًا ومش مفيد للمستخدم. اكتب دلوقتي جواب كامل: اشرح الفكرة، وادّي خطوات أو مثال لو يفيد، وكمل لحد ما الفكرة تخلص. متكتبش جملة ناقصة.';
-function aiPanelContext(message, extra) {
-  const ctx = aiPanelContextBase(message);
+// 4.652: حقل اللغة في البودي — lang: ar|en (بيتقبل كمان ar-EG و english)
+function aiLangNorm(v) {
+  const t = String(v === undefined || v === null ? '' : v).trim().toLowerCase();
+  if (!t) return '';
+  if (t === 'ar' || t.indexOf('ar-') === 0 || t === 'arabic' || t === 'عربي' || t === 'مصري' || t === 'ar_eg') return 'ar';
+  if (t === 'en' || t.indexOf('en-') === 0 || t === 'english' || t === 'إنجليزي' || t === 'انجليزي') return 'en';
+  return '';
+}
+function aiPanelContext(message, extra, lang) {
+  const ctx = aiPanelContextBase(message, lang);
   const ex = String(extra || '').trim();
   return ex ? (ctx + '\n\n' + ex) : ctx;
 }
-function aiPanelContextBase(message) {
+function aiPanelContextBase(message, lang) {
   const aud = aiAudience(message);
+  // 4.652: اللغة من البودي لو اتبعتت، وإلا من لغة الرسالة نفسها
+  const langUse = String(lang || '') || (/[\u0600-\u06FF]/.test(String(message || '')) ? 'ar' : 'en');
   // 4.618: «باختصار» كانت بتخلي الموديل يرد كلمتين. المطلوب جواب كامل ومفيد، مش مقطوع.
   // 4.651: رد كامل وواثق — والقاعدة القديمة كانت بتقول للموديل يقول «مش متأكد» بدل ما يجاوب
-  const arabic = /[\u0600-\u06FF]/.test(String(message || ''));
   const base = 'أنت مساعد ذكي جوه تطبيق TOPY One. '
-    + (arabic ? 'المستخدم بيكتب عربي، فارد عليه بالعربي المصري العامي المفهوم. ' : 'The user writes in English, so answer in English. ')
+    + (langUse === 'ar' ? 'المستخدم عايز الرد بالعربي، فارد عليه بالعربي المصري العامي المفهوم. ' : 'The user wants the answer in English, so answer in English. ')
     + 'ردّك يكون كامل ومفيد: اشرح الفكرة، وادّي خطوات أو مثال لو يفيد، وكمّل لحد ما النقطة تخلص — متقطعش كلامك في النص. '
     + 'لو السؤال عام (مش عن التطبيق) جاوب من معرفتك العامة بثقة ومن غير ما تتهرب. لو مش متأكد من تفصيلة، قول رأيك بوضوح وحدد إنه احتمال، بدل ما ترفض تجاوب. '
     + 'ومع ذلك ممنوع تخترع خطوات أو شاشات مش موجودة في التطبيق: اللي مش موجود قول إنه مش موجود.';
@@ -9642,7 +9699,7 @@ function aiShortNote(rec) {
     while (AI_SHORT_LOG.length > 12) AI_SHORT_LOG.pop();
   } catch (e) { }
 }
-async function aiGeminiReply(message, history, extra, files, modelForce) {
+async function aiGeminiReply(message, history, extra, files, modelForce, lang) {
   const keysG = geminiKeysNow();
   if (!keysG.length) return null;
   const primary = String(settings.gemini_model || '').trim() || 'gemini-3.5-flash';
@@ -9667,7 +9724,7 @@ async function aiGeminiReply(message, history, extra, files, modelForce) {
     partsG.push({ inlineData: { mimeType: mt.indexOf('application/pdf') === 0 ? 'application/pdf' : mt, data: f.b64 } });
   }
   contents.push({ role: 'user', parts: partsG });
-  const bodyG = { systemInstruction: { parts: [{ text: aiPanelContext(message, extra) }] }, contents: contents, generationConfig: { temperature: 0.6, maxOutputTokens: 8192 } };
+  const bodyG = { systemInstruction: { parts: [{ text: aiPanelContext(message, extra, lang) }] }, contents: contents, generationConfig: { temperature: 0.6, maxOutputTokens: 8192 } };
   for (let ki = 0; ki < keysG.length; ki++) {
   const key = keysG[ki];
   for (const model of chain) {
@@ -9733,11 +9790,11 @@ async function aiGeminiReply(message, history, extra, files, modelForce) {
   }
   return null;
 }
-async function aiGrokReply(message, history, extra) {
+async function aiGrokReply(message, history, extra, lang) {
   const key = String(settings.xai_key || '').trim();
   if (!key) return null;
   const model = String(settings.xai_model || '').trim() || 'grok-4';
-  const msgs = [{ role: 'system', content: aiPanelContext(message, extra) }];
+  const msgs = [{ role: 'system', content: aiPanelContext(message, extra, lang) }];
   const turns = aiHistoryClean(history, message);
   for (const t of turns) {
     msgs.push({ role: t.role === 'assistant' ? 'assistant' : 'user', content: t.content });
@@ -9771,7 +9828,7 @@ function sseSend(res, obj) {
 function sseRaw(res, line) {
   try { res.write(line + '\n\n'); } catch (e) { }
 }
-async function aiGeminiStream(message, history, extra, files, modelForce, onDelta) {
+async function aiGeminiStream(message, history, extra, files, modelForce, onDelta, lang) {
   const keysS = geminiKeysNow();
   if (!keysS.length) return null;
   const primary = String(settings.gemini_model || '').trim() || 'gemini-3.5-flash';
@@ -9799,7 +9856,7 @@ async function aiGeminiStream(message, history, extra, files, modelForce, onDelt
   // 4.601: thinkingBudget=0 اترفض من الموديل (400) فالشات وقع كله — رجعنا نبعت
   // الميزانية الافتراضية، والحل بقى سقف أكبر بكتير عشان التفكير والرد يبقوا في نفس
   // الميزانية من غير ما الرد يتقطع.
-  const bodyS = { systemInstruction: { parts: [{ text: aiPanelContext(message, extra) }] }, contents: contents, generationConfig: { temperature: 0.6, maxOutputTokens: 8192 } };
+  const bodyS = { systemInstruction: { parts: [{ text: aiPanelContext(message, extra, lang) }] }, contents: contents, generationConfig: { temperature: 0.6, maxOutputTokens: 8192 } };
   for (const model of chain) {
     for (let ki = 0; ki < keysS.length; ki++) {
       const t0 = Date.now();
@@ -9907,6 +9964,8 @@ async function aiStreamRun(req, res, bSt, opts) {
   const pickSt = aiModelPick(String(bSt.model || '').trim());
   const wantSt = String(bSt.model || '').trim().slice(0, 80);
   const hintSt = aiWantsCode(msgSt) ? 'وضع كتابة الكود: اكتب كود كامل قابل للتشغيل باللغة اللي طلبها. ابدأ بسطر واحد فيه اسم الملف واللغة، وبعدها الكود كله جوه بلوك ```اللغة.' : '';
+  // 4.652: lang من البودي (ar|en) — بيتقرا في البث كمان
+  const langSt = aiLangNorm(bSt.lang || bSt.language);
   res.writeHead(200, {
     'Content-Type': 'text/event-stream; charset=utf-8',
     'Cache-Control': 'no-store, max-age=0',
@@ -9921,13 +9980,13 @@ async function aiStreamRun(req, res, bSt, opts) {
   const streamed = await aiGeminiStream(msgModelSt, bSt.history, hintSt, filesBinSt, pickSt ? pickSt.provider : '', function (d) {
     if (!tFirst) tFirst = Date.now() - t0;
     sseSend(res, { delta: d });
-  });
+  }, langSt);
   clearInterval(hbSt);
   const filesOutSt = fOkSt.map(function (r) { return { id: r.id || '', name: r.name, size: r.size, kind: r.kind, chars: (r.text || '').length, ttlSec: Math.round(AI_FILE_TTL_MS / 1000), keepId: r.keepId || '' }; });
   if (!streamed) {
     // مفيش مفتاح Gemini أو المزوّد رفض البث — بنرد بالمسار العادي مرة واحدة
     try {
-      const rFb = await aiReply(msgModelSt, bSt.history, aiEngineNow(), hintSt, filesBinSt, pickSt ? pickSt.provider : '');
+      const rFb = await aiReply(msgModelSt, bSt.history, aiEngineNow(), hintSt, filesBinSt, pickSt ? pickSt.provider : '', langSt);
       const txtFb = String(rFb.reply || '');
       aiChatNote({ at: new Date().toISOString(), path: 'stream-fallback', uid: aiHashShort(opts && opts.uid), msgLen: msgSt.length,
         msgHash: aiHashShort(msgSt), historyLen: Array.isArray(bSt.history) ? bSt.history.length : 0,
@@ -9964,14 +10023,14 @@ async function aiStreamRun(req, res, bSt, opts) {
   sseRaw(res, 'data: [DONE]');
   return res.end();
 }
-async function aiReply(message, history, engine, extra, files, modelForce) {
+async function aiReply(message, history, engine, extra, files, modelForce, lang) {
   const want = String(engine || 'gemini').toLowerCase();
   if (want === 'grok') {
-    const x = await aiGrokReply(message, history, extra).catch(() => null);
+    const x = await aiGrokReply(message, history, extra, lang).catch(() => null);
     if (x) return x;
   }
   if (want === 'gemini') {
-    const g = await aiGeminiReply(message, history, extra, files, modelForce).catch(() => null);
+    const g = await aiGeminiReply(message, history, extra, files, modelForce, lang).catch(() => null);
     if (g) return Object.assign({ engine: 'gemini' }, g);
   }
   // 4.585: المحرك المجاني اتحوّل من GET /text لـ POST /openai. مسار الـGET بقى بيرجع
@@ -9986,7 +10045,7 @@ async function aiReply(message, history, engine, extra, files, modelForce) {
     if (hit && (Date.now() - hit.at) < 30 * 60 * 1000) return { reply: hit.reply, ms: 0, engine: 'free', model: 'cached' };
   }
   const turns = Array.isArray(history) ? history.slice(-8) : [];
-  const msgs = [{ role: 'system', content: String(aiPanelContext(message, extra) || '').slice(0, 2000) }];
+  const msgs = [{ role: 'system', content: String(aiPanelContext(message, extra, lang) || '').slice(0, 2000) }];
   for (const t of turns) {
     const role = String((t && t.role) || '');
     const content = String((t && t.content) || '').slice(0, 1500);
@@ -10055,7 +10114,7 @@ async function aiReply(message, history, engine, extra, files, modelForce) {
   if (!out) {
     // 4.585: لو المزوّد المجاني وقع ومفتاح Gemini موجود، بنجرب Gemini قبل ما نستسلم
     try {
-      const g2 = await aiGeminiReply(message, history, extra, files).catch(() => null);
+      const g2 = await aiGeminiReply(message, history, extra, files, '', lang).catch(() => null);
       if (g2 && g2.reply) return Object.assign({ engine: 'gemini' }, g2);
     } catch (e) { }
     // 4.585: التحية عمرها ما تفشل — لو المزوّد واقع والرسالة تحية، بنرد من عندنا بصراحة
@@ -23837,6 +23896,8 @@ async function serveFile(req, res, id) {
   const fUrl = new URL(req.url, 'http://' + (req.headers.host || 'localhost'));
   let meFile = null;
   try { meFile = authUser(req, fUrl); } catch (e) { meFile = null; }
+  // 4.652: صور حساب خاص مش بتتفتح لغير المتابعين (صورته الشخصية مستثناة)
+  if (privateFileBlocked(meta, id, meFile)) return fail(res, 403, 'private_account');
   const fSigState = fileSigState(id, fUrl.searchParams.get('s'));
   if (fSigState === 'bad') return fail(res, 403, 'bad_signature');
   const fSigned = fSigState === 'ok';
@@ -25247,6 +25308,52 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/settings' && req.method === 'GET') {
       // 4.587: إعدادات التطبيق عمرها ما تتخزن — أي كاش هنا معناها رايات قديمة على الجهاز
       return send(res, 200, { settings: publicSettings() }, { 'Cache-Control': 'no-store, max-age=0' });
+    }
+    // ===== 4.652: اختبار سرعة التطبيق — بايتات عشوائية، من غير توكن ومن غير أي تخزين =====
+    if (p === '/api/speedtest' && (req.method === 'GET' || req.method === 'HEAD')) {
+      if (!rateLimit('speed:' + clientIp(req), 20, 60000)) return fail(res, 429, 'rate_limited');
+      const wantB = parseInt(url.searchParams.get('bytes') || '1048576', 10);
+      const nB = Math.max(0, Math.min(Number.isFinite(wantB) ? wantB : 1048576, SPEED_MAX_BYTES));
+      res.writeHead(200, {
+        'Content-Type': 'application/octet-stream',
+        'Content-Length': String(nB),
+        'Cache-Control': 'no-store, max-age=0',
+        'Pragma': 'no-cache',
+        'X-Content-Type-Options': 'nosniff'
+      });
+      if (req.method === 'HEAD') return res.end();
+      const blockSp = speedBlock();
+      let leftSp = nB;
+      const pushSp = function () {
+        while (leftSp > 0) {
+          const chunkSp = leftSp >= blockSp.length ? blockSp : blockSp.subarray(0, leftSp);
+          leftSp -= chunkSp.length;
+          if (!res.write(chunkSp)) { res.once('drain', pushSp); return; }
+        }
+        res.end();
+      };
+      pushSp();
+      return;
+    }
+    if (p === '/api/speedtest/upload' && req.method === 'POST') {
+      if (!rateLimit('speedup:' + clientIp(req), 20, 60000)) return fail(res, 429, 'rate_limited');
+      const declaredSp = Number(req.headers['content-length'] || 0) || 0;
+      if (declaredSp > SPEED_MAX_BYTES) return send(res, 413, { ok: false, error: 'too_large', maxBytes: SPEED_MAX_BYTES });
+      let gotSp = 0;
+      let overSp = false;
+      await new Promise(function (resolve) {
+        let doneSp = false;
+        const finSp = function () { if (doneSp) return; doneSp = true; resolve(); };
+        req.on('data', function (c) {
+          gotSp += c.length;
+          if (gotSp > SPEED_MAX_BYTES) { overSp = true; try { req.destroy(); } catch (e) { } finSp(); }
+        });
+        req.on('end', finSp);
+        req.on('error', finSp);
+        req.on('close', finSp);
+      });
+      if (overSp) return send(res, 413, { ok: false, error: 'too_large', maxBytes: SPEED_MAX_BYTES, received: gotSp });
+      return send(res, 200, { ok: true, received: gotSp, bytes: gotSp }, { 'Cache-Control': 'no-store, max-age=0' });
     }
     // 4.406: صور منشورة تحت /static/concept/<name>.jpg (مفاهيم + شاشات تصورية)
     const mPub = /^\/static\/concept\/([a-z0-9-]+)\.jpg$/.exec(p);
@@ -29854,7 +29961,9 @@ const server = http.createServer(async (req, res) => {
         aiHourlyHit('app');
         aiUseHit(me.id, 'chat');
         const engineAc = (fOkAc.length || pickModelAc) ? 'gemini' : aiEngineNow();
-        const rAc = await aiReply(msgModelAc, bAc.history, engineAc, hintAc, filesBinAc, pickModelAc ? pickModelAc.provider : '');
+        // 4.652: lang من البودي — ar|en، ولو مش مبعوت بيتحدد من لغة الرسالة
+        const langAc = aiLangNorm(bAc.lang || bAc.language);
+        const rAc = await aiReply(msgModelAc, bAc.history, engineAc, hintAc, filesBinAc, pickModelAc ? pickModelAc.provider : '', langAc);
         AI_CODE_MODE = false;
         // 4.650: سطر تشخيص لكل طلب — بيقول لو الـhistory فيها الرسالة نفسها، والرد طوله وحاله
         aiChatNote({ at: new Date().toISOString(), path: 'chat', uid: aiHashShort(me.id), msgLen: msgAc.length,
@@ -30374,8 +30483,14 @@ const server = http.createServer(async (req, res) => {
         pu.isMuted = mutedFor(me, other.id);
         pu.isFavorite = favoriteUsersOf(me).indexOf(String(other.id)) >= 0;
         pu.followState = followStateOf(other, me);
+        // 4.652: الحقول التلاتة اللي الكلاينت بيبني عليها
+        pu.canSeeContent = !privateContentBlocked(other, me);
+        pu.followRequested = followRequestedBy(other, me);
         return send(res, 200, {
           user: pu,
+          isPrivate: other.privateAccount === true,
+          canSeeContent: !privateContentBlocked(other, me),
+          followRequested: followRequestedBy(other, me),
           followState: followStateOf(other, me),
           mutualFriendsCount: mutualFollowingCount(me, other),
           followersCount: followersOf(other.id).length,
@@ -30438,6 +30553,8 @@ const server = http.createServer(async (req, res) => {
       }
       // 4.243: منشورات البروفايل — المثبّت الأول، والباقي بالأحدث
       if (act === 'posts' && req.method === 'GET') {
+        // 4.652: حساب خاص ومش متابعه = مفيش منشورات
+        if (privateContentBlocked(other, me)) return fail(res, 403, 'private_account');
         const limitU = Math.min(parseInt(url.searchParams.get('limit') || '30', 10) || 30, 100);
         const beforeU = String(url.searchParams.get('before') || '');
         const nowU = Date.now();
@@ -30542,6 +30659,8 @@ const server = http.createServer(async (req, res) => {
         });
       }
       if (act === 'highlights' && req.method === 'GET') {
+        // 4.652: هايلايتس الحساب الخاص = صور، فبتتقفل برضه
+        if (privateContentBlocked(other, me)) return fail(res, 403, 'private_account');
         // 4.146: الهايلايتس بتتبع statusAudience بتاع صاحبها زي القصص. من غير صلاحية = قايمة فاضية (مفيش تسريب).
         const hidden = !statusVisibleTo(other, me) || blockBetweenIds(other.id, me.id);
         const rows = hidden ? [] : statuses.filter((st) => st && st.uid === other.id && st.highlightedAt)
@@ -30665,6 +30784,8 @@ const server = http.createServer(async (req, res) => {
       if (q.length < 2) return send(res, 200, { q: q, users: [], posts: [], people: [], rooms: [], messages: [], count: 0 });
       const ql = q.toLowerCase();
       const foundUsers = users.filter((u) => {
+        // 4.652: «ظهور في البحث» — الحساب اللي قافله مايظهرش في نتايج البحث
+        if (u && u.showInSearch === false) return false;
         const n = String(u.displayName || '').toLowerCase();
         const un = String(u.username || '').toLowerCase();
         return n.indexOf(ql) >= 0 || un.indexOf(ql) >= 0;
@@ -31160,7 +31281,14 @@ const server = http.createServer(async (req, res) => {
       const limitRl = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '10', 10) || 10, 1), 50);
       const beforeRl = String(url.searchParams.get('before') || '').trim();
       const nowRl = Date.now();
-      const listRl = posts.filter((x) => x && postVisibleTo(x, me) && !x.trashedAt && !x.archivedAt)
+      // 4.652: ريلز حساب معيّن — 403 لو خاص ومش متابع
+      const uidRl = String(url.searchParams.get('user') || url.searchParams.get('userId') || '').trim();
+      if (uidRl) {
+        const ownRl = userById(uidRl);
+        if (!ownRl) return fail(res, 404, 'user_not_found');
+        if (privateContentBlocked(ownRl, me)) return fail(res, 403, 'private_account');
+      }
+      const listRl = posts.filter((x) => x && postVisibleTo(x, me) && !x.trashedAt && !x.archivedAt && (!uidRl || String(x.uid) === uidRl))
         .filter((x) => !(x.draft === true || (x.publishAt && new Date(x.publishAt).getTime() > nowRl)))
         .filter((x) => !postHiddenFor(x, me))
         .filter((x) => postHasVideo(x));
@@ -32693,7 +32821,7 @@ const server = http.createServer(async (req, res) => {
       const cur = privacyOf(me);
       const st = privacySettingsOf(me);
       // 4.349: حساب خاص — مفتاح واحد على مستوى الحساب
-      return send(res, 200, { ok: true, privacy: Object.assign({}, cur, st, { privateAccount: me.privateAccount === true }), settings: st, modes: PRIV_MODES });
+      return send(res, 200, { ok: true, privacy: Object.assign({}, cur, st, { privateAccount: me.privateAccount === true, showInSearch: me.showInSearch !== false }), settings: st, modes: PRIV_MODES });
     }
     if (p === '/api/me/privacy' && (req.method === 'POST' || req.method === 'PUT')) {
       const body = await readJsonBody(req);
@@ -32706,6 +32834,8 @@ const server = http.createServer(async (req, res) => {
       if (typeof body.lastSeen === 'string') cur.lastSeen = ['everyone', 'contacts', 'nobody', 'custom'].includes(body.lastSeen) ? body.lastSeen : 'everyone';
       // 4.349: عام/خاص — خاص = المنشورات العامة بتتشاف للمتابعين المعتمدين بس
       if (typeof body.privateAccount === 'boolean') me.privateAccount = body.privateAccount;
+      // 4.652: خيار الظهور في البحث جوه نفس الحالة — افتراضيًا ظاهر
+      if (typeof body.showInSearch === 'boolean') me.showInSearch = body.showInSearch;
       if (body.profilePhoto !== undefined) {
         const pv = normVis(body.profilePhoto, false);
         const badPv = [].concat(pv.ids || [], pv.close || []).filter((id) => !userById(id));
@@ -32746,7 +32876,7 @@ const server = http.createServer(async (req, res) => {
       }
       me.privacy = cur;
       saveUsers();
-      return send(res, 200, { ok: true, privacy: Object.assign({}, privacyOf(me), privacySettingsOf(me), { privateAccount: me.privateAccount === true }), settings: privacySettingsOf(me) });
+      return send(res, 200, { ok: true, privacy: Object.assign({}, privacyOf(me), privacySettingsOf(me), { privateAccount: me.privateAccount === true, showInSearch: me.showInSearch !== false }), settings: privacySettingsOf(me) });
     }
 
     const mPrefs = /^\/api\/rooms\/([^/]+)\/prefs$/.exec(p);
@@ -33495,6 +33625,12 @@ const server = http.createServer(async (req, res) => {
       const scope = String(url.searchParams.get('scope') || 'following').toLowerCase();
       // 4.355: حالات مستخدم معيّن — ?user=<id> بيرجّع جروب واحد بنفس شكل groups
       const wantUid = String(url.searchParams.get('user') || '').trim();
+      // 4.652: ستوريز حساب خاص لغير المتابعين = 403
+      if (wantUid) {
+        const wantOwn = userById(wantUid);
+        if (!wantOwn) return fail(res, 404, 'user_not_found');
+        if (privateContentBlocked(wantOwn, me)) return fail(res, 403, 'private_account');
+      }
       const myFollowing = Array.isArray(me.following) ? me.following : [];
       const alive = activeStatuses().filter((st) => {
         // 4.146: الهايلايت المنتهي مش بيظهر في شريط القصص الحية
