@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.712';
+const SERVER_VER = '4.714';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -7512,6 +7512,34 @@ function attStudentOwned(id, me) {
   return s;
 }
 function attRowsFor(list, sid) { return list.filter((x) => x && String(x.studentId) === String(sid)); }
+const ATT_SETTINGS_DEF = {
+  centerName: '', lang: 'ar', themeColor: '#7B3DFF', darkMode: false,
+  feePrimary: 0, feePrep: 0, feeSecondary: 0,
+  currency: 'EGP', countryCode: '+20', reminderMinutes: 30
+};
+function attSettingsOf(me) {
+  const all = (attendanceDb.settings && typeof attendanceDb.settings === 'object') ? attendanceDb.settings : {};
+  const mine = (all[String(me.id)] && typeof all[String(me.id)] === 'object') ? all[String(me.id)] : {};
+  const out = Object.assign({}, ATT_SETTINGS_DEF, mine);
+  out.feePrimary = attMoney(out.feePrimary);
+  out.feePrep = attMoney(out.feePrep);
+  out.feeSecondary = attMoney(out.feeSecondary);
+  const rm = Number(out.reminderMinutes);
+  out.reminderMinutes = isFinite(rm) && rm >= 0 && rm <= 1440 ? Math.round(rm) : ATT_SETTINGS_DEF.reminderMinutes;
+  out.darkMode = out.darkMode === true;
+  out.currency = String(out.currency || 'EGP').toUpperCase().slice(0, 8) || 'EGP';
+  out.countryCode = String(out.countryCode || '+20').slice(0, 8) || '+20';
+  out.lang = (String(out.lang || 'ar').toLowerCase() === 'en') ? 'en' : 'ar';
+  out.centerName = String(out.centerName || '').slice(0, 80);
+  const tc = String(out.themeColor || '').trim();
+  out.themeColor = /^#[0-9a-fA-F]{6}$/.test(tc) ? tc : ATT_SETTINGS_DEF.themeColor;
+  return out;
+}
+function attSettingsSave(me, next) {
+  if (!attendanceDb.settings || typeof attendanceDb.settings !== 'object') attendanceDb.settings = {};
+  attendanceDb.settings[String(me.id)] = next;
+  saveAttendanceDb();
+}
 function attStudentPayload(s) {
   const rows = attRowsFor(attendanceDb.attendance, s.id);
   const total = rows.length;
@@ -7542,6 +7570,310 @@ function attGradePayload(g) { return { id: g.id, period: g.period, label: g.labe
 function attNotePayload(n) { return { id: n.id, text: n.text, at: n.at || null }; }
 function attPaymentPayload(p) { return { id: p.id, month: p.month, amount: Number(p.amount) || 0, paid: p.paid === true, paidAt: p.paidAt || null }; }
 function attMoney(v) { const n = Number(v); return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : 0; }
+// ===== 4.714: تقرير PDF عربي (RTL) من غير أي مكتبة خارجية =====
+// خط Amiri بيتقرأ من جذر المشروع مرة واحدة. لو مش موجود، التقرير بيرجع 503 برسالة واضحة.
+let attFontCache = null;
+function attFont() {
+  if (attFontCache) return attFontCache;
+  const buf = fs.readFileSync(path.join(ROOT, 'Amiri-Regular.ttf'));
+  const num = buf.readUInt16BE(4);
+  const t = {};
+  for (let i = 0; i < num; i++) {
+    const off = 12 + i * 16;
+    t[buf.toString('latin1', off, off + 4)] = { o: buf.readUInt32BE(off + 8), l: buf.readUInt32BE(off + 12) };
+  }
+  const head = t.head.o, hhea = t.hhea.o, hmtx = t.hmtx.o, maxp = t.maxp.o;
+  const unitsPerEm = buf.readUInt16BE(head + 18);
+  const bbox = [buf.readInt16BE(head + 36), buf.readInt16BE(head + 38), buf.readInt16BE(head + 40), buf.readInt16BE(head + 42)];
+  const numGlyphs = buf.readUInt16BE(maxp + 4);
+  const nHm = buf.readUInt16BE(hhea + 34);
+  const adv = new Array(numGlyphs);
+  for (let g = 0; g < numGlyphs; g++) adv[g] = buf.readUInt16BE(hmtx + Math.min(g, nHm - 1) * 4);
+  const co = t.cmap.o;
+  const nSub = buf.readUInt16BE(co + 2);
+  let best = null;
+  for (let i = 0; i < nSub; i++) {
+    const pid = buf.readUInt16BE(co + 4 + i * 8), eid = buf.readUInt16BE(co + 6 + i * 8), off = buf.readUInt32BE(co + 8 + i * 8);
+    const fmt = buf.readUInt16BE(co + off);
+    if (pid === 3 && eid === 10 && fmt === 12) best = { fmt: fmt, o: co + off };
+    if (!best && fmt === 4) best = { fmt: fmt, o: co + off };
+  }
+  const map = new Map();
+  if (best && best.fmt === 12) {
+    const o = best.o;
+    const ng = buf.readUInt32BE(o + 12);
+    for (let i = 0; i < ng; i++) {
+      const a = buf.readUInt32BE(o + 16 + i * 12), b = buf.readUInt32BE(o + 20 + i * 12), g = buf.readUInt32BE(o + 24 + i * 12);
+      for (let c = a; c <= b; c++) map.set(c, g + (c - a));
+    }
+  } else if (best && best.fmt === 4) {
+    const o = best.o;
+    const segX2 = buf.readUInt16BE(o + 6), seg = segX2 / 2;
+    const endO = o + 14, startO = endO + segX2 + 2, deltaO = startO + segX2, rangeO = deltaO + segX2;
+    for (let i = 0; i < seg; i++) {
+      const end = buf.readUInt16BE(endO + i * 2), start = buf.readUInt16BE(startO + i * 2);
+      const delta = buf.readInt16BE(deltaO + i * 2), ro = buf.readUInt16BE(rangeO + i * 2);
+      if (start === 0xFFFF) continue;
+      for (let c = start; c <= end; c++) {
+        let g;
+        if (ro === 0) g = (c + delta) & 0xFFFF;
+        else {
+          const gi = rangeO + i * 2 + ro + (c - start) * 2;
+          if (gi + 1 >= buf.length) continue;
+          g = buf.readUInt16BE(gi);
+          if (g) g = (g + delta) & 0xFFFF;
+        }
+        if (g) map.set(c, g);
+      }
+    }
+  }
+  attFontCache = { buf: buf, unitsPerEm: unitsPerEm, bbox: bbox, adv: adv, map: map };
+  return attFontCache;
+}
+const AR_FORMS = {
+  '\u0621': [0xFE80], '\u0622': [0xFE81, 0xFE82], '\u0623': [0xFE83, 0xFE84], '\u0624': [0xFE85, 0xFE86],
+  '\u0625': [0xFE87, 0xFE88], '\u0626': [0xFE89, 0xFE8A, 0xFE8B, 0xFE8C], '\u0627': [0xFE8D, 0xFE8E],
+  '\u0628': [0xFE8F, 0xFE90, 0xFE91, 0xFE92], '\u0629': [0xFE93, 0xFE94], '\u062A': [0xFE95, 0xFE96, 0xFE97, 0xFE98],
+  '\u062B': [0xFE99, 0xFE9A, 0xFE9B, 0xFE9C], '\u062C': [0xFE9D, 0xFE9E, 0xFE9F, 0xFEA0], '\u062D': [0xFEA1, 0xFEA2, 0xFEA3, 0xFEA4],
+  '\u062E': [0xFEA5, 0xFEA6, 0xFEA7, 0xFEA8], '\u062F': [0xFEA9, 0xFEAA], '\u0630': [0xFEAB, 0xFEAC],
+  '\u0631': [0xFEAD, 0xFEAE], '\u0632': [0xFEAF, 0xFEB0], '\u0633': [0xFEB1, 0xFEB2, 0xFEB3, 0xFEB4],
+  '\u0634': [0xFEB5, 0xFEB6, 0xFEB7, 0xFEB8], '\u0635': [0xFEB9, 0xFEBA, 0xFEBB, 0xFEBC], '\u0636': [0xFEBD, 0xFEBE, 0xFEBF, 0xFEC0],
+  '\u0637': [0xFEC1, 0xFEC2, 0xFEC3, 0xFEC4], '\u0638': [0xFEC5, 0xFEC6, 0xFEC7, 0xFEC8], '\u0639': [0xFEC9, 0xFECA, 0xFECB, 0xFECC],
+  '\u063A': [0xFECD, 0xFECE, 0xFECF, 0xFED0], '\u0640': [0x0640], '\u0641': [0xFED1, 0xFED2, 0xFED3, 0xFED4],
+  '\u0642': [0xFED5, 0xFED6, 0xFED7, 0xFED8], '\u0643': [0xFED9, 0xFEDA, 0xFEDB, 0xFEDC], '\u0644': [0xFEDD, 0xFEDE, 0xFEDF, 0xFEE0],
+  '\u0645': [0xFEE1, 0xFEE2, 0xFEE3, 0xFEE4], '\u0646': [0xFEE5, 0xFEE6, 0xFEE7, 0xFEE8], '\u0647': [0xFEE9, 0xFEEA, 0xFEEB, 0xFEEC],
+  '\u0648': [0xFEED, 0xFEEE], '\u0649': [0xFEEF, 0xFEF0], '\u064A': [0xFEF1, 0xFEF2, 0xFEF3, 0xFEF4],
+  '\u0671': [0xFB50, 0xFB51], '\u0679': [0xFB66, 0xFB67, 0xFB68, 0xFB69], '\u067E': [0xFB56, 0xFB57, 0xFB58, 0xFB59],
+  '\u0686': [0xFB7A, 0xFB7B, 0xFB7C, 0xFB7D], '\u06A9': [0xFB8E, 0xFB8F, 0xFB90, 0xFB91], '\u06AF': [0xFB92, 0xFB93, 0xFB94, 0xFB95],
+  '\u06CC': [0xFBFC, 0xFBFD, 0xFBFE, 0xFBFF]
+};
+const AR_NO_FWD = '\u0621\u0622\u0623\u0624\u0625\u0627\u0629\u062F\u0630\u0631\u0632\u0648\u0649\u0671';
+const AR_RANGE = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
+function arShape(str) {
+  const chars = Array.from(String(str || ''));
+  const out = [];
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    const f = AR_FORMS[ch];
+    if (!f) { out.push(ch); continue; }
+    const prev = i > 0 ? chars[i - 1] : '';
+    const next = i + 1 < chars.length ? chars[i + 1] : '';
+    if (ch === '\u0644' && (next === '\u0627' || next === '\u0622' || next === '\u0623' || next === '\u0625')) {
+      const pj = !!AR_FORMS[prev] && AR_NO_FWD.indexOf(prev) < 0;
+      out.push(String.fromCharCode(pj ? 0xFEFC : 0xFEFB));
+      i += 1;
+      continue;
+    }
+    const prevJoins = !!AR_FORMS[prev] && AR_NO_FWD.indexOf(prev) < 0;
+    const nextJoins = !!AR_FORMS[next];
+    const canFwd = AR_NO_FWD.indexOf(ch) < 0;
+    let cp;
+    if (f.length === 1) cp = f[0];
+    else if (prevJoins && nextJoins && canFwd) cp = f[3];
+    else if (prevJoins && canFwd) cp = f[2];
+    else if (prevJoins) cp = f[1];
+    else if (nextJoins && canFwd) cp = f[2] === undefined ? f[0] : f[2];
+    else cp = f[0];
+    out.push(String.fromCharCode(cp));
+  }
+  return out.join('');
+}
+function arVisual(str) {
+  const s = String(str === undefined || str === null ? '' : str).trim();
+  if (!s) return '';
+  if (!AR_RANGE.test(s)) return s;
+  const words = s.split(/\s+/);
+  const out = [];
+  for (let i = words.length - 1; i >= 0; i--) {
+    const w = words[i];
+    out.push(AR_RANGE.test(w) ? Array.from(arShape(w)).reverse().join('') : w);
+  }
+  return out.join(' ');
+}
+function attPdfBuild(pages, w, h) {
+  const font = attFont();
+  const used = new Set();
+  const hex4 = (n) => ('0000' + n.toString(16)).slice(-4).toUpperCase();
+  const streams = pages.map((ops) => {
+    let s = '';
+    for (const op of ops) {
+      if (op.t === 'rect') {
+        const c = op.color || [0.9, 0.9, 0.9];
+        s += c[0] + ' ' + c[1] + ' ' + c[2] + ' rg ' + op.x + ' ' + op.y + ' ' + op.w + ' ' + op.h + ' re f\n';
+      } else if (op.t === 'line') {
+        s += (op.w || 0.7) + ' w ' + (op.color || [0.75, 0.75, 0.75]).join(' ') + ' RG ' + op.x1 + ' ' + op.y1 + ' m ' + op.x2 + ' ' + op.y2 + ' l S\n';
+      } else if (op.t === 'text') {
+        const vis = arVisual(op.text);
+        if (!vis) continue;
+        let hex = '';
+        let width = 0;
+        for (const ch of vis) {
+          const g = font.map.get(ch.codePointAt(0)) || 0;
+          used.add(g);
+          hex += hex4(g);
+          width += (font.adv[g] || 0) * op.size / font.unitsPerEm;
+        }
+        const x = op.right ? (op.x - width) : op.x;
+        const c = op.color || [0, 0, 0];
+        s += 'BT /F1 ' + op.size + ' Tf ' + c[0] + ' ' + c[1] + ' ' + c[2] + ' rg 1 0 0 1 ' + (Math.round(x * 100) / 100) + ' ' + op.y + ' Tm <' + hex + '> Tj ET\n';
+      }
+    }
+    return s;
+  });
+  const widths = [];
+  for (const g of used) widths.push(g + ' [' + Math.round((font.adv[g] || 0) * 1000 / font.unitsPerEm) + ']');
+  const objs = [];
+  const add = (o) => { objs.push(o); return objs.length; };
+  const catalogId = add('<< /Type /Catalog /Pages 2 0 R >>');
+  const pagesId = add(null);
+  const fontComp = zlib.deflateSync(font.buf);
+  const fileId = add(Buffer.concat([Buffer.from('<< /Length ' + fontComp.length + ' /Length1 ' + font.buf.length + ' /Filter /FlateDecode >>\nstream\n'), fontComp, Buffer.from('\nendstream')]));
+  const descId = add('<< /Type /FontDescriptor /FontName /Amiri /Flags 4 /FontBBox [' + font.bbox.join(' ') + '] /ItalicAngle 0 /Ascent 800 /Descent -200 /CapHeight 700 /StemV 80 /FontFile2 ' + fileId + ' 0 R >>');
+  const cidId = add('<< /Type /Font /Subtype /CIDFontType2 /BaseFont /Amiri /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor ' + descId + ' 0 R /DW 1000 /W [' + widths.join(' ') + '] /CIDToGIDMap /Identity >>');
+  const type0Id = add('<< /Type /Font /Subtype /Type0 /BaseFont /Amiri /Encoding /Identity-H /DescendantFonts [' + cidId + ' 0 R] >>');
+  const pageIds = [];
+  for (const s of streams) {
+    const comp = zlib.deflateSync(Buffer.from(s, 'latin1'));
+    const contentId = add(Buffer.concat([Buffer.from('<< /Length ' + comp.length + ' /Filter /FlateDecode >>\nstream\n'), comp, Buffer.from('\nendstream')]));
+    pageIds.push(add('<< /Type /Page /Parent ' + pagesId + ' 0 R /MediaBox [0 0 ' + w + ' ' + h + '] /Resources << /Font << /F1 ' + type0Id + ' 0 R >> >> /Contents ' + contentId + ' 0 R >>'));
+  }
+  objs[pagesId - 1] = '<< /Type /Pages /Count ' + pageIds.length + ' /Kids [' + pageIds.map((i) => i + ' 0 R').join(' ') + '] >>';
+  let out = Buffer.from('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n', 'latin1');
+  const offsets = [];
+  for (let i = 0; i < objs.length; i++) {
+    offsets.push(out.length);
+    out = Buffer.concat([out, Buffer.from((i + 1) + ' 0 obj\n', 'latin1'), Buffer.isBuffer(objs[i]) ? objs[i] : Buffer.from(objs[i], 'latin1'), Buffer.from('\nendobj\n', 'latin1')]);
+  }
+  const xrefPos = out.length;
+  let xref = 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n';
+  for (const o of offsets) xref += ('0000000000' + o).slice(-10) + ' 00000 n \n';
+  xref += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root ' + catalogId + ' 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n';
+  return Buffer.concat([out, Buffer.from(xref, 'latin1')]);
+}
+function attHexRgb(h) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(h || ''));
+  if (!m) return [0.48, 0.24, 1];
+  const n = parseInt(m[1], 16);
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+}
+const ATT_STATUS_AR = { present: 'حاضر', absent: 'غايب', late: 'متأخر', excused: 'بعذر' };
+const ATT_PERIOD_AR = { week: 'أسبوعي', month: 'شهري' };
+function attReportPdf(me, month, studentId) {
+  const W = 595, H = 842, M = 40;
+  const set = attSettingsOf(me);
+  const theme = attHexRgb(set.themeColor);
+  const pages = [];
+  let ops = [];
+  let y = H - 55;
+  const push = () => { if (ops.length) pages.push(ops); ops = []; y = H - 55; };
+  const line = (yy) => ops.push({ t: 'line', x1: M, y1: yy, x2: W - M, y2: yy, w: 0.8, color: [0.78, 0.78, 0.78] });
+  const txt = (x, yy, size, text, color, right) => { if (text !== undefined && text !== null && String(text) !== '') ops.push({ t: 'text', x: x, y: yy, size: size, text: String(text), color: color || [0.15, 0.15, 0.15], right: right !== false }); };
+  ops.push({ t: 'rect', x: 0, y: H - 8, w: W, h: 8, color: theme });
+  ops.push({ t: 'text', x: W / 2 - 60, y: H - 45, size: 20, text: set.centerName || 'دفتر الحضور', color: theme });
+  txt(W - M, H - 68, 11, 'تقرير ' + (studentId ? 'طالب' : 'كل الطلاب') + ' — شهر ' + month, [0.35, 0.35, 0.35]);
+  ops.push({ t: 'text', x: M, y: H - 68, size: 9, text: attIso().slice(0, 16).replace('T', ' '), color: [0.5, 0.5, 0.5] });
+  y = H - 90; line(y + 8); y -= 10;
+  const mine = attendanceDb.students.filter((x) => x && String(x.ownerId) === String(me.id));
+  if (studentId) {
+    const s0 = attStudentOwned(studentId, me);
+    if (!s0) return null;
+    const p = attStudentPayload(s0);
+    const info = [['الاسم', p.name], ['المستوى', p.level || '—'], ['المجموعة', p.group || '—'], ['التقييم', p.rating || '—'], ['الموبايل', p.phone || '—'], ['ولي الأمر', p.parentPhone || '—']];
+    for (const row of info) {
+      txt(W - M - 60, y, 10, row[0], [0.45, 0.45, 0.45]);
+      txt(W - M - 230, y, 11, row[1]);
+      y -= 20;
+    }
+    y -= 6; line(y + 8); y -= 8;
+    const rowsA = attRowsFor(attendanceDb.attendance, s0.id).filter((a) => String(a.date).slice(0, 7) === month).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const cnt = { present: 0, absent: 0, late: 0, excused: 0 };
+    for (const a of rowsA) if (cnt[a.status] !== undefined) cnt[a.status] += 1;
+    const totalA = rowsA.length;
+    const rateA = totalA ? Math.round(((cnt.present + cnt.late) * 100) / totalA) : null;
+    const pay = attRowsFor(attendanceDb.payments, s0.id).find((x) => x.month === month);
+    const feePaid = !!(pay && pay.paid === true);
+    txt(W - M, y, 12, 'حضور الشهر: ' + totalA + ' يوم', theme);
+    y -= 22;
+    let sx = W - M;
+    for (const kv of [['حاضر', cnt.present], ['غايب', cnt.absent], ['متأخر', cnt.late], ['بعذر', cnt.excused], ['النسبة', rateA === null ? '—' : rateA + '%'], ['الرسوم', feePaid ? 'مدفوع' : 'غير مدفوع']]) {
+      txt(sx, y, 9, kv[0], [0.45, 0.45, 0.45]);
+      txt(sx, y - 14, 12, kv[1], [0.1, 0.1, 0.1]);
+      sx -= 80;
+    }
+    y -= 36;
+    txt(W - M, y, 12, 'أيام الحضور', theme); y -= 18;
+    txt(W - M - 40, y, 9, 'التاريخ', [0.45, 0.45, 0.45]);
+    txt(W - M - 160, y, 9, 'الحالة', [0.45, 0.45, 0.45]);
+    txt(W - M - 300, y, 9, 'ملاحظة', [0.45, 0.45, 0.45]);
+    y -= 6; line(y + 3); y -= 14;
+    if (!rowsA.length) { txt(W - M - 140, y, 10, 'مفيش أيام مسجّلة الشهر ده.', [0.5, 0.5, 0.5]); y -= 18; }
+    for (const a of rowsA.slice(0, 80)) {
+      if (y < 70) push();
+      txt(W - M - 40, y, 10, a.date);
+      txt(W - M - 160, y, 10, ATT_STATUS_AR[a.status] || a.status);
+      txt(W - M - 300, y, 10, a.note || '—');
+      y -= 17;
+    }
+    y -= 8; line(y + 6); y -= 10;
+    txt(W - M, y, 12, 'الدرجات', theme); y -= 18;
+    const gr = attRowsFor(attendanceDb.grades, s0.id).filter((g) => String(g.createdAt || '').slice(0, 7) === month).sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+    if (gr.length) {
+      txt(W - M - 40, y, 9, 'الاختبار', [0.45, 0.45, 0.45]);
+      txt(W - M - 170, y, 9, 'المادة', [0.45, 0.45, 0.45]);
+      txt(W - M - 270, y, 9, 'الدرجة', [0.45, 0.45, 0.45]);
+      txt(W - M - 350, y, 9, 'النوع', [0.45, 0.45, 0.45]);
+      y -= 6; line(y + 3); y -= 14;
+      for (const g of gr) {
+        if (y < 70) push();
+        txt(W - M - 40, y, 10, g.label || '—');
+        txt(W - M - 170, y, 10, g.subject || '—');
+        txt(W - M - 270, y, 10, String(g.score) + ' / ' + String(g.max));
+        txt(W - M - 350, y, 10, ATT_PERIOD_AR[g.period] || g.period);
+        y -= 17;
+      }
+    } else { txt(W - M - 110, y, 10, 'مفيش درجات مسجّلة الشهر ده.', [0.5, 0.5, 0.5]); y -= 18; }
+    const nt = attRowsFor(attendanceDb.notes, s0.id).slice().sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
+    if (nt.length) {
+      y -= 8; line(y + 6); y -= 10;
+      txt(W - M, y, 12, 'ملاحظات', theme); y -= 18;
+      for (const n of nt.slice(0, 15)) {
+        if (y < 70) push();
+        txt(W - M, y, 10, '• ' + n.text);
+        y -= 16;
+      }
+    }
+  } else {
+    txt(W - M - 10, y, 9, 'الاسم', [0.45, 0.45, 0.45]);
+    txt(W - M - 150, y, 9, 'المستوى', [0.45, 0.45, 0.45]);
+    txt(W - M - 240, y, 9, 'المجموعة', [0.45, 0.45, 0.45]);
+    txt(W - M - 320, y, 9, 'حاضر', [0.45, 0.45, 0.45]);
+    txt(W - M - 370, y, 9, 'غايب', [0.45, 0.45, 0.45]);
+    txt(W - M - 420, y, 9, 'النسبة', [0.45, 0.45, 0.45]);
+    txt(W - M - 480, y, 9, 'الرسوم', [0.45, 0.45, 0.45]);
+    y -= 6; line(y + 3); y -= 16;
+    if (!mine.length) txt(W - M - 160, y, 11, 'مفيش طلاب مسجّلين لسه.', [0.5, 0.5, 0.5]);
+    for (const s0 of mine) {
+      if (y < 70) push();
+      const rowsA = attRowsFor(attendanceDb.attendance, s0.id).filter((a) => String(a.date).slice(0, 7) === month);
+      let pr = 0, ab = 0, la = 0;
+      for (const a of rowsA) { if (a.status === 'present') pr += 1; else if (a.status === 'absent') ab += 1; else if (a.status === 'late') la += 1; }
+      const rt = rowsA.length ? Math.round(((pr + la) * 100) / rowsA.length) : null;
+      const pay = attRowsFor(attendanceDb.payments, s0.id).find((x) => x.month === month);
+      const fp = !!(pay && pay.paid === true);
+      txt(W - M - 10, y, 10, s0.name);
+      txt(W - M - 150, y, 10, s0.level || '—');
+      txt(W - M - 240, y, 10, s0.group || '—');
+      txt(W - M - 320, y, 10, pr);
+      txt(W - M - 370, y, 10, ab);
+      txt(W - M - 420, y, 10, rt === null ? '—' : rt + '%');
+      txt(W - M - 480, y, 10, fp ? 'مدفوع' : 'غير مدفوع', fp ? [0.1, 0.5, 0.2] : [0.7, 0.15, 0.15]);
+      y -= 18;
+    }
+  }
+  if (ops.length) pages.push(ops);
+  pages.forEach((p, i) => p.push({ t: 'text', x: W / 2 - 20, y: 28, size: 8, text: 'صفحة ' + (i + 1) + ' من ' + pages.length, color: [0.55, 0.55, 0.55] }));
+  return attPdfBuild(pages, W, H);
+}
 function publicSettings(forPanel) {
   const themeOn = (forPanel === true) || (settings.theme_mode === 'custom');
   const tcol = function (v) { return themeOn ? String(v || '').toUpperCase() : ''; };
@@ -31614,6 +31946,58 @@ const server = http.createServer(async (req, res) => {
     // ===== 4.712: دفتر الحضور =====
     if (p.indexOf('/api/attendance/') === 0) {
       const attUrl = new URL(req.url, 'http://' + (req.headers.host || 'localhost'));
+      // تقرير PDF
+      if (p === '/api/attendance/report' && req.method === 'GET') {
+        const moRep = String(attUrl.searchParams.get('month') || '').trim() || attThisMonth();
+        if (!/^\d{4}-\d{2}$/.test(moRep)) return fail(res, 400, 'bad_month');
+        const stRep = String(attUrl.searchParams.get('student') || '').trim();
+        const allRep = String(attUrl.searchParams.get('all') || '') === '1';
+        if (!stRep && !allRep) return send(res, 400, { ok: false, error: 'need_student_or_all', hint: 'student=<id> أو all=1' });
+        if (stRep && !attStudentOwned(stRep, me)) return fail(res, 404, 'student_not_found');
+        let pdfRep = null;
+        try { pdfRep = attReportPdf(me, moRep, stRep || null); }
+        catch (e) {
+          if (String(e && e.code) === 'ENOENT') return send(res, 503, { ok: false, error: 'pdf_font_missing', message: 'خط التقرير مش موجود على السيرفر.' });
+          return send(res, 500, { ok: false, error: 'pdf_failed' });
+        }
+        if (!pdfRep) return fail(res, 404, 'student_not_found');
+        const fname = stRep ? ('attendance-' + moRep + '-student.pdf') : ('attendance-' + moRep + '.pdf');
+        res.writeHead(200, {
+          'Content-Type': 'application/pdf',
+          'Content-Length': String(pdfRep.length),
+          'Content-Disposition': 'attachment; filename="' + fname + '"',
+          'Cache-Control': 'no-store, max-age=0',
+          'X-Content-Type-Options': 'nosniff'
+        });
+        return res.end(pdfRep);
+      }
+      // إعدادات السنتر
+      if (p === '/api/attendance/settings' && (req.method === 'GET' || req.method === 'PUT' || req.method === 'POST')) {
+        if (req.method === 'GET') return send(res, 200, { ok: true, settings: attSettingsOf(me), defaults: ATT_SETTINGS_DEF });
+        const bSet = await readJsonBody(req);
+        if (!bSet) return fail(res, 400, 'bad_json');
+        const nextSet = attSettingsOf(me);
+        if (bSet.centerName !== undefined) nextSet.centerName = String(bSet.centerName || '').slice(0, 80);
+        if (bSet.lang !== undefined) nextSet.lang = (String(bSet.lang || '').toLowerCase() === 'en') ? 'en' : 'ar';
+        if (bSet.themeColor !== undefined) {
+          const tc2 = String(bSet.themeColor || '').trim();
+          if (!/^#[0-9a-fA-F]{6}$/.test(tc2)) return send(res, 400, { ok: false, error: 'bad_themeColor', example: '#7B3DFF' });
+          nextSet.themeColor = tc2;
+        }
+        if (bSet.darkMode !== undefined) nextSet.darkMode = bSet.darkMode === true;
+        for (const fk of ['feePrimary', 'feePrep', 'feeSecondary']) {
+          if (bSet[fk] !== undefined) nextSet[fk] = attMoney(bSet[fk]);
+        }
+        if (bSet.currency !== undefined) nextSet.currency = String(bSet.currency || 'EGP').toUpperCase().slice(0, 8) || 'EGP';
+        if (bSet.countryCode !== undefined) nextSet.countryCode = String(bSet.countryCode || '+20').slice(0, 8) || '+20';
+        if (bSet.reminderMinutes !== undefined) {
+          const rm2 = Number(bSet.reminderMinutes);
+          if (!isFinite(rm2) || rm2 < 0 || rm2 > 1440) return send(res, 400, { ok: false, error: 'bad_reminderMinutes', min: 0, max: 1440 });
+          nextSet.reminderMinutes = Math.round(rm2);
+        }
+        attSettingsSave(me, nextSet);
+        return send(res, 200, { ok: true, settings: attSettingsOf(me) });
+      }
       // قايمة الطلاب
       if (p === '/api/attendance/students' && req.method === 'GET') {
         const limAt = Math.min(Math.max(parseInt(attUrl.searchParams.get('limit') || '50', 10) || 50, 1), 100);
