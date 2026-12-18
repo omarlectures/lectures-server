@@ -1,14 +1,18 @@
 name: keepalive
 
+
 # Keeps the Supabase free project from pausing after 7 days of low activity.
 # Supabase's docs say "a few user requests to the database each day" is enough,
 # so this runs every 6 hours. It calls one endpoint on our own server that does
 # a single read-only query against Supabase. No writes, no data created.
 
+
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 */6 * * *'→ Runs at 17 minutes past the hour, every 6 hours
+
   workflow_dispatch:
+
 
 jobs:
   ping:
@@ -17,7 +21,8 @@ jobs:
       - name: Ping /api/keepalive
         run: |
           set -e
-          code=$(curl -s -o /tmp/keepalive.json -w '%{http_code}' --max-time 180 https://lectures-server.onrender.com/api/keepalive)
+          code=$(curl -s -o /tmp/keepalive.json -w '%{http_code}' --max-time 180 https://lectures-server-production.up.railway.app/api/keepalive)
           cat /tmp/keepalive.json
           echo
           test "$code" = "200"
+
