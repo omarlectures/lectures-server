@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.759';
+const SERVER_VER = '4.760';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -2233,6 +2233,8 @@ function loadState() {
   if (!Array.isArray(lists)) lists = [];
   pages = readJson(path.join(DATA, 'pages.json'), []);
   aiTasks = readJson(path.join(DATA, 'ai_tasks.json'), []);
+  aiPrefs = readJson(path.join(DATA, 'ai_prefs.json'), {});
+  if (!aiPrefs || typeof aiPrefs !== 'object' || Array.isArray(aiPrefs)) aiPrefs = {};
   aiFeedback = readJson(path.join(DATA, 'ai_feedback.json'), { byUser: {}, log: [] });
   if (!aiFeedback || typeof aiFeedback !== 'object' || Array.isArray(aiFeedback)) aiFeedback = { byUser: {}, log: [] };
   if (!aiFeedback.byUser || typeof aiFeedback.byUser !== 'object' || Array.isArray(aiFeedback.byUser)) aiFeedback.byUser = {};
@@ -2619,6 +2621,21 @@ function savePages() { writeJson(path.join(DATA, 'pages.json'), pages); }
 let aiTasks = [];
 // 4.758: تقييم ردود المساعد — كل رد بيتسجل بمعرّف عشان اللوحة تعرف نص الرد اللي اتعمله «مش عاجبني»
 let aiFeedback = { byUser: {}, log: [] };
+// 4.760: تفضيلات المساعد لكل مستخدم — البحث، طول الرد، السرعة
+let aiPrefs = {};
+const AI_PREF_DEF = { search: true, len: 'normal', speed: 'fast' };
+function aiPrefOf(uid) {
+  const k = String(uid || '');
+  const p = (aiPrefs && aiPrefs[k]) || {};
+  return {
+    search: p.search === undefined ? AI_PREF_DEF.search : p.search === true,
+    len: ['short', 'normal', 'detailed'].indexOf(String(p.len)) >= 0 ? String(p.len) : AI_PREF_DEF.len,
+    speed: ['fast', 'accurate'].indexOf(String(p.speed)) >= 0 ? String(p.speed) : AI_PREF_DEF.speed
+  };
+}
+function saveAiPrefs() { try { writeJson(path.join(DATA, 'ai_prefs.json'), aiPrefs); } catch (e) { } }
+function aiLenTokens(len) { return len === 'short' ? 200 : (len === 'detailed' ? 900 : 400); }
+function aiLenHint(len) { return len === 'short' ? 'خلي الرد قصير جدًا (سطرين بالكتير).' : (len === 'detailed' ? 'اشرح بالتفصيل مع أمثلة ونقط مرتبة.' : ''); }
 function saveAiTasks() { writeJson(path.join(DATA, 'ai_tasks.json'), aiTasks); }
 // 4.758: تخزين تقييمات ردود المساعد + آخر ٨٠ رد لكل مستخدم عشان اللوحة تعرض النص
 function saveAiFeedback() { try { writeJson(path.join(DATA, 'ai_feedback.json'), aiFeedback); } catch (e) { } }
@@ -11924,7 +11941,9 @@ async function aiTryAction(message) {
 // 4.604: معرّف ثابت لكل رد — التطبيق بيربط تقييم الرد بيه
 function aiReplyId() { return 'r' + Date.now().toString(36) + crypto.randomBytes(3).toString('hex'); }
 // 4.759: بحث Google جوه المساعد — موديل 2.5 (البحث مجاني ٥٠٠/يوم على المفتاح المجاني)، والرد بيرجع بمصادره
-const AI_SEARCH_MODEL = 'gemini-2.5-flash-lite';
+// 4.760: 2.5 اتقفل للمستخدمين الجدد (404 من جوجل) — بنجرّب سلسلة موديلات لحد ما واحد يشتغل
+const AI_SEARCH_MODELS = ['gemini-3.5-flash-lite', 'gemini-3-flash', 'gemini-3.5-flash'];
+const AI_SEARCH_MODEL = AI_SEARCH_MODELS[0];
 const AI_SEARCH_HINTS = /(النهاردة|اليوم|دلوقتي|حالياً|حاليا|أخبار|اخبار|آخر أخبار|سعر|أسعار|اسعار|مين\b|امتى|إمتى|كام\b|بكام|أحدث|احدث|جديد في|٢٠٢٦|2026|2027|news|today|latest|current|price|who is|how much|release date|weather|الطقس|درجة الحرارة|نتيجة|نتائج|مباراة)/i;
 const AI_NO_SEARCH = /(التطبيق|اللوحة|لوحة التحكم|حسابي|اسمي|ملفي|منشوراتي|الغرف|الاشتراك|topy|topyone|الكود|السيرفر)/i;
 function aiNeedsWeb(msg) {
@@ -11942,16 +11961,22 @@ async function aiWebSearchReply(msg, lang) {
     ? 'Answer in 3-6 short lines. Start by saying you searched the web. If you cannot find a clear answer, say you could not find it. Never invent numbers or dates.\n\nQuestion: '
     : 'أجب في ٣-٦ سطور قصيرة. ابدأ السطر الأول بأنك بحثت في النت. لو مش لاقي إجابة واضحة قول «مش لاقي معلومة مؤكدة». ممنوع تخترع أرقام أو تواريخ.\n\nالسؤال: ') + String(msg || '').slice(0, 600);
   try {
-    const r = await fetch(GEMINI_BASE + '/v1beta/models/' + AI_SEARCH_MODEL + ':generateContent', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], tools: [{ google_search: {} }], generationConfig: { temperature: 0.4, maxOutputTokens: 700 } })
-    });
-    const js = await r.json().catch(function () { return null; });
-    if (!r.ok || !js) {
-      aiModelErr({ at: new Date().toISOString(), path: 'ground', model: AI_SEARCH_MODEL, status: r.status, err: String(JSON.stringify(js || {})).slice(0, 200) });
-      return null;
+    let r = null, js = null, usedModel = AI_SEARCH_MODELS[0];
+    for (const mSearch of AI_SEARCH_MODELS) {
+      usedModel = mSearch;
+      try {
+        r = await fetch(GEMINI_BASE + '/v1beta/models/' + mSearch + ':generateContent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], tools: [{ google_search: {} }], generationConfig: { temperature: 0.4, maxOutputTokens: 700 } })
+        });
+        js = await r.json().catch(function () { return null; });
+      } catch (eG) { r = null; js = null; }
+      if (r && r.ok && js) break;
+      aiModelErr({ at: new Date().toISOString(), path: 'ground', model: mSearch, status: r ? r.status : 0, err: String(JSON.stringify(js || {})).slice(0, 200) });
+      js = null;
     }
+    if (!r || !r.ok || !js) return null;
     const cand = (js.candidates && js.candidates[0]) || null;
     let text = '';
     if (cand && cand.content && Array.isArray(cand.content.parts)) {
@@ -11972,7 +11997,7 @@ async function aiWebSearchReply(msg, lang) {
       sources.push({ title: String(w.title || '').slice(0, 90) || host, url: u.slice(0, 400) });
       if (sources.length >= 5) break;
     }
-    return { text: text, sources: sources, ms: Date.now() - t0, model: AI_SEARCH_MODEL, queries: (gm && Array.isArray(gm.webSearchQueries)) ? gm.webSearchQueries.slice(0, 3) : [] };
+    return { text: text, sources: sources, ms: Date.now() - t0, model: usedModel, queries: (gm && Array.isArray(gm.webSearchQueries)) ? gm.webSearchQueries.slice(0, 3) : [] };
   } catch (e) {
     aiModelErr({ at: new Date().toISOString(), path: 'ground', model: AI_SEARCH_MODEL, status: 0, err: String((e && e.message) || e).slice(0, 160) });
     return null;
@@ -12338,11 +12363,14 @@ async function aiStreamRun(req, res, bSt, opts) {
   const wantSt = String(bSt.model || '').trim().slice(0, 80);
   // 4.750: نفس سياق المستخدم في البث — 4.756: كان فيه باگ هنا (me مش معرّف في الدالة دي)
   const ctxSt = (function () { try { return aiUserContext(userById(opts && opts.uid)); } catch (e) { return ''; } })();
-  const hintSt = (ctxSt ? ctxSt + '\n\n' : '') + (aiWantsCode(msgSt) ? 'وضع كتابة الكود: اكتب كود كامل قابل للتشغيل باللغة اللي طلبها. ابدأ بسطر واحد فيه اسم الملف واللغة، وبعدها الكود كله جوه بلوك ```اللغة.' : '') + ' لو استخدمت بحث جوجل في الإجابة، اذكر إنك بحثت. لو مش لاقي معلومة، قول إنك مش لاقيها. ممنوع تخترع معلومة أو رقم.';
+  const prefHintSt = isApp ? aiPrefOf(opts && opts.uid) : { search: false, len: 'normal', speed: 'fast' };
+  const hintSt = (ctxSt ? ctxSt + '\n\n' : '') + (aiWantsCode(msgSt) ? 'وضع كتابة الكود: اكتب كود كامل قابل للتشغيل باللغة اللي طلبها. ابدأ بسطر واحد فيه اسم الملف واللغة، وبعدها الكود كله جوه بلوك ```اللغة.' : '') + ' لو استخدمت بحث جوجل في الإجابة، اذكر إنك بحثت. لو مش لاقي معلومة، قول إنك مش لاقيها. ممنوع تخترع معلومة أو رقم.' + (prefHintSt.search ? '' : ' مفيش بحث متاح — لو محتاج معلومة حديثة قول للمستخدم يشغّل البحث.') + (' ' + aiLenHint(prefHintSt.len));
   // 4.652: lang من البودي (ar|en) — بيتقرا في البث كمان
   const langSt = aiLangNorm(bSt.lang || bSt.language);
   // 4.759: نفس بحث Google في البث — قبل ما نفتح الستريم
-  if (isApp && !fOkSt.length && aiNeedsWeb(msgSt)) {
+  const prefSt = isApp ? aiPrefOf(opts && opts.uid) : { search: false, len: 'normal', speed: 'fast' };
+  const wantSearchSt = (bSt.webSearch !== undefined ? bSt.webSearch === true : prefSt.search) && prefSt.speed !== 'fast';
+  if (isApp && wantSearchSt && !fOkSt.length && aiNeedsWeb(msgSt)) {
     const wSt = await aiWebSearchReply(msgSt, bSt.lang);
     if (wSt && wSt.text) {
       const ridWs = aiReplyRemember(opts && opts.uid, aiReplyId(), wSt.text, wSt.model);
@@ -29047,6 +29075,8 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/admin/ai/ground-probe' && req.method === 'GET') {
       if (!adminAuthed(req, url)) return fail(res, 401, 'unauthorized');
       const qP = String(url.searchParams.get('q') || 'مين رئيس مصر دلوقتي').slice(0, 300);
+      const mForceP = String(url.searchParams.get('model') || '').trim();
+      if (mForceP && AI_SEARCH_MODELS.indexOf(mForceP) >= 0) { AI_SEARCH_MODELS.unshift(mForceP); }
       const rP = await aiWebSearchReply(qP, 'ar');
       return send(res, 200, { ok: !!rP, q: qP, model: AI_SEARCH_MODEL, ms: rP ? rP.ms : 0, text: rP ? String(rP.text).slice(0, 600) : '', sources: rP ? rP.sources : [], queries: rP ? rP.queries : [], lastErr: (AI_MODEL_ERRORS[0] || null) });
     }
@@ -33761,14 +33791,18 @@ const server = http.createServer(async (req, res) => {
       const ctxAc = aiUserContext(me);
       const hintAc = (ctxAc ? ctxAc + '\n\n' : '') + (codeAc ? 'وضع كتابة الكود: اكتب كود كامل قابل للتشغيل باللغة اللي طلبها. ابدأ بسطر واحد فيه اسم الملف واللغة، وبعدها الكود كله جوه بلوك ```اللغة. ' : '')
         + 'لو المستخدم طلب مهمة أو تذكير، اتبع تعليمات «بلوك المهمة» اللي في آخر التعليمات دي بالحرف.'
-        + ' لو استخدمت بحث جوجل في الإجابة، اذكر إنك بحثت. لو مش لاقي معلومة، قول إنك مش لاقيها. ممنوع تخترع معلومة أو رقم.';
+        + ' لو استخدمت بحث جوجل في الإجابة، اذكر إنك بحثت. لو مش لاقي معلومة، قول إنك مش لاقيها. ممنوع تخترع معلومة أو رقم.'
+        + (aiPrefOf(me.id).search ? '' : ' مفيش بحث متاح — لو محتاج معلومة حديثة قول للمستخدم يشغّل البحث في إعدادات المساعد.')
+        + (' ' + aiLenHint(aiPrefOf(me.id).len));
       try {
         aiHourlyHit('app:chat');
         aiHourlyHit('app');
         aiUseHit(me.id, 'chat');
         const engineAc = (fOkAc.length || pickModelAc) ? 'gemini' : aiEngineNow();
         // 4.759: سؤال محتاج معلومة من النت → بحث Google الأول، ولو فشل بنكمل عادي
-        if (!fOkAc.length && aiNeedsWeb(msgAc)) {
+        const prefAc = aiPrefOf(me.id);
+        const wantSearchAc = (bAc.webSearch !== undefined ? bAc.webSearch === true : prefAc.search) && prefAc.speed !== 'fast';
+        if (!fOkAc.length && wantSearchAc && aiNeedsWeb(msgAc)) {
           const wAc = await aiWebSearchReply(msgAc, bAc.lang);
           if (wAc && wAc.text) {
             const ridW = aiReplyRemember(me.id, aiReplyId(), wAc.text, wAc.model);
@@ -33820,6 +33854,31 @@ const server = http.createServer(async (req, res) => {
         if (e && e.message === 'busy') return send(res, 429, { ok: false, code: 'busy', error: 'busy', text: '', message: 'المزوّد المجاني مشغول دلوقتي', retryAfterSec: Number(e.retryAfter) || 8 });
         return send(res, 502, { ok: false, code: 'ai_unavailable', error: 'ai_unavailable', text: '', retryAfterSec: 0, message: 'المزوّد مش بيرد دلوقتي' });
       }
+    }
+    // 4.760: تفضيلات المساعد — قراءة وكتابة
+    if (p === '/api/ai/settings' && req.method === 'GET') {
+      const prG = aiPrefOf(me.id);
+      return send(res, 200, { ok: true, webSearch: prG.search, replyLength: prG.len, speed: prG.speed });
+    }
+    if (p === '/api/ai/settings' && req.method === 'POST') {
+      const bPr = await readJsonBody(req);
+      if (!bPr) return fail(res, 400, 'bad_json');
+      const cur = aiPrefOf(me.id);
+      const next = { search: cur.search, len: cur.len, speed: cur.speed };
+      if (bPr.webSearch !== undefined || bPr.search !== undefined) next.search = (bPr.webSearch !== undefined ? bPr.webSearch : bPr.search) === true;
+      if (bPr.replyLength !== undefined || bPr.len !== undefined) {
+        const lv = String(bPr.replyLength !== undefined ? bPr.replyLength : bPr.len);
+        if (['short', 'normal', 'detailed'].indexOf(lv) < 0) return fail(res, 400, 'bad_reply_length');
+        next.len = lv;
+      }
+      if (bPr.speed !== undefined) {
+        const sv = String(bPr.speed);
+        if (['fast', 'accurate'].indexOf(sv) < 0) return fail(res, 400, 'bad_speed');
+        next.speed = sv;
+      }
+      aiPrefs[String(me.id)] = next;
+      saveAiPrefs();
+      return send(res, 200, { ok: true, webSearch: next.search, replyLength: next.len, speed: next.speed });
     }
     // 4.758: تقييم ردود المساعد — 1 عاجبني / -1 مش عاجبني / 0 أو DELETE يشيل التقييم
     if (p === '/api/ai/feedback' && (req.method === 'POST' || req.method === 'DELETE')) {
