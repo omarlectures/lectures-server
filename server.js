@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.754';
+const SERVER_VER = '4.755';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -8864,6 +8864,9 @@ function publicSettings(forPanel) {
     // 4.718: نسبة صورة المنشور — كائن جاهز للتطبيق
     post_aspect_ratio: postAspectRatioOf(settings),
     imagegen_limit_per_hour: imageGenLimit(),
+    // 4.755: السقف اليومي وحالته
+    imagegen_daily_limit: imgDailyCap(),
+    imagegen_daily_used: imgDayUsed(),
     // 4.752: الاستثناءات فيها معرّفات مستخدمين — للوحة بس، مش للرد العام
     imagegen_limit_overrides: (forPanel === true && settings.imagegen_limit_overrides && typeof settings.imagegen_limit_overrides === 'object' && !Array.isArray(settings.imagegen_limit_overrides)) ? settings.imagegen_limit_overrides : {},
     arrange_comments_hidden: String(settings.arrange_comments_hidden || ''),
@@ -9194,6 +9197,9 @@ function publicSettings(forPanel) {
     // 4.718: نسبة صورة المنشور — كائن جاهز للتطبيق
     post_aspect_ratio: postAspectRatioOf(settings),
     imagegen_limit_per_hour: imageGenLimit(),
+    // 4.755: السقف اليومي وحالته
+    imagegen_daily_limit: imgDailyCap(),
+    imagegen_daily_used: imgDayUsed(),
     // 4.752: الاستثناءات فيها معرّفات مستخدمين — للوحة بس، مش للرد العام
     imagegen_limit_overrides: (forPanel === true && settings.imagegen_limit_overrides && typeof settings.imagegen_limit_overrides === 'object' && !Array.isArray(settings.imagegen_limit_overrides)) ? settings.imagegen_limit_overrides : {},
     arrange_comments_hidden: String(settings.arrange_comments_hidden || ''),
@@ -9939,6 +9945,61 @@ function imgPrune() {
   }
 }
 // 4.616: turbo بقى 402 (محتاج دفع) فمش بنضيّع عليه محاولتين + ٤ ثواني استنى. flux الأول، وa0 احتياطي أخير.
+// ===== 4.755: Cloudflare Workers AI (flux-1-schnell) — المحرك الأساسي، مجاني ضمن حصة النورون اليومية =====
+function cfAiToken() {
+  const a = String(settings.cf_ai_token || '').trim();
+  if (a) return a;
+  return String(process.env.CF_AI_TOKEN || '').trim();
+}
+function cfAccountId() {
+  const a = String(settings.cf_account_id || '').trim();
+  if (a) return a;
+  return String(process.env.CF_ACCOUNT_ID || '').trim();
+}
+function cfAiReady() { return !!(cfAiToken() && cfAccountId()); }
+let IMG_DAY = { day: '', n: 0 };
+function imgDailyCap() {
+  const n = Number(settings.imagegen_daily_limit);
+  return (Number.isFinite(n) && n >= 0) ? Math.floor(n) : 50;
+}
+function imgDayKey() { return new Date().toISOString().slice(0, 10); }
+function imgDayUsed() {
+  const k = imgDayKey();
+  if (IMG_DAY.day !== k) { IMG_DAY = { day: k, n: 0 }; }
+  return IMG_DAY.n;
+}
+function imgDayHit() { imgDayUsed(); IMG_DAY.n += 1; }
+async function imgCloudflare(prompt) {
+  const tok = cfAiToken();
+  const acct = cfAccountId();
+  if (!tok || !acct) { const e = new Error('cf_not_configured'); e.tried = [{ provider: 'cloudflare', result: 'not_configured' }]; throw e; }
+  const t0 = Date.now();
+  const ctl = new AbortController();
+  const timer = setTimeout(function () { try { ctl.abort(); } catch (e) { } }, 45000);
+  try {
+    const r = await fetch('https://api.cloudflare.com/client/v4/accounts/' + encodeURIComponent(acct) + '/ai/run/@cf/black-forest-labs/flux-1-schnell', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: String(prompt).slice(0, 2048), steps: 4 }),
+      signal: ctl.signal
+    });
+    const txt = await r.text();
+    let j = null;
+    try { j = JSON.parse(txt); } catch (e) { j = null; }
+    if (!r.ok || !j || j.success === false) {
+      const msg = (j && j.errors && j.errors[0] && (j.errors[0].message || j.errors[0].code)) || ('http_' + r.status);
+      const e = new Error('cf_failed');
+      e.detail = String(msg).slice(0, 200);
+      e.tried = [{ provider: 'cloudflare', result: String(msg).slice(0, 120) }];
+      throw e;
+    }
+    const b64 = (j.result && (j.result.image || (j.result.image_b64))) || '';
+    if (!b64) { const e = new Error('cf_empty'); e.tried = [{ provider: 'cloudflare', result: 'empty' }]; throw e; }
+    const buf = Buffer.from(String(b64), 'base64');
+    if (!buf || buf.length < 2000) { const e = new Error('cf_empty'); e.tried = [{ provider: 'cloudflare', result: 'too_small' }]; throw e; }
+    return { buf: buf, mime: 'image/jpeg', provider: 'cloudflare:flux-1-schnell', tried: [{ provider: 'cloudflare', result: 'ok' }], ms: Date.now() - t0, neurons: 4.8 };
+  } finally { clearTimeout(timer); }
+}
 const IMG_PROVIDERS = [
   { name: 'flux', kind: 'pollinations', model: 'flux' },
   { name: 'a0', kind: 'a0' }
@@ -10206,11 +10267,11 @@ async function imgGemini(prompt) {
 // 4.438: ترتيب المزوّدين — الافتراضي المزوّد المجاني اللي بيدّي صورة فعلًا (a0/pollinations)، وجيميناي بعده
 // باقة جيميناي المجانية مابتغطيش الصور (429 quota)، فمش بنحرق وقت المستخدم عليه الأول
 function imgEngineOrder() {
-  // 4.754: رجعنا pollinations الأول (مجاني) — جوجل صورها مدفوعة ومش هنستخدمها،
-  // وجيميناي بقى احتياطي أخير بس لو pollinations وقع. img_engine=gemini تجبره الأول.
+  // 4.755: Cloudflare أول (لو التوكن متظبط)، بعده pollinations، وجوجل آخر حل بس
   const v = String(settings.img_engine || '').trim().toLowerCase();
   if (v === 'gemini') return 'gemini';
-  return 'chain';
+  if (v === 'pollinations' || v === 'chain') return 'chain';
+  return 'cf';
 }
 // 4.752: تحسين الوصف + منع النص + نسبة الأبعاد — بيتطبق على أي مزوّد
 function imgWantsText(prompt) {
@@ -10265,7 +10326,17 @@ async function imgProvider(prompt, opts) {
   const forced = String(o.engine || '');
   const order = forced === 'gemini' ? 'gemini' : (forced === 'pollinations' ? 'chain' : imgEngineOrder());
   const wantGemini = true;
-  if (order === 'chain') {
+  // 4.755: Cloudflare Workers AI الأول — مجاني ضمن الحصة اليومية
+  if (order === 'cf' && cfAiReady()) {
+    try {
+      const cfOut = await imgCloudflare(raw);
+      cfOut.sentPrompt = raw;
+      return cfOut;
+    } catch (e) {
+      if (e && e.tried) { for (const x of e.tried) tried.push(x); }
+    }
+  }
+  if (order === 'chain' || order === 'cf') {
     let sent = raw;
     if (/[\u0600-\u06FF]/.test(sent)) {
       // 4.445: نفس الحماية — مفيش عربي بيتبعت لمزوّد الصور، ومفيش صورة عشوائية
@@ -31913,6 +31984,9 @@ const server = http.createServer(async (req, res) => {
           xai_model: { type: 'string', max: 60 },
           imagegen_on: { type: 'string', max: 10 },
           imagegen_limit_per_hour: { type: 'int', min: 0, max: 60 },
+          imagegen_daily_limit: { type: 'int', min: 0, max: 5000 },
+          cf_ai_token: { type: 'string', max: 300 },
+          cf_account_id: { type: 'string', max: 80 },
           // 4.751: استثناءات لكل مستخدم — كائن {"<userId>": عدد} أو نص JSON
           imagegen_limit_overrides: { type: 'object' },
           arrange_comments_hidden: { type: 'string', max: 2000 },
@@ -37533,6 +37607,11 @@ const server = http.createServer(async (req, res) => {
       const styleImg = IMG_STYLE_MAP[styleRaw] ? styleRaw : '';
       const styleWords = IMG_STYLE_MAP[styleImg] || 'digital art, high detail';
       const fullPrompt = promptImg + ', ' + styleWords;
+      // 4.755: سقف يومي إجمالي على السيرفر — حماية حصة النورون (٥٠ صورة)
+      const capDay = imgDailyCap();
+      if (capDay > 0 && imgDayUsed() >= capDay) {
+        return send(res, 429, { error: 'imagegen_daily_limit', code: 'imagegen_daily_limit', dailyLimit: capDay, used: imgDayUsed(), message: 'وصلنا سقف الصور النهاردة (' + capDay + ' صورة) — جرّب بكرة' });
+      }
       const limImg = imageGenLimitFor(me.id);
       if (limImg > 0 && !rateLimit('img:u:' + me.id, limImg, 3600000)) {
         // 4.751: الشباك ساعة — كان بيرجع ٦٠٠ ثانية
@@ -37546,6 +37625,7 @@ const server = http.createServer(async (req, res) => {
       }
       try {
         const made = await imgGenerate(fullPrompt, { owner: me.id });
+        imgDayHit();
         aiUseHit(me.id, 'img');
         // 4.694: نفس الصورة بتتسجل كملف — fileId جاهز لـsendAttachment
         const madeFile = await imgAsFile(made.id, me.id);
