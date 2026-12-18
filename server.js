@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.733';
+const SERVER_VER = '4.734';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -4650,6 +4650,49 @@ function pollPayload(post, me) {
 }
 // 4.726: تصنيفات المنشورات — لستة من اللوحة، ولو فاضية بنستخدم الافتراضي
 const POST_CATEGORIES_DEFAULT = ['رياضة', 'تعليم', 'أخبار', 'ترفيه', 'تقنية', 'عام'];
+// 4.734: «نت مجاني» — ٤ عناصر (ڤودافون/اتصالات/أورنج/واي فاي)، كل واحد كونفيج نص حر بيتحط من اللوحة
+const NETFREE_KEYS = [
+  { key: 'vodafone', label: 'ڤودافون' },
+  { key: 'etisalat', label: 'اتصالات' },
+  { key: 'orange', label: 'أورنج' },
+  { key: 'wifi', label: 'واي فاي' }
+];
+function netfreeRaw() {
+  const raw = String((settings && settings.netfree) || '').trim();
+  if (!raw) return {};
+  try { const o = JSON.parse(raw); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; }
+  catch (e) { return {}; }
+}
+// للوحة: كل العناصر بكونفيجها كامل
+function netfreeForPanel() {
+  const src = netfreeRaw();
+  const out = {};
+  for (const k of NETFREE_KEYS) {
+    const it = src[k.key] || {};
+    out[k.key] = {
+      label: String(it.label || k.label).slice(0, 40),
+      config: String(it.config || '').slice(0, 8000),
+      enabled: it.enabled === true,
+      updatedAt: it.updatedAt || null
+    };
+  }
+  return out;
+}
+// للتطبيق: العنصر المقفول بيوصل بـenabled:false وكونفيج فاضي (مفيش تسريب)
+function netfreeForApp() {
+  const src = netfreeForPanel();
+  const out = {};
+  for (const k of NETFREE_KEYS) {
+    const it = src[k.key];
+    out[k.key] = {
+      label: it.label,
+      config: it.enabled ? it.config : '',
+      enabled: it.enabled === true,
+      updatedAt: it.updatedAt
+    };
+  }
+  return out;
+}
 function postCategories() {
   const raw = String((settings && settings.post_categories) || '');
   const out = [];
@@ -9068,6 +9111,8 @@ function publicSettings(forPanel) {
     theme_indicator_style: settings.theme_indicator_style === 'none' ? 'none' : 'line',
     // 4.591: ألوان كارت المنشور — بتوصل للتطبيق زي مفاتيح الثيم بالظبط
     post_categories: postCategories().join(','),
+    // 4.734: «نت مجاني» — الأزرار الأربعة بكونفيجها (المقفول بييجي enabled:false وكونفيج فاضي)
+    netfree: netfreeForApp(),
     post_bg: String(settings.post_bg || '').toUpperCase(),
     post_text: String(settings.post_text || '').toUpperCase(),
     post_text_2: String(settings.post_text_2 || '').toUpperCase(),
@@ -15106,6 +15151,13 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       <p class="hint" style="margin-top:18px">الألوان في «المظهر»، وقوائم الشريط السفلي في «الأشرطة».</p>
     </div>
 
+    <div class="card hidden" id="tab-netfree">
+      <h2>نت مجاني</h2>
+      <p class="hint">٤ أزرار في التطبيق: ڤودافون · اتصالات · أورنج · واي فاي. كل زرار بياخد الكونفيج اللي تحطه هنا. العنصر المقفول مش بيوصل للتطبيق.</p>
+      <div id="netfreeList" class="aset"></div>
+      <p class="hint" style="margin-top:18px;font-weight:700;color:var(--text)">التغيير بيبان في التطبيق أول ما يفتحه من جديد.</p>
+    </div>
+
     <div class="card hidden" id="tab-appearance">
       <h2>المظهر</h2>
       <p class="hint">ألوان التطبيق كلها بتتظبط من هنا. حقول الألوان القديمة (اللون الأساسي والثاني) اتشالت، والتطبيق مابيقراهاش خلاص.</p>
@@ -17406,6 +17458,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     for (var pc = 0; pc < POST_COLOUR_ROWS.length; pc++) h += colourRow(s, POST_COLOUR_ROWS[pc][0], POST_COLOUR_ROWS[pc][1], POST_COLOUR_ROWS[pc][2], POST_COLOUR_ROWS[pc][3]);
     h += aspectRow(s);
     h += postCatsRow(s);
+    var nfBox = $('netfreeList'); if (nfBox) nfBox.innerHTML = netfreeHtml(s);
     var tBox = $('themeSetList'); if (tBox) { tBox.innerHTML = h; appAspectDraw(); }
     h = '';
     var xBox = $('textsList');
@@ -22380,6 +22433,48 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     h += '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="small primary" onclick="appSaveCats()">حفظ</button><span id="catsStat" class="m"></span></div></div>';
     return h;
   }
+  // 4.734: «نت مجاني» — ٤ خانات (اسم + كونفيج + تشغيل/إيقاف)
+  var NETFREE_ROWS = [['vodafone','ڤودافون'],['etisalat','اتصالات'],['orange','أورنج'],['wifi','واي فاي']];
+  function netfreeHtml(s){
+    var nf = {};
+    try { nf = (typeof s.netfree === 'string') ? JSON.parse(s.netfree || '{}') : (s.netfree || {}); } catch (e) { nf = {}; }
+    var h = '';
+    for (var i = 0; i < NETFREE_ROWS.length; i++) {
+      var k = NETFREE_ROWS[i][0], dflt = NETFREE_ROWS[i][1];
+      var it = nf[k] || {};
+      var on = it.enabled === true;
+      h += '<div class="item">' + appRowHead('زر «' + esc(dflt) + '»', 'اسم الزرار + الكونفيج اللي بيتنزّل لما المستخدم يدوس عليه.');
+      h += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px">';
+      h += '<input id="nf-label-' + k + '" type="text" value="' + esc(String(it.label || dflt)) + '" placeholder="' + esc(dflt) + '" style="width:200px">';
+      h += '<label style="display:flex;gap:6px;align-items:center;margin:0"><input id="nf-on-' + k + '" type="checkbox"' + (on ? ' checked' : '') + '> <span>مفتوح</span></label>';
+      h += '</div>';
+      h += '<textarea id="nf-cfg-' + k + '" rows="6" style="width:100%;font-family:monospace;direction:ltr" placeholder="الصق الكونفيج هنا">' + esc(String(it.config || '')) + '</textarea>';
+      h += '</div>';
+    }
+    h += '<div class="item"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="small primary" onclick="appSaveNetfree()">حفظ</button><span id="nfStat" class="hint"></span></div></div>';
+    return h;
+  }
+  function appSaveNetfree(){
+    var out = {};
+    for (var i = 0; i < NETFREE_ROWS.length; i++) {
+      var k = NETFREE_ROWS[i][0];
+      var lb = $('nf-label-' + k), cf = $('nf-cfg-' + k), on = $('nf-on-' + k);
+      out[k] = {
+        label: String((lb && lb.value) || NETFREE_ROWS[i][1]).trim().slice(0, 40) || NETFREE_ROWS[i][1],
+        config: String((cf && cf.value) || ''),
+        enabled: !!(on && on.checked),
+        updatedAt: new Date().toISOString()
+      };
+    }
+    var stat = $('nfStat');
+    api('/api/admin/settings', { method: 'POST', body: { netfree: JSON.stringify(out) } }).then(function(d){
+      try { if (d && d.settings && state && state.data) state.data.settings = d.settings; } catch (e) { }
+      if (stat) { stat.style.color = ''; stat.textContent = 'اتحفظ ✓'; }
+    }).catch(function(e){
+      if (stat) { stat.style.color = 'var(--warn,#e0b341)'; stat.textContent = (e && e.message) || 'فشل الحفظ'; }
+    });
+  }
+  window.appSaveNetfree = appSaveNetfree;
   function appSaveCats(){
     var el = $('catslist');
     var stat = $('catsStat');
@@ -23221,6 +23316,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     { k:'screens', label:'الشاشات', cards:['screens'] },
     { k:'texts', label:'النصوص', cards:['texts'] },
     { k:'appupdate', label:'تحديث التطبيق', cards:['appupdate'] },
+    { k:'netfree', label:'نت مجاني', cards:['netfree'] },
     { k:'appearance', label:'المظهر', cards:['appearance'] },
     { k:'bars', label:'الأشرطة', cards:['bars'] },
     // 4.320: تبويب «أقسام» اتشال من اللوحة — 27 نوع قسم (606 مفتاح) بيتحفظوا والتطبيق مابيقراش منهم ولا واحد.
@@ -23250,7 +23346,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
   var NOTBUILT = ['video', 'products', 'search', 'web', 'html', 'quiz', 'stickers', 'audio', 'player', 'social', 'chatroom', 'chatsfinder', 'submenu', 'rss', 'cards', 'textimg', 'offices', 'forum', 'game', 'latest', 'qr', 'lastvisited', 'twod', 'pdf', 'anon', 'plugin', 'aicreate', 'notifs'];
   var NOTBUILT_NOTE = 'قيد البناء — البيانات بتتحفظ ومش بتظهر.';
   var curTabKey = 'overview';
-  var ALL_CARDS = ['flags','apps','billing','verifyreq','storage','imagegen','youtube','tiktok','feeds','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','mail','calls','appupdate','listsgrid','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review','audit','statuses','postbg','whatsnew','storymusic'];
+  var ALL_CARDS = ['flags','apps','billing','verifyreq','storage','imagegen','youtube','tiktok','feeds','ai','aisettings','translate','overview','sections','layout','arrange','screensarrange','identity','crashes','mail','calls','appupdate','listsgrid','netfree','appearance','fontsounds','bars','screens','texts','lists','behaviour','users','devices','reports','posts','rooms','msgs','chat','video','products','search','web','html','quiz','stickers','audio','player','social','chatroom','chatsfinder','submenu','rss','cards','textimg','offices','forum','game','latest','qr','lastvisited','twod','pdf','anon','plugin','aicreate','notifs','security','review','audit','statuses','postbg','whatsnew','storymusic'];
   var revOpen = null;
   var revData = null;
   function renderReview(){
@@ -31661,6 +31757,7 @@ const server = http.createServer(async (req, res) => {
           theme_text: { type: 'color' },
           theme_text_2: { type: 'color' },
           post_categories: { type: 'string', max: 600 },
+          netfree: { type: 'string', max: 20000 },
           post_bg: { type: 'color' },
           post_text: { type: 'color' },
           post_text_2: { type: 'color' },
