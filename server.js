@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.711';
+const SERVER_VER = '4.712';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -1279,6 +1279,8 @@ function writeJson(file, value) {
 }
 
 let users = [];
+// 4.712: دفتر الحضور — كل الجداول في ملف واحد، وكل صف مربوط بصاحب الحساب
+let attendanceDb = { students: [], attendance: [], grades: [], notes: [], payments: [] };
 let rooms = [];
 let sessions = {};
 // 4.142: بيانات كل جلسة (من غير IP ومن غير بصمة جهاز — اللي العميل بيبعته بس)
@@ -2148,6 +2150,16 @@ function reviewStateOut() {
 }
 function loadState() {
   users = readJson(path.join(DATA, 'users.json'), []);
+  try {
+    const ad = readJson(path.join(DATA, 'attendance.json'), null);
+    attendanceDb = {
+      students: Array.isArray(ad && ad.students) ? ad.students : [],
+      attendance: Array.isArray(ad && ad.attendance) ? ad.attendance : [],
+      grades: Array.isArray(ad && ad.grades) ? ad.grades : [],
+      notes: Array.isArray(ad && ad.notes) ? ad.notes : [],
+      payments: Array.isArray(ad && ad.payments) ? ad.payments : []
+    };
+  } catch (e) { attendanceDb = { students: [], attendance: [], grades: [], notes: [], payments: [] }; }
   // 4.223: ترقية مرة واحدة — اللي كان قافل «مين يقدر يضيفني» بتتحول لقاعدة الرسايل الجديدة،
   // عشان الإصدار الجديد ما يفتحش باباً كان مقفول قبل كده
   try {
@@ -2572,6 +2584,7 @@ function highlightSetStatus(h, st, on) {
   }
 }
 function saveViews() { writeJson(path.join(DATA, 'views.json'), views); }
+function saveAttendanceDb() { writeJson(path.join(DATA, 'attendance.json'), attendanceDb); }
 function savePosts() { fileOwnerVer = (fileOwnerVer || 0) + 1; writeJson(path.join(DATA, 'posts.json'), posts); }
 function saveProducts() { writeJson(path.join(DATA, 'products.json'), products); }
 function saveLists() { writeJson(path.join(DATA, 'lists.json'), lists); }
@@ -7462,6 +7475,73 @@ async function homeSectionsSet(list) {
   await saveSettings(next);
   return nowIso;
 }
+// ===== 4.712: دفتر الحضور =====
+const ATT_STATUSES = ['present', 'absent', 'late', 'excused'];
+const ATT_RATINGS = ['ممتاز', 'جيد جدًا', 'جيد', 'ضعيف'];
+function attCairoParts(d) {
+  try {
+    const dt = d ? new Date(d) : new Date();
+    const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZoneName: 'longOffset' });
+    const p = {};
+    for (const x of f.formatToParts(dt)) p[x.type] = x.value;
+    const off = String(p.timeZoneName || 'GMT+02:00').replace('GMT', '') || '+02:00';
+    return { y: p.year, mo: p.month, d: p.day, h: p.hour, mi: p.minute, s: p.second, off: off };
+  } catch (e) {
+    const dt = d ? new Date(d) : new Date();
+    return { y: String(dt.getUTCFullYear()), mo: ('0' + (dt.getUTCMonth() + 1)).slice(-2), d: ('0' + dt.getUTCDate()).slice(-2),
+      h: ('0' + dt.getUTCHours()).slice(-2), mi: ('0' + dt.getUTCMinutes()).slice(-2), s: ('0' + dt.getUTCSeconds()).slice(-2), off: '+02:00' };
+  }
+}
+function attIso(d) { const p = attCairoParts(d); return p.y + '-' + p.mo + '-' + p.d + 'T' + p.h + ':' + p.mi + ':' + p.s + p.off; }
+function attToday() { const p = attCairoParts(); return p.y + '-' + p.mo + '-' + p.d; }
+function attThisMonth() { const p = attCairoParts(); return p.y + '-' + p.mo; }
+function attCleanDate(v) {
+  const t = String(v || '').trim();
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t);
+  if (!m) return '';
+  return m[1] + '-' + m[2] + '-' + m[3];
+}
+function attStudentById(id) {
+  for (const s of attendanceDb.students) if (s && String(s.id) === String(id)) return s;
+  return null;
+}
+function attStudentOwned(id, me) {
+  const s = attStudentById(id);
+  if (!s || String(s.ownerId) !== String(me.id)) return null;
+  return s;
+}
+function attRowsFor(list, sid) { return list.filter((x) => x && String(x.studentId) === String(sid)); }
+function attStudentPayload(s) {
+  const rows = attRowsFor(attendanceDb.attendance, s.id);
+  const total = rows.length;
+  const present = rows.filter((a) => a.status === 'present').length;
+  const late = rows.filter((a) => a.status === 'late').length;
+  let lastSeen = null;
+  for (const a of rows) if (!lastSeen || String(a.date) > String(lastSeen)) lastSeen = a.date;
+  const month = attThisMonth();
+  const pay = attRowsFor(attendanceDb.payments, s.id).find((x) => x.month === month);
+  return {
+    id: s.id,
+    name: s.name,
+    level: s.level || '',
+    group: s.group || '',
+    rating: s.rating || '',
+    phone: s.phone || '',
+    parentPhone: s.parentPhone || '',
+    feeMonthly: Number(s.feeMonthly) || 0,
+    notesCount: attRowsFor(attendanceDb.notes, s.id).length,
+    attendanceRate: total ? Math.round(((present + late) * 100) / total) : null,
+    lastSeen: lastSeen,
+    feePaid: !!(pay && pay.paid === true),
+    createdAt: s.createdAt || null
+  };
+}
+function attAttendancePayload(a) { return { id: a.id, date: a.date, status: a.status, note: a.note || '', at: a.at || null }; }
+function attGradePayload(g) { return { id: g.id, period: g.period, label: g.label || '', subject: g.subject || '', score: Number(g.score) || 0, max: Number(g.max) || 0, createdAt: g.createdAt || null }; }
+function attNotePayload(n) { return { id: n.id, text: n.text, at: n.at || null }; }
+function attPaymentPayload(p) { return { id: p.id, month: p.month, amount: Number(p.amount) || 0, paid: p.paid === true, paidAt: p.paidAt || null }; }
+function attMoney(v) { const n = Number(v); return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : 0; }
 function publicSettings(forPanel) {
   const themeOn = (forPanel === true) || (settings.theme_mode === 'custom');
   const tcol = function (v) { return themeOn ? String(v || '').toUpperCase() : ''; };
@@ -31531,6 +31611,181 @@ const server = http.createServer(async (req, res) => {
     if (stDiagRec) stDiagRec.auth = 'ok';
     touchLastSeen(me);
 
+    // ===== 4.712: دفتر الحضور =====
+    if (p.indexOf('/api/attendance/') === 0) {
+      const attUrl = new URL(req.url, 'http://' + (req.headers.host || 'localhost'));
+      // قايمة الطلاب
+      if (p === '/api/attendance/students' && req.method === 'GET') {
+        const limAt = Math.min(Math.max(parseInt(attUrl.searchParams.get('limit') || '50', 10) || 50, 1), 100);
+        const qAt = String(attUrl.searchParams.get('q') || '').trim().toLowerCase();
+        const curAt = String(attUrl.searchParams.get('cursor') || '').trim();
+        let listAt = attendanceDb.students.filter((x) => x && String(x.ownerId) === String(me.id));
+        if (qAt) listAt = listAt.filter((x) => (String(x.name || '') + ' ' + String(x.phone || '') + ' ' + String(x.parentPhone || '') + ' ' + String(x.group || '') + ' ' + String(x.level || '')).toLowerCase().indexOf(qAt) >= 0);
+        listAt.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        if (curAt) {
+          const iCur = listAt.findIndex((x) => String(x.id) === curAt);
+          if (iCur >= 0) listAt = listAt.slice(iCur + 1);
+        }
+        const pageAt = listAt.slice(0, limAt);
+        const nextAt = listAt.length > pageAt.length ? String(pageAt[pageAt.length - 1].id) : null;
+        return send(res, 200, { ok: true, students: pageAt.map(attStudentPayload), nextCursor: nextAt });
+      }
+      // إضافة طالب
+      if (p === '/api/attendance/students' && req.method === 'POST') {
+        const bAt = await readJsonBody(req);
+        if (!bAt) return fail(res, 400, 'bad_json');
+        const nameAt = String(bAt.name || '').trim().slice(0, 120);
+        if (!nameAt) return fail(res, 400, 'name_required');
+        const ratAt = String(bAt.rating || '').trim();
+        if (ratAt && ATT_RATINGS.indexOf(ratAt) < 0) return send(res, 400, { ok: false, error: 'bad_rating', allowed: ATT_RATINGS });
+        const sAt = {
+          id: newId(), ownerId: String(me.id), name: nameAt,
+          level: String(bAt.level || '').trim().slice(0, 60),
+          group: String(bAt.group || '').trim().slice(0, 60),
+          rating: ATT_RATINGS.indexOf(String(bAt.rating || '').trim()) >= 0 ? String(bAt.rating).trim() : '',
+          phone: String(bAt.phone || '').trim().slice(0, 40),
+          parentPhone: String(bAt.parentPhone || '').trim().slice(0, 40),
+          feeMonthly: attMoney(bAt.feeMonthly),
+          createdAt: attIso()
+        };
+        attendanceDb.students.push(sAt);
+        saveAttendanceDb();
+        return send(res, 200, { ok: true, student: attStudentPayload(sAt) });
+      }
+      const mAtt = /^\/api\/attendance\/students\/([^/]+)(?:\/(attendance|grades|notes|payments))?$/.exec(p);
+      if (mAtt) {
+        const sAt2 = attStudentOwned(mAtt[1], me);
+        if (!sAt2) return fail(res, 404, 'student_not_found');
+        const subAt = mAtt[2] || '';
+        if (!subAt && req.method === 'GET') {
+          const attAt = attRowsFor(attendanceDb.attendance, sAt2.id).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+          const grAt = attRowsFor(attendanceDb.grades, sAt2.id).slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+          const noAt = attRowsFor(attendanceDb.notes, sAt2.id).slice().sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
+          const paAt = attRowsFor(attendanceDb.payments, sAt2.id).slice().sort((a, b) => String(b.month).localeCompare(String(a.month)));
+          return send(res, 200, {
+            ok: true, student: attStudentPayload(sAt2),
+            attendance: attAt.map(attAttendancePayload),
+            grades: grAt.map(attGradePayload),
+            notes: noAt.map(attNotePayload),
+            payments: paAt.map(attPaymentPayload)
+          });
+        }
+        if (!subAt && req.method === 'PATCH') {
+          const bAt2 = await readJsonBody(req);
+          if (!bAt2) return fail(res, 400, 'bad_json');
+          if (bAt2.name !== undefined) {
+            const nAt = String(bAt2.name || '').trim().slice(0, 120);
+            if (!nAt) return fail(res, 400, 'name_required');
+            sAt2.name = nAt;
+          }
+          if (bAt2.level !== undefined) sAt2.level = String(bAt2.level || '').trim().slice(0, 60);
+          if (bAt2.group !== undefined) sAt2.group = String(bAt2.group || '').trim().slice(0, 60);
+          if (bAt2.rating !== undefined) {
+            const rtAt = String(bAt2.rating || '').trim();
+            if (rtAt && ATT_RATINGS.indexOf(rtAt) < 0) return send(res, 400, { ok: false, error: 'bad_rating', allowed: ATT_RATINGS });
+            sAt2.rating = rtAt;
+          }
+          if (bAt2.phone !== undefined) sAt2.phone = String(bAt2.phone || '').trim().slice(0, 40);
+          if (bAt2.parentPhone !== undefined) sAt2.parentPhone = String(bAt2.parentPhone || '').trim().slice(0, 40);
+          if (bAt2.feeMonthly !== undefined) sAt2.feeMonthly = attMoney(bAt2.feeMonthly);
+          saveAttendanceDb();
+          return send(res, 200, { ok: true, student: attStudentPayload(sAt2) });
+        }
+        if (!subAt && req.method === 'DELETE') {
+          const sidAt = String(sAt2.id);
+          attendanceDb.students = attendanceDb.students.filter((x) => String(x.id) !== sidAt);
+          for (const kAt of ['attendance', 'grades', 'notes', 'payments']) {
+            attendanceDb[kAt] = attendanceDb[kAt].filter((x) => String(x.studentId) !== sidAt);
+          }
+          saveAttendanceDb();
+          return send(res, 200, { ok: true, deleted: true, id: sidAt });
+        }
+        if (subAt === 'attendance' && req.method === 'POST') {
+          const bAt3 = await readJsonBody(req);
+          if (!bAt3) return fail(res, 400, 'bad_json');
+          const stAt = String(bAt3.status || '').trim();
+          if (ATT_STATUSES.indexOf(stAt) < 0) return send(res, 400, { ok: false, error: 'bad_status', allowed: ATT_STATUSES });
+          const dateAt = attCleanDate(bAt3.date) || attToday();
+          const noteAt = String(bAt3.note || '').trim().slice(0, 300);
+          let rowAt = attRowsFor(attendanceDb.attendance, sAt2.id).find((x) => String(x.date) === dateAt);
+          if (rowAt) { rowAt.status = stAt; rowAt.note = noteAt; rowAt.at = attIso(); }
+          else {
+            rowAt = { id: newId(), studentId: String(sAt2.id), date: dateAt, status: stAt, note: noteAt, at: attIso() };
+            attendanceDb.attendance.push(rowAt);
+          }
+          saveAttendanceDb();
+          return send(res, 200, { ok: true, attendance: attAttendancePayload(rowAt), student: attStudentPayload(sAt2) });
+        }
+        if (subAt === 'grades' && req.method === 'POST') {
+          const bAt4 = await readJsonBody(req);
+          if (!bAt4) return fail(res, 400, 'bad_json');
+          const perAt = String(bAt4.period || '').trim();
+          if (perAt !== 'week' && perAt !== 'month') return send(res, 400, { ok: false, error: 'bad_period', allowed: ['week', 'month'] });
+          const scAt = Number(bAt4.score), mxAt = Number(bAt4.max);
+          if (!isFinite(scAt) || !isFinite(mxAt) || mxAt <= 0) return fail(res, 400, 'bad_score');
+          const gAt = { id: newId(), studentId: String(sAt2.id), period: perAt,
+            label: String(bAt4.label || '').trim().slice(0, 80),
+            subject: String(bAt4.subject || '').trim().slice(0, 80),
+            score: Math.round(scAt * 100) / 100, max: Math.round(mxAt * 100) / 100,
+            createdAt: attIso() };
+          attendanceDb.grades.push(gAt);
+          saveAttendanceDb();
+          return send(res, 200, { ok: true, grade: attGradePayload(gAt) });
+        }
+        if (subAt === 'notes' && req.method === 'POST') {
+          const bAt5 = await readJsonBody(req);
+          if (!bAt5) return fail(res, 400, 'bad_json');
+          const txAt = String(bAt5.text || '').trim().slice(0, 1000);
+          if (!txAt) return fail(res, 400, 'text_required');
+          const nAt2 = { id: newId(), studentId: String(sAt2.id), text: txAt, at: attIso() };
+          attendanceDb.notes.push(nAt2);
+          saveAttendanceDb();
+          return send(res, 200, { ok: true, note: attNotePayload(nAt2), student: attStudentPayload(sAt2) });
+        }
+        if (subAt === 'payments' && req.method === 'POST') {
+          const bAt6 = await readJsonBody(req);
+          if (!bAt6) return fail(res, 400, 'bad_json');
+          const moAt = String(bAt6.month || '').trim() || attThisMonth();
+          if (!/^\d{4}-\d{2}$/.test(moAt)) return fail(res, 400, 'bad_month');
+          const paidAt = bAt6.paid === undefined ? true : bAt6.paid === true;
+          let payAt = attRowsFor(attendanceDb.payments, sAt2.id).find((x) => x.month === moAt);
+          if (payAt) {
+            if (bAt6.amount !== undefined) payAt.amount = attMoney(bAt6.amount);
+            payAt.paid = paidAt;
+            payAt.paidAt = paidAt ? attIso() : null;
+          } else {
+            payAt = { id: newId(), studentId: String(sAt2.id), month: moAt, amount: attMoney(bAt6.amount !== undefined ? bAt6.amount : sAt2.feeMonthly), paid: paidAt, paidAt: paidAt ? attIso() : null };
+            attendanceDb.payments.push(payAt);
+          }
+          saveAttendanceDb();
+          return send(res, 200, { ok: true, payment: attPaymentPayload(payAt), student: attStudentPayload(sAt2) });
+        }
+        return fail(res, 405, 'method_not_allowed');
+      }
+      // ملخص
+      if (p === '/api/attendance/summary' && req.method === 'GET') {
+        const moSum = String(attUrl.searchParams.get('month') || '').trim() || attThisMonth();
+        if (!/^\d{4}-\d{2}$/.test(moSum)) return fail(res, 400, 'bad_month');
+        const mineSum = attendanceDb.students.filter((x) => x && String(x.ownerId) === String(me.id));
+        const idsSum = {};
+        for (const s of mineSum) idsSum[String(s.id)] = true;
+        const todaySum = attToday();
+        let presentToday = 0, absentToday = 0;
+        for (const a of attendanceDb.attendance) {
+          if (!a || !idsSum[String(a.studentId)] || String(a.date) !== todaySum) continue;
+          if (a.status === 'present' || a.status === 'late') presentToday += 1;
+          else if (a.status === 'absent') absentToday += 1;
+        }
+        let unpaid = 0;
+        for (const s of mineSum) {
+          const pay = attRowsFor(attendanceDb.payments, s.id).find((x) => x.month === moSum);
+          if (!(pay && pay.paid === true)) unpaid += 1;
+        }
+        return send(res, 200, { ok: true, month: moSum, students: mineSum.length, presentToday: presentToday, absentToday: absentToday, unpaid: unpaid });
+      }
+      return fail(res, 404, 'not_found');
+    }
+
     // 4.125: حد لكل مستخدم فوق حد الـIP — الرسائل والرفع والتقارير
     if (req.method === 'POST') {
       let lim = null;
@@ -31538,7 +31793,7 @@ const server = http.createServer(async (req, res) => {
       else if (/^\/api\/reports$/.test(p)) lim = ['reportU', 10, 60000];
       else if (/\/comments$/.test(p) || /\/messages$/.test(p) || /^\/api\/posts$/.test(p) || /^\/api\/statuses$/.test(p) || /\/react$/.test(p) || /\/(pin|unpin)$/.test(p)) lim = ['writeU', 60, 60000];
       // 4.647: العناوين والأرقام والدفع — نفس سقف الكتابة العادي
-      else if (/^\/api\/(addresses|phones)(\/|$)/.test(p) || p === '/api/payprefs') lim = ['writeU', 60, 60000];
+      else if (/^\/api\/(addresses|phones)(\/|$)/.test(p) || p === '/api/payprefs' || /^\/api\/attendance\//.test(p)) lim = ['writeU', 60, 60000];
       // 4.648: كتابة تقييم أو تعليم «مفيد»
       else if (/^\/api\/reviews/.test(p) && req.method !== 'GET') lim = ['writeU', 60, 60000];
       else if (p === '/api/ai') lim = ['aiU', 10, 60000];
