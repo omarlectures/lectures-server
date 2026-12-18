@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.717';
+const SERVER_VER = '4.718';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -7935,6 +7935,48 @@ function attReportPdf(me, month, studentId) {
   pages.forEach((p, i) => p.push({ t: 'text', x: W / 2 - 20, y: 28, size: 8, text: 'صفحة ' + (i + 1) + ' من ' + pages.length, color: [0.55, 0.55, 0.55] }));
   return attPdfBuild(pages, W, H);
 }
+// 4.718: نسبة أبعاد صورة المنشور — إعداد واحد بيتحكم في شكل كروت المنشورات
+const POST_AR_PRESETS = ['1:1', '4:5', '16:9', '9:16'];
+// 4.718: الافتراضي «بدون» — التطبيق بيفضل بيرسم الصورة بنسبتها الأصلية زي دلوقتي
+const POST_AR_DEFAULT = { mode: 'off', preset: '', w: 0, h: 0 };
+function postAspectRatioOf(st) {
+  const src = (st && st.post_aspect_ratio) || '';
+  let j = null;
+  try { j = (typeof src === 'string') ? JSON.parse(src) : ((src && typeof src === 'object') ? src : null); } catch (e) { j = null; }
+  if (!j || typeof j !== 'object') return { mode: 'off', preset: '', w: 0, h: 0 };
+  const offOut = { mode: 'off', preset: '', w: 0, h: 0 };
+  if (String(j.mode) === 'off') return offOut;
+  if (String(j.mode) === 'custom') {
+    const wc = Math.round(Number(j.w)), hc = Math.round(Number(j.h));
+    if (!Number.isFinite(wc) || !Number.isFinite(hc) || wc === 0 || hc === 0) return offOut;
+    if (wc < 1 || hc < 1 || wc > 100 || hc > 100) return offOut;
+    return { mode: 'custom', preset: '', w: wc, h: hc };
+  }
+  const pr = String(j.preset || '');
+  const use = POST_AR_PRESETS.indexOf(pr) >= 0 ? pr : POST_AR_DEFAULT.preset;
+  const pp = use.split(':');
+  return { mode: 'preset', preset: use, w: Number(pp[0]), h: Number(pp[1]) };
+}
+// بيرجّع الشكل المتخزن أو null لو الأرقام غلط — التحقق بيحصل قبل أي حفظ
+function postAspectRatioNorm(v) {
+  let j = v;
+  if (typeof v === 'string') { try { j = JSON.parse(v); } catch (e) { return null; } }
+  if (!j || typeof j !== 'object' || Array.isArray(j)) return null;
+  // «بدون» أو أصفار = مفيش نسبة (الصورة بنسبتها الأصلية) — مقبول مش خطأ
+  if (String(j.mode) === 'off') return { mode: 'off', preset: '', w: 0, h: 0 };
+  if (String(j.mode) === 'custom') {
+    const w = Number(j.w), h = Number(j.h);
+    if (!Number.isFinite(w) || !Number.isFinite(h)) return null;
+    const wi = Math.round(w), hi = Math.round(h);
+    if (wi === 0 || hi === 0) return { mode: 'off', preset: '', w: 0, h: 0 };
+    if (wi < 1 || hi < 1 || wi > 100 || hi > 100) return null;
+    return { mode: 'custom', preset: '', w: wi, h: hi };
+  }
+  const pr = String(j.preset || '');
+  if (POST_AR_PRESETS.indexOf(pr) < 0) return null;
+  const pp = pr.split(':');
+  return { mode: 'preset', preset: pr, w: Number(pp[0]), h: Number(pp[1]) };
+}
 function publicSettings(forPanel) {
   const themeOn = (forPanel === true) || (settings.theme_mode === 'custom');
   const tcol = function (v) { return themeOn ? String(v || '').toUpperCase() : ''; };
@@ -8388,6 +8430,8 @@ function publicSettings(forPanel) {
     xai_key_set: String(settings.xai_key || '') ? '1' : '',
     xai_model: String(settings.xai_model || ''),
     imagegen_on: flagStr01(settings.imagegen_on),
+    // 4.718: نسبة صورة المنشور — كائن جاهز للتطبيق
+    post_aspect_ratio: postAspectRatioOf(settings),
     imagegen_limit_per_hour: imageGenLimit(),
     arrange_comments_hidden: String(settings.arrange_comments_hidden || ''),
     arrange_saved_hidden: String(settings.arrange_saved_hidden || ''),
@@ -8714,6 +8758,8 @@ function publicSettings(forPanel) {
     xai_key_set: String(settings.xai_key || '') ? '1' : '',
     xai_model: String(settings.xai_model || ''),
     imagegen_on: flagStr01(settings.imagegen_on),
+    // 4.718: نسبة صورة المنشور — كائن جاهز للتطبيق
+    post_aspect_ratio: postAspectRatioOf(settings),
     imagegen_limit_per_hour: imageGenLimit(),
     arrange_comments_hidden: String(settings.arrange_comments_hidden || ''),
     arrange_saved_hidden: String(settings.arrange_saved_hidden || ''),
@@ -17134,7 +17180,8 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     h += '</div>';
     h += '<div class="item" style="margin-top:18px">' + appRowHead('ألوان كارت المنشور', 'ألوان كارت المنشور في الرئيسية. الفاضي = التطبيق يستخدم لونه المدمج، و«مسح» بيرجّع اللون المدمج.') + '</div>';
     for (var pc = 0; pc < POST_COLOUR_ROWS.length; pc++) h += colourRow(s, POST_COLOUR_ROWS[pc][0], POST_COLOUR_ROWS[pc][1], POST_COLOUR_ROWS[pc][2], POST_COLOUR_ROWS[pc][3]);
-    var tBox = $('themeSetList'); if (tBox) tBox.innerHTML = h;
+    h += aspectRow(s);
+    var tBox = $('themeSetList'); if (tBox) { tBox.innerHTML = h; appAspectDraw(); }
     h = '';
     var xBox = $('textsList');
     if (xBox) xBox.innerHTML = asetNameRow(s);
@@ -21982,6 +22029,149 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
     }).catch(function(e){
       appSetStatus(key, appErrText(e), true);
     });
+  }
+  // 4.718: نسبة أبعاد صورة المنشور — نسب جاهزة أو مخصص، ومعاينة حية قبل الحفظ
+  function arPresetsList(){ return ['1:1', '4:5', '16:9', '9:16']; }
+  function arCurState(){
+    var s = (state && state.data && state.data.settings) || {};
+    var raw = s.post_aspect_ratio;
+    var j = null;
+    try { j = (typeof raw === 'string') ? JSON.parse(raw) : raw; } catch (e) { j = null; }
+    if (!j || typeof j !== 'object') j = {};
+    var rawMode = String(j.mode || 'off');
+    var mode = rawMode === 'custom' ? 'custom' : (rawMode === 'preset' ? 'preset' : 'off');
+    var preset = arPresetsList().indexOf(String(j.preset || '')) >= 0 ? String(j.preset) : '';
+    var w = Math.round(Number(j.w)), h = Math.round(Number(j.h));
+    if (mode === 'preset') {
+      if (!preset) { mode = 'off'; w = 0; h = 0; }
+      else { var p0 = preset.split(':'); w = Number(p0[0]); h = Number(p0[1]); }
+    }
+    if (mode === 'custom' && (!isFinite(w) || !isFinite(h) || w < 1 || h < 1)) { mode = 'off'; w = 0; h = 0; }
+    if (mode === 'off') { w = 0; h = 0; }
+    return { mode: mode, preset: preset, w: w, h: h };
+  }
+  function arDims(){
+    var modeEl = document.querySelector('input[name="rd-ar-mode"]:checked');
+    var isCustom = !!(modeEl && modeEl.value === 'custom');
+    if (!isCustom) {
+      var sel = document.querySelector('button[data-ar].arOn');
+      var preset = sel ? String(sel.getAttribute('data-ar')) : 'off';
+      if (preset === 'off') return { mode: 'off', preset: '', w: 0, h: 0 };
+      var p1 = preset.split(':');
+      return { mode: 'preset', preset: preset, w: Number(p1[0]), h: Number(p1[1]) };
+    }
+    var wEl = $('in-ar-w'), hEl = $('in-ar-h');
+    return { mode: 'custom', preset: '', w: Math.round(Number(wEl && wEl.value)), h: Math.round(Number(hEl && hEl.value)) };
+  }
+  function appAspectDraw(){
+    var st = arDims();
+    var ok = true, msg = '';
+    if (st.mode === 'custom' && (!isFinite(st.w) || !isFinite(st.h) || st.w < 1 || st.h < 1 || st.w > 100 || st.h > 100)) {
+      ok = false; msg = 'العرض والطول لازم أرقام صحيحة من 1 لـ100';
+    }
+    var prev = $('arPreview');
+    var w = st.w, h = st.h;
+    var isOff = (st.mode === 'off');
+    if (prev) {
+      if (isOff) {
+        prev.style.width = '200px';
+        prev.style.height = '200px';
+        prev.style.background = 'repeating-linear-gradient(45deg,rgba(255,255,255,.10),rgba(255,255,255,.10) 8px,rgba(255,255,255,.04) 8px,rgba(255,255,255,.04) 16px)';
+        prev.textContent = 'الصورة بنسبتها الأصلية';
+      } else {
+        if (!isFinite(w) || w < 1) w = 4;
+        if (!isFinite(h) || h < 1) h = 5;
+        var maxW = 200, maxH = 260;
+        var pw = maxW, ph = Math.round(maxW * h / w);
+        if (ph > maxH) { ph = maxH; pw = Math.round(maxH * w / h); }
+        prev.style.width = pw + 'px';
+        prev.style.height = ph + 'px';
+        prev.style.background = 'linear-gradient(135deg,#7B3DFF,#3D7BFF)';
+        prev.textContent = 'صورة المنشور';
+      }
+    }
+    var lab = $('arRatioLabel');
+    if (lab) lab.textContent = ok ? (isOff ? 'بدون' : (w + ' : ' + h)) : '—';
+    var stat = $('arStat');
+    if (stat && !stat.getAttribute('data-saved')) { stat.textContent = msg; stat.style.color = ok ? '' : 'var(--warn,#e0b341)'; }
+    var btns = document.querySelectorAll('button[data-ar]');
+    for (var i = 0; i < btns.length; i++) {
+      var dv = btns[i].getAttribute('data-ar');
+      var on = (st.mode === 'off') ? (dv === 'off') : (st.mode === 'preset' && dv === st.preset);
+      btns[i].className = 'small' + (on ? ' primary arOn' : '');
+    }
+    return ok ? st : null;
+  }
+  function appAspectPick(preset){
+    var rdP = $('rd-ar-preset');
+    if (rdP) rdP.checked = true;
+    var btns = document.querySelectorAll('button[data-ar]');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('arOn');
+    var b = document.querySelector('button[data-ar="' + preset + '"]');
+    if (b) b.classList.add('arOn');
+    var stat = $('arStat'); if (stat) stat.removeAttribute('data-saved');
+    appAspectDraw();
+  }
+  function appAspectCustom(){
+    var rdC = $('rd-ar-custom');
+    if (rdC) rdC.checked = true;
+    var stat = $('arStat'); if (stat) stat.removeAttribute('data-saved');
+    appAspectDraw();
+  }
+  function appAspectSave(){
+    var st = appAspectDraw();
+    if (!st) return;
+    var stat = $('arStat');
+    var body = { post_aspect_ratio: { mode: st.mode, preset: st.preset, w: st.w, h: st.h } };
+    api('/api/admin/settings', { method: 'POST', body: body }).then(function(d){
+      try {
+        if (d && d.settings && state && state.data) state.data.settings = d.settings;
+      } catch (e) { }
+      if (stat) {
+        stat.setAttribute('data-saved', '1');
+        stat.style.color = '';
+        stat.textContent = (st.mode === 'off') ? 'اتحفظ — بدون نسبة، الصورة بنسبتها الأصلية' : ('اتحفظ — التطبيق هيقرا ' + st.w + ' : ' + st.h);
+      }
+    }).catch(function(e){
+      if (stat) {
+        stat.removeAttribute('data-saved');
+        stat.style.color = 'var(--warn,#e0b341)';
+        stat.textContent = (e && e.message) || 'فشل الحفظ';
+      }
+    });
+  }
+  window.appAspectPick = appAspectPick;
+  window.appAspectCustom = appAspectCustom;
+  window.appAspectSave = appAspectSave;
+  function aspectRow(s){
+    var cur = arCurState();
+    var h = '<div class="item">' + appRowHead('نسبة صورة المنشور', 'اختار نسبة جاهزة أو اكتب عرض وطول. المعاينة بتتحدّث قبل الحفظ، والتطبيق بياخد نفس النسبة في كروت المنشورات.');
+    h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">';
+    var offOn = (cur.mode === 'off');
+    h += '<button type="button" class="small' + (offOn ? ' primary arOn' : '') + '" data-ar="off" onclick="appAspectPick(&quot;off&quot;)">بدون — نسبة الصورة الأصلية</button>';
+    var pr = arPresetsList();
+    for (var i = 0; i < pr.length; i++) {
+      var on = (cur.mode === 'preset' && cur.preset === pr[i]);
+      h += '<button type="button" class="small' + (on ? ' primary arOn' : '') + '" data-ar="' + esc(pr[i]) + '" onclick="appAspectPick(&quot;' + esc(pr[i]) + '&quot;)">' + esc(pr[i]) + '</button>';
+    }
+    h += '<button type="button" class="small" onclick="appAspectCustom()">مخصص</button>';
+    h += '</div>';
+    h += '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'
+      + '<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="radio" name="rd-ar-mode" id="rd-ar-preset" value="preset"' + (cur.mode === 'preset' ? ' checked' : '') + ' style="width:auto"> نسبة جاهزة</label>'
+      + '<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="radio" name="rd-ar-mode" id="rd-ar-custom" value="custom"' + (cur.mode === 'custom' ? ' checked' : '') + ' style="width:auto"> مخصص</label>'
+      + '<input id="in-ar-w" type="number" min="0" max="100" value="' + esc(String(cur.w)) + '" oninput="appAspectCustom()" style="width:82px" placeholder="عرض">'
+      + '<span class="m">:</span>'
+      + '<input id="in-ar-h" type="number" min="0" max="100" value="' + esc(String(cur.h)) + '" oninput="appAspectCustom()" style="width:82px" placeholder="طول">'
+      + '</div>';
+    h += '<div style="margin-top:12px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">'
+      + '<div style="width:200px;height:260px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:12px;background:rgba(255,255,255,.03)">'
+      + '<div id="arPreview" style="width:200px;height:250px;border-radius:10px;background:linear-gradient(135deg,#7B3DFF,#3D7BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.18)">صورة المنشور</div>'
+      + '</div>'
+      + '<div class="m" style="font-size:12px;line-height:1.8">النسبة: <b id="arRatioLabel">—</b><br>المعاينة مصغّرة على قد المكان، والنسبة هي اللي بتتحفظ.</div>'
+      + '</div>';
+    h += '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="small primary" onclick="appAspectSave()">حفظ</button><span id="arStat" class="m"></span></div>';
+    h += '</div>';
+    return h;
   }
   function appSaveSimple(key){
     var el = $('in-' + key);
@@ -31285,6 +31475,12 @@ const server = http.createServer(async (req, res) => {
             if (typeof valApp !== 'number' || !Number.isInteger(valApp) || valApp < ruleApp.min || valApp > ruleApp.max) { appSetErrs.push({ field: keyApp, error: 'bad_integer' }); continue; }
             next[keyApp] = valApp;
           }
+        }
+        // 4.718: نسبة صورة المنشور — كائن أو نص JSON، والتحقق قبل الحفظ
+        if (Object.prototype.hasOwnProperty.call(rawBody, 'post_aspect_ratio')) {
+          const arNext = postAspectRatioNorm(body.post_aspect_ratio);
+          if (!arNext) appSetErrs.push({ field: 'post_aspect_ratio', error: 'bad_ratio' });
+          else next.post_aspect_ratio = JSON.stringify(arNext);
         }
         if (appSetErrs.length) return send(res, 400, { error: 'bad_setting', fields: appSetErrs });
         // 4.184: عناوين الملفات بتتحسب من الملف المرفوع نفسه — مش بتتكتب من بره.
