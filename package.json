@@ -1,6 +1,6 @@
 {
   "name": "lectures-server",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "سيرفر تطبيق محاضرات - بدون أي مكتبات خارجية",
   "main": "index.js",
   "scripts": { "start": "node index.js" },
