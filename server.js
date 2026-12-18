@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.769';
+const SERVER_VER = '4.770';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -4890,6 +4890,77 @@ function smSave() {
   storyTracks.sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
   try { cache.set('storymusic', storyTracks); } catch (e) { }
   try { scheduleSave('storymusic', storyTracks); } catch (e) { }
+}
+
+// ===== 4.770: مكتبة موسيقى مجانية (Archive.org) — بحث + بروكسي بث + كاش ساعة =====
+const MUSIC_CACHE = new Map();
+const MUSIC_TTL_MS = 3600 * 1000;
+function musicCacheGet(k) {
+  const r = MUSIC_CACHE.get(k);
+  if (!r) return null;
+  if (Date.now() - r.at > MUSIC_TTL_MS) { MUSIC_CACHE.delete(k); return null; }
+  return r.v;
+}
+function musicCachePut(k, v) {
+  MUSIC_CACHE.set(k, { at: Date.now(), v: v });
+  while (MUSIC_CACHE.size > 200) { const f = MUSIC_CACHE.keys().next().value; MUSIC_CACHE.delete(f); }
+}
+function musicRowOf(doc, files) {
+  const id = String((doc && doc.identifier) || '');
+  if (!id) return null;
+  const audioFile = (files || []).find(function (f) {
+    const n = String((f && f.name) || '');
+    const fmt = String((f && f.format) || '').toLowerCase();
+    if (!/\.(mp3|m4a|ogg|opus)$/i.test(n)) return false;
+    return fmt.indexOf('mp3') >= 0 || fmt.indexOf('ogg') >= 0 || fmt.indexOf('m4a') >= 0 || fmt === '';
+  });
+  if (!audioFile) return null;
+  const creator = Array.isArray(doc.creator) ? doc.creator[0] : (doc.creator || '');
+  return {
+    id: id,
+    title: String((doc.title || id)).slice(0, 120),
+    artist: String(creator || '').slice(0, 80),
+    year: String(doc.year || '').slice(0, 4),
+    duration: String(doc.runtime || '').slice(0, 12),
+    file: String(audioFile.name || ''),
+    cover: 'https://archive.org/services/img/' + encodeURIComponent(id),
+    streamUrl: '/api/music/stream?id=' + encodeURIComponent(id) + '&f=' + encodeURIComponent(String(audioFile.name || '')),
+    license: String(doc.licenseurl || '').slice(0, 160)
+  };
+}
+async function musicSearchArchive(q, limit) {
+  const want = Math.max(1, Math.min(Number(limit) || 20, 40));
+  const term = String(q || '').trim();
+  const safeTerm = term.replace(/[()\[\]{}:"\\]/g, ' ').trim();
+  const query = safeTerm ? ('(title:(' + safeTerm + ') OR subject:(' + safeTerm + ') OR creator:(' + safeTerm + ')) AND mediatype:(audio)') : 'mediatype:(audio) AND collection:(opensource_audio)';
+  const urlS = 'https://archive.org/advancedsearch.php?q=' + encodeURIComponent(query)
+    + '&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=year&fl[]=runtime&fl[]=licenseurl'
+    + '&rows=' + (want * 2) + '&page=1&output=json';
+  const r = await fetch(urlS, { headers: { 'User-Agent': 'TopyOneBot/1.0' } });
+  if (!r.ok) return [];
+  const j = await r.json().catch(function () { return null; });
+  const docs = (j && j.response && Array.isArray(j.response.docs)) ? j.response.docs : [];
+  const out = [];
+  for (const d of docs) {
+    if (out.length >= want) break;
+    const id = String((d && d.identifier) || '');
+    if (!id) continue;
+    try {
+      const mr = await fetch('https://archive.org/metadata/' + encodeURIComponent(id), { headers: { 'User-Agent': 'TopyOneBot/1.0' } });
+      if (!mr.ok) continue;
+      const mj = await mr.json().catch(function () { return null; });
+      const row = musicRowOf(Object.assign({}, d, { licenseurl: (mj && mj.metadata && mj.metadata.licenseurl) || d.licenseurl }), (mj && mj.files) || []);
+      if (row) out.push(row);
+    } catch (e) { }
+  }
+  return out;
+}
+function musicStreamTarget(id, file) {
+  const cleanId = String(id || '').trim().replace(/[^A-Za-z0-9._-]/g, '');
+  const cleanFile = String(file || '').trim();
+  if (!cleanId) return '';
+  if (!cleanFile || cleanFile.indexOf('..') >= 0) return 'https://archive.org/download/' + encodeURIComponent(cleanId) + '/';
+  return 'https://archive.org/download/' + encodeURIComponent(cleanId) + '/' + cleanFile.split('/').map(encodeURIComponent).join('/');
 }
 function smById(id) {
   smEnsure();
@@ -28642,12 +28713,53 @@ const server = http.createServer(async (req, res) => {
     }
     // 4.451: فيديوهات الأرشيف — قايمة الفيديوهات اللي رفعناها على archive.org
     // 4.580: موسيقى الاستوري — التطبيق بيقرا التراكات المفعّلة بترتيبها
+    // 4.770: بحث الموسيقى المجانية (Archive.org) — كاش ساعة
+    if (p === '/api/music/search' && req.method === 'GET') {
+      const qM = String(url.searchParams.get('q') || '').slice(0, 120);
+      const limM = Math.max(1, Math.min(parseInt(url.searchParams.get('limit') || '20', 10) || 20, 40));
+      const ckM = 'q:' + qM.toLowerCase() + ':' + limM;
+      const hitM = musicCacheGet(ckM);
+      if (hitM) return send(res, 200, { ok: true, cached: true, q: qM, count: hitM.length, tracks: hitM }, { 'Cache-Control': 'no-store' });
+      let rowsM = [];
+      try { rowsM = await musicSearchArchive(qM, limM); } catch (e) { rowsM = []; }
+      if (rowsM.length) musicCachePut(ckM, rowsM);
+      return send(res, 200, { ok: true, cached: false, q: qM, count: rowsM.length, tracks: rowsM, source: 'archive.org' }, { 'Cache-Control': 'no-store' });
+    }
+    // 4.770: بروكسي بث التراك — بيدعم Range عشان المشغّل يقدر يقدّم/يرجّع
+    if (p === '/api/music/stream' && req.method === 'GET') {
+      const idS = String(url.searchParams.get('id') || '');
+      const fS = String(url.searchParams.get('f') || '');
+      const target = musicStreamTarget(idS, fS);
+      if (!target) return fail(res, 400, 'id_required');
+      const hdrS = { 'User-Agent': 'TopyOneBot/1.0' };
+      const rngS = String(req.headers['range'] || '').trim();
+      if (rngS) hdrS['Range'] = rngS;
+      let upS = null;
+      try { upS = await fetch(target, { headers: hdrS }); } catch (e) { return fail(res, 502, 'upstream_failed'); }
+      if (!upS || !upS.ok) return send(res, upS ? upS.status : 502, { ok: false, error: 'upstream_failed' });
+      const ctS = String(upS.headers.get('content-type') || 'audio/mpeg');
+      const lenS = String(upS.headers.get('content-length') || '');
+      const crS = String(upS.headers.get('content-range') || '');
+      const outS = {
+        'Content-Type': ctS,
+        'Accept-Ranges': 'bytes',
+        'Cache-Control': 'public, max-age=3600'
+      };
+      if (lenS) outS['Content-Length'] = lenS;
+      if (crS) outS['Content-Range'] = crS;
+      res.writeHead(upS.status === 206 ? 206 : 200, outS);
+      try {
+        const abS = await upS.arrayBuffer();
+        return res.end(Buffer.from(abS));
+      } catch (e) { try { res.end(); } catch (e2) { } return; }
+    }
     if (p === '/api/story-music' && req.method === 'GET') {
       smEnsure();
       const smRows = storyTracks.filter(function (t) { return t.enabled !== false; }).map(function (t) {
         const fmS = fileMeta[t.fileId];
+        const cvS = (t.coverFileId && fileMeta[t.coverFileId]) ? ('/api/app/story-cover?v=' + String(t.coverFileId).slice(0, 8)) : String(t.coverUrl || '');
         return { id: t.id, name: String(t.name || ''), artist: String(t.artist || ''), order: Number(t.order) || 0,
-          mime: (fmS && fmS.mime) || '', size: (fmS && Number(fmS.size)) || 0, url: smUrlOf(req, t) };
+          mime: (fmS && fmS.mime) || '', size: (fmS && Number(fmS.size)) || 0, url: smUrlOf(req, t), cover: cvS };
       }).filter(function (t) { return !!t.url; });
       return send(res, 200, { ok: true, count: smRows.length, tracks: smRows }, { 'Cache-Control': 'no-store' });
     }
@@ -30969,7 +31081,8 @@ const server = http.createServer(async (req, res) => {
           const fmT = fileMeta[t.fileId];
           return {
             id: t.id, name: String(t.name || ''), artist: String(t.artist || ''), order: Number(t.order) || 0, enabled: t.enabled !== false,
-            fileId: t.fileId, url: smUrlOf(req, t), mime: (fmT && fmT.mime) || '',
+            fileId: t.fileId, url: smUrlOf(req, t), mime: (fmT && fmT.mime) || '', coverFileId: t.coverFileId || '',
+            cover: (t.coverFileId && fileMeta[t.coverFileId]) ? ('/api/app/story-cover?v=' + String(t.coverFileId).slice(0, 8)) : '',
             size: (fmT && Number(fmT.size)) || 0, backend: (fmT && fmT.backend) || '', createdAt: t.createdAt || null
           };
         }) });
@@ -30984,7 +31097,9 @@ const server = http.createServer(async (req, res) => {
         const arSM = String(bodySM.artist || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 40);
         let maxSM = 0;
         for (const tSM of storyTracks) maxSM = Math.max(maxSM, Number(tSM.order) || 0);
+        const cvSM = String(bodySM.coverFileId || '').trim();
         const recSM = { id: newId(), name: nmSM, artist: arSM, fileId: fidSM, order: maxSM + 1, enabled: true, createdAt: new Date().toISOString() };
+        if (cvSM && fileMeta[cvSM]) recSM.coverFileId = cvSM;
         storyTracks.push(recSM);
         smSave();
         return send(res, 200, { ok: true, track: { id: recSM.id, name: recSM.name, artist: recSM.artist, order: recSM.order, enabled: true, fileId: recSM.fileId, url: smUrlOf(req, recSM) } });
