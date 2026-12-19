@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.776';
+const SERVER_VER = '4.777';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -5258,7 +5258,32 @@ function postThumbIdOf(post) {
   }
   return '';
 }
-function postPayload(post, me) {
+// 4.777: موسيقى المنشور بترجع مطلقة وطازة في كل قراءة — كانت نسبية (/files/...) وموقّعة
+// مرة واحدة وقت النشر، فالتوقيع بيخلص بعد ٧ أيام وزرار التشغيل بيموت. دلوقتي بنعيد التوقيع
+// من fileId، وبنرجّع urlPath (النسبي) وstreamUrl كحقول زيادة عشان أي كلاينت قديم ميتكسرش.
+function postMusicPayload(m, req) {
+  if (!m || typeof m !== 'object') return null;
+  const out = Object.assign({}, m);
+  let fid = String(m.fileId || '');
+  if (!fid) {
+    const mm = /\/files\/([A-Za-z0-9_-]{6,80})/.exec(String(m.url || ''));
+    if (mm) fid = mm[1];
+  }
+  const base = (req && req.headers) ? reqBase(req) : '';
+  if (fid && fileMeta[fid]) {
+    const rel = fileUrl(fid);
+    out.fileId = fid;
+    out.urlPath = rel;
+    out.url = base ? (base + rel) : rel;
+    out.streamUrl = out.url;
+  } else if (String(out.url || '').charAt(0) === '/') {
+    out.urlPath = String(m.url || '');
+    if (base) out.url = base + out.url;
+    out.streamUrl = out.url;
+  }
+  return out;
+}
+function postPayload(post, me, req) {
   const u = userById(post.uid);
   const images = (post.images || []).map((fid) => {
     const fm = fileMeta[fid];
@@ -5283,7 +5308,7 @@ function postPayload(post, me) {
     location: ((post.lat !== undefined && post.lat !== null && post.lon !== undefined && post.lon !== null)
       ? { lat: post.lat, lon: post.lon, lng: post.lon, name: post.placeName || null }
       : (post.placeName ? { lat: null, lon: null, lng: null, name: post.placeName } : null)),
-    music: post.music || null,
+    music: postMusicPayload(post.music, req),
     // 4.238: التنسيق محسوب — text نفسه ما اتغيرش
     format: parseRuns(post.text).format,
     runs: parseRuns(post.text).runs,
@@ -35109,7 +35134,7 @@ const server = http.createServer(async (req, res) => {
         savePosts();
         addNotif(other.id, { type: 'mention', actorUid: me.id, postId: postW.id, text: 'كتب على بروفايلك' });
         notifyMentions(textW, me, { postId: postW.id, pageId: null, refType: 'post' });
-        return send(res, 200, { post: postPayload(postW, me), wallUid: other.id });
+        return send(res, 200, { post: postPayload(postW, me, req), wallUid: other.id });
       }
       // 4.243: منشورات البروفايل — المثبّت الأول، والباقي بالأحدث
       if (act === 'posts' && req.method === 'GET') {
@@ -35131,7 +35156,7 @@ const server = http.createServer(async (req, res) => {
           if (bi >= 0) listU = listU.slice(bi + 1);
         }
         const pageU = listU.slice(0, limitU);
-        return send(res, 200, { ok: true, userId: other.id, pinnedPostId: other.pinnedPostId || null, count: pageU.length, posts: pageU.map((x) => postPayload(x, me)) });
+        return send(res, 200, { ok: true, userId: other.id, pinnedPostId: other.pinnedPostId || null, count: pageU.length, posts: pageU.map((x) => postPayload(x, me, req)) });
       }
       if (act === 'follow' && req.method === 'POST') {
         if (other.id === me.id) return fail(res, 400, 'self_follow');
@@ -35500,7 +35525,7 @@ const server = http.createServer(async (req, res) => {
         people: roomQ ? [] : foundUsers,
         rooms: foundRooms,
         messages: foundMsgs,
-        posts: foundPosts.map((x) => postPayload(x, me)),
+        posts: foundPosts.map((x) => postPayload(x, me, req)),
         pages: foundPages,
         tags: foundTags,
         // 4.728: نفس الوسوم باسم topics (tag/count) + عدّادات جاهزة لكل نوع
@@ -35974,7 +35999,7 @@ const server = http.createServer(async (req, res) => {
         list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
         if (before) list = list.filter((x) => new Date(x.createdAt) < new Date(before));
         list = list.slice(0, limit);
-        return send(res, 200, { page: pagePayload(page, me), posts: list.map((x) => postPayload(x, me)), count: list.length });
+        return send(res, 200, { page: pagePayload(page, me), posts: list.map((x) => postPayload(x, me, req)), count: list.length });
       }
       return fail(res, 400, 'bad_action');
     }
@@ -36013,7 +36038,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, {
         ok: true,
         sort: sortRl,
-        posts: rowsRl.map((x) => { const o = postPayload(x, me); o.reel = true; return o; }),
+        posts: rowsRl.map((x) => { const o = postPayload(x, me, req); o.reel = true; return o; }),
         count: rowsRl.length,
         total: listRl.length,
         hasMore: hasMoreRl,
@@ -36083,7 +36108,7 @@ const server = http.createServer(async (req, res) => {
           total: scoredT2.length,
           nextOffset: (offT2 + pageT2.length < scoredT2.length) ? (offT2 + pageT2.length) : null,
           posts: pageT2.map((x) => {
-            const o = postPayload(x.p, me);
+            const o = postPayload(x.p, me, req);
             o.trendScore = Math.round(x.sc * 1000) / 1000;
             // 4.632: سبب الاقتراح — الموضوع المشترك، أو تفاعل عالي، أو جديد
             // 4.716: reason نص جاهز للتطبيق + reasonDetail للتوافق القديم
@@ -36128,7 +36153,7 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, {
           sort: 'interest',
           posts: pageF.map((x) => {
-            const o = postPayload(x.p, me);
+            const o = postPayload(x.p, me, req);
             o.why = recsF.showWhy ? x.why : null;
             o.interestScore = x.sc;
             return o;
@@ -36152,7 +36177,7 @@ const server = http.createServer(async (req, res) => {
         sort: 'recent',
         prefs: prefsF,
         posts: list.map((x) => {
-          const o = postPayload(x, me);
+          const o = postPayload(x, me, req);
           const rsR = feedReasonFor(x, me, followF);
           if (rsR) { o.reason = rsR.code; o.reasonLabel = rsR.label; }
           return o;
@@ -36322,7 +36347,8 @@ const server = http.createServer(async (req, res) => {
       if (musId) {
         const trk = smById(musId);
         if (!trk) return fail(res, 400, 'bad_music');
-        postMusic = { id: String(trk.id), url: fileUrl(trk.fileId), name: String(trk.title || trk.name || musName || '').slice(0, 120) || null,
+        postMusic = { id: String(trk.id), fileId: String(trk.fileId), url: fileUrl(trk.fileId), urlPath: fileUrl(trk.fileId),
+          name: String(trk.title || trk.name || musName || '').slice(0, 120) || null,
           artist: String(trk.artist || '').slice(0, 120) || null };
       } else if (musUrl) {
         if (!/^https?:\/\//i.test(musUrl) || musUrl.length > 300) return fail(res, 400, 'bad_music_url');
@@ -36353,7 +36379,7 @@ const server = http.createServer(async (req, res) => {
       if (!isDraft && !publishAt) notifyMentions(text, me, { postId: post.id, pageId: post.pageId || null, refType: 'post' });
       // 4.436: منشور جديد لمتابعين الكاتب ولمتابعي الصفحة
       if (!isDraft && !publishAt) { try { notifyNewPost(post, me); } catch (e) { } }
-      return send(res, 200, { post: postPayload(post, me) });
+      return send(res, 200, { post: postPayload(post, me, req) });
     }
 
     // 4.228: مسوداتي + المنشورات المجدولة
@@ -36367,7 +36393,7 @@ const server = http.createServer(async (req, res) => {
       if (kindD === 'scheduled') mineD = mineD.filter((x) => isSched(x));
       mineD.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
       mineD = mineD.slice(0, limitD);
-      return send(res, 200, { ok: true, count: mineD.length, drafts: mineD.map((x) => postPayload(x, me)) });
+      return send(res, 200, { ok: true, count: mineD.length, drafts: mineD.map((x) => postPayload(x, me, req)) });
     }
 
     if (p === '/api/posts/saved' && req.method === 'GET') {
@@ -36411,7 +36437,7 @@ const server = http.createServer(async (req, res) => {
       const hasMore = visible.length > limit;
       const page = visible.slice(0, limit).map((x) => {
         if (x && x.deleted === true) return { id: x.id, postId: x.postId, deleted: true, collectionIds: collectionIdsOfPost(me.id, x.postId) };
-        const rowS = postPayload(x, me);
+        const rowS = postPayload(x, me, req);
         rowS.collectionIds = collectionIdsOfPost(me.id, x.id);
         return rowS;
       });
@@ -36759,7 +36785,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, {
         ok: true, days: daysT, count: scoredT.length,
         posts: scoredT.map((x) => {
-          const o = postPayload(x.p, me);
+          const o = postPayload(x.p, me, req);
           o.trendScore = Math.round(x.score * 100) / 100;
           o.reason = 'trending';
           o.reasonLabel = 'رائج دلوقتي';
@@ -36782,7 +36808,7 @@ const server = http.createServer(async (req, res) => {
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
       if (beforeT) listT = listT.filter((x) => new Date(x.createdAt) < new Date(beforeT));
       listT = listT.slice(0, limT);
-      return send(res, 200, { ok: true, count: listT.length, followingCount: myFollow.length, pagesCount: myPages.size, posts: listT.map((x) => { const o = postPayload(x, me); o.reason = 'followed'; o.reasonLabel = 'لأنك بتتابع صاحبه'; return o; }) });
+      return send(res, 200, { ok: true, count: listT.length, followingCount: myFollow.length, pagesCount: myPages.size, posts: listT.map((x) => { const o = postPayload(x, me, req); o.reason = 'followed'; o.reasonLabel = 'لأنك بتتابع صاحبه'; return o; }) });
     }
     // 4.234: إخفاء منشور (وكتم المشابه لو طلب) / إظهاره
     const mPostHide = /^\/api\/posts\/([^/]+)\/(hide|unhide)$/.exec(p);
@@ -36902,7 +36928,7 @@ const server = http.createServer(async (req, res) => {
       if (!act && req.method === 'GET') {
         if (post.trashedAt) return fail(res, 404, 'post_not_found');
         if (!postVisibleTo(post, me)) return fail(res, 403, 'not_allowed');
-        return send(res, 200, { ok: true, post: postPayload(post, me) });
+        return send(res, 200, { ok: true, post: postPayload(post, me, req) });
       }
       // 4.241: إعدادات المنشور — الجمهور وجمهور التعليق والمشاركة ومفتاح التعليق، لصاحبه بس
       if (act === 'settings' && req.method === 'POST') {
@@ -36929,7 +36955,7 @@ const server = http.createServer(async (req, res) => {
         }
         post.settingsUpdatedAt = new Date().toISOString();
         savePosts();
-        return send(res, 200, { ok: true, post: postPayload(post, me) });
+        return send(res, 200, { ok: true, post: postPayload(post, me, req) });
       }
       // 4.243: تثبيت منشور واحد في البروفايل — تثبيت تاني بيفك الأول في نفس العملية
       if ((act === 'pin' || act === 'unpin') && req.method === 'POST') {
@@ -36946,7 +36972,7 @@ const server = http.createServer(async (req, res) => {
         }
         savePosts();
         saveUsers();
-        return send(res, 200, { ok: true, pinnedPostId: me.pinnedPostId || null, post: postPayload(post, me) });
+        return send(res, 200, { ok: true, pinnedPostId: me.pinnedPostId || null, post: postPayload(post, me, req) });
       }
       if (!act && req.method === 'PATCH') {
         if (post.uid !== me.id) return fail(res, 403, 'not_yours');
@@ -37026,18 +37052,18 @@ const server = http.createServer(async (req, res) => {
           }
         }
         savePosts();
-        return send(res, 200, { ok: true, post: postPayload(post, me) });
+        return send(res, 200, { ok: true, post: postPayload(post, me, req) });
       }
       // 4.228: نشر مسودة أو مجدول فورًا — نفس الصف، علم بيتقلب
       if (act === 'publish' && req.method === 'POST') {
         if (post.uid !== me.id) return fail(res, 403, 'not_yours');
-        if (post.draft !== true && !post.publishAt) return send(res, 200, { ok: true, alreadyPublished: true, post: postPayload(post, me) });
+        if (post.draft !== true && !post.publishAt) return send(res, 200, { ok: true, alreadyPublished: true, post: postPayload(post, me, req) });
         post.draft = false;
         post.publishAt = null;
         post.publishedAt = new Date().toISOString();
         savePosts();
         notifyMentions(String(post.text || ''), me, { postId: post.id, pageId: post.pageId || null, refType: 'post' });
-        return send(res, 200, { ok: true, published: true, post: postPayload(post, me) });
+        return send(res, 200, { ok: true, published: true, post: postPayload(post, me, req) });
       }
       if (act === 'audience' && req.method === 'POST') {
         if (post.uid !== me.id) return fail(res, 403, 'not_yours');
@@ -37050,19 +37076,19 @@ const server = http.createServer(async (req, res) => {
         if (body.exclude !== undefined || body.audienceExclude !== undefined) post.audienceExclude = cleanAudienceIds(body.audienceExclude !== undefined ? body.audienceExclude : body.exclude, me);
         post.audienceUpdatedAt = new Date().toISOString();
         savePosts();
-        return send(res, 200, { ok: true, post: postPayload(post, me) });
+        return send(res, 200, { ok: true, post: postPayload(post, me, req) });
       }
       if ((act === 'archive' || act === 'unarchive') && req.method === 'POST') {
         if (post.uid !== me.id) return fail(res, 403, 'not_yours');
         if (act === 'archive') post.archivedAt = new Date().toISOString(); else delete post.archivedAt;
         savePosts();
-        return send(res, 200, { ok: true, archived: !!post.archivedAt, post: postPayload(post, me) });
+        return send(res, 200, { ok: true, archived: !!post.archivedAt, post: postPayload(post, me, req) });
       }
       if ((act === 'trash' || act === 'restore') && req.method === 'POST') {
         if (post.uid !== me.id) return fail(res, 403, 'not_yours');
         if (act === 'trash') post.trashedAt = new Date().toISOString(); else delete post.trashedAt;
         savePosts();
-        return send(res, 200, { ok: true, trashed: !!post.trashedAt, post: postPayload(post, me) });
+        return send(res, 200, { ok: true, trashed: !!post.trashedAt, post: postPayload(post, me, req) });
       }
       if (act === 'view' && req.method === 'POST') {
         const n = addView('post', post.id, me.id);
@@ -37086,7 +37112,7 @@ const server = http.createServer(async (req, res) => {
           }
           if (touchedNP) saveNotifs();
         } catch (e) { }
-        return send(res, 200, { post: postPayload(post, me) });
+        return send(res, 200, { post: postPayload(post, me, req) });
       }
       if ((act === 'react' || act === 'like') && req.method === 'POST') {
         const body = await readJsonBody(req);
@@ -37448,10 +37474,10 @@ const server = http.createServer(async (req, res) => {
         .map((r) => ({ tag: (dispE.get(r.key) || {}).tag || r.key, key: r.key, posts: r.posts, lastAt: new Date(r.lastAt || 0).toISOString() }));
       const pubE = (x) => visE(x) && postAudience(x) === 'public';
       const postsE = posts.filter(pubE).sort((a, b) => (postTrendScore(b) - postTrendScore(a)) || (new Date(b.createdAt) - new Date(a.createdAt)))
-        .slice(0, limE).map((x) => postPayload(x, me));
+        .slice(0, limE).map((x) => postPayload(x, me, req));
       const vidsE = posts.filter((x) => pubE(x) && postHasVideo(x))
         .sort((a, b) => (postTrendScore(b) - postTrendScore(a)) || (new Date(b.createdAt) - new Date(a.createdAt)))
-        .slice(0, limE).map((x) => { const o = postPayload(x, me); o.reel = true; return o; });
+        .slice(0, limE).map((x) => { const o = postPayload(x, me, req); o.reel = true; return o; });
       const mineE = Array.isArray(me.following) ? me.following.map(String) : [];
       const peopleE = users.filter((u) => u && String(u.id) !== String(me.id) && u.showInSearch !== false
         && mineE.indexOf(String(u.id)) < 0 && !blockBetweenIds(u.id, me.id))
@@ -37545,7 +37571,7 @@ const server = http.createServer(async (req, res) => {
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
       if (beforeT) listT = listT.filter((x) => new Date(x.createdAt) < new Date(beforeT));
       listT = listT.slice(0, limT);
-      return send(res, 200, { ok: true, count: listT.length, topics: myTopics, posts: listT.map((x) => postPayload(x, me)) });
+      return send(res, 200, { ok: true, count: listT.length, topics: myTopics, posts: listT.map((x) => postPayload(x, me, req)) });
     }
     // 4.728: وسوم مرتبطة — اللي بتظهر مع الوسم ده في نفس المنشورات
     const mTopicRel = /^\/api\/topics\/([^/]+)\/related$/.exec(p);
@@ -37643,7 +37669,7 @@ const server = http.createServer(async (req, res) => {
         count: pageT.length, total: listT.length, offset: offT, limit: limT,
         following: (Array.isArray(me.topics) ? me.topics : []).indexOf(keyP) >= 0,
         related: relatedT,
-        posts: pageT.map((x) => postPayload(x, me))
+        posts: pageT.map((x) => postPayload(x, me, req))
       });
     }
 
@@ -38944,7 +38970,7 @@ const server = http.createServer(async (req, res) => {
       listC.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
       if (beforeC) listC = listC.filter((x) => new Date(x.createdAt) < new Date(beforeC));
       const pageC = listC.slice(0, limC);
-      return send(res, 200, { ok: true, room: roomPayload(chR, me), posts: pageC.map((x) => postPayload(x, me)), count: pageC.length });
+      return send(res, 200, { ok: true, room: roomPayload(chR, me), posts: pageC.map((x) => postPayload(x, me, req)), count: pageC.length });
     }
 
     // 4.686: اكتشاف المجموعات — الغرف العامة القابلة للاكتشاف بس
@@ -40328,7 +40354,7 @@ const server = http.createServer(async (req, res) => {
         row.missing = !m;
       } else if (s.kind === 'post') {
         const po = posts.find((x) => x && String(x.id) === String(s.ref));
-        row.post = po ? postPayload(po, u) : null;
+        row.post = po ? postPayload(po, u, req) : null;
         row.missing = !po;
       } else if (s.kind === 'file') {
         const fm = fileMeta[s.ref];
@@ -40799,7 +40825,7 @@ const server = http.createServer(async (req, res) => {
         && favsFv.indexOf(String(x.uid)) >= 0)
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
         .slice(0, limFv);
-      return send(res, 200, { ok: true, count: listFv.length, favoritesCount: favsFv.length, posts: listFv.map((x) => postPayload(x, me)) });
+      return send(res, 200, { ok: true, count: listFv.length, favoritesCount: favsFv.length, posts: listFv.map((x) => postPayload(x, me, req)) });
     }
     const mPostIns = /^\/api\/posts\/([^/]+)\/insights$/.exec(p);
     if (mPostIns && req.method === 'GET') {
@@ -40825,7 +40851,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/api/me/export' && req.method === 'GET') {
       if (!rateLimit('export:' + me.id, 3, 3600000)) return send(res, 429, { error: 'rate_limited', retryAfterSec: 600 });
-      const myPostsE = posts.filter((x) => x && String(x.uid) === String(me.id) && !x.trashedAt).map((x) => postPayload(x, me));
+      const myPostsE = posts.filter((x) => x && String(x.uid) === String(me.id) && !x.trashedAt).map((x) => postPayload(x, me, req));
       const myStsE = statuses.filter((s) => s && String(s.uid) === String(me.id)).map((s) => statusOut(s, me));
       const roomsE = rooms.filter((r) => canAccessRoom(r, me)).map((r) => ({ id: r.id, kind: r.kind || 'room', name: r.name || '', members: (r.members || []).length, messages: (roomIndex[r.id] || []).length, createdAt: r.createdAt || null }));
       const peopleE = (ids) => ids.map((id) => { const uE = userById(id); return uE ? { id: uE.id, username: uE.username, displayName: uE.displayName } : { id: id }; });
