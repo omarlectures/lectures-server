@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.793';
+const SERVER_VER = '4.794';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -4944,6 +4944,13 @@ function musicDurText(sec) {
 }
 // ===== 4.784: فرض الترخيص على حدود الكتابة — by / cc0 / publicdomain بس =====
 const MUSIC_LIC_OK = ['by', 'cc0', 'publicdomain'];
+// 4.794: تلاوات mp3quran — صفحة الحقوق بتاعتهم: «جميع الحقوق متاحة للجميع…»
+const MUSIC_QURAN_LICENSE = 'https://www.mp3quran.net/ar/privacy';
+function musicLicenseAllowedQuran(info) {
+  if (!info) return false;
+  if (String(info.license || '') === MUSIC_QURAN_LICENSE) return true;
+  return String(info.source || '') === 'quran';
+}
 function musicLicenseSeg(u) {
   const m = /\/licenses\/([^\/?#]+)/i.exec(String(u || ''));
   return m ? String(m[1]).toLowerCase() : '';
@@ -4971,6 +4978,13 @@ async function musicLicenseOf(urlIn, explicitLicense) {
       }
     } catch (e) { }
     return null;
+  }
+  // 4.794: تلاوات mp3quran — مش CC، ليها صفحة حقوق خاصة
+  if (u && /^https:\/\/([a-z0-9-]+\.)*mp3quran\.net\//i.test(u)) {
+    return { license: MUSIC_QURAN_LICENSE, name: '', artist: '', source: 'quran' };
+  }
+  if (u && /\/api\/music\/stream\?/i.test(u) && /[?&]src=quran(&|$)/i.test(u)) {
+    return { license: MUSIC_QURAN_LICENSE, name: '', artist: '', source: 'quran' };
   }
   if (u && /creativecommons\.org/i.test(u)) {
     return { license: u, name: '', artist: '', source: 'link' };
@@ -5096,6 +5110,142 @@ async function musicSearchCcMixter(q, limit, req) {
       pageUrl: String(r.file_page_url || ''),
       source: 'ccmixter'
     });
+  }
+  return out;
+}
+// ===== 4.794: مصدر رابع — تلاوات قرآن من mp3quran.net =====
+// الحقوق: https://www.mp3quran.net/ar/privacy — «جميع الحقوق متاحة للجميع ويحق لأي زائر أو مطور استخدام اي مادة أو رابط من الموقع»
+// اللينك = moshaf.server + رقم السورة ٣ خانات + .mp3 (ثابت بدون توكن، Range شغال، CORS *)
+const QURAN_TTL_MS = 24 * 3600 * 1000;
+const QURAN_DATA = { at: 0, reciters: null, suwar: null };
+const QURAN_WORDS = ['قران', 'قرآن', 'سوره', 'سورة', 'سور', 'تلاوه', 'تلاوة', 'تلاوات', 'تلاوي', 'مصحف', 'شيخ', 'قراءه', 'قراءة', 'ختمه', 'ختمة', 'تراويح', 'تجويد', 'قارئ', 'قراء'];
+function quranNorm(x) {
+  return String(x || '')
+    .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, '')
+    .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+    .replace(/[\u0649\u064A]/g, '\u064A')
+    .replace(/\u0629/g, '\u0647')
+    .replace(/\u0624/g, '\u0648')
+    .replace(/\u0626/g, '\u064A')
+    .replace(/[^\u0621-\u064A0-9a-zA-Z ]+/g, ' ')
+    .replace(/\s+/g, ' ').trim().toLowerCase();
+}
+const QURAN_WORDS_N = QURAN_WORDS.map(quranNorm);
+async function quranFetchJson(u) {
+  const ctl = new AbortController();
+  const tm = setTimeout(function () { try { ctl.abort(); } catch (e) { } }, 4000);
+  try {
+    const r = await fetch(u, { headers: { 'User-Agent': 'TopyOneBot/1.0' }, signal: ctl.signal });
+    if (!r || !r.ok) return null;
+    return await r.json().catch(function () { return null; });
+  } catch (e) { return null; } finally { clearTimeout(tm); }
+}
+// كاش يوم للقراء والسور — مش كل بحث بيضرب الـAPI
+async function quranData() {
+  if (QURAN_DATA.reciters && QURAN_DATA.suwar && (Date.now() - QURAN_DATA.at) < QURAN_TTL_MS) return QURAN_DATA;
+  const res = await Promise.all([
+    quranFetchJson('https://www.mp3quran.net/api/v3/reciters?language=ar'),
+    quranFetchJson('https://mp3quran.net/api/v3/suwar?language=ar')
+  ]);
+  const jr = res[0], js = res[1];
+  const recs = (jr && Array.isArray(jr.reciters)) ? jr.reciters : [];
+  const sw = (js && Array.isArray(js.suwar)) ? js.suwar : [];
+  const reciters = [];
+  for (const r of recs) {
+    // فلتر: القراء اللي عندهم المصحف كامل ١١٤ سورة بس
+    const mosh = (r.moshaf || []).find(function (m) {
+      return Number(m.surah_total) === 114 && /^https:\/\/([a-z0-9-]+\.)*mp3quran\.net\//i.test(String(m.server || ''));
+    });
+    if (!mosh) continue;
+    const nm = String(r.name || '').trim();
+    if (!nm) continue;
+    reciters.push({ id: String(r.id || ''), name: nm, n: quranNorm(nm), server: String(mosh.server || '') });
+  }
+  const suwar = sw.map(function (x) { return { id: Number(x.id) || 0, name: String(x.name || '').trim() }; })
+    .filter(function (x) { return x.id > 0 && x.name; })
+    .map(function (x) { x.n = quranNorm(x.name); return x; });
+  if (!reciters.length || suwar.length < 100) return QURAN_DATA.reciters ? QURAN_DATA : null;
+  QURAN_DATA.reciters = reciters;
+  QURAN_DATA.suwar = suwar;
+  QURAN_DATA.at = Date.now();
+  return QURAN_DATA;
+}
+function quranRow(rec, sw) {
+  const num = String(sw.id).padStart(3, '0');
+  const direct = rec.server + num + '.mp3';
+  return {
+    id: 'quran:' + rec.id + ':' + sw.id,
+    title: sw.name,
+    artist: rec.name,
+    year: '',
+    duration: '',
+    file: num + '.mp3',
+    cover: '',
+    streamUrl: direct,
+    proxyUrl: '/api/music/stream?src=quran&u=' + encodeURIComponent(direct),
+    license: MUSIC_QURAN_LICENSE,
+    source: 'quran'
+  };
+}
+// هل الكلمة قرآنية؟ (قرآن/قران/سورة/سور/تلاوة/تلاوات/مصحف/شيخ/اسم قارئ/اسم سورة)
+async function quranIntent(q) {
+  const n = quranNorm(q);
+  if (!n) return false;
+  const words = n.split(' ');
+  for (const w of words) if (QURAN_WORDS_N.indexOf(w) >= 0) return true;
+  const d = await quranData();
+  if (!d) return false;
+  if (d.suwar.some(function (x) { return x.n.length >= 2 && x.n === n; })) return true;
+  // اسم قارئ: «مشاري» → مشاري العفاسي
+  if (n.length >= 3) {
+    for (const r of d.reciters) {
+      if (r.n.indexOf(n) >= 0) return true;
+      if (r.n.split(' ').indexOf(n) >= 0) return true;
+    }
+  }
+  return false;
+}
+async function musicSearchQuran(q, limit) {
+  const want = Math.max(1, Math.min(Number(limit) || 20, 40));
+  const d = await quranData();
+  if (!d) return [];
+  const n = quranNorm(q);
+  const words = n ? n.split(' ') : [];
+  const isGeneric = !n || words.some(function (w) { return QURAN_WORDS_N.indexOf(w) >= 0; });
+  let surah = null;
+  if (n) surah = d.suwar.find(function (x) { return x.n === n; }) || null;
+  if (!surah && n.length >= 3 && !isGeneric) {
+    surah = d.suwar.find(function (x) { return x.n.indexOf(n) >= 0; }) || null;
+  }
+  const recMatch = (n.length >= 3) ? d.reciters.filter(function (r) { return r.n.indexOf(n) >= 0; }) : [];
+  const out = [];
+  if (surah && recMatch.length) {
+    for (const r of recMatch) { if (out.length >= want) break; out.push(quranRow(r, surah)); }
+    return out;
+  }
+  if (surah) {
+    for (const r of d.reciters) { if (out.length >= want) break; out.push(quranRow(r, surah)); }
+    return out;
+  }
+  if (recMatch.length) {
+    for (const r of recMatch) {
+      for (const x of d.suwar) { if (out.length >= want) break; out.push(quranRow(r, x)); }
+      if (out.length >= want) break;
+    }
+    return out;
+  }
+  // «قرآن» و«سورة» و«تلاوة» من غير اسم: أشهر السور بالتناوب بين القراء
+  const pop = [36, 1, 18, 55, 67, 112, 2, 78, 50, 32];
+  const byId = {};
+  d.suwar.forEach(function (x) { byId[x.id] = x; });
+  const pool = pop.map(function (id) { return byId[id]; }).filter(function (x) { return !!x; });
+  let i = 0;
+  while (out.length < want && pool.length && i < d.reciters.length) {
+    for (const x of pool) {
+      if (out.length >= want) break;
+      out.push(quranRow(d.reciters[i], x));
+    }
+    i++;
   }
   return out;
 }
@@ -29370,22 +29520,31 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/music/search' && req.method === 'GET') {
       const qM = String(url.searchParams.get('q') || '').slice(0, 120);
       const limM = Math.max(1, Math.min(parseInt(url.searchParams.get('limit') || '20', 10) || 20, 40));
-      const ckM = 'q:' + qM.toLowerCase() + ':' + limM;
+      const secM = String(url.searchParams.get('section') || '').trim().toLowerCase();
+      const ckM = 'q:' + qM.toLowerCase() + ':' + limM + (secM === 'quran' ? ':quran' : '');
       const hitM = musicCacheGet(ckM);
       if (hitM) return send(res, 200, { ok: true, cached: true, q: qM, count: hitM.length, tracks: hitM, empty_filtered: (!!qM && hitM.length === 0) }, { 'Cache-Control': 'no-store' });
       let rowsM = [];
       let srcM = 'jamendo';
+      const srcListM = [];
       // 4.793: العربي بيتحوّل للاتيني لـJamendo/ccMixter بس — وq في الرد بيفضل زي ما هو
       const qLatinM = musicQueryLatin(qM);
       const qJamM = qLatinM || qM;
+      // 4.794: القرآن مصدر منفصل — بيتفعّل بس للكلمات القرآنية أو section=quran، ومش بيتخلط بالموسيقى
+      let isQuranM = false;
+      if (secM === 'quran') isQuranM = true;
+      else { try { isQuranM = await quranIntent(qM); } catch (e) { isQuranM = false; } }
+      if (isQuranM) {
+        try { rowsM = await musicSearchQuran(qM, limM); } catch (e) { rowsM = []; }
+        if (rowsM.length) { srcM = 'quran'; srcListM.push('quran'); }
+      } else {
       try { rowsM = await musicSearchJamendo(qJamM, limM); } catch (e) { rowsM = []; }
-      const srcListM = [];
       if (rowsM.length) srcListM.push('jamendo');
       // 4.788: لو Jamendo رجّع أقل من ١٠، نكمّل من ccMixter
       const latinQ = /[A-Za-z]/.test(qM) && !/[\u0600-\u06FF]/.test(qM);
       let ccTriedM = false;
       let ccMsM = 0;
-      if (rowsM.length < 6 && qM && latinQ) {
+      if (!isQuranM && rowsM.length < 6 && qM && latinQ) {
         const tCc0 = Date.now();
         ccTriedM = true;
         try {
@@ -29402,9 +29561,10 @@ const server = http.createServer(async (req, res) => {
         } catch (e) { }
         ccMsM = Date.now() - tCc0;
       }
-      if (!rowsM.length) { srcM = 'archive.org'; try { rowsM = await musicSearchArchive(qM, limM); } catch (e) { rowsM = []; } }
+      }
+      if (!isQuranM && !rowsM.length) { srcM = 'archive.org'; try { rowsM = await musicSearchArchive(qM, limM); } catch (e) { rowsM = []; } }
       if (rowsM.length) musicCachePut(ckM, rowsM);
-      return send(res, 200, { ok: true, cached: false, q: qM, q_used: qJamM, count: rowsM.length, tracks: rowsM, source: srcM, sources: (srcListM.length ? srcListM : [srcM]), cc_tried: ccTriedM, cc_ms: ccMsM, empty_filtered: (!!qM && rowsM.length === 0) }, { 'Cache-Control': 'no-store' });
+      return send(res, 200, { ok: true, cached: false, q: qM, q_used: qJamM, count: rowsM.length, tracks: rowsM, source: srcM, sources: (srcListM.length ? srcListM : [srcM]), cc_tried: ccTriedM, cc_ms: ccMsM, quran: isQuranM, empty_filtered: (!!qM && rowsM.length === 0) }, { 'Cache-Control': 'no-store' });
     }
     // 4.770: بروكسي بث التراك — بيدعم Range عشان المشغّل يقدر يقدّم/يرجّع
     if (p === '/api/music/stream' && req.method === 'GET') {
@@ -29421,6 +29581,13 @@ const server = http.createServer(async (req, res) => {
         if (!puS || puS.protocol !== 'https:' || !/(^|\.)ccmixter\.org$/i.test(puS.hostname)) return fail(res, 400, 'bad_url');
         target = puS.toString();
         refererS = 'https://ccmixter.org/';
+      } else if (srcS === 'quran') {
+        // 4.794: تلاوات mp3quran — https بس، ودومين mp3quran.net بس، وملف mp3
+        const uQ = String(url.searchParams.get('u') || '');
+        let pQ = null;
+        try { pQ = new URL(uQ); } catch (e) { pQ = null; }
+        if (!pQ || pQ.protocol !== 'https:' || !/(^|\.)mp3quran\.net$/i.test(pQ.hostname) || !/\.mp3$/i.test(pQ.pathname)) return fail(res, 400, 'bad_url');
+        target = pQ.toString();
       } else {
         target = musicStreamTarget(idS, fS);
       }
@@ -36925,7 +37092,8 @@ const server = http.createServer(async (req, res) => {
         // 4.784: الترخيص لازم يتحقق قبل ما المنشور يتقبل
         const licInfo = await musicLicenseOf(musUrl, body.musicLicense || body.license || body.musicLicenseUrl);
         if (!licInfo) return send(res, 400, { ok: false, error: 'license_unknown', message: 'مش قادر أتأكد من ترخيص التراك ده — استخدم تراك من مكتبة التطبيق.' });
-        if (!musicLicenseAllowed(licInfo.license)) return musicReject(res, licInfo.license);
+        // 4.794: القرآن مسموح بقائمة منفصلة (صفحة حقوق mp3quran) — مش بيتقارن بتراخيص CC
+        if (!musicLicenseAllowed(licInfo.license) && !musicLicenseAllowedQuran(licInfo)) return musicReject(res, licInfo.license);
         postMusic = {
           id: null, url: musUrl,
           name: (musName || licInfo.name || null),
