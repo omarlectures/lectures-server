@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.775';
+const SERVER_VER = '4.776';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -14248,6 +14248,68 @@ async function apkFallbackEnsure() {
     console.log('APK fallback sync error: ' + String((e && e.message) || e).slice(0, 120));
   } finally { apkFallbackBusy = false; }
 }
+// 4.776: مسح نسخ الـAPK القديمة من app/ — بنسيب آخر نسختين بس (الحالية واللي قبلها)،
+// وإلا الباكيت بيكبر ٣١ ميجا كل بناء ومحدش بيمسح.
+const apkPruneState = { at: '', apks: 0, pruned: [], kept: [], other: 0, error: '' };
+let apkPruneBusy = false;
+async function apkPruneOldVersions(keep) {
+  if (!B2_ON || apkPruneBusy) return apkPruneState;
+  apkPruneBusy = true;
+  const keepN = Math.max(1, Number(keep) || 2);
+  try {
+    const found = [];
+    let token = '', pages = 0, truncated = false;
+    do {
+      let q = 'list-type=2&max-keys=1000&prefix=' + encodeURIComponent('app/');
+      if (token) q += '&continuation-token=' + encodeURIComponent(token);
+      const r = await b2SignedFetch('GET', '', null, null, q);
+      if (!r || !r.ok) throw new Error('b2 list ' + ((r && r.status) || 0));
+      const xml = await r.text();
+      const blocks = xml.match(/<Contents>[\s\S]*?<\/Contents>/g) || [];
+      for (const b of blocks) {
+        const km = /<Key>([^<]+)<\/Key>/.exec(b);
+        const sm = /<Size>(\d+)<\/Size>/.exec(b);
+        if (!km) continue;
+        const key = km[1];
+        const mvc = /^app\/topy-one-(\d+)\.apk$/.exec(key);
+        found.push({ key: key, size: Number(sm ? sm[1] : 0) || 0, vc: mvc ? parseInt(mvc[1], 10) : 0 });
+      }
+      truncated = /<IsTruncated>true<\/IsTruncated>/.test(xml);
+      const nt = /<NextContinuationToken>([^<]+)<\/NextContinuationToken>/.exec(xml);
+      token = nt ? nt[1] : '';
+      pages++;
+    } while (truncated && token && pages < 20);
+    const apks = found.filter(function (o) { return o.vc > 0; }).sort(function (a, b) { return b.vc - a.vc; });
+    const keepKeys = {};
+    const curA = settings.appLatest || null;
+    const prvA = settings.appPrevious || null;
+    if (curA && curA.key) keepKeys[String(curA.key)] = 1;
+    if (prvA && prvA.key) keepKeys[String(prvA.key)] = 1;
+    apks.slice(0, keepN).forEach(function (o) { keepKeys[o.key] = 1; });
+    const gone = [];
+    for (const o of apks) {
+      if (keepKeys[o.key]) continue;
+      const d = await b2SignedFetch('DELETE', o.key, null, null);
+      try { await d.text(); } catch (e) { }
+      if (d && d.ok) gone.push(o.key);
+      else apkPruneState.error = 'delete ' + o.key + ' ' + ((d && d.status) || 0);
+    }
+    apkPruneState.at = new Date().toISOString();
+    apkPruneState.apks = apks.length;
+    apkPruneState.pruned = gone;
+    apkPruneState.kept = apks.filter(function (o) { return !!keepKeys[o.key]; }).map(function (o) { return o.key; });
+    apkPruneState.other = found.length - apks.length;
+    if (!gone.length) apkPruneState.error = '';
+    if (gone.length) { try { b2State.usage = null; b2State.usageAt = 0; } catch (e) { } }
+    console.log('APK prune: apks=' + apks.length + ' pruned=' + gone.length + ' other=' + apkPruneState.other);
+    return apkPruneState;
+  } catch (e) {
+    apkPruneState.at = new Date().toISOString();
+    apkPruneState.error = String((e && e.message) || e).slice(0, 120);
+    console.log('APK prune error: ' + apkPruneState.error);
+    return apkPruneState;
+  } finally { apkPruneBusy = false; }
+}
 async function b2Usage(force) {
   if (!B2_ON) return null;
   const now = Date.now();
@@ -28160,6 +28222,7 @@ const server = http.createServer(async (req, res) => {
         b2: B2_ON ? 'on' : 'off', b2selftest: B2_ON ? b2State.selfTest : 'off',
         b2auth: B2_ON ? (b2State.authOk ? 'ok' : 'off') : 'off',
         b2read: B2_ON ? { ok: b2Read.ok === true, status: Number(b2Read.status) || 0 } : { ok: false, status: 0 },
+        appFiles: B2_ON ? { apks: apkPruneState.apks, other: apkPruneState.other, prunedCount: (apkPruneState.pruned || []).length, at: apkPruneState.at || null, error: apkPruneState.error || '' } : null,
         // 4.588: حالة قراءة التخزين باختصار — عشان يبان من نظرة واحدة امتى رجعت
         storageRead: (function () {
           const down = b2Read && b2Read.ok === false && !!(b2Read.lastFail && b2Read.lastFail.status);
@@ -28459,8 +28522,11 @@ const server = http.createServer(async (req, res) => {
       });
       await saveSettings(nextU2);
       try { wnAutoForRelease(nextU2.appLatest); } catch (e) { }
+      let prunedU2 = null;
+      try { prunedU2 = await apkPruneOldVersions(2); } catch (e) { prunedU2 = null; }
       return send(res, 200, {
         ok: true,
+        pruned: prunedU2 ? { apks: prunedU2.apks, removed: prunedU2.pruned, kept: prunedU2.kept, other: prunedU2.other } : null,
         published: appLatestOrNull(),
         url: '/api/app/download',
         checks: { size: bufU2.length, sha256: shaU2, certSha256: certU2, versionCode: vcU, versionName: vnU },
@@ -28514,10 +28580,13 @@ const server = http.createServer(async (req, res) => {
       });
       await saveSettings(nextU);
       try { wnAutoForRelease(nextU.appLatest); } catch (e) { }
+      let prunedU = null;
+      try { prunedU = await apkPruneOldVersions(2); } catch (e) { prunedU = null; }
       tkU.used = true;
       APK_TICKETS.delete(mUp[1]);
       return send(res, 200, {
         ok: true,
+        pruned: prunedU ? { apks: prunedU.apks, removed: prunedU.pruned, kept: prunedU.kept, other: prunedU.other } : null,
         published: appLatestOrNull(),
         url: '/api/app/download',
         checks: { size: bufU.length, sha256: shaU, certSha256: certU, versionCode: tkU.versionCode, versionName: tkU.versionName },
@@ -30889,7 +30958,9 @@ const server = http.createServer(async (req, res) => {
         });
         await saveSettings(next);
         try { wnAutoForRelease(next.appLatest); } catch (e) { }
-        return send(res, 200, Object.assign({ ok: true }, appLatestOrNull(), { previous: prevRelease ? { versionCode: prevRelease.versionCode, versionName: prevRelease.versionName } : null }));
+        let prunedPub = null;
+        try { prunedPub = await apkPruneOldVersions(2); } catch (e) { prunedPub = null; }
+        return send(res, 200, Object.assign({ ok: true, pruned: prunedPub ? { apks: prunedPub.apks, removed: prunedPub.pruned, kept: prunedPub.kept, other: prunedPub.other } : null }, appLatestOrNull(), { previous: prevRelease ? { versionCode: prevRelease.versionCode, versionName: prevRelease.versionName } : null }));
       }
       // 4.473: إنشاء لينك رفع لمرة واحدة (توكن، مش باسورد)
       if (p === '/api/admin/app/upload-ticket' && req.method === 'POST') {
@@ -41561,6 +41632,7 @@ async function autoPublishTick() {
       appLatest: { versionCode: best.vc, versionName: best.vn, key: key, size: buf.length, sha256: sha, notes: 'تحديث', publishedAt: at, auto: true, fallback: fbA || null }
     });
     await saveSettings(next);
+    apkPruneOldVersions(2).catch(function () { });
     autoState.count += 1;
     autoState.lastError = null;
     autoState.last = { at: at, versionName: best.vn, versionCode: best.vc, sha256: sha, size: buf.length, tag: best.tag };
@@ -41664,7 +41736,7 @@ async function boot() {
     if (B2_ON) console.log('  النسخة الاحتياطية: B2 bucket=' + B2_BUCKET + ' region=' + B2_REGION);
     else console.log('  النسخة الاحتياطية: B2 مقفول');
     console.log('  للإيقاف: Ctrl + C');
-    if (B2_ON) setTimeout(function () { b2ResolveEndpoint().then(function () { return b2SelfTest(); }).then(function () { return b2ReadProbe(); }).then(function () { return apkFallbackEnsure(); }).catch(function () {}); setInterval(function () { b2ReadProbe().then(function () { return apkFallbackEnsure(); }).catch(function () {}); }, 10 * 60 * 1000); }, 1500);
+    if (B2_ON) setTimeout(function () { b2ResolveEndpoint().then(function () { return b2SelfTest(); }).then(function () { return b2ReadProbe(); }).then(function () { return apkFallbackEnsure(); }).then(function () { return apkPruneOldVersions(2); }).catch(function () {}); setInterval(function () { b2ReadProbe().then(function () { return apkFallbackEnsure(); }).catch(function () {}); }, 10 * 60 * 1000); }, 1500);
     console.log('');
   });
 }
