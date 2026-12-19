@@ -35,18 +35,9 @@ http.createServer = function (handler) {
   const wrapped = async (req, res) => {
     let url = null;
     try { url = new URL(String(req.url || ''), 'http://localhost'); } catch (e) { url = null; }
-    if (url && url.pathname === '/api/turn-credentials' && req.method === 'GET') {
-      const port = Number(process.env.PORT) || 8080;
-      const h = req.headers['authorization'];
-      const token = (h && h.startsWith('Bearer ')) ? h.slice(7).trim() : (url.searchParams.get('t') || '');
-      const me = await calls.whoAmI(port, token);
-      res.setHeader('content-type', 'application/json; charset=utf-8');
-      if (!me) { res.statusCode = 401; res.end(JSON.stringify({ error: 'unauthorized' })); return; }
-      const body = Object.assign({ ok: true }, turnIce(String(me.id)));
-      res.statusCode = 200;
-      res.end(JSON.stringify(body));
-      return;
-    }
+    // 4.814: اتشال الاعتراض ده — كان بيسبق راوت server.js ويرجّع مفاتيح Open Relay الميتة
+    // (staticauth.openrelay.metered.ca + openrelayproject) و turn:true كذبة. الراوت الصح
+    // في server.js بيستخدم مزوّد TURN الحقيقي (Metered API) وبيقول turn:false بصراحة لو مفيش.
     return handler(req, res);
   };
   const s = origCreateServer(wrapped);
