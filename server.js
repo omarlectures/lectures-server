@@ -52,7 +52,7 @@ function mediaErrBody(code, extra) {
   return o;
 }
 // 4.109: server version in one place - /api/health and /admin/stats both read it
-const SERVER_VER = '4.780';
+const SERVER_VER = '4.781';
 // 4.184: الأربع نغمات الثابتة — جوه السيرفر نفسه، مش على التخزين، فمش بتضيع ولا بتتبدل.
 const SOUND_FIXED = {
   s1: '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/WyOpvmurMp6m0fq07Ah5poDW0MpJGEHCdh42En2BQUGrIVBodMuilILT8KuwWYYx7UzzE/tAEEAIwC0RMsQABgBANTAJAN4wksIAMDdBgwABYGCkgMZiKQl4YjTU7mUMA9BhRYFOYJkApHYmptxYaGXmLj5gQUnPLHbq0zvVmRipM6ragsZhiyPjAfS7OXVk0RTXMGq3ovTxJ0bKtNHrfdSoYqFaxBYhS3oPJV60cjo5jZc7XTaqGMP0d1o7uWzvZVlMpdKCNVRe7ndZlM4m55rlppv0iLqHHQkGgoAocByZpgoHRj2t55pNZqXBxhgWZm0SZh9Zv/7cMTxAhHxnusufGjCRiGcpc+JGHEa7O08GiEgK5i5gJwYXKChmC5AgBgT4FSYBUAsENBoQSkbmbCBdKCYiAXHTfYctxY7MHJb9rkBv7A7+ROXSCG5izOSuYpbdJdtWKl3t6vcuRa5qznhvLDPLuHcv7ze8stWhEFB4o8FXBMzuEroloiVjahLe5BahBZo106w7CuJQFEriWdSVrDVK3FRh4qdlgEOPKBnxKsJB0mqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgaoB+DHCMBcccMtk4HghXmpDyapeRlWMGcW2bENQC1xr4zmiUsY8T7/+3LE8oIUkZ7az+ysStqVWYHf4RAwkDFKBMZksBJgxiDgYDUAA0AkHV9AXHcDIdCWLQbCeaE46TqD4xQnz06KSs9OoXHlqZhUtgfdaiIpgmUmJBpgmYrKxdjRX//9UUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMSmg848er5M8YWIAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',
@@ -14367,11 +14367,192 @@ const TG_BOT_TOOLS = [
   { name: 'publish', description: 'ينشر الإصدار المبني على السيرفر (رفع APK + إعلانه).', params: {} }
 ];
 // التنفيذ لسه مش موصول — بيرجع خطأ واضح بدل ما يعمل حاجة غلط
-async function tgRunTool(name, args) {
-  const known = TG_BOT_TOOLS.some(function (t) { return t.name === String(name || ''); });
-  if (!known) return { ok: false, error: 'unknown_tool', tool: String(name || '') };
-  return { ok: false, error: 'not_implemented', tool: String(name || ''), args: args || {} };
+
+// ===== 4.781: تنفيذ أدوات البوت (مقفولة على شجرة الريبو + بوابة نشر) =====
+const TG_ROOT = __dirname;
+const TG_READ_MAX = 500 * 1024;
+const tgVerifyState = { sha256: '', at: 0, results: [], allPassed: null, size: 0, versionCode: 0 };
+const tgToolLog = [];
+function tgLogLoad() {
+  try {
+    const rows = readJson(path.join(DATA, 'tgtools.json'), []);
+    if (Array.isArray(rows)) { for (const r of rows.slice(-200)) tgToolLog.push(r); }
+  } catch (e) { }
 }
+function tgLogPush(entry) {
+  tgToolLog.push(entry);
+  while (tgToolLog.length > 300) tgToolLog.shift();
+  try { writeJson(path.join(DATA, 'tgtools.json'), tgToolLog.slice(-200)); } catch (e) { }
+}
+function tgSafePath(p) {
+  const raw = String(p || '').trim();
+  if (!raw) return { ok: false, error: 'path_required' };
+  if (raw.indexOf('\u0000') >= 0) return { ok: false, error: 'bad_path' };
+  if (raw.charAt(0) === '/' || raw.charAt(0) === '\\') return { ok: false, error: 'absolute_path_denied' };
+  if (raw.split(/[\\/]+/).indexOf('..') >= 0) return { ok: false, error: 'dotdot_denied' };
+  const full = path.resolve(TG_ROOT, raw);
+  if (full !== TG_ROOT && full.indexOf(TG_ROOT + path.sep) !== 0) return { ok: false, error: 'outside_repo' };
+  return { ok: true, full: full };
+}
+async function tgToolReadFile(args) {
+  const sp = tgSafePath(args && args.path);
+  if (!sp.ok) return sp;
+  let st = null;
+  try { st = fs.statSync(sp.full); } catch (e) { return { ok: false, error: 'not_found' }; }
+  if (!st.isFile()) return { ok: false, error: 'not_a_file' };
+  if (st.size > TG_READ_MAX) return { ok: false, error: 'too_large', size: st.size, max: TG_READ_MAX };
+  const txt = fs.readFileSync(sp.full, 'utf8');
+  return { ok: true, path: String(args.path), size: st.size, lines: txt.split('\n').length, content: txt.slice(0, TG_READ_MAX) };
+}
+async function tgToolWriteFile(args) {
+  const sp = tgSafePath(args && args.path);
+  if (!sp.ok) return sp;
+  const content = String((args && args.content) || '');
+  if (Buffer.byteLength(content, 'utf8') > TG_READ_MAX) return { ok: false, error: 'too_large', max: TG_READ_MAX };
+  let oldSize = -1;
+  try { oldSize = fs.statSync(sp.full).size; } catch (e) { oldSize = -1; }
+  try {
+    fs.mkdirSync(path.dirname(sp.full), { recursive: true });
+    fs.writeFileSync(sp.full, content, 'utf8');
+  } catch (e) { return { ok: false, error: 'write_failed', detail: String((e && e.message) || e).slice(0, 120) }; }
+  return {
+    ok: true, path: String(args.path), created: oldSize < 0, oldSize: oldSize, newSize: Buffer.byteLength(content, 'utf8'),
+    note: 'التعديل على نسخة السيرفر الشغالة بس — مش بيروح GitHub ومش بيفضل بعد أي نشر جديد.'
+  };
+}
+async function tgToolTriggerBuild() {
+  const tokGh = String((settings && settings.gh_build_token) || process.env.GH_BUILD_TOKEN || '').trim();
+  const repoGh = String((settings && settings.gh_build_repo) || 'omarlectures/lectures-server').trim();
+  const wfGh = String((settings && settings.gh_build_workflow) || '').trim();
+  if (!tokGh || !wfGh) return { ok: false, error: 'no_build_pipeline', hint: 'مفيش workflow بناء مضبوط ولا توكن GitHub على السيرفر — البناء بيحصل بره السيرفر وبيرفع بـ/api/ci/upload.' };
+  const before = Date.now();
+  const rD = await fetch('https://api.github.com/repos/' + repoGh + '/actions/workflows/' + encodeURIComponent(wfGh) + '/dispatches', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + tokGh, Accept: 'application/vnd.github+json', 'User-Agent': 'topy-one-server' },
+    body: JSON.stringify({ ref: 'main' })
+  });
+  if (!rD.ok) return { ok: false, error: 'dispatch_' + rD.status };
+  await new Promise(function (ok) { setTimeout(ok, 4000); });
+  const rL = await fetch('https://api.github.com/repos/' + repoGh + '/actions/runs?per_page=5', { headers: { Authorization: 'Bearer ' + tokGh, Accept: 'application/vnd.github+json', 'User-Agent': 'topy-one-server' } });
+  let runId = null;
+  try {
+    const jL = await rL.json();
+    const hit = (jL.workflow_runs || []).find(function (x) { return Date.parse(x.created_at) >= before - 5000; });
+    if (hit) runId = hit.id;
+  } catch (e) { }
+  return { ok: true, runId: runId, workflow: wfGh, repo: repoGh };
+}
+async function tgApkBytes(shaWant) {
+  const shaIn = String(shaWant || '').trim().toLowerCase();
+  if (shaIn) {
+    ciStageSweep();
+    const stg = CI_STAGE.get(shaIn);
+    if (stg && stg.buf) return { ok: true, buf: stg.buf, from: 'ci_stage' };
+    return { ok: false, error: 'staged_not_found' };
+  }
+  const L = settings.appLatest || null;
+  if (!L) return { ok: false, error: 'no_release' };
+  const port = Number(PORT) || 3000;
+  try {
+    const r = await fetch('http://127.0.0.1:' + port + '/api/app/download', { redirect: 'follow' });
+    if (!r.ok) return { ok: false, error: 'download_' + r.status };
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (buf.length < 1024) return { ok: false, error: 'empty_apk' };
+    return { ok: true, buf: buf, from: 'current_release' };
+  } catch (e) { return { ok: false, error: 'download_failed' }; }
+}
+async function tgToolVerifyApk(args) {
+  const tokens = Array.isArray(args && args.tokens) ? args.tokens.map(function (x) { return String(x || ''); }).filter(Boolean).slice(0, 40) : [];
+  if (!tokens.length) return { ok: false, error: 'tokens_required' };
+  const got = await tgApkBytes(args && args.sha256);
+  if (!got.ok) return got;
+  const buf = got.buf;
+  const sha = b2Sha256(buf);
+  const ents = aiZipEntries(buf);
+  const dexes = ents.filter(function (e) { return /^classes\d*\.dex$/.test(String(e.name || '')); });
+  if (!dexes.length) return { ok: false, error: 'no_dex_in_apk', sha256: sha };
+  const hay = Buffer.concat(dexes.map(function (d) { return d.data; }));
+  const results = tokens.map(function (t) {
+    const hit = hay.indexOf(Buffer.from(t, 'utf8')) >= 0;
+    return { token: t.length > 80 ? (t.slice(0, 80) + '…') : t, found: hit };
+  });
+  const allPassed = results.every(function (r) { return r.found; });
+  const curVc = Number((settings.appLatest && settings.appLatest.versionCode) || 0);
+  tgVerifyState.sha256 = sha;
+  tgVerifyState.at = Date.now();
+  tgVerifyState.results = results;
+  tgVerifyState.allPassed = allPassed;
+  tgVerifyState.size = buf.length;
+  tgVerifyState.versionCode = curVc;
+  return { ok: true, sha256: sha, source: got.from, size: buf.length, dexFiles: dexes.map(function (d) { return d.name; }), results: results, allPassed: allPassed, versionCode: curVc };
+}
+async function tgToolPublish(args) {
+  const shaAsk = String((args && args.sha256) || '').trim().toLowerCase();
+  if (!tgVerifyState.sha256) return { ok: false, error: 'verify_required', hint: 'شغّل verify_apk على نفس البناء الأول.' };
+  if (tgVerifyState.allPassed !== true) return { ok: false, error: 'verify_failed', results: tgVerifyState.results };
+  if (shaAsk && shaAsk !== tgVerifyState.sha256) return { ok: false, error: 'verify_sha_mismatch', verified: tgVerifyState.sha256, asked: shaAsk };
+  if (Date.now() - tgVerifyState.at > 30 * 60 * 1000) return { ok: false, error: 'verify_stale', at: new Date(tgVerifyState.at).toISOString() };
+  ciStageSweep();
+  const stg = CI_STAGE.get(tgVerifyState.sha256);
+  if (!stg || !stg.buf) return { ok: false, error: 'no_staged_build', hint: 'مفيش بناء متسجل بالـsha ده — ارفعه بـ/api/ci/upload أو /api/ci/stage الأول.' };
+  const vcP = Number(stg.versionCode) || 0;
+  if (!vcP) return { ok: false, error: 'version_code_missing' };
+  const curP = appLatestOrNull();
+  if (curP && vcP <= Number(curP.versionCode)) return { ok: false, error: 'version_not_higher', current: curP.versionCode };
+  if (!B2_ON) return { ok: false, error: 'storage_not_configured' };
+  const keyP = 'app/topy-one-' + vcP + '.apk';
+  const putP = await b2SignedFetch('PUT', keyP, stg.buf, 'application/vnd.android.package-archive');
+  if (!putP || !putP.ok) return { ok: false, error: 'b2_failed', status: (putP && putP.status) || 0 };
+  const fbP = await apkFallbackPut(stg.buf, tgVerifyState.sha256);
+  const prevP = settings.appLatest ? Object.assign({}, settings.appLatest) : null;
+  const nextP = Object.assign({}, settings, {
+    appLatest: {
+      versionCode: vcP,
+      versionName: String(stg.versionName || vcP),
+      key: keyP,
+      size: stg.buf.length,
+      sha256: tgVerifyState.sha256,
+      certSha256: apkSignerCertSha256(stg.buf),
+      signerChanged: false,
+      notes: 'نسخة ' + String(stg.versionName || vcP) + ' — نشرها البوت بعد تحقق ناجح',
+      publishedAt: new Date().toISOString(),
+      fallback: fbP || null
+    },
+    appPrevious: prevP
+  });
+  await saveSettings(nextP);
+  try { wnAutoForRelease(nextP.appLatest); } catch (e) { }
+  try { await apkPruneOldVersions(2); } catch (e) { }
+  return { ok: true, published: appLatestOrNull(), verifiedSha: tgVerifyState.sha256 };
+}
+async function tgRunTool(name, args) {
+  const nm = String(name || '');
+  const a = (args && typeof args === 'object') ? args : {};
+  let out = null;
+  try {
+    if (nm === 'read_file') out = await tgToolReadFile(a);
+    else if (nm === 'write_file') out = await tgToolWriteFile(a);
+    else if (nm === 'trigger_build') out = await tgToolTriggerBuild();
+    else if (nm === 'verify_apk') out = await tgToolVerifyApk(a);
+    else if (nm === 'publish') out = await tgToolPublish(a);
+    else out = { ok: false, error: 'unknown_tool', tool: nm };
+  } catch (e) {
+    out = { ok: false, error: 'tool_error', detail: String((e && e.message) || e).slice(0, 160) };
+  }
+  const logArgs = {};
+  for (const k of Object.keys(a)) {
+    const v = a[k];
+    if (typeof v === 'string' && v.length > 200) logArgs[k] = v.slice(0, 200) + '…(' + v.length + ')';
+    else if (Array.isArray(v)) logArgs[k] = v.slice(0, 10).map(function (x) { return String(x).slice(0, 60); });
+    else logArgs[k] = v;
+  }
+  let logRes = out;
+  try { logRes = JSON.parse(JSON.stringify(out)); } catch (e) { logRes = { ok: false }; }
+  if (logRes && typeof logRes.content === 'string' && logRes.content.length > 300) logRes.content = logRes.content.slice(0, 300) + '…(' + logRes.content.length + ')';
+  tgLogPush({ at: new Date().toISOString(), tool: nm, args: logArgs, ok: !!(out && out.ok), result: logRes });
+  return out;
+}
+
 async function tgApi(method, payload) {
   const tok = String((settings && settings.tg_bot_token) || '').trim();
   if (!tok) return { ok: false, error: 'no_token' };
@@ -14392,62 +14573,66 @@ async function tgApi(method, payload) {
     return { ok: false, error: String((e && e.message) || e).slice(0, 120) };
   } finally { clearTimeout(timer); }
 }
+const TG_DECLS = [
+  { name: 'read_file', description: 'يقرا ملف نصي من شجرة مصدر السيرفر (مسارات نسبية جوه الريبو بس).',
+    parameters: { type: 'OBJECT', properties: { path: { type: 'STRING', description: 'مسار نسبي، مثال server.js أو .github/workflows/keepalive.yml' } }, required: ['path'] } },
+  { name: 'write_file', description: 'يكتب أو يعدّل ملف في شجرة المصدر على السيرفر (مش بيروح GitHub).',
+    parameters: { type: 'OBJECT', properties: { path: { type: 'STRING' }, content: { type: 'STRING' } }, required: ['path', 'content'] } },
+  { name: 'trigger_build', description: 'يبدأ بناء نسخة APK على GitHub Actions (محتاج توكن وworkflow مضبوطين).' },
+  { name: 'verify_apk', description: 'ينزّل الـAPK ويفك classes*.dex ويتأكد إن كل توكن موجود، ويرجع pass/fail لكل توكن.',
+    parameters: { type: 'OBJECT', properties: { tokens: { type: 'ARRAY', items: { type: 'STRING' } }, sha256: { type: 'STRING', description: 'اختياري: sha لبناء متسجل في الـCI' } }, required: ['tokens'] } },
+  { name: 'publish', description: 'ينشر بناء متسجل بعد تحقق ناجح على نفس الـsha. مفيش نشر من غير verify.',
+    parameters: { type: 'OBJECT', properties: { sha256: { type: 'STRING' } } } }
+];
+function tgGemPartText(parts) {
+  return (parts || []).map(function (x) { return String((x && x.text) || ''); }).join('').trim();
+}
 async function tgGeminiReply(userText, chatId) {
   const key = String(process.env.GEMINI_API_KEY || '').trim();
   if (!key) return { ok: false, error: 'no_gemini_key' };
+  const contents = [{ role: 'user', parts: [{ text: String(userText || '').slice(0, 4000) }] }];
+  const trace = [];
   const ctrl = new AbortController();
-  const timer = setTimeout(function () { ctrl.abort(); }, 25000);
+  const timer = setTimeout(function () { ctrl.abort(); }, 45000);
   try {
-    const r = await fetch(GEMINI_BASE + '/v1beta/models/' + encodeURIComponent(GEMINI_MODEL) + ':generateContent', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: TG_SYSTEM_PROMPT }] },
-        contents: [{ role: 'user', parts: [{ text: String(userText || '').slice(0, 4000) }] }],
-        generationConfig: { temperature: 0.6, maxOutputTokens: 800 }
-      }),
-      signal: ctrl.signal
-    });
-    let j = null;
-    try { j = await r.json(); } catch (e) { j = null; }
-    if (!r.ok || !j) return { ok: false, error: 'gemini_' + r.status };
-    const cand = (j.candidates && j.candidates[0]) || null;
-    const parts = (cand && cand.content && cand.content.parts) || [];
-    const out = parts.map(function (x) { return String((x && x.text) || ''); }).join('').trim();
-    if (!out) return { ok: false, error: 'gemini_empty' };
-    return { ok: true, text: out.slice(0, 3500) };
+    for (let round = 0; round < 4; round++) {
+      const r = await fetch(GEMINI_BASE + '/v1beta/models/' + encodeURIComponent(GEMINI_MODEL) + ':generateContent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: TG_SYSTEM_PROMPT }] },
+          contents: contents,
+          tools: [{ functionDeclarations: TG_DECLS }],
+          generationConfig: { temperature: 0.6, maxOutputTokens: 900 }
+        }),
+        signal: ctrl.signal
+      });
+      let j = null;
+      try { j = await r.json(); } catch (e) { j = null; }
+      if (!r.ok || !j) return { ok: false, error: 'gemini_' + r.status, trace: trace };
+      const cand = (j.candidates && j.candidates[0]) || null;
+      const parts = (cand && cand.content && cand.content.parts) || [];
+      const calls = parts.filter(function (x) { return x && x.functionCall && x.functionCall.name; });
+      if (!calls.length) {
+        const out = tgGemPartText(parts);
+        if (!out) return { ok: false, error: 'gemini_empty', trace: trace };
+        return { ok: true, text: out.slice(0, 3500), trace: trace };
+      }
+      contents.push({ role: 'model', parts: calls.map(function (x) { return { functionCall: x.functionCall }; }) });
+      const respParts = [];
+      for (const c of calls) {
+        const nmC = String(c.functionCall.name || '');
+        const argsC = (c.functionCall.args && typeof c.functionCall.args === 'object') ? c.functionCall.args : {};
+        const resC = await tgRunTool(nmC, argsC);
+        trace.push({ tool: nmC, args: argsC, ok: !!(resC && resC.ok) });
+        respParts.push({ functionResponse: { name: nmC, response: { result: resC } } });
+      }
+      contents.push({ role: 'user', parts: respParts });
+    }
+    return { ok: false, error: 'too_many_tool_rounds', trace: trace };
   } catch (e) {
-    return { ok: false, error: String((e && e.message) || e).slice(0, 120) };
+    return { ok: false, error: String((e && e.message) || e).slice(0, 120), trace: trace };
   } finally { clearTimeout(timer); }
-}
-// معالجة التحديث بعد الرد على تليجرام — عشان الـwebhook يرد في أقل من ثانية وميتكررش
-const tgSeen = new Map();
-async function tgHandleUpdate(updTg) {
-  const uidTg = String((updTg && updTg.update_id) || '');
-  if (uidTg) {
-    if (tgSeen.has(uidTg)) return;
-    tgSeen.set(uidTg, Date.now());
-    if (tgSeen.size > 300) { for (const kv of tgSeen.entries()) { if (Date.now() - kv[1] > 600000) tgSeen.delete(kv[0]); } }
-  }
-  const msgTg = updTg.message || updTg.edited_message || null;
-  const chatTg = msgTg && msgTg.chat ? String(msgTg.chat.id || '') : '';
-  const textTg = msgTg ? String(msgTg.text || '').trim() : '';
-  tgState.updates += 1;
-  tgState.at = new Date().toISOString();
-  if (chatTg) tgState.chatId = chatTg;
-  const ownerTg = String((settings && settings.tg_owner_chat_id) || '').trim();
-  if (!ownerTg || chatTg !== ownerTg || !textTg) return;
-  if (!rateLimit('tgbot:' + chatTg, 30, 60000)) return;
-  const replyTg = await tgGeminiReply(textTg, chatTg);
-  if (!replyTg.ok) {
-    tgState.ok = false; tgState.err = String(replyTg.error || '');
-    try { await tgApi('sendMessage', { chat_id: chatTg, text: 'معلش، حصلت مشكلة في الرد دلوقتي (' + tgState.err + '). جرّب تاني.' }); } catch (e) { }
-    return;
-  }
-  const sentTg = await tgApi('sendMessage', { chat_id: chatTg, text: replyTg.text, disable_web_page_preview: true });
-  tgState.ok = sentTg.ok === true;
-  tgState.err = sentTg.ok ? '' : String(sentTg.error || '');
-  tgState.lastReplyAt = new Date().toISOString();
 }
 async function b2Usage(force) {
   if (!B2_ON) return null;
@@ -18474,6 +18659,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       bx += asetTextRow(s, 'tg_owner_chat_id', 'chat_id بتاع عمر', 'البوت بيرد على الرقم ده بس؛ أي حد تاني بيتجاهله. تسيبه فاضي = البوت ساكت للكل.', 40);
       bx += asetTextRow(s, 'tg_webhook_secret', 'سر الـwebhook (اختياري بس مهم)', 'لو حطيته، السيرفر يرفض أي طلب مش جاي من تليجرام بالسر ده.', 80);
       bx += asetBoolRow(s, 'tg_enabled', 'البوت شغّال', 'لو مقفول، البوت بيستقبل التحديثات ويسكت.');
+      bx += '<div class="item">' + appRowHead('سجل نداءات الأدوات', 'آخر النداءات اللي البوت عملها: الوقت، الأداة، المعاملات، النتيجة.') + '<button class="small" data-tg="log">اعرض آخر ٢٠</button><div id="tgLogOut" class="m" style="margin-top:8px;white-space:pre-wrap;font-family:monospace;font-size:11px"></div></div>';
       bx += '<div class="item">' + appRowHead('تسجيل الـwebhook على تليجرام', 'بيسجّل الراوت على تليجرام بالتوكن والسر اللي فوق. دوس بعد ما تحفظ الاتنين.') + '<button class="small primary" data-tg="register">سجّل الـwebhook</button><div id="tgRegOut" class="m" style="margin-top:8px"></div></div>';
       bx += radioRow(s, 'scroll_speed', 'سرعة السكرول', 'سرعة حركة القوائم في التطبيق. الافتراضي «سريع». «مخصص» بيستخدم الرقم اللي تحت.', [['slow','بطيء'],['normal','عادي'],['fast','سريع'],['very_fast','سريع جدًا'],['custom','مخصص']]);
       bx += '<div class="item">' + appRowHead('سرعة السكرول المخصصة', 'رقم من ٠٫٥ لـ٣٫٠ — بيستخدم لما تختار «مخصص» فوق.') + '<input id="in-scroll_speed_custom" type="number" step="0.1" min="0.5" max="3" value="' + esc(String((function(){ var vc = Number(s.scroll_speed_custom); return isFinite(vc) && vc > 0 ? vc : 1; })())) + '">' + asetSave('scroll_speed_custom') + '</div>';
@@ -23524,6 +23710,22 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       if (outEl) outEl.textContent = d && d.ok ? ('اتسجل على ' + String(d.url || '') + (d.secret ? ' (بالسر)' : ' (من غير سر)')) : ('فشل: ' + String((d && (d.error || d.telegram)) || 'خطأ'));
     }).catch(function(e){ if (outEl) outEl.textContent = 'فشل: ' + appErrText(e); });
   }
+  function tgShowLog(){
+    var outEl = $('tgLogOut');
+    if (outEl) outEl.textContent = 'بيقرا…';
+    api('/api/admin/tg/log?limit=20').then(function(d){
+      var items = (d && d.items) || [];
+      if (!outEl) return;
+      if (!items.length) { outEl.textContent = 'مفيش نداءات لسه.'; return; }
+      outEl.textContent = items.map(function(x){
+        var at = String(x.at || '').replace('T', ' ').slice(0, 19);
+        var args = '';
+        try { args = JSON.stringify(x.args || {}); } catch (e) { args = ''; }
+        if (args.length > 160) args = args.slice(0, 160) + '…';
+        return at + '  ' + String(x.tool || '') + '  ' + (x.ok ? 'OK' : 'FAIL') + '\n  ' + args;
+      }).join('\n');
+    }).catch(function(e){ if (outEl) outEl.textContent = 'فشل: ' + appErrText(e); });
+  }
   function appSaveTop(i){
     var pre = 'top_item_' + i;
     var onEl = $('in-' + pre + '_on');
@@ -23662,6 +23864,7 @@ html[data-theme="dark"] #tab-apps{--bg:#0B1315;--card:#142024;--ink:#E8F0F1;--mu
       if (chip) { var f = $('in-feature_name'); if (f) { f.value = chip; f.dispatchEvent(new Event('input', { bubbles: true })); } return; }
       var tgAct = t.getAttribute('data-tg');
       if (tgAct === 'register' && typeof tgRegister === 'function') { tgRegister(); return; }
+      if (tgAct === 'log' && typeof tgShowLog === 'function') { tgShowLog(); return; }
       var aset = t.getAttribute('data-aset');
       if (aset && typeof appSaveSimple === 'function') { appSaveSimple(aset); return; }
     }, true);
@@ -29931,6 +30134,17 @@ const server = http.createServer(async (req, res) => {
         if (secReg) payloadReg.secret_token = secReg;
         const regOut = await tgApi('setWebhook', payloadReg);
         return send(res, regOut.ok ? 200 : 502, { ok: regOut.ok === true, url: hookUrl, secret: !!secReg, telegram: regOut.result || regOut.error || null });
+      }
+      if (p === '/api/admin/tg/log' && req.method === 'GET') {
+        const limL = Math.max(1, Math.min(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 200));
+        return send(res, 200, { ok: true, count: tgToolLog.length, items: tgToolLog.slice(-limL).reverse(), verify: tgVerifyState });
+      }
+      if (p === '/api/admin/tg/test' && req.method === 'POST') {
+        const bodyT = await readJsonBody(req);
+        const txtT = String((bodyT && bodyT.text) || '').trim();
+        if (!txtT) return fail(res, 400, 'text_required');
+        const outT = await tgGeminiReply(txtT, String((settings && settings.tg_owner_chat_id) || 'admin-test'));
+        return send(res, 200, { ok: outT.ok === true, reply: outT.text || '', error: outT.error || '', trace: outT.trace || [] });
       }
       if (p === '/api/admin/tg/status' && req.method === 'GET') {
         const infoTg = await tgApi('getWebhookInfo', {});
@@ -41942,6 +42156,7 @@ async function boot() {
     if (B2_ON) console.log('  النسخة الاحتياطية: B2 bucket=' + B2_BUCKET + ' region=' + B2_REGION);
     else console.log('  النسخة الاحتياطية: B2 مقفول');
     console.log('  للإيقاف: Ctrl + C');
+    try { tgLogLoad(); } catch (e) { }
     if (B2_ON) setTimeout(function () { b2ResolveEndpoint().then(function () { return b2SelfTest(); }).then(function () { return b2ReadProbe(); }).then(function () { return apkFallbackEnsure(); }).then(function () { return apkPruneOldVersions(2); }).catch(function () {}); setInterval(function () { b2ReadProbe().then(function () { return apkFallbackEnsure(); }).catch(function () {}); }, 10 * 60 * 1000); }, 1500);
     console.log('');
   });
